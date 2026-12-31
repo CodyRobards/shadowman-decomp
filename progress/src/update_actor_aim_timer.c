@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
+s32 random_next();                                /* extern */
 M2C_UNK set_actor_state(s32);                         /* extern */
 f32 get_actor_yaw_difference();                                /* extern */
 M2C_UNK update_actor_aim_yaw_step();                            /* extern */
@@ -45,7 +45,7 @@ void update_actor_aim_timer(s32 nextStateArg) {
         }
         M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214484;
         M2C_FIELD(gActor, f32 *, 0xC0) = (f32) M2C_FIELD(gActor, f32 *, 0xC4);
-        if ((randomNext() & 0x3F) >= 0x20) {
+        if ((random_next() & 0x3F) >= 0x20) {
             M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214488;
         }
         M2C_FIELD(gActor, f32 *, 0xCC) = *(f32 *)(f32 *)0x21448C;
@@ -81,7 +81,7 @@ void update_actor_aim_timer(s32 nextStateArg) {
         }
         if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {
             M2C_FIELD(gActor, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144AC;
-            if ((randomNext() & 0x3F) >= 0x20) {
+            if ((random_next() & 0x3F) >= 0x20) {
                 M2C_FIELD(gActor, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144B0;
             }
         }

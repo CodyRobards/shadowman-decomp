@@ -5,7 +5,7 @@ extern PlayerYaw gCamera;
 extern SweepHit gSweepState;
 extern f32 gYawMatrix[3][3];
 extern s32 gTraceMode;
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 f32 trace_sweep(Vec3 *, Vec3 *, f32);
 
 static inline void rotateByYawMatrix(Vec3 *out, Vec3 *in) {
@@ -30,7 +30,7 @@ f32 trace_vert_clearance(Vec3 *pos) {
     f32 dropHeight;
     f32 clearance;
 
-    buildYawMatrix(gCamera.yaw);
+    build_yaw_matrix(gCamera.yaw);
     sharedY = *(f32 *)0x2185FC;
     offset.y = sharedY;
     offset.x = *(f32 *)0x2185F8;
@@ -46,7 +46,7 @@ f32 trace_vert_clearance(Vec3 *pos) {
     gTraceMode = 3;
     trace_sweep(&top, &bottom, 5.0f);
     if (gSweepState.hit == 0) {
-        buildYawMatrix(gCamera.yaw);
+        build_yaw_matrix(gCamera.yaw);
         offset.x = *(f32 *)0x218608;
         offset.y = sharedY;
         offset.z = *(f32 *)0x21860C;

@@ -1,5 +1,5 @@
 void *allocate_audio_message_buffer();
-extern s32 sendMessage(void *, void *, s32);
+extern s32 send_message(void *, void *, s32);
 extern u8 D_8004DAD4;
 extern u8 gSoundState[];
 extern u8 gAudioMesgQueue[];
@@ -34,7 +34,7 @@ int start_sound_voice(s16 soundId, s8 arg1, s8 arg2, s16 volume, f32 pitch, u8 v
   *((s16 *) (voiceRequest + 12)) = soundId;
   *((s16 *) (voiceRequest + 14)) = volume;
   *((f32 *) (voiceRequest + 16)) = pitch;
-  sendMessage(gAudioMesgQueue, voiceRequest, 1);
+  send_message(gAudioMesgQueue, voiceRequest, 1);
   gSoundState[0x128] = (gSoundState[0x128] + 1) & 0x7F;
   D_8004DAD4 -= 1;
   return voiceRequest[8];

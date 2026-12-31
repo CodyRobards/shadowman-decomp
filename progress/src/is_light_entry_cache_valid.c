@@ -1,4 +1,4 @@
-extern void memBlockFree(s32);
+extern void mem_block_free(s32);
 
 /* Light pool entry, the slice this check uses (same +4 position and +0x20
  * lastPos that accumulate_light_shades reads and rewrites):
@@ -6,7 +6,7 @@ extern void memBlockFree(s32);
  *   lastPos      position baked into the cached shades at +0x20
  *   cachedBlock  allocated block tied to those shades at +0x34, freed and
  *                cleared when the light has moved (kept s32: that is how
- *                this TU declares memBlockFree) */
+ *                this TU declares mem_block_free) */
 typedef struct {
     u8 pad00[4];
     f32 position[3];
@@ -31,7 +31,7 @@ s32 is_light_entry_cache_valid(LightEntryCache *light) {
     if (*(f64 *)0x202408 < fabs((f64)(light->position[0] - light->lastPos[0]))
         || *(f64 *)0x202408 < fabs((f64)(light->position[1] - light->lastPos[1]))
         || *(f64 *)0x202408 < fabs((f64)(light->position[2] - light->lastPos[2]))) {
-        memBlockFree(light->cachedBlock);
+        mem_block_free(light->cachedBlock);
         light->cachedBlock = 0;
         return 0;
     }

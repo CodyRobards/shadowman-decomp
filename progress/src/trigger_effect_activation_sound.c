@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound();
+s32 play_sound();
 s32 call_effect_channel_handler();
 extern u16 gCameraMotionMode;
 extern char gCameraPos[];
@@ -24,7 +24,7 @@ extern char gCameraPos[];
  */
 void trigger_effect_activation_sound(s32 effect, f32 intensityScale) {
     if (!(gCameraMotionMode & 4)) {
-        playSound(0xE6, gCameraPos, 0);
+        play_sound(0xE6, gCameraPos, 0);
         call_effect_channel_handler(1, (s32) (intensityScale * *(f32 *)0x20B438));
     }
 }

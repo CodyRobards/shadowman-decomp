@@ -32,9 +32,9 @@ extern s16 D_216BDC[];
 
 void *play_sound_at(EffectEmitter *, s32, s16);
 void stop_sound(void *);
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 call_effect_channel_handler(s32, s32);
 void place_at_camera_anchor(s32, f32 *);
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
@@ -105,28 +105,28 @@ modeZero:
     if (gAltViewActive == 0) {
         if (emitter->strength < *(f32 *)0x215BEC) {
             emitter->strength += *(f32 *)0x215BF0;
-            speed = randomScaled(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;
-            velocity[0] = randomOffset(speed);
-            velocity[1] = randomOffset(speed);
-            velocity[2] = randomOffset(speed);
+            speed = random_scaled(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;
+            velocity[0] = random_offset(speed);
+            velocity[1] = random_offset(speed);
+            velocity[2] = random_offset(speed);
             spawn_scatter_particle(emitter->pos, velocity, 0.99f, 5.0f, 2);
         } else {
             speed = *(f32 *)0x215BFC;
             i = 0;
             do {
-                velocity[0] = randomOffset(speed);
-                velocity[1] = randomOffset(speed);
-                velocity[2] = randomOffset(speed);
+                velocity[0] = random_offset(speed);
+                velocity[1] = random_offset(speed);
+                velocity[2] = random_offset(speed);
                 spawn_scatter_particle(emitter->pos, velocity, 0.9f, 15.0f, 2);
                 i++;
             } while (i < 3);
-            if (randomNext() % 10 >= 8) {
+            if (random_next() % 10 >= 8) {
                 velocity[0] = velocity[2] = 0.0f;
-                velocity[1] = randomScaled(*(f32 *)0x215C00) + *(f32 *)0x215C04;
+                velocity[1] = random_scaled(*(f32 *)0x215C00) + *(f32 *)0x215C04;
                 speed = *(f32 *)0x215C08;
-                burstPos[0] = emitter->pos[0] + randomOffset(speed);
+                burstPos[0] = emitter->pos[0] + random_offset(speed);
                 burstPos[1] = emitter->pos[1];
-                burstPos[2] = emitter->pos[2] + randomOffset(speed);
+                burstPos[2] = emitter->pos[2] + random_offset(speed);
                 spawn_scatter_particle(burstPos, velocity, 0.9f, 15.0f, 2);
             }
         }

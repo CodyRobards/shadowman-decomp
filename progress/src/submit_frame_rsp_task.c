@@ -13,7 +13,7 @@ extern u8 gRspTaskQueue[];
 extern u8 gRspTaskEntries[];
 extern u8 gRspTaskDoneQueue[];
 void osWritebackDCacheAll(void *, s32 *);
-void sendMessage(void *, void *, s32);
+void send_message(void *, void *, s32);
 inline static u8 *inline_fn(u8 *arg0)
 {
   return arg0 + (gFrameBufferIndex * 0x14);
@@ -35,6 +35,6 @@ void submit_frame_rsp_task(void)
   entry->frameBuffer = *frameBufferSlot;
   entry->field10 = 0x13;
   do { osWritebackDCacheAll(entry, frameBufferSlot); } while (0);
-  sendMessage(gRspTaskQueue, gRspTaskEntries + (gFrameBufferIndex * 0x14), 1);
+  send_message(gRspTaskQueue, gRspTaskEntries + (gFrameBufferIndex * 0x14), 1);
   gFrameBufferIndex = (gFrameBufferIndex + 1) % 2;
 }

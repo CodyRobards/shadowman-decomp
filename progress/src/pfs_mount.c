@@ -28,7 +28,7 @@ typedef struct {
 
 s32 osPfsRawRead(void *, s32, s32, void *);
 void init_si_queue_and_wait(void);
-void releasePadReadLock(void);
+void release_pad_read_lock(void);
 s32 check_pfs_status(void *, s32);
 s32 osPfsChecker(Pfs802DD030 *);
 s32 pfs_repair_id(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
@@ -56,7 +56,7 @@ s32 pfs_mount(void *queue, Pfs802DD030 *pfs, s32 channel) {
 
     init_si_queue_and_wait();
     ret = check_pfs_status(queue, channel);
-    releasePadReadLock();
+    release_pad_read_lock();
     if (ret != 0) {
         return ret;
     }

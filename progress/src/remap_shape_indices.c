@@ -1,5 +1,5 @@
-u16 *allocZeroedBlock();
-s32 memBlockFree();
+u16 *alloc_zeroed_block();
+s32 mem_block_free();
 s32 memcpy();
 typedef struct 
 {
@@ -34,7 +34,7 @@ void remap_shape_indices(void *indexSource, void *shape)
   if ((*((u16 *) (((s8 *) indexSource) + 4))) != 0)
   {
     memcpy(*((u16 **) (((s8 *) shape) + 0x18)), *((u16 **) (((s8 *) indexSource) + 0x14)), (*((u16 *) (((s8 *) shape) + 0x32))) * 6);
-    savedTable = allocZeroedBlock((*((u16 *) (((s8 *) shape) + 0x32))) * 8, 2, 0);
+    savedTable = alloc_zeroed_block((*((u16 *) (((s8 *) shape) + 0x32))) * 8, 2, 0);
     memcpy(savedTable, *((u16 **) (((s8 *) shape) + 0x28)), (*((u16 *) (((s8 *) shape) + 0x32))) * 8);
     entryIndex = 0;
     if ((*((u16 *) (((s8 *) shape) + 0x32))) != 0)
@@ -99,9 +99,9 @@ void remap_shape_indices(void *indexSource, void *shape)
       }
       while (pairIndex < ((s32) (*((u16 *) (((s8 *) shape) + 0x36)))));
     }
-    memBlockFree(savedTable, pairIndex);
-    memBlockFree(*((u16 **) (((s8 *) indexSource) + 0x14)));
-    memBlockFree(*((u16 **) (((s8 *) indexSource) + 0x10)));
+    mem_block_free(savedTable, pairIndex);
+    mem_block_free(*((u16 **) (((s8 *) indexSource) + 0x14)));
+    mem_block_free(*((u16 **) (((s8 *) indexSource) + 0x10)));
     adoptedTable = *((u16 **) (((s8 *) shape) + 0x18));
     *((u16 **) (((s8 *) indexSource) + 0x10)) = NULL;
     *((u16 *) (((s8 *) indexSource) + 4)) = 0U;

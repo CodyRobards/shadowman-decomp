@@ -1,8 +1,8 @@
 extern float gEffectDelta;
-u32 randomNext(void);
-s32 setMem();
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+u32 random_next(void);
+s32 set_mem();
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 transform_motion_point();
 s32 spawn_debris_particle(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 spawn_scaled_particle(s32 *, f32 *, f32, f32);
@@ -97,9 +97,9 @@ void update_timed_debris_burst_effect(void *arg0, void *arg1, s32 *arg2)
     temp_v0 = ((Rec_func_802B7A44_arg0 *) arg0)->m20;
     if (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 == 0)
     {
-      setMem(sp30, 0, 0xC);
-      setMem(sp50, 0, 0xC);
-      setMem(sp60, 0, 0xC);
+      set_mem(sp30, 0, 0xC);
+      set_mem(sp50, 0, 0xC);
+      set_mem(sp60, 0, 0xC);
       temp_s5 = ((Rec_func_802B7A44_arg1 *) arg1)->m10C;
       if (temp_s5 == NULL)
       {
@@ -126,16 +126,16 @@ void update_timed_debris_burst_effect(void *arg0, void *arg1, s32 *arg2)
           {
             break;
           }
-          sp20[0] = randomOffset(temp_f24);
-          sp20[1] = randomScaled(*((f32 *) 0x217D28)) + (*((f32 *) 0x217D2C));
-          sp20[2] = randomOffset(temp_f24);
-          sp50[0] = randomScaled(temp_f23);
-          sp50[1] = randomScaled(temp_f23);
-          sp50[2] = randomScaled(temp_f23);
-          sp60[0] = randomOffset(temp_f22);
-          sp60[1] = randomOffset(temp_f22);
-          sp60[2] = randomOffset(temp_f22);
-          spawn_debris_particle(0xD, ((s32)randomNext()) % 3, arg2, sp20, sp50, sp60, randomScaled(*((f32 *) 0x217D30)) + (*((f32 *) 0x217D34)), (f32) ((((s32)randomNext()) % 50) + 0x64));
+          sp20[0] = random_offset(temp_f24);
+          sp20[1] = random_scaled(*((f32 *) 0x217D28)) + (*((f32 *) 0x217D2C));
+          sp20[2] = random_offset(temp_f24);
+          sp50[0] = random_scaled(temp_f23);
+          sp50[1] = random_scaled(temp_f23);
+          sp50[2] = random_scaled(temp_f23);
+          sp60[0] = random_offset(temp_f22);
+          sp60[1] = random_offset(temp_f22);
+          sp60[2] = random_offset(temp_f22);
+          spawn_debris_particle(0xD, ((s32)random_next()) % 3, arg2, sp20, sp50, sp60, random_scaled(*((f32 *) 0x217D30)) + (*((f32 *) 0x217D34)), (f32) ((((s32)random_next()) % 50) + 0x64));
         }
       }
       else
@@ -184,27 +184,27 @@ void update_timed_debris_burst_effect(void *arg0, void *arg1, s32 *arg2)
               do
               {
                 transform_motion_point(temp_s5, var_s1, sp30, sp40);
-                sp20[0] = randomOffset(temp_f22_2);
-                sp20[1] = randomScaled(*((f32 *) 0x217D4C)) + (*((f32 *) 0x217D50));
-                sp20[2] = randomOffset(temp_f22_2);
-                temp_ret = ((s32)randomNext());
+                sp20[0] = random_offset(temp_f22_2);
+                sp20[1] = random_scaled(*((f32 *) 0x217D4C)) + (*((f32 *) 0x217D50));
+                sp20[2] = random_offset(temp_f22_2);
+                temp_ret = ((s32)random_next());
                 sp50[0] = (f32) (temp_ret % 360);
-                temp_ret_2 = ((s32)randomNext());
+                temp_ret_2 = ((s32)random_next());
                 sp50[1] = (f32) (temp_ret_2 % 360);
-                temp_ret_3 = ((s32)randomNext());
+                temp_ret_3 = ((s32)random_next());
                 sp50[2] = (f32) (temp_ret_3 % 360);
-                sp60[0] = randomOffset(temp_f21);
-                sp60[1] = randomOffset(temp_f21);
-                sp60[2] = randomOffset(temp_f21);
-                                spawn_debris_particle(0xD, ((s32)randomNext()) % 3, sp40, sp20, sp50, sp60, randomScaled(*((f32 *) 0x217D54)) + (*((f32 *) 0x217D58)), (f32) ((((s32)randomNext()) % 50) + 0x64));
+                sp60[0] = random_offset(temp_f21);
+                sp60[1] = random_offset(temp_f21);
+                sp60[2] = random_offset(temp_f21);
+                                spawn_debris_particle(0xD, ((s32)random_next()) % 3, sp40, sp20, sp50, sp60, random_scaled(*((f32 *) 0x217D54)) + (*((f32 *) 0x217D58)), (f32) ((((s32)random_next()) % 50) + 0x64));
                 var_s2++;
               }
               while (var_s2 < cnt);
             }
             sp20[0] = sp20[1] = sp20[2] = 0.0f;
-            sp20[1] = randomScaled(*((f32 *) 0x217D5C)) + (*((f32 *) 0x217D60));
-            temp_f20_3 = randomScaled(*((f32 *) 0x217D64)) + (*((f32 *) 0x217D68));
-            spawn_scaled_particle(sp40, sp20, temp_f20_3, randomScaled(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
+            sp20[1] = random_scaled(*((f32 *) 0x217D5C)) + (*((f32 *) 0x217D60));
+            temp_f20_3 = random_scaled(*((f32 *) 0x217D64)) + (*((f32 *) 0x217D68));
+            spawn_scaled_particle(sp40, sp20, temp_f20_3, random_scaled(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
             var_s1 += 1;
           }
           while (var_s1 < ((u32) ((Rec_func_802B7A44_temp_s5 *) temp_s5)->m3E));
@@ -213,27 +213,27 @@ void update_timed_debris_burst_effect(void *arg0, void *arg1, s32 *arg2)
         {
           temp_f20_4 = *((f32 *) 0x217D74);
           temp_f23 = *((f32 *) 0x217D78);
-          sp20[0] = randomOffset(temp_f20_4);
+          sp20[0] = random_offset(temp_f20_4);
           temp_f22_3 = *((f32 *) 0x217D7C);
-          sp20[1] = randomScaled(temp_f23) + temp_f22_3;
-          sp20[2] = randomOffset(temp_f20_4);
-          temp_ret_4 = ((s32)randomNext());
+          sp20[1] = random_scaled(temp_f23) + temp_f22_3;
+          sp20[2] = random_offset(temp_f20_4);
+          temp_ret_4 = ((s32)random_next());
           sp50[0] = (f32) (temp_ret_4 % 360);
-          temp_ret_5 = ((s32)randomNext());
+          temp_ret_5 = ((s32)random_next());
           sp50[1] = (f32) (temp_ret_5 % 360);
-          temp_ret_6 = ((s32)randomNext());
+          temp_ret_6 = ((s32)random_next());
           sp50[2] = (f32) (temp_ret_6 % 360);
-          spawn_debris_particle(0xF, 0, sp40, sp20, sp50, sp60, temp_f21_2 = *((f32 *) 0x217D80), (f32) ((((s32)randomNext()) % 50) + 0x64));
-          sp20[0] = randomOffset(temp_f20_4);
-          sp20[1] = randomScaled(temp_f23) + temp_f22_3;
-          sp20[2] = randomOffset(temp_f20_4);
-          temp_ret_7 = ((s32)randomNext());
+          spawn_debris_particle(0xF, 0, sp40, sp20, sp50, sp60, temp_f21_2 = *((f32 *) 0x217D80), (f32) ((((s32)random_next()) % 50) + 0x64));
+          sp20[0] = random_offset(temp_f20_4);
+          sp20[1] = random_scaled(temp_f23) + temp_f22_3;
+          sp20[2] = random_offset(temp_f20_4);
+          temp_ret_7 = ((s32)random_next());
           sp50[0] = (f32) (temp_ret_7 % 360);
-          temp_ret_8 = ((s32)randomNext());
+          temp_ret_8 = ((s32)random_next());
           sp50[1] = (f32) (temp_ret_8 % 360);
-          temp_ret_9 = ((s32)randomNext());
+          temp_ret_9 = ((s32)random_next());
           sp50[2] = (f32) (temp_ret_9 % 360);
-          do { spawn_debris_particle(0xE, 0, sp40, sp20, sp50, sp60, temp_f21_2, (f32) ((((s32)randomNext()) % 50) + 0x64)); } while (0);
+          do { spawn_debris_particle(0xE, 0, sp40, sp20, sp50, sp60, temp_f21_2, (f32) ((((s32)random_next()) % 50) + 0x64)); } while (0);
         }
       }
       play_indexed_sound((s32 *) ((u8 *) arg2 + 0x24), 0x28);

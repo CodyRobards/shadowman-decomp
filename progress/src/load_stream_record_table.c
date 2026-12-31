@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *memBlockAllocZeroed();
+void *mem_block_alloc_zeroed();
 s32 init_stream_reader();
 s32 close_stream();
 s32 read_stream_bytes();
@@ -41,15 +41,15 @@ void load_stream_record_table(void *request) {
     void *records;
 
 
-    temp_s4 = memBlockAllocZeroed(0xC, 2, 0);
+    temp_s4 = mem_block_alloc_zeroed(0xC, 2, 0);
     stream = init_stream_reader(M2C_FIELD(request, s32 *, 0x10), M2C_FIELD(request, s16 *, 0x14));
     stream_read_u32((entryCounter = 0, stream));
     read_stream_bytes(&recordCount, 2, 1, stream);
     ((__repair_record_temp_s4*)temp_s4)->recordCount = recordCount;
     read_stream_bytes(&secondHeaderValue, 2, 1, stream);
     ((__repair_record_temp_s4*)temp_s4)->secondHeaderValue = secondHeaderValue;
-    indexArray = memBlockAllocZeroed(recordCount * 4, 2, 0);
-    records = memBlockAllocZeroed(recordCount << 6, 2, 0);
+    indexArray = mem_block_alloc_zeroed(recordCount * 4, 2, 0);
+    records = mem_block_alloc_zeroed(recordCount << 6, 2, 0);
     ((__repair_record_temp_s4*)temp_s4)->indexArray = indexArray;
     if (recordCount != 0) {
         do {

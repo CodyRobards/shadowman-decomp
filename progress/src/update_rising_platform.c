@@ -12,7 +12,7 @@ extern PlatformActor *gActiveRisingPlatform;
 void func_802534E0(PlatformActor *, PlatformBounds *);
 void *create_list_head(void);
 void *insert_new_object_node(void *, PlatformBounds *, s32, s32, s32);
-s32 playSound(s16 arg0, s32 arg1, s32 arg2);
+s32 play_sound(s16 arg0, s32 arg1, s32 arg2);
 s32 point_inside_box(f32, f32, f32, PlatformBounds *);
 
 /**
@@ -62,7 +62,7 @@ void update_rising_platform(PlatformActor *platform) {
                     platformData->pos = platformObj->pos;
                     platformData->state = (platformData->targetY > platformObj->pos.y) ? 3 : 4;
                     if (gLevelId == 9) {
-                        playSound(0xF0, (s32)&gCameraPos, 0);
+                        play_sound(0xF0, (s32)&gCameraPos, 0);
                     }
                 } else {
                     if (platformData->targetY > platformData->pos.y) {

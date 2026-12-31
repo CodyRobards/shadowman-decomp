@@ -29,7 +29,7 @@ typedef struct {
 } TempDrawObject;
 
 extern s32 D_8002C7B4;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -40,12 +40,12 @@ void draw_object(void *, s32, s32, s32);
  * source object's position, model 0x17, zero Euler angles except a fixed
  * Y angle, and a scale faded by the object's remaining life, builds the
  * orientation matrix from the source's direction vector, then draws it.
- * Does nothing if acquireObject cannot supply the model list.
+ * Does nothing if acquire_object cannot supply the model list.
  */
 void draw_aligned_object_alt_angle(AlignedObjectSource *sourceObject) {
     TempDrawObject tempDrawObject;
 
-    tempDrawObject.modelList = acquireObject(D_8002C7B4);
+    tempDrawObject.modelList = acquire_object(D_8002C7B4);
     if (tempDrawObject.modelList != 0) {
         tempDrawObject.position = sourceObject->position;
         tempDrawObject.model = get_model(0x17, 0.0f);

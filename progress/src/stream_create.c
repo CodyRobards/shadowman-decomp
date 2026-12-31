@@ -1,6 +1,6 @@
 extern s32 gTlbPageManagerQueue;
-s32 receiveMessage(s32 *, void **, s32);
-s32 sendMessage(s32 *, s16 *, s32);
+s32 receive_message(s32 *, void **, s32);
+s32 send_message(s32 *, s16 *, s32);
 void osCreateMesgQueue(s32 *, s32 *, s32);
 
 /* Message to the TLB page manager thread (gTlbPageManagerQueue): a type word
@@ -39,14 +39,14 @@ s32 stream_create(s32 requestArg) {
     request.type = 2;
     request.arg0 = requestArg;
     request.arg1 = (s32)replyQueue;
-    sendMessage(&gTlbPageManagerQueue, (s16 *)&request, 1);
-    receiveMessage(replyQueue, &firstReply, 1);
+    send_message(&gTlbPageManagerQueue, (s16 *)&request, 1);
+    receive_message(replyQueue, &firstReply, 1);
     followUp.type = 3;
     followUp.arg0 = (s32)((u16 *)firstReply)[3] << 12;
     followUp.arg2 = (s32)replyQueue;
     followUp.arg1 = (s32)firstReply;
     ((s32 *)firstReply)[2] = 0;
-    sendMessage(&gTlbPageManagerQueue, (s16 *)&followUp, 1);
-    receiveMessage(replyQueue, &secondReply, 1);
+    send_message(&gTlbPageManagerQueue, (s16 *)&followUp, 1);
+    receive_message(replyQueue, &secondReply, 1);
     return (s32)secondReply;
 }

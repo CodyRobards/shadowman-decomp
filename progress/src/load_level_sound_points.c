@@ -1,9 +1,9 @@
 typedef struct { f32 x, y, z; } SoundPoint;
-SoundPoint *memBlockAllocZeroed();
+SoundPoint *mem_block_alloc_zeroed();
 s32 stream_seek_to();
 void spawn_sound_task_at_point();
 void play_sound_at();
-u32 randomNext(void);
+u32 random_next(void);
 s32 stream_read_u8();
 s16 stream_read_s16();
 s32 stream_read_u32();
@@ -39,7 +39,7 @@ void load_level_sound_points(void) {
         stream_read_u32(gLevelStream);
         groupPtr = &gSoundGroupIndex;
         savedGroup = ((u8 *)groupPtr)[3];
-        point = memBlockAllocZeroed(pointCount * 12, 2, 0);
+        point = mem_block_alloc_zeroed(pointCount * 12, 2, 0);
         while (--pointCount != -1) {
             gSoundGroupIndex = stream_read_u8(gLevelStream);
             point->x = stream_read_u32(gLevelStream);
@@ -53,7 +53,7 @@ void load_level_sound_points(void) {
                 choiceCount = stream_read_u8(gLevelStream);
                 soundParam = stream_read_s16(gLevelStream);
                 soundParamByte = stream_read_u8(gLevelStream);
-                chosenIndex = (s32)randomNext() % choiceCount;
+                chosenIndex = (s32)random_next() % choiceCount;
                 while (--choiceCount != 0xFF) {
                     if (choiceCount == chosenIndex) {
                         spawn_sound_task_at_point(point, stream_read_s16(gLevelStream), soundParam, soundParamByte);

@@ -1,5 +1,5 @@
 s32 copy_packed_chunk_to_buffer(s32, s32);
-u32 computeChecksum(u8 *, u32);
+u32 compute_checksum(u8 *, u32);
 void unpack_stream(s32, u8 *, s32);
 
 /* Header of a packed (RNC/RNX) chunk, as copied into the scratch buffer:
@@ -36,7 +36,7 @@ s32 unpack_chunk_checked(s32 srcChunk, s32 compressedBuffer, u8 *outputBuffer, s
     expectedChecksum = ((PackedChunkHeader *)compressedBuffer)->expectedChecksum;
     unpackedLength = ((PackedChunkHeader *)compressedBuffer)->unpackedLength;
     unpack_stream(compressedBuffer, outputBuffer, unpackState);
-    if (computeChecksum(outputBuffer, unpackedLength) == expectedChecksum) {
+    if (compute_checksum(outputBuffer, unpackedLength) == expectedChecksum) {
       srcChunk += packedChunkSize;
       return srcChunk;
     }

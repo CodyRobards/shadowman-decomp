@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *memBlockAllocZeroed(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *mem_block_alloc_zeroed(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK create_task(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_8002D498;
 
@@ -29,7 +29,7 @@ typedef struct { unsigned char pad_0[12]; short field_C; short field_E; short fi
 s32 spawn_task_at_position(void *position, s32 value, s32 kind, s16 auxValue) {
     void *taskRecord;
 
-    taskRecord = memBlockAllocZeroed(0x18, 2, 0);
+    taskRecord = mem_block_alloc_zeroed(0x18, 2, 0);
     M2C_FIELD(taskRecord, __repair_words3 *, 0x0) = *(__repair_words3 *) ((s8 *) position + 0x0);
     ((__repair_record_temp_v0*)taskRecord)->field_E = auxValue;
     ((__repair_record_temp_v0*)taskRecord)->field_C = value;

@@ -1,4 +1,4 @@
-s32 playSound();
+s32 play_sound();
 s32 play_sound_at(void *, s32, s32);
 s32 stop_sound(s32);
 extern s32 D_8002DC40;
@@ -110,7 +110,7 @@ f32 __repair_phase_temp_ft0;
       if (temp_v0 & 0xFF)
       {
         temp_s0_2 = obj + 0x24;
-        playSound(0x19A, temp_s0_2, 0);
+        play_sound(0x19A, temp_s0_2, 0);
         *((s32 *) (inline_fn(state) + 0x1C)) = play_sound_at(temp_s0_2, 0x7F, 0x19B);
       }
     }
@@ -138,7 +138,7 @@ f32 __repair_phase_temp_ft0;
         temp_s0_3 = obj + 0x24;
         do
         {
-          playSound(0x19A, temp_s0_3, 0);
+          play_sound(0x19A, temp_s0_3, 0);
         }
         while (0);
         *((s32 *) (inline_fn(state) + 0x1C)) = play_sound_at(temp_s0_3, 0x7F, 0x19B);
@@ -162,7 +162,7 @@ f32 __repair_phase_temp_ft0;
       {
         if (temp_v0 & 0xFF)
         {
-          playSound(0x199, obj + 0x24, 0);
+          play_sound(0x199, obj + 0x24, 0);
           temp_a0 = *((s32 *) (inline_fn(state) + 0x1C));
           if (temp_a0 != 0)
           {
@@ -211,7 +211,7 @@ f32 __repair_phase_temp_ft0;
       *((f32 *) (inline_fn(state) + 0x18)) = temp_fv0f_2;
       if (temp_v0 & 0xFF)
       {
-        playSound(0x19C, obj + 0x24, 0);
+        play_sound(0x19C, obj + 0x24, 0);
         temp_a0 = *((s32 *) (inline_fn(state) + 0x1C));
         if (temp_a0 != 0)
         {

@@ -12,9 +12,9 @@ typedef struct
   u8 pad20[4];
   Vec3 pos;
 } Obj93;
-s32 playSound(s32, void *, s32);
-s32 randomNext();
-s32 buildYawMatrix(f32);
+s32 play_sound(s32, void *, s32);
+s32 random_next();
+s32 build_yaw_matrix(f32);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
@@ -54,7 +54,7 @@ void update_approach_camera(void)
   vec.x = 0.0f;
   vec.y = *((f32 *) 0x2185A8);
   vec.z = *((f32 *) 0x2185AC);
-  buildYawMatrix(gCamera.rot);
+  build_yaw_matrix(gCamera.rot);
   mtx_mul(&targetPos, &vec, gYawMatrix);
   traceRadius = *((f32 *) 0x2185B0);
   targetPos.x += gCamera.pos.x;
@@ -102,8 +102,8 @@ void update_approach_camera(void)
   {
     start_motion(&gCamera, &gCameraMotion, 0x57, 0xA, 0x28, 2);
   }
-  if ((((u32) (actorState[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= gFrameCounters[1]))
+  if ((((u32) (actorState[0x28] - 2)) >= 2) && ((random_next() & 0x1F) <= gFrameCounters[1]))
   {
-    playSound(0x130, &gCameraPos, 0);
+    play_sound(0x130, &gCameraPos, 0);
   }
 }

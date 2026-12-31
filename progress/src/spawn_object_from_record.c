@@ -3,8 +3,8 @@ typedef struct { u8 p0[8]; s32 unk8; u8 pC[0xA]; s16 unk16; } Obj61DB8;
 typedef struct { u8 p0[0x2C]; } Info61DB8;
 typedef struct { u8 p0[8]; s16 unk8; u8 pA[0x2A]; } Row61DB8;
 void *play_sound_at(s32, s32, s32);
-u32 randomNext(void);
-s8 *setMem(s8 *, s8, s32);
+u32 random_next(void);
+s8 *set_mem(s8 *, s8, s32);
 void *find_object_by_id(s32, s32);
 Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 hash_string(char *);
@@ -67,7 +67,7 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
         if (spawnedObj->unk16 != 0x10) {
             register_object_for_type(spawnType, spawnedObj);
             if (spawnType == 0x19B) {
-                setMem(D_80073330, 0, 0x18);
+                set_mem(D_80073330, 0, 0x18);
                 D_80072CB0 = spawnedObj;
             }
             if (hash_string(D_20DC7C) == record->unk20) {
@@ -75,7 +75,7 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
                 play_sound_at(soundBase + 0x24, 0x7F, 0x169);
             } else if (hash_string(D_20DC88) == record->unk20) {
                 soundBase = spawnedObj->unk8;
-                if (randomNext() & 0x100) {
+                if (random_next() & 0x100) {
                     play_sound_at(soundBase + 0x24, 0x7F, 0x104);
                 } else {
                     play_sound_at(soundBase + 0x24, 0x7F, -1);

@@ -59,7 +59,7 @@ void *alloc_from_heap(s32, s32, void *, s32, s32);
 void init_audio_synth_once(void *, ALSynConfigT *);
 s32 set_audio_dac_rate(u32);
 void create_thread(void *, s32, s32, s32);
-void sendMessage(void *, s32, s32);
+void send_message(void *, s32, s32);
 void osCreateMesgQueue(void *, void *, s32);
 extern char D_10AF18[];
 extern char D_10B31C[];
@@ -130,7 +130,7 @@ if (0) goto __repair_rows;
   osCreateMesgQueue(gAudioTaskDoneQueue, D_8004E608, 0xA);
   osCreateMesgQueue(gAmDmaIoMsgQueue, D_8004EB28, 0x3C);
   create_thread(D_10AF18, 0x200, 0x7A, 0xA);
-  sendMessage(gAudioThreadQueue, 4, 1);
+  send_message(gAudioThreadQueue, 4, 1);
 }
 
 

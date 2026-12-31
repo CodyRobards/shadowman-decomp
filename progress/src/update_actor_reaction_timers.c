@@ -24,7 +24,7 @@ typedef struct {
 
 s32 queue_sound(s32, s32, s32);
 s32 sound_effect_suppression_active(void);
-s32 randomNext(void);
+s32 random_next(void);
 s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 has_new_effect_change_trigger(void);
 extern s32 D_80032700;
@@ -69,7 +69,7 @@ void update_actor_reaction_timers(void) {
             if (has_new_effect_change_trigger() == 1 && sound_effect_suppression_active() == 0) {
                 gActor->reactionTimer = 500;
                 start_motion(gBody, gActor->baseMotion, 1, 0, 0, 2);
-                switch (randomNext() % 6) {
+                switch (random_next() % 6) {
                 case 1:
                     queue_sound(0x36, 0x3F, 0x7FFF);
                     break;
@@ -97,7 +97,7 @@ void update_actor_reaction_timers(void) {
             gActor->reactionRequested = 0;
             if (sound_effect_suppression_active() == 0) {
                 start_motion(gBody, gActor->baseMotion, 3, 0, 0, 2);
-                switch (randomNext() % 4) {
+                switch (random_next() % 4) {
                 case 0:
                     soundId = 0x3B;
                     break;

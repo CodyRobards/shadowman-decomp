@@ -24,7 +24,7 @@ void free_effect_emitter_if_expired(ForceExpireEmitter *);       /* extern */
 
 /**
  * Force-expires the effect emitter handed in by a script command
- * (executeScriptCommand passes the current emitter): once its life
+ * (execute_script_command passes the current emitter): once its life
  * timer at +0x54 has run to zero, its duration at +0x50 is also
  * zeroed so free_effect_emitter_if_expired's expiry check passes,
  * and the emitter is freed back to the particle pool.

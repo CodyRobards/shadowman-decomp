@@ -1,5 +1,5 @@
-u32 randomNext(void);
-void transformVector(f32, f32, f32, void *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, void *, void *);
 void build_rotation_matrix(void *, void *, void *);      /* extern */
 s32 trace_collision(f32 *, f32 *, f32);           /* extern */
 void set_actor_state(u8);
@@ -110,12 +110,12 @@ void update_actor_lunge_attack_step(void) {
         gActor->unk44 = flags;
         temp_f20 = motion->unk1C;
         if (gActor->unk51 == 3) {
-            if (!(flags & 0x400000) && (randomNext() & 1)) {
+            if (!(flags & 0x400000) && (random_next() & 1)) {
                 gActor->unk60 = temp_f20;
             } else {
                 temp_f21 = 100.0f;
                 gActor->unk60 = (f32) (temp_f20 - temp_f21);
-                if (randomNext() & 1) {
+                if (random_next() & 1) {
                     gActor->unk60 = (f32) (temp_f20 + temp_f21);
                 }
             }
@@ -197,7 +197,7 @@ void update_actor_lunge_attack_step(void) {
     sp18[0] = gBody->unk24;
     sp18[1] = gBody->unk28;
     sp18[2] = gBody->unk2C;
-    transformVector(0.0f, 0.0f, (f32) gActor->unk68, sp28, gBody->unk34);
+    transform_vector(0.0f, 0.0f, (f32) gActor->unk68, sp28, gBody->unk34);
     gActor->unk68 = (u32) ((f32) gActor->unk68 + 100.0f);
     temp_a0_4 = gBody;
     temp_a0_4->unk24 = (f32) (temp_a0_4->unk24 + sp28[0]);
@@ -208,7 +208,7 @@ void update_actor_lunge_attack_step(void) {
     sp18[1] = temp_a0_4->unk28 + gWeaponInfo[gActor->unk40].unk38;
     sp18[2] = temp_a0_4->unk2C;
     temp_a0_5 = temp_a0_4->unk34;
-    transformVector(0.0f, 0.0f, (f32) gWeaponInfo[gActor->unk40].unk3C, sp28, temp_a0_5);
+    transform_vector(0.0f, 0.0f, (f32) gWeaponInfo[gActor->unk40].unk3C, sp28, temp_a0_5);
     temp_v0 = gBody;
     sp28[0] += temp_v0->unk24;
     sp28[1] = sp18[1];

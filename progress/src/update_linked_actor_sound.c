@@ -28,7 +28,7 @@ typedef struct Node {
     s32 type;
 } Node;
 typedef struct { u8 pad0[8]; Obj *obj; } Arg;
-s32 playSound(s32, Vec *, s32);
+s32 play_sound(s32, Vec *, s32);
 void stop_sound_voice(s32);
 f32 distance_sq_between_points(Vec *, Vec *);
 extern Node ***gObjectListHeads;
@@ -75,18 +75,18 @@ void update_linked_actor_sound(Arg *arg0) {
         if (actor->trigger == 1) {
             switch (link->mode) {
             case 0:
-                playSound(0xDB, &actor->pos, 0);
-                link->handle = playSound(0xE3, &actor->pos, 1);
+                play_sound(0xDB, &actor->pos, 0);
+                link->handle = play_sound(0xE3, &actor->pos, 1);
                 link->state = 2;
                 break;
             case 1:
-                playSound(-1, &actor->pos, 0);
-                link->handle = playSound(-1, &actor->pos, 1);
+                play_sound(-1, &actor->pos, 0);
+                link->handle = play_sound(-1, &actor->pos, 1);
                 link->state = 2;
                 break;
             case 2:
-                playSound(-1, &actor->pos, 0);
-                link->handle = playSound(-1, &actor->pos, 1);
+                play_sound(-1, &actor->pos, 0);
+                link->handle = play_sound(-1, &actor->pos, 1);
                 link->state = 2;
                 break;
             }

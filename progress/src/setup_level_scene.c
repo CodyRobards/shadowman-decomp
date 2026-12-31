@@ -22,7 +22,7 @@ void call_effect_channel_handler(s32, s32);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void reset_level_entry_flags(void);
 void setup_level_camera_and_actors(void);
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void send_audio_sound_request(s32, s32, s32, s32);
 void set_active_model(s32, s32, s32);
 void start_level_entry(s32);
@@ -53,7 +53,7 @@ void setup_level_scene(void) {
             setup_level_camera_and_actors();
             return;
         }
-        waitPiDmaDone();
+        wait_pi_dma_done();
         send_audio_sound_request(0x28, -1, 1, 0x7F);
         gOverlayEffectAngle = 1;
         set_active_model(gObjectList, gLevels[gLevelId].unk4, 1);

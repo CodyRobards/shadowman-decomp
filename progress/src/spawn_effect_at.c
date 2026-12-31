@@ -89,12 +89,12 @@ extern View D_80075574;
 extern SpawnNode *gFreeSpawnNodes;
 extern SpawnNode *gActiveSpawnNodes;
 
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 void *play_sound_at(s32, s32, s16);
-s8 *setMem(s8 *, s8, s32);
-f32 randomScaled(f32);
+s8 *set_mem(s8 *, s8, s32);
+f32 random_scaled(f32);
 void transform_vec3(void *, void *, void *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void vec3_normalize(void *);
 void play_effect_sound(void *, s32);
 s32 can_spawn_effect(SpawnDef *);
@@ -102,7 +102,7 @@ s32 can_spawn_effect(SpawnDef *);
 static inline SpawnNode *popNode(void) {
     SpawnNode *n = gFreeSpawnNodes;
     gFreeSpawnNodes = n->next;
-    setMem((s8 *) n, 0, 0x9C);
+    set_mem((s8 *) n, 0, 0x9C);
     return n;
 }
 /**
@@ -130,7 +130,7 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     }
     if (!(u8) can_spawn_effect(info)) {
         if (info->entries[0].sound4C.word != -1) {
-            playSound(info->entries[0].sound4C.half.low, (s32)(uintptr_t) pos, 0);
+            play_sound(info->entries[0].sound4C.half.low, (s32)(uintptr_t) pos, 0);
         }
         return NULL;
     }
@@ -165,14 +165,14 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     node->flags &= 0xFB;
     if (info->entries[node->index].flags & 1) {
         vec3_normalize(&node->dir);
-        scale = randomScaled(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
+        scale = random_scaled(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
         node->dir.x *= scale;
         node->dir.y *= scale;
         node->dir.z *= scale;
     }
     if (info->entries[node->index].flags & 2) {
         transform_vec3(&D_80075574, &projected, D_80075574.m);
-        transformVector(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
+        transform_vector(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
         node->dir.x += offset.x;
         node->dir.y += offset.y;
         node->dir.z += offset.z;

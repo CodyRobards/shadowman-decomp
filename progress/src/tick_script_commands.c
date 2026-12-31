@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0x10]; u8 reloadFlag; u8 letterboxFlag; u8 pad12[2]; } 
 typedef struct { u8 pad0[0x8C]; u8 gameMode; u8 pad8D[3]; s32 queuedGameMode; } GameModeState;
 /* +4 is the word also named gFrameTicks; kept as a struct member access. */
 typedef struct { s32 pad0; s32 frameTicks; } FrameTicksHolder;
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void set_letterbox(s32, s32);
 void run_frame_updates(void);
 void set_state_value(s32, s32);
@@ -85,7 +85,7 @@ void tick_script_commands(void) {
                 if (gPendingScriptCommandIndex == -1) {
                     gEffectState.queuedGameMode = 2;
                 }
-                waitPiDmaDone();
+                wait_pi_dma_done();
                 reload_current_scene();
                 gCurrentViewChanged = 1;
                 gCurrentView = &D_2286E8;

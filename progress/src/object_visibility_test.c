@@ -36,7 +36,7 @@ typedef struct
   f32 fcc;
   f32 fd0;
 } Camera;
-void transformVector(f32, f32, f32, Vec3f *, f32 *);
+void transform_vector(f32, f32, f32, Vec3f *, f32 *);
 extern Camera *gView[];
 inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in, f32 *outX)
 {
@@ -74,7 +74,7 @@ s32 object_visibility_test(Obj *obj)
   xform(&world, &obj->mtx, inline_fn(&info->pos), &world.x);
   r = radiusInt;
   D_8005EA2C_base = gView;
-  transformVector(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
+  transform_vector(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
   if ((view.z + r) <= 0.0f)
   {
     return 1;

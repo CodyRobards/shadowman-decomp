@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *allocZeroedBlock();
+void *alloc_zeroed_block();
 s32 init_effect_lifetime();
 
 /**
@@ -39,7 +39,7 @@ void init_cyan_tinted_effect(EffectRecord *effect, s32 lifetimeArg) {
     effect->field_60 = 0;
     effect->flags = flags | 1;
     effect->speed = speed;
-    effectData = allocZeroedBlock(0x9C, 2, 0);
+    effectData = alloc_zeroed_block(0x9C, 2, 0);
     effect->effectData = effectData;
     if (effectData != NULL) {
         *(s32 *)((u8 *)effectData + 0) = 0;

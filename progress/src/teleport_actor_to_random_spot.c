@@ -1,5 +1,5 @@
-s32 randomNext();
-void transformVector(f32, f32, f32, f32 *, void *);
+s32 random_next();
+void transform_vector(f32, f32, f32, f32 *, void *);
 void build_rotation_matrix();
 void commit_actor_attack();
 /* Actor body transform: rotation angles (pitch, yaw, roll) at +0x18 and
@@ -18,7 +18,7 @@ extern TeleportActorNode *gActor;
 /**
  * Teleports the actor to a random spot: gives the body a random yaw,
  * builds its rotation matrix, transforms a forward offset of
- * randomNext() % teleportRange by that rotation, and places the actor at
+ * random_next() % teleportRange by that rotation, and places the actor at
  * basePosition plus the offset. Marks the actor atRandomSpot, re-arms the
  * teleport timer, commits its attack, then restores the body yaw to the
  * actor's saved yaw.
@@ -28,15 +28,15 @@ void teleport_actor_to_random_spot(void) {
     f32 teleportOffset[3];
 
     gBody->rotation[0] = 0;
-    gBody->rotation[1] = randomNext() % 360;
+    gBody->rotation[1] = random_next() % 360;
     gBody->rotation[2] = 0;
     build_rotation_matrix(&gBody->rotation[0], rotationMatrix, &gBody->position[0], gBody);
-    transformVector(0.0f, 0.0f, randomNext() % gActor->teleportRange, teleportOffset, rotationMatrix);
+    transform_vector(0.0f, 0.0f, random_next() % gActor->teleportRange, teleportOffset, rotationMatrix);
     gActor->position[0] = gActor->basePosition[0] + teleportOffset[0];
     gActor->position[1] = gActor->basePosition[1] + teleportOffset[1];
     gActor->position[2] = gActor->basePosition[2] + teleportOffset[2];
     gActor->atRandomSpot = 1;
-    gActor->teleportTimer = (randomNext() & 0x3F) + 0xF;
+    gActor->teleportTimer = (random_next() & 0x3F) + 0xF;
     commit_actor_attack(gActor->attackType);
     gBody->rotation[1] = gActor->savedYaw;
 }

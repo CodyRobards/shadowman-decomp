@@ -35,7 +35,7 @@ typedef struct {
 } Fx802B0488;
 
 extern s32 D_8002C7B4;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -51,7 +51,7 @@ void draw_object(void *, s32, s32, s32);
 void draw_object_aligned_to_direction(Obj802B0488 *obj) {
     Fx802B0488 fx;
 
-    fx.modelList = acquireObject(D_8002C7B4);
+    fx.modelList = acquire_object(D_8002C7B4);
     if (fx.modelList != 0) {
         fx.position = obj->pos;
         fx.model = get_model(0x17, 0.0f);

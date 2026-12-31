@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr,type_ptr,offset) (*(type_ptr)((s8*)(expr)+(offset)))
 #endif
-void turn_body_yaw_scaled(f32); void play_script_actor_animation(void*,u16); f32 yaw_between_points(void*,M2C_UNK*); void transformVector(f32,f32,s32,void*,void*);
+void turn_body_yaw_scaled(f32); void play_script_actor_animation(void*,u16); f32 yaw_between_points(void*,M2C_UNK*); void transform_vector(f32,f32,s32,void*,void*);
 extern M2C_UNK gFrameCounters; extern void *gBody; extern M2C_UNK gCameraPos; extern void *gActor;
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0x4]; f32 f1C; } PtrRec_D_8006A4FC;
 /**
@@ -30,7 +30,7 @@ void run_script_body_yaw_command(void *script,void *actor,s32 mode) {
   temp_a0=M2C_FIELD(gActor,void**,0x10C); temp_v1=M2C_FIELD(temp_a0,s16*,4);
   if(temp_v1==M2C_FIELD(M2C_FIELD(actor,void**,0x68),u16*,4)) {
    temp_v0_2=(char*)(temp_v1*0x38)+M2C_FIELD(temp_a0,s32*,0x30); temp_fs0=M2C_FIELD(temp_v0_2,f32*,0x24);
-   transformVector(M2C_FIELD(temp_v0_2,f32*,0xC),M2C_FIELD(temp_v0_2,f32*,0x10),M2C_FIELD(temp_v0_2,s32*,0x14),sp,(char*)gBody+0x34);
+   transform_vector(M2C_FIELD(temp_v0_2,f32*,0xC),M2C_FIELD(temp_v0_2,f32*,0x10),M2C_FIELD(temp_v0_2,s32*,0x14),sp,(char*)gBody+0x34);
    temp_fv1=(f32)M2C_FIELD(&gFrameCounters,s32*,4);
    ((PtrRec_D_8006A4FC *) gBody)->fC+=-sp[0]*temp_fv1;
    ((PtrRec_D_8006A4FC *) gBody)->f10+=-sp[1]*temp_fv1;

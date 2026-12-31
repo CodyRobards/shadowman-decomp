@@ -28,7 +28,7 @@ extern void smooth_camera_angles(void);
 extern void advance_mode4_camera_points(void);
 extern void refresh_view_camera_matrices(void *);
 extern void update_camera_mode4(void *);
-extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
+extern void calc_angles_to_target(f32 *, f32 *, f32 *);
 extern f64 math_sin_double(f64);
 
 /*
@@ -64,7 +64,7 @@ void dispatch_camera_update(void)
         smooth_camera_position();
         fromPos = camA->position;
         toPos = *gObjectTypeTable[camA->targetIndex].v;
-        calcAnglesToTarget(&fromPos.x, &toPos.x, &camA->targetAngles.x);
+        calc_angles_to_target(&fromPos.x, &toPos.x, &camA->targetAngles.x);
         camA->targetAngles.x = -camA->targetAngles.x;
         camA->targetAngles.y = -camA->targetAngles.y;
         smooth_camera_angles();
@@ -82,7 +82,7 @@ void dispatch_camera_update(void)
         smooth_camera_position();
         fromPos = camB->position;
         toPos = *gObjectTypeTable[camB->targetIndex].v;
-        calcAnglesToTarget(&fromPos.x, &toPos.x, &camB->targetAngles.x);
+        calc_angles_to_target(&fromPos.x, &toPos.x, &camB->targetAngles.x);
         camB->targetAngles.x = -camB->targetAngles.x;
         camB->targetAngles.y = -camB->targetAngles.y;
         smooth_camera_angles();
@@ -94,7 +94,7 @@ void dispatch_camera_update(void)
         camC = &gScriptQueueState;
         fromPos = camC->pointA;
         toPos = camC->pointB;
-        calcAnglesToTarget(&fromPos.x, &toPos.x, &camC->anglesFromPoints.x);
+        calc_angles_to_target(&fromPos.x, &toPos.x, &camC->anglesFromPoints.x);
         camC->anglesFromPoints.x = -camC->anglesFromPoints.x;
         camC->anglesFromPoints.y = -camC->anglesFromPoints.y;
         camC->position = camC->pointA;

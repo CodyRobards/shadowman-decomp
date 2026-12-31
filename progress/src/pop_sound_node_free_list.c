@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK set_mem(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern void *gEffectNodeFreeList;
 
 /**
  * Pops the head sound node (SndNode, 0x30 bytes) off gEffectNodeFreeList: advances the list head to
- * the node's next pointer (+0x28), zeroes the node with setMem, and returns it for reuse. Called by
+ * the node's next pointer (+0x28), zeroes the node with set_mem, and returns it for reuse. Called by
  * manage_actor_sound_node when an actor needs a new sound node.
  */
 s32 pop_sound_node_free_list(void) {
@@ -29,7 +29,7 @@ s32 pop_sound_node_free_list(void) {
     node = (*freeListHead);
     nodeForClear = node;
     (*freeListHead) = M2C_FIELD(node, void **, 0x28);
-    setMem(nodeForClear, 0, 0x30);
+    set_mem(nodeForClear, 0, 0x30);
     return (s32) node;
 }
 

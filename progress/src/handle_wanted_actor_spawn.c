@@ -1,6 +1,6 @@
 extern s32 D_8007BE5C;
 void register_actor_spawn(void *, s32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 
 /* Actor being spawned: +0x24 is its position (sound/spawn point),
  * +0x6C links to a spawn counter incremented below. */
@@ -43,7 +43,7 @@ void handle_wanted_actor_spawn(WantedSpawnRequest *request) {
         } else {
             soundId = 0x146;
         }
-        playSound(soundId, actor->position, 0);
+        play_sound(soundId, actor->position, 0);
         *spawnCounter += 1;
     }
 }

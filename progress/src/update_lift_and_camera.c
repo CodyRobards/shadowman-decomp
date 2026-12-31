@@ -8,7 +8,7 @@ extern LiftCamObject gCamera;
 extern LiftSfxPair gLiftSfxPairs[];
 extern s32 gLiftDropSteps9, gLiftDropStepsOther, gLiftCameraMoveHandle, gLevelId;
 extern f32 gFrameDelta;
-s32 playSound(s16 soundId, LiftVec3 *pos, s32 looping);
+s32 play_sound(s16 soundId, LiftVec3 *pos, s32 looping);
 void stop_sound_voice(s32 handle);
 
 /**
@@ -50,7 +50,7 @@ void update_lift_and_camera(LiftCamArg *liftArg) {
             state->target = state->pos.y + (f32)*stepCount * *(f32 *)0x203334;
             if (lift->pos.y != state->target) {
                 state->state = 2;
-                gLiftCameraMoveHandle = playSound(gLiftSfxPairs[pairIndex].moveSfx, &lift->pos, 1);
+                gLiftCameraMoveHandle = play_sound(gLiftSfxPairs[pairIndex].moveSfx, &lift->pos, 1);
             }
             break;
         case 2:
@@ -61,7 +61,7 @@ void update_lift_and_camera(LiftCamArg *liftArg) {
                 lift->pos.y = state->target;
                 state->state = 1;
                 stop_sound_voice(gLiftCameraMoveHandle);
-                playSound(gLiftSfxPairs[pairIndex].arriveSfx, &lift->pos, 0);
+                play_sound(gLiftSfxPairs[pairIndex].arriveSfx, &lift->pos, 0);
             }
             break;
         case 4:
@@ -70,7 +70,7 @@ void update_lift_and_camera(LiftCamArg *liftArg) {
                 lift->pos.y = state->target;
                 state->state = 3;
                 stop_sound_voice(gLiftCameraMoveHandle);
-                playSound(gLiftSfxPairs[pairIndex].arriveSfx, &lift->pos, 0);
+                play_sound(gLiftSfxPairs[pairIndex].arriveSfx, &lift->pos, 0);
             }
             break;
         }
@@ -79,7 +79,7 @@ void update_lift_and_camera(LiftCamArg *liftArg) {
         state->state = 4;
         state->target = state->pos.y;
         lift->mode = 1;
-        gLiftCameraMoveHandle = playSound(gLiftSfxPairs[pairIndex].moveSfx, &lift->pos, 1);
+        gLiftCameraMoveHandle = play_sound(gLiftSfxPairs[pairIndex].moveSfx, &lift->pos, 1);
         break;
     case 200:
         state->target = state->pos.y + (f32)*stepCount * *(f32 *)0x203340;

@@ -1,4 +1,4 @@
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 extern s32 gBody;
 extern f32 D_80101F7C;
 
@@ -11,6 +11,6 @@ void compute_actor_object_body_axes(s32 actorObject) {
     f32 axisScale;
 
     axisScale = *(f32 *)0x101F7C;
-    transformVector(0.0f, 0.0f, axisScale, (void *)(actorObject + 4), (void *)(gBody + 0x34));
-    transformVector(axisScale, 0.0f, 0.0f, (void *)(actorObject + 0x10), (void *)(gBody + 0x34));
+    transform_vector(0.0f, 0.0f, axisScale, (void *)(actorObject + 4), (void *)(gBody + 0x34));
+    transform_vector(axisScale, 0.0f, 0.0f, (void *)(actorObject + 0x10), (void *)(gBody + 0x34));
 }

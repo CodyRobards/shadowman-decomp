@@ -6,7 +6,7 @@ extern HeapBlock *gLastCarvedBlock;
 
 /**
  * Shrinks the last carved heap block (gLastCarvedBlock, the allocation
- * memBlockAllocAligned carved from gCarvedFromBlock) to the 8-aligned
+ * mem_block_alloc_aligned carved from gCarvedFromBlock) to the 8-aligned
  * requested size, returning the excess tail to the free block it was carved
  * from. Does nothing unless the block at blockStart is that last carved
  * block and the carved-from free block starts immediately after it; then

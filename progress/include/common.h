@@ -188,7 +188,7 @@ typedef struct {
 } EffectVec;
 
 /* State of a camera particle-burst effect (0x201C bytes), worked out from
- * updateEffectParticles' EffectState and spawn_particle_burst's accesses:
+ * update_effect_particles' EffectState and spawn_particle_burst's accesses:
  *   0x0000 phase[256] / 0x0400 speed[256]  per-particle phase along the four lines
  *   0x0800 velocity[256]                   burst velocity per particle
  *   0x1400 rotation[256]                   spin angles turned into a matrix per particle
@@ -237,7 +237,7 @@ typedef struct {
     u32 color;
 } EffectVertex;
 
-/* Effect particle (0x74 bytes), created by spawnEffect and stepped by
+/* Effect particle (0x74 bytes), created by spawn_effect_particle_full and stepped by
  * update_effect_particle:
  *   0x00 f32 pos[3]     0x0C f32 size       0x18 f32 vel[3]
  *   0x24 f32 rot[3]     0x30 f32 spin[3]    0x4C f32 scale
@@ -491,7 +491,7 @@ typedef struct {
  *   field96       +0x96 short, set to a random 255..510 there
  *   field9A       +0x9A short, set to 1 there
  *   teleportRange +0x9E short (200); the teleport helper takes
- *                 randomNext() % teleportRange as its forward offset
+ *                 random_next() % teleportRange as its forward offset
  *   position      +0x70 current position (teleport helper target);
  *                 the B0 triple below is a second saved position
  *   teleportHome  +0x90 short toggle: 0 = next teleport lands at a random
@@ -591,7 +591,7 @@ typedef struct {
 } AssetArchive;
 
 /* Partner object moved by update_timed_partner_state: position Vec3 at +0x24,
- * rotation bytes at +0x34 (passed to transformVector), gate flag s16 at +0x7A. */
+ * rotation bytes at +0x34 (passed to transform_vector), gate flag s16 at +0x7A. */
 typedef struct TimedStatePartner44924 {
     u8 pad0[0x24];
     f32 x, y, z;
@@ -896,7 +896,7 @@ struct AudioResampler {
 /* 8-byte block header + 256 records of 0x1C bytes. */
 #define SPRITE_BLOCK_SIZE 0x1C08
 
-/* Header of a sprite buffer block allocated by allocBuffer(SPRITE_BLOCK_SIZE):
+/* Header of a sprite buffer block allocated by alloc_buffer(SPRITE_BLOCK_SIZE):
  *   next       next (newer) block in the list headed by gSpriteListHead;
  *              NULL on the newest block, gSpriteCurrentBlock
  *   capacity   records per block (SPRITE_RECORDS_PER_BLOCK)
@@ -1189,7 +1189,7 @@ typedef struct {
     s32 outputRate;
 } SamplesDurationSynth;
 
-/* Audio synth driver (_collectPVoices' view of Synth; run_synth_frame
+/* Audio synth driver (_collect_p_voices' view of Synth; run_synth_frame
  * defines its own fuller Synth locally):
  *   voices        +0x04 list head (&synth->voices is passed to alLink) of
  *                 the collected voices
@@ -1426,7 +1426,7 @@ typedef struct OneShotEffectParticle {
     s32 motionSlot;
 } OneShotEffectParticle;
 
-/* Sound id remap callback: called by playSound with a sound id, returns
+/* Sound id remap callback: called by play_sound with a sound id, returns
  * the id to use instead. A NULL slot is skipped. */
 typedef s16 (*ShadowmanSoundIdRemap)(s16);
 
@@ -1527,13 +1527,13 @@ typedef struct {
 /* One synth parameter-update record (libultra ALParam): only its first
  * word, the free-list/queue link `next`, is touched while it sits on the
  * driver's free list; the remaining fields are written by the voice
- * setters that allocate it (__allocParam) before queueing it. */
+ * setters that allocate it (__alloc_param) before queueing it. */
 typedef struct SynthParamRecord SynthParamRecord;
 struct SynthParamRecord {
     SynthParamRecord *next;
 };
 
-/* Synthesizer driver (gSynthDriver) as __allocParam reads it: the head
+/* Synthesizer driver (gSynthDriver) as __alloc_param reads it: the head
  * of the free parameter-record list at +0x2C. */
 typedef struct {
     u8 pad00[0x2C];
@@ -1599,11 +1599,54 @@ typedef struct EntityPoolLightEntry {
 } EntityPoolLightEntry;
 
 /* Looping underwater ambience sound (gUnderwaterSound at 0x8004DF42):
- * update_level_music starts it (playSound 0x149/0x141) while the player
+ * update_level_music starts it (play_sound 0x149/0x141) while the player
  * is underwater and stops it on surfacing.
  *   active  nonzero while the loop is running (handle holds its voice)
- *   handle  sound voice handle returned by playSound (-1 = failed) */
+ *   handle  sound voice handle returned by play_sound (-1 = failed) */
 typedef struct {
     s8 active;
     s8 handle;
 } UnderwaterSoundState;
+
+/* Sphere-sweep trace state (0xA0 bytes) at gSweepState (0x8006A510; a second
+ * copy is kept at 0x8006A5C0 by trace_sweep). Initialised per sweep by
+ * init_trace_sweep/init_level_relative_sweep from the segment endpoints and
+ * radius, then filled in by the sweep tests on a hit:
+ *   start/end   segment endpoints (+0x00/+0x0C); hitPos (+0x80) starts as a
+ *               copy of end and is overwritten with the hit position
+ *   radius      sweep sphere radius (+0x18); dir (+0x1C) is end-start
+ *   fromMin/fromMax/toMin/toMax (+0x28..+0x57) radius-expanded bounds at both
+ *               ends, read as float boxes [10..21] by sweep_test_bounds
+ *   length/lengthSq/invLengthSq/reach (+0x58..+0x67) segment length, its
+ *               square/reciprocal, and length+radius; reach and bestReach
+ *               start equal, so bestReach == reach afterwards means no hit
+ *   middle/diameter (+0x68/+0x74) segment midpoint and 2*length
+ *   hit         +0x78 s32 hit flag (some callers call it active)
+ *   bestReach   +0x7C f32 distance along the segment of the closest hit
+ *   mesh/tri    +0x8C/+0x90 hit model/world and triangle (target) pointers
+ *   planeY      +0x94 hit triangle plane's normal Y
+ *   count/t     +0x98/+0x9C collision count cleared on init / hit parameter */
+typedef struct {
+    f32 start[3];
+    f32 end[3];
+    f32 radius;
+    f32 dir[3];
+    f32 fromMin[3];
+    f32 fromMax[3];
+    f32 toMin[3];
+    f32 toMax[3];
+    f32 length;
+    f32 lengthSq;
+    f32 invLengthSq;
+    f32 reach;
+    f32 middle[3];
+    f32 diameter;
+    s32 hit;
+    f32 bestReach;
+    f32 hitPos[3];
+    void *mesh;
+    void *tri;
+    f32 planeY;
+    s32 count;
+    f32 t;
+} ShadowmanSweepState;

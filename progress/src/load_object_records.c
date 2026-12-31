@@ -38,7 +38,7 @@ typedef struct {
 s32 open_validated_stream(s32, s16);
 s16 stream_read_s16(s32);
 void read_stream_record(Scratch *, s32);
-void setMem(void *, s32, s32);
+void set_mem(void *, s32, s32);
 s32 find_nearest_object(Scratch *, Owner **);
 void conditionally_activate_actor_flags(s32);
 Node *find_matching_zone_trigger(Scratch *);
@@ -72,7 +72,7 @@ void load_object_records(Arg0 *desc) {
         gObjectRecordCount += stream_read_s16(stream);
         for (; index < gObjectRecordCount; index++) {
             read_stream_record(&streamRecord, stream);
-            setMem(&gObjectRecordTable[index], 0, 0x50);
+            set_mem(&gObjectRecordTable[index], 0, 0x50);
             gObjectRecordTable[index].flags = streamRecord.flags;
             gObjectRecordTable[index].f8 = 0;
             kind = find_nearest_object(&streamRecord, &gObjectRecordTable[index].owner);

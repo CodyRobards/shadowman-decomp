@@ -9,7 +9,7 @@ extern u32 osGetCount(void);
 extern void __osSetCompare(u32);
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
-extern s32 sendMessage(OSMesgQueue *, OSMesg, s32);
+extern s32 send_message(OSMesgQueue *, OSMesg, s32);
 
 /**
  * libultra timer interrupt service: walks the due OSTimers, charging each the ticks elapsed since the
@@ -44,7 +44,7 @@ loop:
     timer->next->prev = timer->prev;
     timer->next = 0;
     timer->prev = 0;
-    if (timer->mq != 0) sendMessage(timer->mq, timer->msg, 0);
+    if (timer->mq != 0) send_message(timer->mq, timer->msg, 0);
     if (timer->interval != 0) {
         timer->value = timer->interval;
         __osInsertTimer(timer);

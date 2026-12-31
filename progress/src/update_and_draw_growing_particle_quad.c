@@ -38,7 +38,7 @@ extern D_8007DB78_t gEffectState;
 extern Tex *gLoadedObject;
 extern Vec3 *gView;
 
-Tex *acquireObject(s32);
+Tex *acquire_object(s32);
 Vtx *alloc_vertices(s32);
 void build_euler_matrix(void *, f32 (*)[3]);
 void queue_primitive(Vtx *, s32, s32, s32, s32, void *);
@@ -70,7 +70,7 @@ void update_and_draw_growing_particle_quad(Arg0 *particle) {
         particle->frame = lastFrame;
         particle->f54 = 0;
     }
-    gLoadedObject = acquireObject(particle->texId);
+    gLoadedObject = acquire_object(particle->texId);
     if (gLoadedObject == NULL) {
         return;
     }

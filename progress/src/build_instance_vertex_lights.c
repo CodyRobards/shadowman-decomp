@@ -1,7 +1,7 @@
 void build_vertex_light_list(void *);
 void build_instance_lights(void);
 void copy_matrix_3x4(void *, void *);
-void buildRotationMatrix(void *, void *);
+void build_euler_rotation_matrix(void *, void *);
 void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern f32 gLightDirX;
 extern f32 gLightDirY;
@@ -36,7 +36,7 @@ void build_instance_vertex_lights(u8 *instance) {
         return;
     }
     if (instance != (u8 *)&gCamera) {
-        buildRotationMatrix(instance + 0x18, &gInstanceRotationMatrix);
+        build_euler_rotation_matrix(instance + 0x18, &gInstanceRotationMatrix);
     } else {
         copy_matrix_3x4(&D_8002D330, &gInstanceRotationMatrix);
     }

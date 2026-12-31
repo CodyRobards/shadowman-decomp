@@ -17,7 +17,7 @@ typedef struct {
     Obj8025B2F0 *obj;
 } Arg8025B2F0;
 
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 extern s32 D_8002D4B4;
 extern f32 gFrameDelta;
 
@@ -38,7 +38,7 @@ void update_triggered_timed_switch(Arg8025B2F0 *entry) {
         if (obj->unk7A == 3) {
             obj->unk7A = 0;
             if (D_8002D4B4 == 1) {
-                playSound(-1, obj->pos, 0);
+                play_sound(-1, obj->pos, 0);
                 data->state = 1;
             }
         }
@@ -62,7 +62,7 @@ void update_triggered_timed_switch(Arg8025B2F0 *entry) {
         } else {
             data->timer -= gFrameDelta;
             if (data->timer < 0.0f) {
-                playSound(0x1D2, obj->pos, 0);
+                play_sound(0x1D2, obj->pos, 0);
                 data->state = 0;
             }
         }

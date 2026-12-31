@@ -84,7 +84,7 @@ extern s32 find_free_entity_slot(void);
 extern void deactivate_light_pool_entry(void *);
 extern void update_puzzle_mechanism(void *);
 extern void update_object_rotation_matrix(void *);
-extern s32 playSound(s16, s32, s32);
+extern s32 play_sound(s16, s32, s32);
 extern s8 *play_sound_at(s32, s32, u16);
 extern void stop_sound(s8 *);
 extern s32 flag_is_set(s32);
@@ -260,8 +260,8 @@ s32 __repair_phase_i;
             ((PuzzlePart *)state->parts[1]->state)->ready &&
             ((PuzzlePart *)state->parts[2]->state)->ready) {
             state->mode = 4;
-            playSound(-1, (s32)&state->arm1->pos, 0);
-            playSound(0x1A5, (s32)&state->arm1->pos, 0);
+            play_sound(-1, (s32)&state->arm1->pos, 0);
+            play_sound(0x1A5, (s32)&state->arm1->pos, 0);
             stop_sound(state->sound1);
             stop_sound(state->sound2);
             set_flag(flags.flag[state->index]);

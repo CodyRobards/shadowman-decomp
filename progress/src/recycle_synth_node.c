@@ -19,7 +19,7 @@ extern void *gSynthDriver;
  * Recycles a consumed synth node back onto the synth driver's node list: links `node` in at the head
  * of the list stored at gSynthDriver+0x2C (node's first word is its next pointer, and the head becomes
  * node). The caller (func_80111470) has just unlinked the node from a pending-event queue after
- * consuming it, and the node type is the same one the synth allocator (__allocParam) hands out.
+ * consuming it, and the node type is the same one the synth allocator (__alloc_param) hands out.
  */
 void recycle_synth_node(M2C_UNK *node) {
     void *__repair_link_base;

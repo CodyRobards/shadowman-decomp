@@ -1,5 +1,5 @@
-f32 randomScaled(f32);
-void buildRotationMatrix(void *, void *);
+f32 random_scaled(f32);
+void build_euler_rotation_matrix(void *, void *);
 
 /* A 3-float vector: a trail point, or a spin/angle/offset triple. */
 typedef struct { f32 x, y, z; } TrailVec;
@@ -68,14 +68,14 @@ void update_trail_set(void) {
         arm->angle.x += arm->spin.x;
         arm->angle.y += arm->spin.y;
         arm->angle.z += arm->spin.z;
-        buildRotationMatrix(&arm->angle, matrix);
-        if (randomScaled(10.0f) > 9.9f) {
+        build_euler_rotation_matrix(&arm->angle, matrix);
+        if (random_scaled(10.0f) > 9.9f) {
             arm->spin.x = -arm->spin.x;
         }
-        if (randomScaled(10.0f) > 9.9f) {
+        if (random_scaled(10.0f) > 9.9f) {
             arm->spin.y = -arm->spin.y;
         }
-        if (randomScaled(10.0f) > 9.9f) {
+        if (random_scaled(10.0f) > 9.9f) {
             arm->spin.z = -arm->spin.z;
         }
         if (group == &gTrailSet->groups[1]) {

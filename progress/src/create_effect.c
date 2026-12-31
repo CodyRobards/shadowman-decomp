@@ -35,14 +35,14 @@ extern u32 gLightColorCount;
 extern EffectColor gLightColorTable[];
 extern const Vec3 D_20DCB8;
 void set_active_model(s32, s16, s32);
-s8 *setMem(s8 *, s8, s32);
-f32 randomScaled(f32);
-void buildRotationMatrix(Vec3 *, Matrix);
-s32 testFlag(s32);
+s8 *set_mem(s8 *, s8, s32);
+f32 random_scaled(f32);
+void build_euler_rotation_matrix(Vec3 *, Matrix);
+s32 test_flag(s32);
 Effect *spawn_particle_with_sound(Vec3 *, f32);
 Effect *spawn_static_particle(Vec3 *);
 Effect *spawn_rising_particle(Vec3 *, Vec3 *);
-Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
+Effect *spawn_light(Vec3 *, f32, u8, u8, u8, s32);
 Effect *spawn_random_lifetime_particle(Vec3 *);
 Effect *spawn_velocity_effect_particle(Vec3 *, Vec3 *, f32, f32);
 Effect *spawn_particle_with_base_velocity(Vec3 *, f32, s32);
@@ -117,13 +117,13 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       colorIndex = input->color % 10;
       if (colorIndex >= gLightColorCount)
       {
-        spawned = spawnLight(&pos, 64.0f, 255, 255, 255, 0);
+        spawned = spawn_light(&pos, 64.0f, 255, 255, 255, 0);
       }
       else
       {
         colors = gLightColorTable;
         entry = colors + colorIndex;
-        spawned = spawnLight(&pos, entry->radius, entry->r, entry->g, entry->b, 0);
+        spawned = spawn_light(&pos, entry->radius, entry->r, entry->g, entry->b, 0);
       }
       effect = spawned;
       break;
@@ -140,8 +140,8 @@ s32 create_effect(EffectInput *input, u32 effectKind)
     case 8:
     {
       Vec3 dir;
-      setMem((s8 *) (&dir), 0, sizeof(dir));
-      dir.y = randomScaled(6.0f) + (4.0f);
+      set_mem((s8 *) (&dir), 0, sizeof(dir));
+      dir.y = random_scaled(6.0f) + (4.0f);
       effect = spawn_velocity_effect_particle(&pos, &dir, 7.0f, 60.0f);
       break;
     }
@@ -152,7 +152,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       Vec3 dir;
       Matrix matrix;
       baseDir = D_20DCB8;
-      buildRotationMatrix(&angles, matrix);
+      build_euler_rotation_matrix(&angles, matrix);
       transform(&dir, &baseDir, matrix);
       scale(&dir, 12.0f);
       effect = spawn_velocity_effect_particle(&pos, &dir, 7.0f, 60.0f);
@@ -163,8 +163,8 @@ s32 create_effect(EffectInput *input, u32 effectKind)
     {
       Vec3 dir;
       Matrix matrix;
-      setMem((s8 *) (&dir), 0, sizeof(dir));
-      buildRotationMatrix(&angles, matrix);
+      set_mem((s8 *) (&dir), 0, sizeof(dir));
+      build_euler_rotation_matrix(&angles, matrix);
       {
         f32 x = dir.x;
         f32 y = dir.y;
@@ -178,7 +178,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
     }
 
     case 3:
-      if (testFlag(input->flag) != 0)
+      if (test_flag(input->flag) != 0)
       {
         goto __shared_return_1;
       }
@@ -191,7 +191,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       Vec3 dir;
       Matrix matrix;
       baseDir = D_20DCB8;
-      buildRotationMatrix(&angles, matrix);
+      build_euler_rotation_matrix(&angles, matrix);
       transform(&dir, &baseDir, matrix);
       scale(&dir, 12.0f);
       effect = spawn_tinted_velocity_particle(&pos, &dir);

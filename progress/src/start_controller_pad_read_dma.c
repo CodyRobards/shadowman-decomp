@@ -1,8 +1,8 @@
 extern void build_pif_pad_read_request(void);
 extern void init_si_queue_and_wait(void);
-extern void releasePadReadLock(void);
+extern void release_pad_read_lock(void);
 extern s32 __osSiRawStartDma(s32, void *);
-extern void receiveMessage(s32, s32, s32);
+extern void receive_message(s32, s32, s32);
 extern s32 gPifRam;
 extern u8 gPifCommandType;
 
@@ -26,10 +26,10 @@ s32 start_controller_pad_read_dma(s32 mesgQueue) {
     if (*pifCommandType != 1) {
         build_pif_pad_read_request();
         __osSiRawStartDma(1, &gPifRam);
-        receiveMessage(mesgQueue, 0, 1);
+        receive_message(mesgQueue, 0, 1);
     }
     dmaResult = __osSiRawStartDma(0, &gPifRam);
     *pifCommandType = 1;
-    releasePadReadLock();
+    release_pad_read_lock();
     return dmaResult;
 }

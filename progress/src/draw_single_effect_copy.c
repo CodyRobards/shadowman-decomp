@@ -1,6 +1,6 @@
 struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
-s32 acquireObject(s32 arg0);
+s32 acquire_object(s32 arg0);
 s32 get_model(s32 arg0, f32 arg1);
 f32 compute_life_scale(void *arg0, f32 arg1, f32 arg2);
 s32 build_direction_matrix(void *arg0, void *arg1);
@@ -40,7 +40,7 @@ void draw_single_effect_copy(void *effectSource) {
     temp_t = (u32)temp_fv0;
     var_s1 = temp_t;
     if (var_s1 != 0) {
-        temp_v0 = acquireObject(D_8002C794);
+        temp_v0 = acquire_object(D_8002C794);
         fx.image = temp_v0;
         if (temp_v0 != 0) {
             fx.image = (temp_v0 + ((s32)*(f32 *)((u8 *)effectSource + 0x60) * 0x10));

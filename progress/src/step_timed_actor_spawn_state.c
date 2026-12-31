@@ -2,7 +2,7 @@ extern int tick_countdown_timer(void *);
 extern void complete_state_transition(void *);
 extern void register_actor_spawn(void *, int);
 extern void send_audio_sound_request(int, int, int, int);
-extern void playSound(int, void *, int);
+extern void play_sound(int, void *, int);
 extern void advance_object_animation(void *);
 
 /**
@@ -27,11 +27,11 @@ int step_timed_actor_spawn_state(void *step) {
             }
             switch (*(short *)(*(char **)(actorObject + 0x88) + 0x14)) {
             case 0x174:
-                playSound(-1, actorObject + 0x24, 0);
+                play_sound(-1, actorObject + 0x24, 0);
                 break;
             case 0x1AB:
                 send_audio_sound_request(0, 0xB, 1, 0x7F);
-                playSound(0x15A, actorObject + 0x24, 0);
+                play_sound(0x15A, actorObject + 0x24, 0);
                 break;
             case 428:
                 break;

@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 f32 distance_between_points(void *, void *);
 void send_nearby_actors_to_node(void *, f32);
 extern s32 gFrameCounters[];
@@ -41,7 +41,7 @@ void update_lift_trip_platform(TripLiftArg *arg0)
         state->timer = 0;
         state->state = 3;
         if (info->kind == 3) {
-          playSound(0x14C, pos, 0);
+          play_sound(0x14C, pos, 0);
         } else {
           switch (gLevelId) {
           case 1:
@@ -50,7 +50,7 @@ void update_lift_trip_platform(TripLiftArg *arg0)
           case 0x13:
             break;
           default:
-            playSound(0x154, obj->pos, 0);
+            play_sound(0x154, obj->pos, 0);
             break;
           }
         }
@@ -83,7 +83,7 @@ void update_lift_trip_platform(TripLiftArg *arg0)
         case 3:
         case 0x11:
         case 0x13:
-          playSound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          play_sound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
           break;
         }
       }
@@ -97,7 +97,7 @@ void update_lift_trip_platform(TripLiftArg *arg0)
         case 3:
         case 0x11:
         case 0x13:
-          playSound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          play_sound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
           break;
         }
       }

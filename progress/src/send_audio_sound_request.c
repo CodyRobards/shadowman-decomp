@@ -1,5 +1,5 @@
 void *allocate_audio_message_buffer();
-volatile unsigned short sendMessage(void *, void *, s32);
+volatile unsigned short send_message(void *, void *, s32);
 extern s8 D_8001FDA4[];
 extern s16 D_8004DF18;
 extern s32 gAudioMesgQueue;
@@ -37,7 +37,7 @@ void send_audio_sound_request(s32 arg0, s16 soundId, s32 arg2, s32 arg3)
     *((s16 *) (D_8004E050 + 4)) = arg3;
     D_8004E050[3] = (s8) arg2;
     *((s16 *) (D_8004E050 + 6)) = arg0;
-    sendMessage(&gAudioMesgQueue, message, 1);
+    send_message(&gAudioMesgQueue, message, 1);
   }
 }
 

@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 stop_sound_voice(s32);
 s32 register_actor_spawn(void *, s32);
 extern s32 gFrameCounters;
@@ -54,7 +54,7 @@ void update_actor_lowering_sequence(ActorLoweringEntry *entry)
       if (actor->position.y != targetHeight)
       {
         loweringState->state = 2;
-        loweringState->soundVoice = playSound(0x1C9, &actor->position, 1);
+        loweringState->soundVoice = play_sound(0x1C9, &actor->position, 1);
         actor->flags &= 0xFFFE;
         register_actor_spawn(actor, 0x7F);
         return;
@@ -72,7 +72,7 @@ void update_actor_lowering_sequence(ActorLoweringEntry *entry)
       loweringState->state = 3;
       actor->behaviourId = 0;
       stop_sound_voice(loweringState->soundVoice);
-      playSound(0x1D2, &actor->position, 0);
+      play_sound(0x1D2, &actor->position, 0);
     }
       break;
 

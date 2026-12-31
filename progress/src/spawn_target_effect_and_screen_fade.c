@@ -31,7 +31,7 @@ void *spawn_effect_at(SpawnVec *, SpawnVec *, GTargetEffectSpawnDef *, s32, s32,
  * the direction is the object's +0x24 floats minus the camera position,
  * using gTargetEffectSpawnDef with flags 0, find 1 and id 0. Then start
  * a white screen fade (mode 1, duration 0xA). Does nothing when no
- * target object is set. Called by executeScriptCommand.
+ * target object is set. Called by execute_script_command.
  */
 void spawn_target_effect_and_screen_fade(void) {
     SpawnVec direction;

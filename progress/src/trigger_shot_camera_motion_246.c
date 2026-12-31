@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 sound_effect_suppression_active(void);
 s32 noop_hook(s32);
-void setMem(void *dst, s32 value, s32 size);
+void set_mem(void *dst, s32 value, s32 size);
 void start_motion(void *camera, void *cameraMotion, s32 motionId, s32 startFrame, s32 arg4, s32 slot);
 s32 get_state_value(s32 state);
 void *spawn_camera_motion_particle(void *velocity, void *offset, s32 particleType);
@@ -42,7 +42,7 @@ void trigger_shot_camera_motion_246(void) {
     char zeroOffset[0x10];
 
     if (!(gInputHeld & 0x100) || ((get_state_value(9) == 0) && (gCameraMotionSlot0Counter >= 0x29) && (gEffectForceActiveFlag == 0))) {
-        setMem(zeroOffset, 0, 0xC);
+        set_mem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (gPendingShotEffectFlag != 0)) {
             gPendingShotEffectFlag = 0;
             spawn_camera_motion_particle(zeroOffset, gCameraMotionPoint9Offset, 9);

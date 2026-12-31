@@ -1,4 +1,4 @@
-extern s32 randomNext();
+extern s32 random_next();
 extern void set_current_actor();
 extern void restore_current_actor(void *);
 extern s32 force_play_actor_anim(s32, s32);
@@ -62,7 +62,7 @@ void setup_actor_random_yaw_and_pitch(void) {
     f32 pitchValue;
 
     set_current_actor();
-    yawRoll = randomNext();
+    yawRoll = random_next();
     fieldB0Value = *(f32 *)0x2146D4;
     pitchValue = *(f32 *)0x2146D8;
     gBody->rotation[1] = (f32)(yawRoll % 360);

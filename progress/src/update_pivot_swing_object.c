@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } PivotVec3;
 typedef struct { s32 mode; PivotVec3 pivotPos; f32 angle; s32 soundNode; } RotatingSwingData;
 typedef struct { u8 pad0[0x24]; PivotVec3 position; u8 pad30[4]; u8 rotationMatrix[0x38]; RotatingSwingData *swingData; u8 pad70[0xA]; s16 triggerFlag; } RotatingObject;
 typedef struct { u8 pad0[8]; RotatingObject *object; } RotatingObjectTask;
-s8 *setMem(void *, s8, s32);
+s8 *set_mem(void *, s8, s32);
 void transform_vec_by_matrix(void *, void *, void *);
 s32 play_sound_at(void *, s32, s32);
 void register_spawn_at(void *, s32);
@@ -23,7 +23,7 @@ void update_pivot_swing_object(RotatingObjectTask *task) {
     RotatingObject *object;
     RotatingSwingData *swing;
 
-    setMem(&rotationVec, 0, sizeof(rotationVec));
+    set_mem(&rotationVec, 0, sizeof(rotationVec));
     object = task->object;
     swing = object->swingData;
     switch (swing->mode) {

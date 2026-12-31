@@ -35,8 +35,8 @@ typedef struct {
 typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
 /* A shade brightened by the light, saved with its original colour so it can be restored. */
 typedef struct { Shade *shade; s32 color; } SavedShade;
-u8 *allocBuffer(s32);
-void freeBuffer(void *);
+u8 *alloc_buffer(s32);
+void free_buffer(void *);
 s32 set_active_model(s32, s32, s32);
 extern Level *gCurrentLevel;
 extern Shade *gShadeTable;
@@ -64,7 +64,7 @@ void apply_spot_light(Spot *spot)
     s32 roomsLeft;
 
     if (!set_active_model(gObjectList, gSceneObjectId, 0)) return;
-    buf = allocBuffer(gActiveModel->numVerts);
+    buf = alloc_buffer(gActiveModel->numVerts);
     if (buf == NULL) return;
     room = gCurrentLevel->rooms;
     slope = (spot->outer - spot->inner) / spot->range;
@@ -157,5 +157,5 @@ void apply_spot_light(Spot *spot)
     next:
         room++;
     }
-    freeBuffer(buf);
+    free_buffer(buf);
 }

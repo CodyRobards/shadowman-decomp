@@ -30,7 +30,7 @@ extern Obj918 gCamera;
 extern Col918 gSweepState;
 extern State918 *gActor;
 extern s16 gNodeIdList[];
-s32 traceLineOfSight(f32 *, f32 *, f32, s32);
+s32 trace_line_of_sight(f32 *, f32 *, f32, s32);
 /**
  * Scan the actor's node list for the closest node, by XZ distance from the player body, that is not
  * already selected and has an unobstructed line of sight first from the player and then from the
@@ -68,7 +68,7 @@ void find_best_visible_node(void)
         dist = __builtin_fabsf(player[0] - target[0]) + __builtin_fabsf(player[2] - target[2]);
         if (dist < best)
         {
-          traceLineOfSight(player, target, radius, 3);
+          trace_line_of_sight(player, target, radius, 3);
           if (gSweepState.hit == 1)
           {
             player[0] = gCamera.x;
@@ -80,7 +80,7 @@ void find_best_visible_node(void)
             target[0] = gNodes[id].x;
             target[1] = gNodes[id].y + yOff;
             target[2] = gNodes[id].z;
-            traceLineOfSight(player, target, radius, 3);
+            trace_line_of_sight(player, target, radius, 3);
  do { if (gSweepState.hit == 1) { best = dist; gActor->best = id; } } while (0);
           }
         }

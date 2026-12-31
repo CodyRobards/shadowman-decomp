@@ -1,5 +1,5 @@
 extern char gEffectDelta[];
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 point_hits_box_list(void *, s32, s32);
 f32 distance_sq_between_points(void *, s32 *);
 s32 add_camera_shake(f32, void *, s32, s32);
@@ -39,7 +39,7 @@ void update_two_phase_shake_particle(u8 *particle)
   {
     if ((*((f32 *) (particle + 0x54))) <= (*((f32 *) 0x215EFC)))
     {
-      playSound(0x18B, particle, 0);
+      play_sound(0x18B, particle, 0);
       *((s8 *) (particle + 0x73)) = 1;
       *((f32 *) (particle + 0x54)) = (f32) (*((f32 *) (particle + 0xC)));
     }

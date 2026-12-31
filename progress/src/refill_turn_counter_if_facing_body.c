@@ -1,4 +1,4 @@
-s32 randomNext();
+s32 random_next();
 f32 get_actor_yaw_difference();
 extern void *gActor;
 
@@ -26,7 +26,7 @@ void refill_turn_counter_if_facing_body(void) {
         }
         if ((*(f32 *)0x2144D0 < shiftedYawDifference) && (shiftedYawDifference < *(f32 *)0x2144D4)) {
             *(s16 *)((s8 *)gActor + 0xA4) = 1;
-            *(s16 *)((s8 *)gActor + 0x9E) = (s16) ((randomNext() & 3) + 3);
+            *(s16 *)((s8 *)gActor + 0x9E) = (s16) ((random_next() & 3) + 3);
         }
     }
 }

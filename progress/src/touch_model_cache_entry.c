@@ -13,7 +13,7 @@ inline static s32 inline_fn(char *arg0)
  * gFrameCounter and registers callerPtr in the entry's ref-pointer array via
  * register_model_cache_ref, so eviction can clear it. If not loaded, loads the
  * asset with load_asset_if_needed, passing the address of the entry's +8 word
- * as the out-pointer. Called by acquireObject and get_particle_frame_count
+ * as the out-pointer. Called by acquire_object and get_particle_frame_count
  * with the asset id from an acquired-object entry and that entry's address.
  */
 void touch_model_cache_entry(s16 cacheIndex, s32 callerPtr)

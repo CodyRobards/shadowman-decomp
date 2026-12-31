@@ -27,7 +27,7 @@ extern Obj *gBody;
 extern u16 gFurthestIdx;
 extern u8 gNodeGroup;
 extern u16 gNearestIdx;
-extern s32 randomNext(void);
+extern s32 random_next(void);
 extern void pick_camera_node_targets(void);
 extern s32 actor_near_body(f32);
 extern s32 play_actor_anim(s32, s32);
@@ -73,7 +73,7 @@ void run_actor_move_step(void) {
             gActor->target = gNearestIdx;
         }
         if (gActor->target == NODE_SEL_RANDOM) {
-            gActor->target = randomNext() % 3;
+            gActor->target = random_next() % 3;
             if (gActor->target >= 3) {
                 gActor->target = 0;
             }
@@ -118,7 +118,7 @@ void run_actor_move_step(void) {
             gActor->target = gNodeGroup;
         }
         if (gActor->target == NODE_SEL_RANDOM) {
-            gActor->target = randomNext() % 3;
+            gActor->target = random_next() % 3;
             if (gActor->target >= 3) {
                 gActor->target = 0;
             }

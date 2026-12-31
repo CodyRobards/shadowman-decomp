@@ -22,7 +22,7 @@ f32 math_cos(f32);
 f32 math_sin(f32);
 void *alloc_vertices(s32);
 s32 emit_textured_strip(void *, u32, s32, void *, void *);
-void *acquireObject(s32);
+void *acquire_object(s32);
 extern u8 *gLoadedObject;
 extern State gEffectState;
 #define TEX ((Tex *) gLoadedObject)
@@ -70,7 +70,7 @@ void update_and_draw_orbit_trail(Obj *arg0)
     }
     arg0->prev.y += gEffectState.unk14 * 12.0f;
     arg0->unk4C += gEffectState.unk14 * 4.0f;
-    gLoadedObject = acquireObject(0xC);
+    gLoadedObject = acquire_object(0xC);
     if (gLoadedObject != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;

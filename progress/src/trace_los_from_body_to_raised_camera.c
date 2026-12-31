@@ -1,4 +1,4 @@
-extern s32 traceLineOfSight(f32 *, f32 *, f32, s32);
+extern s32 trace_line_of_sight(f32 *, f32 *, f32, s32);
 extern void *gBody;
 extern u8 gTraceResultByte;
 extern s32 gCamera;
@@ -21,6 +21,6 @@ u8 trace_los_from_body_to_raised_camera(void) {
     fromBodyPos[0] = (*(f32 *)((char *)(gBody) + 0x24));
     fromBodyPos[1] = (*(f32 *)((char *)(gBody) + 0x28));
     fromBodyPos[2] = (*(f32 *)((char *)(gBody) + 0x2C));
-    traceLineOfSight(fromBodyPos, toCameraPos, 20.0f, 1);
+    trace_line_of_sight(fromBodyPos, toCameraPos, 20.0f, 1);
     return gTraceResultByte;
 }

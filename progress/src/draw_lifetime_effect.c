@@ -26,7 +26,7 @@ typedef struct {
     Vec3CD90 rot;
 } EffectCD90;
 s32 get_model(s32, f32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 void build_euler_matrix(Vec3CD90 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
@@ -64,7 +64,7 @@ void draw_lifetime_effect(EffectCD90 *effect) {
             return;
         }
     }
-    drawObj.acquiredObject = acquireObject(D_8002C644);
+    drawObj.acquiredObject = acquire_object(D_8002C644);
     if (drawObj.acquiredObject != 0) {
         if (effect->alphaMode == 0) {
             drawObj.scale = compute_life_scale(effect, 0.35f, 0.9f);

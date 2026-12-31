@@ -68,7 +68,7 @@ typedef struct {
     u8 pad0A[0x2A];
 } Row209890;
 
-void setMem();
+void set_mem();
 void trace_and_record_floor_height();
 void refresh_body_variant();
 s32 flag_is_set();
@@ -92,7 +92,7 @@ void play_actor_state_animation();
 void transform_motion_point();
 void spawn_object();
 s32 set_state_if_anim_done();
-s32 randomNext();
+s32 random_next();
 void queue_sound();
 void play_actor_anim();
 void set_state_if_anim_done_with_weapon_init();
@@ -153,7 +153,7 @@ void update_type4_actor_object(void)
     u8 temp_v1;
     static void *const keep[] = { &&case0_lbl, &&case1_lbl, &&case2_lbl, &&case3_lbl, &&case4_lbl, &&case5_lbl, &&case6_lbl, &&default_lbl };
 
-    setMem(origin, 0, 0xC);
+    set_mem(origin, 0, 0xC);
     candidateCount = 0;
     if (D_800458F0 == 1) {
         actor_1 = gActor;
@@ -305,7 +305,7 @@ case1_lbl:
                     if (row8 != 0) {
                         goto dispatch_end;
                     }
-                    queue_sound((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                    queue_sound((random_next() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
                 } else {
                     play_actor_anim(0xB, 10);
                 }

@@ -1,7 +1,7 @@
 typedef struct { u16 link; u16 flags; u8 *data; } TextureHeapSlot;
 typedef struct { void *owner; s16 textureId; s16 state; u8 pad[0x18]; } TextureTableEntry;
 typedef struct { u8 pad00[0x2C]; s16 animId; u8 pad2E[0xA]; } CameraMotionTableEntry;
-s32 memBlockAllocZeroed();
+s32 mem_block_alloc_zeroed();
 void clear_texture_heap_globals(void);
 extern s16 gPreloadAnimListLargeRam[];
 extern s16 gPreloadAnimListSmallRam[];
@@ -32,9 +32,9 @@ void init_texture_heap(void) {
     } else {
         gTextureHeapSlotCount = 0x300;
     }
-    gTextureHeapSlots = (TextureHeapSlot *)memBlockAllocZeroed(gTextureHeapSlotCount * 8, 3, 0);
-    gTextureHeapData = (u8 *)memBlockAllocZeroed(gTextureHeapSlotCount << 8, 3, 0);
-    gTextureTable = (TextureTableEntry *)memBlockAllocZeroed(0xED80, 3, 0);
+    gTextureHeapSlots = (TextureHeapSlot *)mem_block_alloc_zeroed(gTextureHeapSlotCount * 8, 3, 0);
+    gTextureHeapData = (u8 *)mem_block_alloc_zeroed(gTextureHeapSlotCount << 8, 3, 0);
+    gTextureTable = (TextureTableEntry *)mem_block_alloc_zeroed(0xED80, 3, 0);
     {
     u8 *slotData;
     slotData = gTextureHeapData;

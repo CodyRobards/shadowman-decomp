@@ -2,11 +2,11 @@ typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad0[0x3E]; s16 count; } CameraMotionHeader;
 typedef struct { u8 pad0[0x18]; Vec3f vel; } SwirlParticleRec;
 typedef struct { u8 pad0[0x72]; u8 flags; s8 state; } SwirlParticleState;
-u32 randomNext(void);
+u32 random_next(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
 s32 screen_fade_active(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void transform_motion_point();
 SwirlParticleRec *spawn_swirl_particle();
 void spawn_camera_mote_particle();
@@ -35,11 +35,11 @@ void update_swirl_particle(SwirlParticleState *particle) {
         particle->state = 1;
     }
     if (particle->flags != 0) {
-        if ((s32)randomNext() % 10 >= 2) {
+        if ((s32)random_next() % 10 >= 2) {
             f32 r = *(f32 *)0x2160E4;
-            vel.x = randomOffset(r);
-            vel.y = randomScaled(*(f32 *)0x2160E8);
-            vel.z = randomOffset(r);
+            vel.x = random_offset(r);
+            vel.y = random_scaled(*(f32 *)0x2160E8);
+            vel.z = random_offset(r);
             p = spawn_swirl_particle(gCameraPos, particle->flags);
             if (p != NULL) {
                 p->vel = vel;
@@ -50,14 +50,14 @@ void update_swirl_particle(SwirlParticleState *particle) {
             f32 a = *(f32 *)0x2160EC;
             f32 b = *(f32 *)0x2160F0;
             do {
-                if ((s32)randomNext() % 10 >= 6) {
+                if ((s32)random_next() % 10 >= 6) {
                     transform_motion_point(&gCameraMotion, i, gParticleVelBase, &pos);
-                    pos.x += randomOffset(a);
-                    pos.y += randomOffset(a);
-                    pos.z += randomOffset(a);
-                    vel.x = randomOffset(b);
-                    vel.z = randomOffset(b);
-                    vel.y = randomScaled(*(f32 *)0x2160F4);
+                    pos.x += random_offset(a);
+                    pos.y += random_offset(a);
+                    pos.z += random_offset(a);
+                    vel.x = random_offset(b);
+                    vel.z = random_offset(b);
+                    vel.y = random_scaled(*(f32 *)0x2160F4);
                     spawn_camera_mote_particle(&pos, &vel);
                 }
                 i++;

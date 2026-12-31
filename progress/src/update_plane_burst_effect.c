@@ -31,8 +31,8 @@ typedef struct
   s32 unk0;
   f32 delta;
 } EffectDeltaClock;
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void spawn_effect(s32, BurstVec *, s32 *, f32, f32, s32);
 ScatterParticle *spawn_scatter_particle(BurstVec *, BurstVec *, f32, f32, s32);
 void finish_expired_effect(PlaneBurstEffect *);
@@ -70,7 +70,7 @@ void update_plane_burst_effect(PlaneBurstEffect *effect)
   trailParticle = spawn_scatter_particle(&effect->position, &effect->velocity, 0.9f, 15.0f, 2);
   if (trailParticle != NULL)
   {
-    trailParticle->size = (trailParticle->scale = randomScaled(40.0f) + (120.0f));
+    trailParticle->size = (trailParticle->scale = random_scaled(40.0f) + (120.0f));
   }
   plane = effect->planeCoeffs;
   if (plane != NULL)
@@ -86,7 +86,7 @@ void update_plane_burst_effect(PlaneBurstEffect *effect)
       burstPos.z -= 2.0f * effect->velocity.z;
       {
         f32 firstLifeBase = 0.15f;
-        f32 firstLifeJitter = randomScaled(firstLifeBase);
+        f32 firstLifeJitter = random_scaled(firstLifeBase);
         spawn_effect(0x29, &burstPos, &gParticleVelBase, 8.0f, firstLifeJitter + firstLifeBase, 1);
         loopLifeBase = firstLifeBase;
       }
@@ -94,11 +94,11 @@ void update_plane_burst_effect(PlaneBurstEffect *effect)
       for (; burstIndex < 3; burstIndex++)
       {
         jitteredPos = burstPos;
-        jitteredPos.x += randomOffset(jitterRange);
-        jitteredPos.y += randomOffset(jitterRange);
-        jitteredPos.z += randomOffset(jitterRange);
-        particleSize = randomScaled(4.0f) + baseSize;
-        spawn_effect(0x29, jitteredPosPtr, &gParticleVelBase, particleSize, randomScaled(0.45f) + loopLifeBase, 1);
+        jitteredPos.x += random_offset(jitterRange);
+        jitteredPos.y += random_offset(jitterRange);
+        jitteredPos.z += random_offset(jitterRange);
+        particleSize = random_scaled(4.0f) + baseSize;
+        spawn_effect(0x29, jitteredPosPtr, &gParticleVelBase, particleSize, random_scaled(0.45f) + loopLifeBase, 1);
       }
 
       if (!(effect->flags & 4))

@@ -1,5 +1,5 @@
 extern s32 multiply_3x4_matrices(void *, void *, void *);
-extern void buildYawMatrix(f32);
+extern void build_yaw_matrix(f32);
 extern void update_object_rotation_matrix(void *);
 extern void notify_first_camera_contact_object(void);
 extern u8 gYawMatrix[];
@@ -37,7 +37,7 @@ void apply_camera_sweep_transform(void) {
     *(f32 *)(camera + 0x2C) = posZ;
     update_object_rotation_matrix(camera);
     if ((gUnderwater != 0) && (gUnderwaterYawAngle != 0.0f)) {
-        buildYawMatrix(gUnderwaterYawAngle);
+        build_yaw_matrix(gUnderwaterYawAngle);
         cameraMatrix = camera + 0x34;
         multiply_3x4_matrices(cameraMatrix, gYawMatrix, cameraMatrix);
         return;

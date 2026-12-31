@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 stop_sound_voice(s32);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
@@ -60,7 +60,7 @@ void update_slide_down_object(void *holder) {
     case 1:
         if (actor->gate == stateId) {
             if (flag_is_set(0x65) != 0) {
-                state->soundVoice = playSound(-1, actor->pos, 1);
+                state->soundVoice = play_sound(-1, actor->pos, 1);
                 set_flag(0x9E);
                 state->stateId = 2;
                 return;

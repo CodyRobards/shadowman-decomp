@@ -86,7 +86,7 @@ void queue_primitive(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
 void multiply_matrix(f32 *, f32 *, f32 *);
 f32 trace_collision(ProjectVec *, ProjectVec *, f32);
 void build_euler_matrix(ProjectVec *, f32 *);
-ProjectTexture *acquireObject(s32);
+ProjectTexture *acquire_object(s32);
 s32 set_active_model(s32, s8, s32);
 
 static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
@@ -150,7 +150,7 @@ void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 hal
 
     gTraceMode = traceMode;
     hit = trace_collision(&scratch.start, &scratch.end, 1.0f);
-    gLoadedObject = acquireObject(0x1A);
+    gLoadedObject = acquire_object(0x1A);
     if (!gLoadedObject) return;
 
     result = &gSweepState;

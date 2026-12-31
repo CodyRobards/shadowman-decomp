@@ -7,7 +7,7 @@ typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 viewData[12]; } SBF58;
 typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;
 void send_audio_sound_request(s32, s16, s32, s32);
 s32 is_music_playing_or_queued(void);
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void restore_default_camera_pointers(void);
 void free_texture_heap_slots_for_owner(s32);
 void sweep_texture_slots(s32);
@@ -83,7 +83,7 @@ s32 reload_current_scene(void) {
     gMode1Camera[11] = sceneState->viewData[11];
     request_actor_scene(gActorSlots.slot0Request, 0, 0);
     request_actor_scene(gActorSlots.slot1Request, 1, 0);
-    waitPiDmaDone();
+    wait_pi_dma_done();
     if (gActorSlots.slot1Request != -1 && gSlotActorSaveRecord.activeRequestSecond == gActorSlots.slot1Request) {
         gSlotActorSaveRecord.activeRequestSecond = -1;
     }

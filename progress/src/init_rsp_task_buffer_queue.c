@@ -1,4 +1,4 @@
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 void osCreateMesgQueue(void *mq, void *msg, s32 count);
 extern u32 gRamSize;
 typedef struct { char pad0[0x28]; s32 start; s32 end; char pad30[0x10]; } Entry8021DD60;
@@ -18,7 +18,7 @@ void init_rsp_task_buffer_queue(void) {
         bufferSize = 0x20000;
     }
     {
-        s32 bufferStart = memBlockAllocZeroed(bufferSize, 4, 0);
+        s32 bufferStart = mem_block_alloc_zeroed(bufferSize, 4, 0);
         gRspTasks[0].start = bufferStart;
         bufferStart += bufferSize;
         gRspTasks[0].end = bufferStart;

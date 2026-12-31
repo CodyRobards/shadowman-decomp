@@ -1,11 +1,11 @@
 extern float gEffectDelta;
-s32 playSound();
-s32 randomNext();
-f32 randomScaled(f32);
+s32 play_sound();
+s32 random_next();
+f32 random_scaled(f32);
 s32 point_hits_box_list(s32, f32, s32);
 f32 distance_sq_between_points();
 s32 add_camera_shake(f32, void *, s32, s32);
-s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawn_effect_particle_full(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char gCameraPos[];
 extern char gEffectFrameTimes[];
 inline static float inline_fn(f32 arg0, f32 arg1)
@@ -40,7 +40,7 @@ void update_two_phase_particle(void *arg0)
   {
     if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ECC)))
     {
-      playSound(0x190, arg0, 0);
+      play_sound(0x190, arg0, 0);
       *((s8 *) (((s8 *) arg0) + 0x73)) = 1;
       *((f32 *) (((s8 *) arg0) + 0x54)) = (f32) (*((f32 *) (((s8 *) arg0) + 0xC)));
     }
@@ -51,7 +51,7 @@ void update_two_phase_particle(void *arg0)
     if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ED0)))
     {
       timerScaleBase = *((f32 *) 0x215ED4);
-      newTimer = randomScaled(timerScaleBase) + timerScaleBase;
+      newTimer = random_scaled(timerScaleBase) + timerScaleBase;
       temp_5c = *((f32 *) (((s8 *) arg0) + 0x5C));
       newTimer = inline_fn(temp_5c, newTimer);
       *((s8 *) (((s8 *) arg0) + 0x73)) = 0;
@@ -59,9 +59,9 @@ void update_two_phase_particle(void *arg0)
     }
     else
     {
-      if ((!(randomNext() & 1)) && (point_hits_box_list(arg0, 100.0f, 0) != 0))
+      if ((!(random_next() & 1)) && (point_hits_box_list(arg0, 100.0f, 0) != 0))
       {
-        spawnEffect(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
+        spawn_effect_particle_full(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (random_next() % 3), 0xFF, 0xFF, 0xFF, 2);
       }
       if (distance_sq_between_points(gCameraPos, arg0) < (*((f32 *) 0x215EE0)))
       {

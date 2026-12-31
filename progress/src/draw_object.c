@@ -1,11 +1,11 @@
-s8 *setMem(s8 *, s8, s32);
+s8 *set_mem(s8 *, s8, s32);
 void project_and_draw_model(void *, s32);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 s32 multiply_3x4_matrices(s32, void *, s32);
 s32 multiply_matrix(void *, s32 *, void *);
-s32 anglesToMatrix(void *, void *);
-s32 buildRotationMatrix(void *, s32 *);
+s32 angles_to_matrix(void *, void *);
+s32 build_euler_rotation_matrix(void *, s32 *);
 void apply_model_alpha(s32, u8);
 void apply_model_color(s32);
 extern s32 gLoadedObject;
@@ -27,19 +27,19 @@ void draw_object(void *object, s32 flags, s32 arg2, s32 modelIndex)
   void *viewMatrix;
   void *objectMatrix;
   f32 scale;
-  setMem(&sp40, 0, 0x30);
+  set_mem(&sp40, 0, 0x30);
   if (((*((s32 *) (((char *) object) + 0x64))) != 0) && ((*((s32 *) (((char *) object) + 0x80))) != 0))
   {
     angles = object + 0x18;
     if (flags & 2)
     {
-      buildRotationMatrix(angles, &rotationMatrix);
+      build_euler_rotation_matrix(angles, &rotationMatrix);
       ;
       multiply_matrix(object + 0x34, &rotationMatrix, object + 0x34);
     }
     else
     {
-      anglesToMatrix(angles, object + 0x34);
+      angles_to_matrix(angles, object + 0x34);
     }
     objectMatrix = object + 0x34;
     *((f32 *) (((char *) objectMatrix) + 0x24)) = *((f32 *) (((char *) object) + 0x24));

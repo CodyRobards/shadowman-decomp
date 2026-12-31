@@ -1,6 +1,6 @@
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 get_particle_frame_count(s32);
 void *spawn_particle(s32, void *, void *);
 extern s32 gEffectParticleVelocity;
@@ -46,12 +46,12 @@ void *spawn_effect_particle(s32 sourceParticle) {
         frameCount = (f32) get_particle_frame_count(0x2D);
         particle->life = frameCount;
         particle->duration = frameCount;
-        sizeAndScale = randomScaled(*(f32 *)0x215F1C) + *(f32 *)0x215F20;
+        sizeAndScale = random_scaled(*(f32 *)0x215F1C) + *(f32 *)0x215F20;
         particle->drag = *(f32 *)0x215F24;
         particle->scale = sizeAndScale;
         particle->size = sizeAndScale;
-        particle->rotZ = (f32) (randomNext() % 360);
-        particle->spinZ = randomOffset(*(f32 *)0x215F28);
+        particle->rotZ = (f32) (random_next() % 360);
+        particle->spinZ = random_offset(*(f32 *)0x215F28);
     }
     return particle;
 }

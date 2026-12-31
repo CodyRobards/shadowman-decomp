@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound();
+s32 play_sound();
 extern s32 gBody;
 extern void *gActor;
 
@@ -37,7 +37,7 @@ void play_actor_action_sound_if_still(s32 actionIndex, f32 speed) {
                 if (soundEntry != NULL) {
                     soundId = M2C_FIELD(soundEntry, s16 *, 2);
                     if (soundId != -1) {
-                        playSound(soundId, gBody + 0x24, 0);
+                        play_sound(soundId, gBody + 0x24, 0);
                     }
                 }
             }

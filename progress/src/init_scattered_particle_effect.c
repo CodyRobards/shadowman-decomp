@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 alloc_zeroed_block(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 s32 spawn_randomized_particle(void *);                          /* extern */
 M2C_UNK play_sound_by_index(void *, M2C_UNK);             /* extern */
 
@@ -31,7 +31,7 @@ void init_scattered_particle_effect(void *effect) {
     lifetime = *(f32 *)0x216788;
     M2C_FIELD(effect, f32 *, 0x2C) = lifetime;
     M2C_FIELD(effect, f32 *, 0x30) = lifetime;
-    particleBlock = allocZeroedBlock(0x58, 2, 0);
+    particleBlock = alloc_zeroed_block(0x58, 2, 0);
     M2C_FIELD(effect, s32 *, 0xC) = particleBlock;
     if (particleBlock != 0) {
         particleIndex = 0;

@@ -67,10 +67,10 @@ extern Vec3f effectDirections[];
 extern s8 gAreaId;
 extern u8 gGameMode;
 extern f32 gFrameDelta;
-extern LightObject *spawnLight(Vec3f *, f32, u8, u8, u8, s32);
+extern LightObject *spawn_light(Vec3f *, f32, u8, u8, u8, s32);
 extern void start_level_entry(s32);
-extern s32 randomNext(void);
-extern void spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern s32 random_next(void);
+extern void spawn_effect_particle_full(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 void update_switch_actor(ObjectNode *object)
 {
@@ -143,7 +143,7 @@ void update_switch_actor(ObjectNode *object)
         pos.x = actor->pos.x + lightOffsets[i].x;
         pos.y = actor->pos.y + lightOffsets[i].y;
         pos.z = actor->pos.z + lightOffsets[i].z;
-        light = spawnLight(&pos, 750.0f, 255, 255, 255, 0);
+        light = spawn_light(&pos, 750.0f, 255, 255, 255, 0);
         state->lights[i] = light;
         if (light != NULL)
         {
@@ -166,7 +166,7 @@ void update_switch_actor(ObjectNode *object)
     pos.x = actor->pos.x + lightOffsets[i].x;
     pos.y = actor->pos.y + lightOffsets[i].y;
     pos.z = actor->pos.z + lightOffsets[i].z;
-    light = spawnLight(&pos, 750.0f, 255, 255, 255, 0);
+    light = spawn_light(&pos, 750.0f, 255, 255, 255, 0);
     state->lights[i] = light;
     if (light != NULL)
     {
@@ -238,7 +238,7 @@ void update_switch_actor(ObjectNode *object)
     pos.x = actor->pos.x + effectOffsets[i].x;
     pos.y = actor->pos.y + effectOffsets[i].y;
     pos.z = actor->pos.z + effectOffsets[i].z;
-    spawnEffect(&pos, &effectDirections[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomNext() % 3), 128, 128, 128, 2);
+    spawn_effect_particle_full(&pos, &effectDirections[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(random_next() % 3), 128, 128, 128, 2);
   }
 
   }

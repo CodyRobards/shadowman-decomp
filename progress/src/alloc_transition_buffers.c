@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 memBlockAllocZeroed();
+s32 mem_block_alloc_zeroed();
 extern s32 gMaxVertexRange;
 extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
@@ -22,7 +22,7 @@ extern s32 gTransitionPoints;
  * bytes per vertex) and a zeroed position array (6 bytes per vertex).
  */
 void alloc_transition_buffers(void) {
-    gTransitionPoints = memBlockAllocZeroed(gMaxVertexRange * 0x10, 2, 0);
-    gTransitionPositions = memBlockAllocZeroed(gMaxVertexRange * 6, 2, 0, gMaxVertexRange);
+    gTransitionPoints = mem_block_alloc_zeroed(gMaxVertexRange * 0x10, 2, 0);
+    gTransitionPositions = mem_block_alloc_zeroed(gMaxVertexRange * 6, 2, 0, gMaxVertexRange);
 }
 

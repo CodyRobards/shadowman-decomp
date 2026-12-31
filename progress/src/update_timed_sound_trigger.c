@@ -1,6 +1,6 @@
 static __inline__ u16 __repair_inline(u16 a) { return a; }
-extern s32 randomNext(u16);
-extern void playSound(s16, s32, s32);
+extern s32 random_next(u16);
+extern void play_sound(s16, s32, s32);
 extern u16 D_80052776;
 extern s32 gUpdateFlags;
 
@@ -20,9 +20,9 @@ void update_timed_sound_trigger(void *entry) {
         elapsed = __repair_inline(*(s16 *)(trigger + 4));
         if (*(s16 *)(trigger + 4) == *(s16 *)(trigger + 6)) {
             *(s16 *)(trigger + 4) = 0;
-            randomValue = randomNext(elapsed);
+            randomValue = random_next(elapsed);
             if ((s32) trigger[0xE] >= (randomValue % 255)) {
-                playSound(*(s16 *)(trigger + 0xC), *(s32 *)((u8 *)entry + 8), 0);
+                play_sound(*(s16 *)(trigger + 0xC), *(s32 *)((u8 *)entry + 8), 0);
             }
         } else {
             nextElapsed = elapsed + D_80052776;

@@ -1,5 +1,5 @@
 s32 alHeapInit(void *, void *, s32);
-void *memBlockAllocZeroed(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
 void *request_buffer_allocation(s32, s32);
 void stream_set_offset(void *, s32);
 void audio_manager_init(void *, s32, void *);
@@ -48,7 +48,7 @@ void init_audio_system(void) {
     void **bankHeader;
     s32 bankValue;
 
-    alHeapInit(&gAudioHeap, memBlockAllocZeroed(0x16C00, 3, 0), 0x16C00);
+    alHeapInit(&gAudioHeap, mem_block_alloc_zeroed(0x16C00, 3, 0), 0x16C00);
     osCreateMesgQueue(&gAudioMesgQueue, &gAudioMesgQueueBuffer, 0x20);
     D_8004DF18 = -1;
     gMusicState.unk0 = 0;

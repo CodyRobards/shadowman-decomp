@@ -14,8 +14,8 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 randomNext();
-s32 transformVector(f32,f32,f32,s32*,void*);
+s32 random_next();
+s32 transform_vector(f32,f32,f32,s32*,void*);
 s32 transform_motion_point();
 f32 clamp_f32_symmetric(f32);
 s32 spawn_effect_at();
@@ -34,10 +34,10 @@ void spawn_effect_from_motion_point_1_toward_camera(void) {
  transformedDir[0]=0; transformedDir[1]=0; transformedDir[2]=0;
  transform_motion_point(D_8007AF84,1,transformedDir,effectPos);
  dirComponent=*(f32*)0x21485C;
- transformVector(dirComponent,dirComponent,6.0f,transformedDir,gBody+0x34);
+ transform_vector(dirComponent,dirComponent,6.0f,transformedDir,gBody+0x34);
  randomModulus=60;
- randomPlusOneX=(f32)((s32)(randomNext()%randomModulus)+1);
- randomY=(s32)(randomNext()%randomModulus);
+ randomPlusOneX=(f32)((s32)(random_next()%randomModulus)+1);
+ randomY=(s32)(random_next()%randomModulus);
  jitterCenter=*(f32*)0x214860;
  jitterX=randomPlusOneX-jitterCenter;
  cameraPosition=(f32*)&gCamera;

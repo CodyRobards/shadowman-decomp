@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK play_sound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern f32 gFrameDelta;
@@ -50,7 +50,7 @@ void update_yaw_turn_object(void *holder) {
             set_flag(0x61);
             M2C_FIELD(state, f32 *, 8) = 0.0f;
             M2C_FIELD(state, s32 *, 0) = 2;
-            playSound(0x1C1, actor + 0x24, 0);
+            play_sound(0x1C1, actor + 0x24, 0);
             return;
         }
         return;

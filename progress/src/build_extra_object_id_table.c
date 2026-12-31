@@ -1,5 +1,5 @@
-s32 *memBlockAllocZeroed();
-s32 setMem();
+s32 *mem_block_alloc_zeroed();
+s32 set_mem();
 void *find_object_by_id();
 extern s32 *gExtraObjectListIds;
 extern s32 gHighestModelEntryIndex;
@@ -29,7 +29,7 @@ char *writePtr;
         entryCount = gHighestModelEntryIndex + 1;
         {
             s32 zero = 0;
-            rowPtr = (char *)memBlockAllocZeroed(entryCount << 5, 2, zero);
+            rowPtr = (char *)mem_block_alloc_zeroed(entryCount << 5, 2, zero);
             objectId = zero;
         }
         gExtraObjectListIds = (s32 *)rowPtr;
@@ -39,7 +39,7 @@ char *writePtr;
                 if (object == NULL) goto next_record;
                 {
                     subTable = *(void **)((char *)object + 0x6C);
-                    setMem(rowPtr, -1, 0x20);
+                    set_mem(rowPtr, -1, 0x20);
                     if (subTable != NULL) {
                         count = 0;
                         index = 0;

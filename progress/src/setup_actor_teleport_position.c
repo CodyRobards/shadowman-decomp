@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x24]; f32 x, y, z; } A;
 typedef struct { u8 pad0[0x44]; s32 flags; u8 pad1[0x98-0x48]; s16 randomField98; s16 sx; s16 field9C; u8 pad2[0x12]; f32 savedPosX, savedPosY, savedPosZ; } B;
 extern A *gBody;
 extern B *gActor;
-u32 randomNext(void);
+u32 random_next(void);
 void set_current_actor(char *);
 void restore_current_actor(void);
 s32 play_actor_anim(s32, s32);
@@ -24,7 +24,7 @@ void setup_actor_teleport_position(char *actorEntry) {
     actor->savedPosZ = gBody->z;
     actor->field9C = 2;
     actor->flags |= 0x20004;
-    randomValue = (s32)randomNext();
+    randomValue = (s32)random_next();
     gActor->randomField98 = randomValue % 127;
     { s32 animId = 0x11; s32 animVariant = 0xA; play_actor_anim(animId, animVariant); }
     restore_current_actor();

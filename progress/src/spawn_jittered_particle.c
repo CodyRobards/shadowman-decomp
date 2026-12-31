@@ -1,6 +1,6 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-s32 anglesToMatrix(f32 *, f32 *);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+s32 angles_to_matrix(f32 *, f32 *);
 EffectParticle *spawn_particle(void *, s32, s32 *);
 extern s32 D_80036DA8;
 
@@ -27,14 +27,14 @@ EffectParticle *spawn_jittered_particle(f32 *position, f32 *direction) {
     particle = spawn_particle(position, 0, &D_80036DA8);
     if (particle != 0) {
         jitterAmount = *(f32 *)0x215B8C;
-        particle->x = particle->x + randomOffset(jitterAmount);
-        particle->y = particle->y + randomOffset(jitterAmount);
-        particle->z = particle->z + randomOffset(jitterAmount);
+        particle->x = particle->x + random_offset(jitterAmount);
+        particle->y = particle->y + random_offset(jitterAmount);
+        particle->z = particle->z + random_offset(jitterAmount);
         jitterAmount = *(f32 *)0x215B90;
-        angles[0] = randomOffset(jitterAmount);
-        angles[1] = randomOffset(jitterAmount);
+        angles[0] = random_offset(jitterAmount);
+        angles[1] = random_offset(jitterAmount);
         angles[2] = 0;
-        anglesToMatrix(angles, matrix);
+        angles_to_matrix(angles, matrix);
         dirX = direction[0];
         dirY = direction[1];
         dirZ = direction[2];
@@ -42,7 +42,7 @@ EffectParticle *spawn_jittered_particle(f32 *position, f32 *direction) {
         velocity = &particle->velX;
         velocity[1] = dirX * matrix[3] + dirY * matrix[4] + dirZ * matrix[5];
         velocity[2] = dirX * matrix[6] + dirY * matrix[7] + dirZ * matrix[8];
-        velocityScale = randomScaled(*(f32 *)0x215B94) + *(f32 *)0x215B98;
+        velocityScale = random_scaled(*(f32 *)0x215B94) + *(f32 *)0x215B98;
         velX = particle->velX * velocityScale;
         lifeValue = *(f32 *)0x215B9C;
         particle->texture = 7;

@@ -6,7 +6,7 @@ typedef struct { s32 state; Vec3F triggerPos; Vec3F bottomPos; Vec3F topPos; s32
 typedef struct { u8 p0[0x24]; Vec3F nodePos; u8 p30[4]; u8 unk34[0x24]; Vec3F triggerOffset; LiftInfo *info; LiftChild *child; LiftState *state; u8 p70[0xA]; s16 startFlag; } LiftObj;
 typedef struct { u8 p0[8]; LiftObj *obj; } LiftArg;
 void send_nearby_actors_to_node(LiftObj *, f32);
-void transformVector(f32, f32, f32, Vec3F *, void *);
+void transform_vector(f32, f32, f32, Vec3F *, void *);
 f32 distance_between_points(void *, Vec3F *);
 extern char gCameraPos[];
 
@@ -35,7 +35,7 @@ void update_lift_actor_state(LiftArg *arg) {
     }
     switch ((u32)s->state) {
     case 0:
-        transformVector(obj->info->gridX, obj->info->gridY - obj->info->halfSpan, obj->info->gridZ, &s->triggerPos, obj->unk34);
+        transform_vector(obj->info->gridX, obj->info->gridY - obj->info->halfSpan, obj->info->gridZ, &s->triggerPos, obj->unk34);
         s->triggerPos.x += obj->triggerOffset.x;
         s->triggerPos.y += obj->triggerOffset.y;
         s->triggerPos.z += obj->triggerOffset.z;

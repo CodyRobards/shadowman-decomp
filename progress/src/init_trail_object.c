@@ -1,4 +1,4 @@
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 s32 play_sound_at(void *, s32, s16);
 s32 get_state_value(s32);
 s32 play_indexed_sound(void *, s32);
@@ -20,7 +20,7 @@ void init_trail_object(void *object) {
     void *history;
     void *historyCursor;
 
-    *(void **)((u8 *)object + 0xC) = allocZeroedBlock(0x278, 2, 0);
+    *(void **)((u8 *)object + 0xC) = alloc_zeroed_block(0x278, 2, 0);
     history = *(void **)((u8 *)object + 0xC);
     if (history != NULL) {
         stripIndex = 0;

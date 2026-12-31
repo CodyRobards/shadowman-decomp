@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocZeroedBlock(s32, M2C_UNK, M2C_UNK);           /* extern */
+s32 alloc_zeroed_block(s32, M2C_UNK, M2C_UNK);           /* extern */
 M2C_UNK memcpy(s32, s32, s32);                      /* extern */
 
 typedef struct ModelEntryArraySource {
@@ -37,7 +37,7 @@ typedef struct MotionClonedArrayDest {
 void clone_array_from_model_to_motion(ModelEntryArraySource *model, MotionClonedArrayDest *motion) {
     s32 clonedArray;
 
-    clonedArray = allocZeroedBlock(model->entryCount * 8, 2, 0);
+    clonedArray = alloc_zeroed_block(model->entryCount * 8, 2, 0);
     motion->clonedEntries = clonedArray;
     memcpy(clonedArray, model->entries, model->entryCount * 8);
 }

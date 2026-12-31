@@ -10,7 +10,7 @@ extern s32 *gNodeBucketEntries;
 extern s32 *gNodeBucketCounts;
 extern s32 gNodeBucketBase;
 extern s32 *gNodeGoalDistances;
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 
 inline static s32 bucket_capacity_bytes(void)
 {
@@ -27,9 +27,9 @@ inline static s32 bucket_capacity_bytes(void)
  */
 s32 allocate_node_distance_buckets(void)
 {
-    gNodeBucketEntries = (s32 *)memBlockAllocZeroed(gNodesHeader.stride * bucket_capacity_bytes(), 2, 0);
+    gNodeBucketEntries = (s32 *)mem_block_alloc_zeroed(gNodesHeader.stride * bucket_capacity_bytes(), 2, 0);
     gNodeBucketBase = 0;
-    gNodeGoalDistances = (s32 *)memBlockAllocZeroed(gNodesHeader.count << 2, 2, 0);
-    gNodeBucketCounts = (s32 *)memBlockAllocZeroed(gNodesHeader.capacity << 2, 2, 0);
+    gNodeGoalDistances = (s32 *)mem_block_alloc_zeroed(gNodesHeader.count << 2, 2, 0);
+    gNodeBucketCounts = (s32 *)mem_block_alloc_zeroed(gNodesHeader.capacity << 2, 2, 0);
     return 1;
 }

@@ -1,6 +1,6 @@
 s32 queue_sound(s32, s32, s32);
 s32 sound_effect_suppression_active();
-s32 randomNext();
+s32 random_next();
 s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 flag_is_set(s32);
 s32 refresh_body_variant(void *);
@@ -83,7 +83,7 @@ void update_actor_body_timers(void)
         if (flag_is_set(0x10) == 0)
         {
           (void)&randomPick;
-          randomPick = randomNext() % 2;
+          randomPick = random_next() % 2;
           effectId = 6;
           if (randomPick != 0)
           {

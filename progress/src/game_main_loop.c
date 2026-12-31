@@ -24,7 +24,7 @@ extern void copy_tlb_page_manager_stats(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
 extern void make_perspective_projection_matrix(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void make_diagonal_scale_float_matrix(void *, f32, f32, f32);
-extern void receiveMessage(void *, s32, s32);
+extern void receive_message(void *, s32, s32);
 extern s32 sprintf(char *, const char *, ...);
 extern void *alloc_fixed_matrix(void);
 extern void wait_for_pending_rsp_tasks(void);
@@ -189,7 +189,7 @@ void game_main_loop(void)
         finish_frame_rsp_task();
         throttle_frame_rate(1);
         if (gPendingRspTaskCount > 0) {
-            receiveMessage(&gRspTaskDoneQueue, 0, 1);
+            receive_message(&gRspTaskDoneQueue, 0, 1);
             gPendingRspTaskCount--;
         }
         if (gCurrentViewChanged != 0) {

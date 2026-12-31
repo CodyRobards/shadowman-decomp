@@ -1,5 +1,5 @@
 s32 play_sound_at(void *, s32, s32);
-s32 playSound(s32, s32 *, s32, void *);
+s32 play_sound(s32, s32 *, s32, void *);
 s32 stop_sound(void);
 extern s32 gCameraPos;
 
@@ -62,7 +62,7 @@ void update_sliding_actor(SlideObject *object) {
             slide->counter = counterStart;
             slide->state = 2;
             actor->triggerFlag = 0;
-            playSound(-1, &gCameraPos, 0, actor);
+            play_sound(-1, &gCameraPos, 0, actor);
             slide->soundHandle = play_sound_at(&actor->position, 0x7F, 0x1BD);
         }
         return;

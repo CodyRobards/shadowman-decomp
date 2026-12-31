@@ -1,5 +1,5 @@
 int sound_effect_suppression_active();
-int randomNext();
+int random_next();
 void queue_sound(int, int, int);
 
 /**
@@ -10,7 +10,7 @@ void queue_sound(int, int, int);
  */
 void play_random_actor_sound_variant(ActorSoundVariantEntry *entry) {
     if (entry->actor->state == 0 && sound_effect_suppression_active() == 0) {
-        if (randomNext() & 0x100) {
+        if (random_next() & 0x100) {
             queue_sound(0x21, 0x3F, 0x7FFF);
         } else {
             queue_sound(0x20, 0x3F, 0x7FFF);

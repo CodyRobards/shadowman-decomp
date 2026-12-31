@@ -11,10 +11,10 @@ typedef struct {
 } Overlay;
 f32 math_sin(f32);
 f64 cos(f64);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void draw_loaded_object_quad(f32, f32, f32, f32, s32, s32, Color *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 extern s32 gLoadedObject;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
@@ -31,13 +31,13 @@ void update_and_draw_overlay_effect(Overlay *effect) {
     f32 angleRadians, quadWidth, quadHeight, orbitRadius, widthJitter, heightJitter, drawX, drawY;
     u8 alpha;
 
-    effect->x = effect->baseX + randomOffset(4.5f);
-    effect->y = effect->baseY + randomOffset(4.5f);
+    effect->x = effect->baseX + random_offset(4.5f);
+    effect->y = effect->baseY + random_offset(4.5f);
     effect->time -= gEffectFrameTimes[1];
     if (effect->time <= 0.0f) {
         effect->time = 0.0f;
     }
-    gLoadedObject = acquireObject(effect->texture);
+    gLoadedObject = acquire_object(effect->texture);
     if (gLoadedObject) {
         quadWidth = screenScaleX * 160.0f;
         quadHeight = screenScaleY * 160.0f;
@@ -61,8 +61,8 @@ void update_and_draw_overlay_effect(Overlay *effect) {
         draw_loaded_object_quad(drawX2, drawY2, quadWidth, quadHeight, 0, 0x86, gEffectColors); }
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = 20;
         if (effect->time < effect->duration) {
-            widthJitter = randomScaled(20.0f);
-            heightJitter = randomScaled(20.0f);
+            widthJitter = random_scaled(20.0f);
+            heightJitter = random_scaled(20.0f);
         } else {
             widthJitter = heightJitter = 0.0f;
         }

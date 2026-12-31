@@ -32,12 +32,12 @@ typedef struct
 } MotionObject;
 extern f32 gYawMatrix[3][3];
 extern s32 gFrameTicks;
-extern void buildYawMatrix(f32);
+extern void build_yaw_matrix(f32);
 extern f32 trace_collision(Vec3 *, Vec3 *, f32);
 extern void register_actor_spawn(MotionActor *, s32);
 extern void stop_sound(s8 *);
 extern s8 *play_sound_at(Vec3 *, s32, u16);
-extern s32 playSound(s16, Vec3 *, s32);
+extern s32 play_sound(s16, Vec3 *, s32);
 inline static void rotate_vec3(Vec3 *out, Vec3 *in, f32 m[3][3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -78,7 +78,7 @@ void update_object_motion(MotionObject *object)
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = -((motion->travel - (*((f32 *) 0x2038A8))) * ((f32) motion->direction));
-    buildYawMatrix(actor->angle);
+    build_yaw_matrix(actor->angle);
     rotate_vec3(&rotated, &offset, gYawMatrix);
     actor->pos.x = rotated.x + motion->pos.x;
     actor->pos.y = rotated.y + motion->pos.y;
@@ -125,7 +125,7 @@ void update_object_motion(MotionObject *object)
       offset.x = 0.0f;
       offset.y = 0.0f;
       offset.z = -((motion->travel - (*((f32 *) 0x2038D0))) * ((f32) motion->direction));
-      buildYawMatrix(actor->angle);
+      build_yaw_matrix(actor->angle);
       rotate_vec3(&rotated, &offset, gYawMatrix);
       actor->pos.x = rotated.x + motion->pos.x;
       actor->pos.y = rotated.y + motion->pos.y;
@@ -176,7 +176,7 @@ void update_object_motion(MotionObject *object)
         {
           if (motion->state == 4)
           {
-            playSound(0x1C8, &actor->pos, 0);
+            play_sound(0x1C8, &actor->pos, 0);
             motion->state = 5;
           }
           motion->height = -(motion->height * bounce);

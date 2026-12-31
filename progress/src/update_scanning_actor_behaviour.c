@@ -23,7 +23,7 @@ void *get_valid_actor_target(void);
 void accumulate_actor_velocity_and_move(void);
 void update_actor_vertical_velocity(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
-s32 randomNext(void);
+s32 random_next(void);
 void set_actor_state(u8);
 void play_actor_anim(s32, s32);
 void commit_actor_attack(s32);
@@ -107,11 +107,11 @@ s32 __repair_result_mode;
         play_actor_state_animation(-1, -1, -1, 0);
         return;
     case 2:
-        gActor->cooldown = (f32)((randomNext() & 3) + 3);
+        gActor->cooldown = (f32)((random_next() & 3) + 3);
         if (gActorTarget == NULL) {
             play_actor_anim(0, 0);
         } else if (gActor->chaseTicks-- <= 0) {
-            gActor->chaseTicks = randomNext() % 10 + 10;
+            gActor->chaseTicks = random_next() % 10 + 10;
             actor_1 = gActor;
             player_2 = gActorTarget;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
@@ -124,27 +124,27 @@ s32 __repair_result_mode;
         }
         if (--gActor->idleTicks <= 0) {
             gActor->idleTicks = 70;
-            gActor->idleTicks += randomNext() & 0x1F;
-            if ((randomNext() & 0x1F) >= 0x10) {
-                gActor->turn = randomNext() % 12 - 6;
-                gActor->turnTicks = randomNext() % 20 + 10;
+            gActor->idleTicks += random_next() & 0x1F;
+            if ((random_next() & 0x1F) >= 0x10) {
+                gActor->turn = random_next() % 12 - 6;
+                gActor->turnTicks = random_next() % 20 + 10;
                 set_actor_state(0x14);
             } else {
-                gActor->turn = randomNext() % 8 - 4;
-                gActor->turnTicks = randomNext() % 10 + 10;
+                gActor->turn = random_next() % 8 - 4;
+                gActor->turnTicks = random_next() % 10 + 10;
                 set_actor_state(0x16);
             }
         }
-        if (randomNext() % 100 < 20) {
+        if (random_next() % 100 < 20) {
             gActor->movementScale = 0.0f;
-            if (randomNext() % 100 < 16)
+            if (random_next() % 100 < 16)
                 gActor->movementScale = -1.0f;
-            if (randomNext() % 100 < 4)
+            if (random_next() % 100 < 4)
                 gActor->movementScale = 1.0f;
         }
         break;
     case 5:
-        __repair_result_mode = randomNext();
+        __repair_result_mode = random_next();
         actor_2 = gActor;
         actor_2->turn = 0;
         actor_2->turnsLeft = __repair_result_mode % 25 + 25;
@@ -166,7 +166,7 @@ s32 __repair_result_mode;
     case 21:
         M2C_FIELD(gBody, f32 *, 0x1C) += (f32)gActor->turn;
         if (gActor->turnTicks-- <= 0) {
-            gActor->pauseTicks = randomNext() % 25 + 25;
+            gActor->pauseTicks = random_next() % 25 + 25;
             gActor->movementScale = 0.0f;
             set_actor_state(2);
         }
@@ -177,7 +177,7 @@ s32 __repair_result_mode;
         actor_5 = gActor;
         if (actor_5->turnTicks-- <= 0) {
             actor_5->turn = actor_5->turn - actor_5->turn * 2;
-            gActor->turnTicks = randomNext() % 10 + 15;
+            gActor->turnTicks = random_next() % 10 + 15;
             set_actor_state(0x15);
         }
         break;
@@ -188,7 +188,7 @@ s32 __repair_result_mode;
         actor_6 = gActor;
         if (actor_6->turnTicks-- <= 0) {
             actor_6->turn = actor_6->turn - actor_6->turn * 2;
-            gActor->turnTicks = randomNext() % 10 + 15;
+            gActor->turnTicks = random_next() % 10 + 15;
             set_actor_state(2);
         }
         break;
@@ -203,8 +203,8 @@ s32 __repair_result_mode;
         else
             turn_body_yaw(-1.0f);
         play_actor_anim(1, 0);
-        gActor->turn = randomNext() % 24 - 12;
-        mode_1 = (randomNext() & 0xF) + 15;
+        gActor->turn = random_next() % 24 - 12;
+        mode_1 = (random_next() & 0xF) + 15;
         actor_7 = gActor;
         actor_7->turnTicks = mode_1;
         if (--actor_7->turnsLeft <= 0)

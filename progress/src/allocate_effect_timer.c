@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);
+void *alloc_zeroed_block(M2C_UNK, M2C_UNK, M2C_UNK);
 
 typedef struct { s32 state; f32 timeLeft; } EffectTimerData;
 /**
@@ -24,7 +24,7 @@ typedef struct { s32 state; f32 timeLeft; } EffectTimerData;
 void allocate_effect_timer(void *node) {
     EffectTimerData *timer;
 
-    timer = allocZeroedBlock(8, 2, 0);
+    timer = alloc_zeroed_block(8, 2, 0);
     M2C_FIELD(node, EffectTimerData **, 0x20) = timer;
     if (timer != NULL) {
         timer->state = 0;

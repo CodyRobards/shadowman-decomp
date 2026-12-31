@@ -22,7 +22,7 @@ extern AudDmaState gAmDmaState;
 extern u8 gAmDmaIoMsgQueue[];
 void alUnlink(void *);
 void alLink(void *, void *);
-void receiveMessage(void *, s32 *, s32);
+void receive_message(void *, s32 *, s32);
 
 /**
  * Drains the pending audio DMA completion messages (gAmDmaIoMsgIndex of them,
@@ -39,7 +39,7 @@ void retire_old_audio_dma_buffers(void) {
 
     dummyMsg = 0;
     for (i = 0; i < gAmDmaIoMsgIndex; i++) {
-        receiveMessage(gAmDmaIoMsgQueue, &dummyMsg, 1);
+        receive_message(gAmDmaIoMsgQueue, &dummyMsg, 1);
     }
     buf = gAmDmaState.firstUsed;
     while (buf != NULL) {

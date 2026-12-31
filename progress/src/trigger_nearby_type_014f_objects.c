@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound();
+s32 play_sound();
 s32 advance_triggered_object_state();
 s32 noop_stub_8025B644();
 extern s32 gObjectListHeads;
@@ -39,7 +39,7 @@ void trigger_nearby_type_014f_objects(void *self) {
                 otherMid = M2C_FIELD(object, void **, 8);
                 if (fabsf(M2C_FIELD(selfActor, f32 *, 0) - M2C_FIELD(otherMid, f32 *, 0)) < maxXDistance) {
                     if (*M2C_FIELD(otherMid, s32 **, 0x6C) == 1) {
-                        playSound(0x1B7, otherMid + 0x24, 0);
+                        play_sound(0x1B7, otherMid + 0x24, 0);
                     }
                     advance_triggered_object_state(object);
                 }

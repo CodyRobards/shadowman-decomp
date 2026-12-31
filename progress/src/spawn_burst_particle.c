@@ -1,6 +1,6 @@
 typedef union { s32 i; f32 f; } __bits_u;
 void *spawn_particle(s32, s32, void *);
-f32 randomOffset(f32);
+f32 random_offset(f32);
 extern u8 D_80036DA0[];
 
 /**
@@ -31,9 +31,9 @@ EffectParticle *spawn_burst_particle(s32 position, s32 velocity, s32 dragBits, s
         particle->frame = *(f32 *)0x215B74;
         particle->scale = *(f32 *)0x215B7C;
         jitterScale = *(f32 *)0x215B78;
-        particle->x = particle->x + randomOffset(jitterScale);
-        particle->y = particle->y + randomOffset(jitterScale);
-        particle->z = particle->z + randomOffset(jitterScale);
+        particle->x = particle->x + random_offset(jitterScale);
+        particle->y = particle->y + random_offset(jitterScale);
+        particle->z = particle->z + random_offset(jitterScale);
         particle->drag = drag;
         particle->flags = flags;
     }

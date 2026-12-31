@@ -1,6 +1,6 @@
 typedef struct { char pad[0x64]; s32 f64; char pad2[0x18]; s32 f80; char pad3[4]; s32 f88; } Obj;
 typedef struct { char pad[8]; Obj *p8; char pad2[8]; } R;
-s32 memBlockFree(s32);
+s32 mem_block_free(s32);
 s32 retire_actor(s32);
 extern R gObjectTypeTable[];
 
@@ -17,8 +17,8 @@ void *cleanup_actor_object_type_entry(char *entry) {
         if (typeEntry->p8 != 0) {
             typeTable += 5;
             if (objectType == 5) {
-                memBlockFree(typeTable->p8->f64);
-                memBlockFree(typeTable->p8->f80);
+                mem_block_free(typeTable->p8->f64);
+                mem_block_free(typeTable->p8->f80);
                 typeTable->p8->f64 = 0;
                 typeTable->p8->f80 = 0;
             }

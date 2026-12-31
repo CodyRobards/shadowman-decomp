@@ -29,8 +29,8 @@ typedef struct {
 } Model;
 /* A placed instance: world position, transform matrix and the model it draws. */
 typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } Instance;
-u8 *allocBuffer(s32);
-void freeBuffer(void *);
+u8 *alloc_buffer(s32);
+void free_buffer(void *);
 void transform_vec3(Vec *, Vec *, Mtx43 *);
 void transform_point_to_local(Vec *, Vec *, Mtx43 *);
 
@@ -48,7 +48,7 @@ void apply_spot_light_to_instance(Instance *obj, Spot *spot)
     Vec dir, pos, d;
     Model *model = obj->model;
     s32 litCount = 0;
-    u8 *buf = allocBuffer(model->numVerts);
+    u8 *buf = alloc_buffer(model->numVerts);
     u8 *out = buf;
     /* t and r are reused scratch: squared distance/squared limit first, then falloff/range. */
     f32 t, r, dot, slope, maxLight, inner, invRange;
@@ -127,6 +127,6 @@ void apply_spot_light_to_instance(Instance *obj, Spot *spot)
             }
             corner++;
         }
-        freeBuffer(buf);
+        free_buffer(buf);
     }
 }

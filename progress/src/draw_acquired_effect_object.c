@@ -1,6 +1,6 @@
 typedef struct { s32 x, y, z; } V3;
 s32 draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 extern s32 D_8002C774;
 
@@ -29,7 +29,7 @@ typedef struct {
 void draw_acquired_effect_object(char *source) {
     AcquiredEffectFrame frame;
 
-    frame.object = acquireObject(D_8002C774);
+    frame.object = acquire_object(D_8002C774);
     if (frame.object != 0) {
         frame.position = *(V3 *)(source + 0x54);
         frame.rotation = *(V3 *)(source + 0x84);

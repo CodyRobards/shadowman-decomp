@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec3_8028633C;
 typedef struct { u8 pad[0x24]; f32 x, y, z; } Obj_8028633C;
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void run_trace_sweep_with_mode(void *, void *, f32, s32);
 void draw_sweep_debug_segment(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
 void actor_enter_state_3(void);
@@ -22,11 +22,11 @@ s32 actor_sweep_ahead_and_maybe_attack(f32 yawDifference) {
     Vec3_8028633C sweepEnd;
     s32 traceResult;
 
-    transformVector(0.0f, 0.0f, 0.0f, &sweepStart, gBody + 0x34);
+    transform_vector(0.0f, 0.0f, 0.0f, &sweepStart, gBody + 0x34);
     sweepStart.x += *(f32 *)(gBody + 0x24);
     sweepStart.z += *(f32 *)(gBody + 0x2C);
     sweepStart.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x214F5C;
-    transformVector(0.0f, 0.0f, 175.0f, &sweepEnd, gBody + 0x34);
+    transform_vector(0.0f, 0.0f, 175.0f, &sweepEnd, gBody + 0x34);
     sweepEnd.x += sweepStart.x;
     sweepEnd.y += sweepStart.y;
     sweepEnd.z += sweepStart.z;

@@ -1,6 +1,6 @@
 s32 alloc_and_unpack_archive_entry(s32 *, s32);
 void send_audio_sound_request(s32, s16, s32, s32);
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 s32 load_and_rebase_archive_entry(s32);
 void flush_menu_backdrop_cache(void);
 void open_menu_screen(s32);
@@ -102,7 +102,7 @@ void init_game_mode(void)
   Vec5 bases;
   s32 i;
   bases = D_2D6D80;
-  waitPiDmaDone();
+  wait_pi_dma_done();
   D_8002D18C = load_and_rebase_archive_entry(0x35);
   flush_menu_backdrop_cache();
   init_menu_wave_tables();

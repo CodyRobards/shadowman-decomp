@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 f32 distance_sq_between_points(void *, void *);
 s32 retire_actor(void *);
 s32 count_menu_entries(s32);
@@ -31,7 +31,7 @@ void retire_object_when_near_camera(RetireObjectEntry *entry) {
     u8 *object = entry->object;
 
     if (!(gCameraMotionMode & 4) && entry->state != 0x10 && distance_sq_between_points(gCameraPos, ((RetireObjectBody *)object)->position) < *(f32 *)0x20B404) {
-        playSound(0xD0, gCameraPos, 0);
+        play_sound(0xD0, gCameraPos, 0);
         retire_actor(entry);
         call_effect_channel_handler(7, count_menu_entries(2) >= 2 ? 0x28 : 0x14);
     }

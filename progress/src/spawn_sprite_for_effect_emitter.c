@@ -1,5 +1,5 @@
-extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
-extern s32 acquireObject(s32);
+extern void spawn_sprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
+extern s32 acquire_object(s32);
 extern s32 gLoadedObject;
 extern s32 gEffectColor;
 
@@ -14,7 +14,7 @@ extern s32 gEffectColor;
 void spawn_sprite_for_effect_emitter(void *emitter)
 {
     s8 *emitterBytes = emitter;
-    s32 object = acquireObject(*(s32 *)(emitterBytes + 0x40));
+    s32 object = acquire_object(*(s32 *)(emitterBytes + 0x40));
     s32 *loadedObjectPtr = &gLoadedObject;
     *loadedObjectPtr = object;
     if (object != 0) {
@@ -25,7 +25,7 @@ void spawn_sprite_for_effect_emitter(void *emitter)
         s32 colourG = colourBytes[1];
         s32 colourB = colourBytes[2];
         s32 colourA = colourBytes[3];
-        spawnSprite(*(f32 *)(emitterBytes + 0x54), *(f32 *)(emitterBytes + 0x58),
+        spawn_sprite(*(f32 *)(emitterBytes + 0x54), *(f32 *)(emitterBytes + 0x58),
                       *(s32 *)(emitterBytes + 0x5C), *(s32 *)(emitterBytes + 0x20),
                       sizeY, scale, colourR, colourG, colourB, colourA, ({
         f32 frameFloat = *(f32 *)(emitterBytes + 0x34);

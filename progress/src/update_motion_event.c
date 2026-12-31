@@ -43,7 +43,7 @@ extern MotionSound gMotionSounds[];
 extern s32 gSwayClock;
 extern s32 gFrameTicks;
 extern f32 gFrameDelta;
-s32 playSound(s16, void *, s32);
+s32 play_sound(s16, void *, s32);
 void *play_sound_at(void *, s32, s16);
 void stop_sound(void *);
 void register_actor_spawn(void *, s32);
@@ -97,7 +97,7 @@ void update_motion_event(MotionEvent *event)
             actor->trigger = 0;
             if (event->id == 0x168) {
                 if (gSwayClock >= 0x1F) {
-                    playSound(0x1CB, actor->soundSource, 0);
+                    play_sound(0x1CB, actor->soundSource, 0);
                 }
                 play_sound_at(actor->soundSource, 0x7F, 0x1CA);
                 play_sound_at(actor->soundSource, 0x7F, -1);

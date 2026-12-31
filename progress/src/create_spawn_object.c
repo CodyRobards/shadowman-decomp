@@ -92,7 +92,7 @@ void update_object_rotation_matrix(SpawnObject *);
 s32 create_model_instance(s32);
 SpawnObject *alloc_object(void);
 s32 **get_object_list_heads(void);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 
 /**
@@ -130,7 +130,7 @@ SpawnNode *create_spawn_object(SpawnVector *position, SpawnVector *rotation, s32
     case 7:
     case 25:
         object->model = (SpawnModel *)get_model(4, 0.0f);
-        object->resource = acquireObject(gSpawnAcquireSlotC684[0]);
+        object->resource = acquire_object(gSpawnAcquireSlotC684[0]);
         resource = 4;
         gEffectState.elapsed[slot] = 0.0f;
         gEffectState.active[slot] = 1;
@@ -229,7 +229,7 @@ SpawnNode *create_spawn_object(SpawnVector *position, SpawnVector *rotation, s32
         gEffectState.mode[slot] = 9;
         object->model = (SpawnModel *)get_model(24, 0.0f);
         resource = 24;
-        object->resource = acquireObject(gSpawnAcquireSlotC7C4[0]);
+        object->resource = acquire_object(gSpawnAcquireSlotC7C4[0]);
         break;
     case 13:
         gEffectState.elapsed[slot] = 0.0f;
@@ -239,7 +239,7 @@ SpawnNode *create_spawn_object(SpawnVector *position, SpawnVector *rotation, s32
         gEffectState.mode[slot] = 10;
         object->model = (SpawnModel *)get_model(25, 0.0f);
         resource = 25;
-        object->resource = acquireObject(gSpawnAcquireSlotC7D4[0]);
+        object->resource = acquire_object(gSpawnAcquireSlotC7D4[0]);
         break;
     default:
         resource = -1;

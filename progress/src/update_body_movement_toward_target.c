@@ -1,4 +1,4 @@
-void transformVector(f32, f32, f32, f32 *, void *);
+void transform_vector(f32, f32, f32, f32 *, void *);
 double fabs(double);
 void update_object_rotation_matrix(void *);
 
@@ -67,7 +67,7 @@ void update_body_movement_toward_target(void)
     if (gActor->state == 4) {
         speed = gActor->forwardSpeed * 0.1f;
     }
-    transformVector(0.0f, side, speed, dir, gBody->matrix);
+    transform_vector(0.0f, side, speed, dir, gBody->matrix);
     dispX = 0.0f; dispY = 0.0f; dispZ = 0.0f;
     damping = 0.93f;
     velX += dir[0]; velY += dir[1]; velZ += dir[2];

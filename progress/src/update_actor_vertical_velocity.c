@@ -4,7 +4,7 @@ extern C80 *gBody;
 extern P80 *gActor;
 extern s32 gActorTarget;
 extern f32 gLastBodyY;
-s32 randomNext();
+s32 random_next();
 f32 cast_downward_ray_from_body(f32, u8);
 
 /**
@@ -13,7 +13,7 @@ f32 cast_downward_ray_from_body(f32, u8);
  * picks a constant speed depending on whether the body is above or below it. Otherwise, when the speed
  * timer (field +0xA2, post-decremented) expires, mode 0 picks the default pool speed (50% chance of an
  * alternate), probes downward with cast_downward_ray_from_body, and if the probe result differs from
- * the default (and lies within 0..probeLength) resets the timer to randomNext()%25+0x37 and may pick
+ * the default (and lies within 0..probeLength) resets the timer to random_next()%25+0x37 and may pick
  */
 void update_actor_vertical_velocity(void) {
     f32 bodyY = gBody->unk28;
@@ -30,22 +30,22 @@ void update_actor_vertical_velocity(void) {
             f32 probeLength;
             f32 probeResult;
             gActor->speed = defaultSpeed;
-            if (randomNext() % 100 < 50) {
+            if (random_next() % 100 < 50) {
                 gActor->speed = *(f32 *)0x214A18;
             }
             probeLength = *(f32 *)0x214A1C;
             probeResult = cast_downward_ray_from_body(probeLength, gActor->unk3B);
             if (probeResult != defaultSpeed) {
-                gActor->timer = randomNext() % 25 + 0x37;
+                gActor->timer = random_next() % 25 + 0x37;
                 if (probeResult > 0.0f && probeResult < probeLength) {
                     gActor->speed = *(f32 *)0x214A20;
                 }
             }
         } else {
-            s32 roll = randomNext();
+            s32 roll = random_next();
             gActor->speed = *(f32 *)0x214A24;
             gActor->timer = roll % 30 + 0x32;
-            if (randomNext() % 100 < 60) {
+            if (random_next() % 100 < 60) {
                 gActor->speed = *(f32 *)0x214A28;
             }
         }

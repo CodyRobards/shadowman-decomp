@@ -9,7 +9,7 @@ extern char D_8002DC0C[];
 void apply_spot_light();
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 
 /**
  * Applies the fixed spotlight when active, then, if actor slot 1 or 5 is type 0xE, reads the position
@@ -35,7 +35,7 @@ body:
         light_pos[1] = target[0x28 / 4];
         gActorSpotLightActive = 1;
         light_pos[2] = target[0x2C / 4];
-        buildYawMatrix(gCameraYaw);
+        build_yaw_matrix(gCameraYaw);
         push_view_matrix((f32 *)&gYawMatrix);
         spotlight_data = (int *)&D_8002DC0C;
         pop_view_matrix((f32 *)spotlight_data);

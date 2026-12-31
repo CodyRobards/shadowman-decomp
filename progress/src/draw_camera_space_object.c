@@ -3,7 +3,7 @@ s32 build_instance_vertex_lights(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
 s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
-s32 anglesToMatrix(void *, f32 *);
+s32 angles_to_matrix(void *, f32 *);
 extern s32 gLoadedObject;
 extern s32 gView;
 extern s32 gUpdateFlags;
@@ -42,7 +42,7 @@ void draw_camera_space_object(void *holder)
     ((__repair_record_temp_s1 *) obj)->field_18 = 0;
     ((__repair_record_temp_s1 *) obj)->field_1C = *((f32 *) 0x218388);
     ((__repair_record_temp_s1 *) obj)->field_20 = *((f32 *) 0x21838C);
-    anglesToMatrix(obj + 0x18, rotationMatrix);
+    angles_to_matrix(obj + 0x18, rotationMatrix);
     ((__repair_record_temp_s1 *) obj)->field_24 = 0;
     ((__repair_record_temp_s1 *) obj)->field_28 = *((f32 *) 0x218390);
     ((__repair_record_temp_s1 *) obj)->field_2C = *((f32 *) 0x218394);

@@ -51,9 +51,9 @@ extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
 void emit_textured_strip(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void fill_vertex_record(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
-void buildZRotationMatrix(f32);
+void build_z_rotation_matrix(f32);
 void draw_object(RibbonDraw *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(RibbonVec *, RibbonMat *);
 f32 compute_life_scale(Ribbon *, f32, f32);
@@ -84,7 +84,7 @@ void draw_ribbon_effect(Ribbon *ribbon)
     s32 passes;
     f32 angle, phase, t, tStep, phaseStep, radialStep;
 
-    draw.material = acquireObject(D_8002C844);
+    draw.material = acquire_object(D_8002C844);
     if (draw.material != 0) {
         draw.position = ribbon->pos;
         draw.mesh = get_model(0x20, 0.0f);
@@ -129,7 +129,7 @@ void draw_ribbon_effect(Ribbon *ribbon)
         if (vertices == NULL)
             return;
         alpha = draw.alpha;
-        buildZRotationMatrix(phase);
+        build_z_rotation_matrix(phase);
         angle = phase;
         t = 0.0f;
         radial.x = 0.0f;
@@ -149,7 +149,7 @@ void draw_ribbon_effect(Ribbon *ribbon)
                 seg[0] = seg[1];
             }
             angle += 360 / count;
-            buildZRotationMatrix(angle);
+            build_z_rotation_matrix(angle);
             transform_ribbon_vec(&transformed, &radial, &gZRotationMatrix);
             build_direction_matrix(&data->path->angles[row + 1], &draw.matrix);
             transform_ribbon_vec(&seg[1], &transformed, &draw.matrix);

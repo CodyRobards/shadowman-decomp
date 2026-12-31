@@ -3,7 +3,7 @@ typedef struct B { char pad[0x14]; short actorId; } B;
 typedef struct S { char pad[8]; int state; A *actor; } S;
 int tick_countdown_timer(S *);
 void complete_state_transition(S *);
-void playSound(int, void *, int);
+void play_sound(int, void *, int);
 
 /**
  * Timed actor-behaviour state step (dispatched through a behaviour table; it
@@ -23,8 +23,8 @@ int update_timed_sound_state(S *timedState) {
             *actor->flagPtr = 1;
             timedState->state = 3;
             if (actor->entry->actorId >= 0x14A && (actor->entry->actorId < 0x14D || actor->entry->actorId == 0x14E)) {
-                playSound(0x1BA, &actor->position, 1);
-                playSound(0x1BB, &actor->position, 0);
+                play_sound(0x1BA, &actor->position, 1);
+                play_sound(0x1BB, &actor->position, 0);
             }
         }
         break;

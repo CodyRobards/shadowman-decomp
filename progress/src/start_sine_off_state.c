@@ -1,5 +1,5 @@
 extern f32 math_sin(f32);
-extern s32 sendMessage(void *, void *, s32);
+extern s32 send_message(void *, void *, s32);
 extern u8 gSineOffMessage[];
 extern u8 gSineToggleQueue[];
 
@@ -67,6 +67,6 @@ void start_sine_off_state(SineOnOffParams *params) {
         gSineOnOffState.step = step;
         gSineOnOffState.phase = step;
         gSineOnOffState.timer = (s32)(gSineOnOffState.offTime - math_sin(step) * gSineOnOffState.offTime);
-        sendMessage(gSineToggleQueue, gSineOffMessage, 1);
+        send_message(gSineToggleQueue, gSineOffMessage, 1);
     }
 }

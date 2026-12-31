@@ -6,7 +6,7 @@ extern s32 gFrameTicks;
 extern s32 D_8002D4B4;
 s32 find_level_spawn_arg(TriggerVec3 *);
 void set_object_spawn_arg(TimedTriggerObject *, s32);
-void playSound(s32, TriggerVec3 *, s32);
+void play_sound(s32, TriggerVec3 *, s32);
 
 /**
  * Updates a trigger-driven object (holder -> object, trigger word at
@@ -52,7 +52,7 @@ void update_timed_trigger_object(TimedTriggerHolder *holder) {
             state->state = 2;
             object->trigger = 0;
             *stateOut = 0;
-            playSound(0x1BC, &object->position, 0);
+            play_sound(0x1BC, &object->position, 0);
             set_object_spawn_arg(object, state->state);
         } else if (object->trigger == 3) {
             if ((u32)(D_8002D4B4 - 1) < 2) {
@@ -60,7 +60,7 @@ void update_timed_trigger_object(TimedTriggerHolder *holder) {
                 state->timer = 0x28;
                 *stateOut = 0;
                 object->trigger = 0;
-                playSound(0x1BC, &object->position, 0);
+                play_sound(0x1BC, &object->position, 0);
                 set_object_spawn_arg(object, state->state);
             }
         }
@@ -70,7 +70,7 @@ void update_timed_trigger_object(TimedTriggerHolder *holder) {
             state->state = 1;
             object->trigger = 0;
             *stateOut = 2;
-            playSound(-1, &object->position, 0);
+            play_sound(-1, &object->position, 0);
             set_object_spawn_arg(object, state->state);
         }
         break;
@@ -80,7 +80,7 @@ void update_timed_trigger_object(TimedTriggerHolder *holder) {
             state->state = 1;
             object->trigger = 0;
             *stateOut = 2;
-            playSound(-1, &object->position, 0);
+            play_sound(-1, &object->position, 0);
             set_object_spawn_arg(object, state->state);
         }
         break;

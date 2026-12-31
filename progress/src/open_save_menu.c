@@ -11,9 +11,9 @@ extern s8 gSavePakScanViaQueue;
 extern u8 gSineToggleQueue[];
 extern s8 gSaveMenuActive;
 extern SaveScanState2BC gSaveMenuState;
-s32 sendMessage(void *, void *, s32);
-s32 receiveMessage(void *, void *, s32);
-s32 mapSaveReply(s32);
+s32 send_message(void *, void *, s32);
+s32 receive_message(void *, void *, s32);
+s32 map_save_reply(s32);
 void begin_save_pak_scan(s32);
 s32 step_save_pak_scan(void);
 void open_menu_screen(u8 *);
@@ -38,9 +38,9 @@ void open_save_menu(MenuStack2BC *menuStack) {
     gSaveMenuItemTable.buf4B0 = (s32)(D_8007DB68->data + 0x4B0);
     gSaveRequest.type = 0;
     gSaveRequest.slotIndex = 0;
-    sendMessage(gSineToggleQueue, D_80046380, 1);
-    receiveMessage(&gSaveMenuState, &replyMsg, 1);
-    mappedReply = mapSaveReply(replyMsg);
+    send_message(gSineToggleQueue, D_80046380, 1);
+    receive_message(&gSaveMenuState, &replyMsg, 1);
+    mappedReply = map_save_reply(replyMsg);
     gSavePakScanViaQueue = 0;
 #define PUSH_MENU(off) open_menu_screen(D_8007DB68->data + off); menuStack->stack[(s16)menuStack->count++] = D_8007DB68->currentMenuId; return
     switch (mappedReply) {

@@ -15,7 +15,7 @@ extern Glob gObjectTypeTable;
 extern s8 D_8007AFBC;
 extern Obj *gActor;
 extern u16 gNodeIdList[];
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 void apply_weapon_model(s32);
 void set_current_actor(void);
 void restore_current_actor(void);
@@ -55,6 +55,6 @@ void init_actor_weapons_and_nodes(s32 actorType) {
             } while (*nodeIds != -1);
         }
     }
-    gActor->weaponData->allocatedEntries = memBlockAllocZeroed(gActor->weaponData->entryCount * 0x30, 2, 0);
+    gActor->weaponData->allocatedEntries = mem_block_alloc_zeroed(gActor->weaponData->entryCount * 0x30, 2, 0);
     restore_current_actor();
 }

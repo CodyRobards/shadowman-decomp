@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();
+s32 random_next();
 void commit_actor_attack();
 extern ShadowmanActorBody *gBody;
 extern ShadowmanActorNode *gActor;
@@ -31,7 +31,7 @@ void teleport_actor_home_short_timer(void) {
     gActor->position[0] = gActor->savedPosition[0];
     gActor->position[1] = gActor->savedPosition[1];
     gActor->position[2] = gActor->savedPosition[2];
-    gActor->teleportTimer = (randomNext() & 0xF) + 7;
+    gActor->teleportTimer = (random_next() & 0xF) + 7;
     commit_actor_attack(gActor->attackType);
     gBody->rotation[1] = gActor->savedYaw;
 }

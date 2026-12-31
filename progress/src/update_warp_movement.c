@@ -1,6 +1,6 @@
 s32 play_sound_at(void *, s32, s32);
 s32 stop_sound(s32);
-s32 buildYawMatrix(f32);
+s32 build_yaw_matrix(f32);
 s32 register_spawn_at(void *, s32);
 extern s32 gYawMatrix;
 inline static char *inline_fn(void *arg0)
@@ -70,7 +70,7 @@ void update_warp_movement(void *entry)
     localOffset[0] = 0.0f;
     localOffset[1] = 0;
     localOffset[2] = -(((*((f32 *) (inline_fn(warp) + 4))) - localY) * ((f32) (*((s32 *) (inline_fn(warp) + 8)))));
-    buildYawMatrix(*((f32 *) (inline_fn(actor) + 0x1C)));
+    build_yaw_matrix(*((f32 *) (inline_fn(actor) + 0x1C)));
     localY = *((f32 *) (inline_fn(localOffset) + 4));
     localZ = *((f32 *) (inline_fn(localOffset) + 8));
     worldX = ((localOffset[0] * (*((f32 *) inline_fn2()))) + (localY * (*((f32 *) (inline_fn(&gYawMatrix) + 4))))) + (localZ * (*((f32 *) (inline_fn(&gYawMatrix) + 8))));
@@ -129,7 +129,7 @@ void update_warp_movement(void *entry)
       localOffset[0] = 0.0f;
       localOffset[1] = 0;
       localOffset[2] = -(((*((f32 *) (inline_fn(warp) + 4))) - (*((f32 *) 0x202EE8))) * ((f32) (*((s32 *) (inline_fn(warp) + 8)))));
-      buildYawMatrix(*((f32 *) (inline_fn(actor) + 0x1C)));
+      build_yaw_matrix(*((f32 *) (inline_fn(actor) + 0x1C)));
       localY2 = *((f32 *) (inline_fn(localOffset) + 4));
       localZ2 = *((f32 *) (inline_fn(localOffset) + 8));
       worldX2 = ((localOffset[0] * (*((f32 *) (inline_fn(&gYawMatrix) + 0)))) + (localY2 * (*((f32 *) (inline_fn(&gYawMatrix) + 4))))) + (localZ2 * (*((f32 *) (inline_fn(&gYawMatrix) + 8))));

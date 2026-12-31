@@ -26,7 +26,7 @@ extern u8 gCameraPos[];
 
 void send_audio_sound_request(s32, s16, s32, s32);
 s32 is_music_playing_or_queued(void);
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 void stop_sound_voice(s32);
 s32 flag_is_set(s32);
 
@@ -50,9 +50,9 @@ void update_level_music(void)
     if (!gUnderwaterSound.active) {
         if (gUnderwater) {
             if (!gWaterFxActive) {
-                gUnderwaterSound.handle = playSound(0x149, (s32)gCameraPos, 1);
+                gUnderwaterSound.handle = play_sound(0x149, (s32)gCameraPos, 1);
             } else {
-                gUnderwaterSound.handle = playSound(0x141, (s32)gCameraPos, 1);
+                gUnderwaterSound.handle = play_sound(0x141, (s32)gCameraPos, 1);
             }
             if (gUnderwaterSound.handle != -1) {
                 gUnderwaterSound.active = 1;

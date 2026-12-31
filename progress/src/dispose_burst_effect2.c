@@ -12,19 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(void *);                      /* extern */
+M2C_UNK mem_block_free(void *);                      /* extern */
 M2C_UNK stop_sound(s32);                         /* extern */
 extern void *gBurstEffect2;
 
 /**
  * Disposes the camera particle-burst effect (gBurstEffect2, a ParticleEffectState): stops its looping
- * sound (the sound handle at +0x200C), frees the effect block with memBlockFree and clears the global.
+ * sound (the sound handle at +0x200C), frees the effect block with mem_block_free and clears the global.
  * Called by update_camera_texture when the burst is finished.
  */
 void dispose_burst_effect2(void) {
     if (gBurstEffect2 != NULL) {
         stop_sound(M2C_FIELD(gBurstEffect2, s32 *, 0x200C));
-        memBlockFree(gBurstEffect2);
+        mem_block_free(gBurstEffect2);
         gBurstEffect2 = NULL;
     }
 }

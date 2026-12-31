@@ -32,7 +32,7 @@ extern Step_8029D2F8 gEffectFrameTimes;
 extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
 void play_close_range_effect_sound();
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void set_model_color(u8, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
@@ -64,7 +64,7 @@ void update_and_draw_falling_effect(Obj_8029D2F8 *obj)
             obj->unk54 = 0.0f;
         }
     }
-    rec.unk80 = acquireObject(D_8002C6C4);
+    rec.unk80 = acquire_object(D_8002C6C4);
     if (rec.unk80 != 0) {
         u32 alpha;
         s32 mode;

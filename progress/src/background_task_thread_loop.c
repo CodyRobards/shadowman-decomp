@@ -9,7 +9,7 @@ typedef struct
   OSMesg *msg;
 } OSMesgQueue;
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
-extern s32 receiveMessage(OSMesgQueue *, OSMesg *, s32);
+extern s32 receive_message(OSMesgQueue *, OSMesg *, s32);
 extern volatile unsigned char gBackgroundTaskPending;
 extern OSMesgQueue gBackgroundTaskQueue;
 extern OSMesg gBackgroundTaskQueueBuffer;
@@ -29,7 +29,7 @@ void background_task_thread_loop(void)
   osCreateMesgQueue(&gBackgroundTaskQueue, &gBackgroundTaskQueueBuffer, 1);
   for (;;)
   {
-    receiveMessage(&gBackgroundTaskQueue, &taskMessage, 1);
+    receive_message(&gBackgroundTaskQueue, &taskMessage, 1);
     taskFunction = *((void (**)(s32)) taskMessage);
     if (taskFunction)
     {

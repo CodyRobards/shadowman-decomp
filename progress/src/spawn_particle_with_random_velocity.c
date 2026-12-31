@@ -1,4 +1,4 @@
-f32 randomOffset(f32);
+f32 random_offset(f32);
 void *spawn_particle(s32, s32, s32 *);
 extern s32 D_80036BE0;
 typedef struct 
@@ -51,13 +51,13 @@ void *spawn_particle_with_random_velocity(s32 position)
       constantValue = inline_fn();
       ((PtrRec_temp_v0 *) particle)->f73 = 0;
       ((PtrRec_temp_v0 *) particle)->f4C = constantValue;
-      ((PtrRec_temp_v0 *) particle)->f24 = randomOffset(rotationRangeCopy);
-      ((PtrRec_temp_v0 *) particle)->f28 = randomOffset(rotationRangeCopy);
+      ((PtrRec_temp_v0 *) particle)->f24 = random_offset(rotationRangeCopy);
+      ((PtrRec_temp_v0 *) particle)->f28 = random_offset(rotationRangeCopy);
       spinRange = *((f32 *) 0x215A10);
-      ((PtrRec_temp_v0 *) particle)->f2C = randomOffset(rotationRangeCopy);
-      ((PtrRec_temp_v0 *) particle)->f30 = randomOffset(spinRange);
-      ((PtrRec_temp_v0 *) particle)->f34 = randomOffset(spinRange);
-      ((PtrRec_temp_v0 *) particle)->f38 = randomOffset(spinRange);
+      ((PtrRec_temp_v0 *) particle)->f2C = random_offset(rotationRangeCopy);
+      ((PtrRec_temp_v0 *) particle)->f30 = random_offset(spinRange);
+      ((PtrRec_temp_v0 *) particle)->f34 = random_offset(spinRange);
+      ((PtrRec_temp_v0 *) particle)->f38 = random_offset(spinRange);
       *((__repair_words3 *) (((char *) particle) + 0xC)) = *((__repair_words3 *) (((s8 *) particle) + 0x0));
       constantValue = *((f32 *) 0x215A14);
       ((PtrRec_temp_v0 *) particle)->f54 = constantValue;

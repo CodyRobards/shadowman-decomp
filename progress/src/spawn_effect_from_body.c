@@ -1,5 +1,5 @@
-u32 randomNext(void);
-void transformVector(f32, f32, f32, void *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, void *, void *);
 f32 clamp_f32_symmetric(f32);
 s32 spawn_spin_particle(void *, void *, void *, s32, f32, f32, s32);
 s32 spawn_effect_at(void *, void *, void *, s32, s32, s32);
@@ -10,7 +10,7 @@ extern s32 D_217B6C;
 extern BodyEffectSource *gBody;
 extern CameraPosOnly gCamera;
 extern u8 *gActor;
-static inline s32 randomMod(u16 n) { return (s32)randomNext() % n; }
+static inline s32 randomMod(u16 n) { return (s32)random_next() % n; }
 
 /**
  * Spawns effects at a point offset from the body by its matrix: the spawn
@@ -32,7 +32,7 @@ void spawn_effect_from_body(f32 localX, f32 dropY, f32 localZ) {
     spinOffset.y = gBody->height - *(f32 *)0x214BCC;
     spinOffset.z = 0.0f;
     zeroF = spinOffset.x;
-    transformVector(localX, zeroF, localZ, &spawnPos, gBody->mtx);
+    transform_vector(localX, zeroF, localZ, &spawnPos, gBody->mtx);
     spawnPos.x += gBody->pos.x;
     spawnPos.y += gBody->pos.y - dropY;
     spawnPos.z += gBody->pos.z;
@@ -49,7 +49,7 @@ void spawn_effect_from_body(f32 localX, f32 dropY, f32 localZ) {
         { f32 jitterY; jitterY = (f32)(jitterYRaw + 1) - jitterHalf; effectDir.y = (gCamera.pos.y - gBody->pos.y - *(f32 *)0x214BDC) + jitterY; }
         effectDir.z = (gCamera.pos.z - gBody->pos.z) - jitterX;
     } else {
-        transformVector(localX, 0.0f, localZ, &effectDir, gBody->mtx);
+        transform_vector(localX, 0.0f, localZ, &effectDir, gBody->mtx);
     }
     effectDir.y = clamp_f32_symmetric(effectDir.y);
     spawn_effect_at(&spawnPos, &effectDir, &D_217B6C, 0, 1, gActor[0x40]);

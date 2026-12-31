@@ -7,7 +7,7 @@ extern ActorTurnVec3 gCameraPos;
 
 f32 distance_between_points(ActorTurnVec3 *, ActorTurnVec3 *);
 f32 yaw_between_points(ActorTurnVec3 *, ActorTurnVec3 *);
-s32 playSound(s16, void *, s32);
+s32 play_sound(s16, void *, s32);
 s32 send_nearby_actors_to_node(void *, f32);
 f32 fabsf(f32);
 
@@ -80,7 +80,7 @@ case0:
         goto sw_end;
     }
     turnState->state = 2;
-    do { playSound(
+    do { play_sound(
         ((soundInfo->soundType == 3) ? 0x14C : ((entry->actorId == 0x1A6) ? 0x164 : 0x155)),
         actorPos,
         0); } while (0);
@@ -95,7 +95,7 @@ case1:
         yawDelta1 = actor->yaw - turnState->savedYaw;
         if (yawDelta1 < K_202DC8) {
             if (entry->actorId == 0x1A6 && K_202DCC < yawDelta1 && turnState->state == 2) {
-                do { do { playSound(0x164, &actor->position, 0); } while (0); } while (0);
+                do { do { play_sound(0x164, &actor->position, 0); } while (0); } while (0);
                 turnState->state = 1;
             }
             actor->yaw = actor->yaw + gFrameDelta * K_202DD0;
@@ -116,9 +116,9 @@ case2:
         }
         turnState->state = 3;
         if (!(soundInfo->soundType == 3)) {
-            playSound(0x154, &actor->position, 0);
+            play_sound(0x154, &actor->position, 0);
         } else {
-            playSound(0x14C, &actor->position, 0);
+            play_sound(0x14C, &actor->position, 0);
         }
     }
     else {

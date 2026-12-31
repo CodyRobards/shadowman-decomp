@@ -1,9 +1,9 @@
 typedef struct { u8 pad0[0x12]; u16 radius; } BodyInfo;
 typedef struct { f32 x, y, z; u8 padC[0x58]; BodyInfo *info; } Actor;
 extern Actor *gBody;
-void *setMem(void *, int, unsigned int);
-f32 randomScaled(f32);
-f32 randomOffset(f32);
+void *set_mem(void *, int, unsigned int);
+f32 random_scaled(f32);
+f32 random_offset(f32);
 void *spawn_effect(s32, void *, void *, f32, f32, s32);
 
 /**
@@ -16,12 +16,12 @@ void spawn_effects_around_body(void) {
     f32 effectPos[3];
     s32 index;
 
-    setMem(zeroVelocity, 0, 0xC);
-    spawn_effect(3, gBody, zeroVelocity, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
+    set_mem(zeroVelocity, 0, 0xC);
+    spawn_effect(3, gBody, zeroVelocity, random_scaled(16.0f) + 4.0f, random_scaled(0.125f) + 0.1f, 1);
     for (index = 0; index < 8; index++) {
-        effectPos[0] = gBody->x + randomOffset(gBody->info->radius);
-        effectPos[1] = gBody->y + randomOffset(gBody->info->radius);
-        effectPos[2] = gBody->z + randomOffset(gBody->info->radius);
-        spawn_effect(15, effectPos, zeroVelocity, randomScaled(4.0f) + 3.0f, randomScaled(0.2f) + 0.2f, 1);
+        effectPos[0] = gBody->x + random_offset(gBody->info->radius);
+        effectPos[1] = gBody->y + random_offset(gBody->info->radius);
+        effectPos[2] = gBody->z + random_offset(gBody->info->radius);
+        spawn_effect(15, effectPos, zeroVelocity, random_scaled(4.0f) + 3.0f, random_scaled(0.2f) + 0.2f, 1);
     }
 }

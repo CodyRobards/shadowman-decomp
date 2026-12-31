@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V2844;
 typedef struct { s32 f0; f32 x, y, z; s32 dirX, dirY; s32 f18; s32 f1C; s32 nameHash; s16 modelId; } O2844;
 typedef struct { V2844 pos; s32 fC; s32 particle; s32 f14; s32 f18; } M2844;
-M2844 *memBlockAllocZeroed(s32, s32, s32);
+M2844 *mem_block_alloc_zeroed(s32, s32, s32);
 void create_task(s32, void *, s32, void *, s32);
 void refresh_global_stage_from_flags(void);
 s32 hash_string(void *);
@@ -46,7 +46,7 @@ s32 try_spawn_object_particle(O2844 *obj, s32 msg) {
         }
     }
     if (spawned) {
-        eventData = memBlockAllocZeroed(0x1C, 2, 0);
+        eventData = mem_block_alloc_zeroed(0x1C, 2, 0);
         eventData->pos = position;
         eventData->particle = particle;
         eventData->f14 = obj->f18;

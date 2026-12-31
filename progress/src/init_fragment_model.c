@@ -14,13 +14,13 @@ typedef struct {
     u16 field3C;
     u8 field3E;
 } FragmentModel;
-extern s32 memBlockAllocZeroed(s32, s32, s32);
+extern s32 mem_block_alloc_zeroed(s32, s32, s32);
 extern s32 gFragLifeTicks;
 extern FragmentModel gFragmentModel;
 
 /**
  * Initialise the scratch fragment model (gFragmentModel) at startup.
- * Zero-allocates its buffers through memBlockAllocZeroed(size, 2, 0):
+ * Zero-allocates its buffers through mem_block_alloc_zeroed(size, 2, 0):
  * 8 bytes into +0x28 first (held in a local until the model pointer is
  * taken), then 0x900 bytes for the meshes at +0x14, 0xC00 for the
  * verts at +0x18, 0xC00 for the tris at +0x20 and 0x800 at +0x24, with
@@ -32,15 +32,15 @@ extern FragmentModel gFragmentModel;
  */
 void init_fragment_model(void) {
     FragmentModel *model;
-    s32 firstBlock = memBlockAllocZeroed(8, 2, 0);
+    s32 firstBlock = mem_block_alloc_zeroed(8, 2, 0);
     model = &gFragmentModel;
     model->field28 = firstBlock;
     model->field3A = 1;
-    model->meshes = memBlockAllocZeroed(0x900, 2, 0);
-    model->verts = memBlockAllocZeroed(0xC00, 2, 0);
+    model->meshes = mem_block_alloc_zeroed(0x900, 2, 0);
+    model->verts = mem_block_alloc_zeroed(0xC00, 2, 0);
     model->field1C = 0;
-    model->tris = memBlockAllocZeroed(0xC00, 2, 0);
-    model->field24 = memBlockAllocZeroed(0x800, 2, 0);
+    model->tris = mem_block_alloc_zeroed(0xC00, 2, 0);
+    model->field24 = mem_block_alloc_zeroed(0x800, 2, 0);
     model->meshCount = 0x80;
     model->field3C = 6;
     model->field3E = 2;

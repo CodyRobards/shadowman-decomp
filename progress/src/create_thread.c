@@ -1,5 +1,5 @@
 extern char D_8004CA38[];
-s32 memBlockAllocZeroed();
+s32 mem_block_alloc_zeroed();
 s32 init_thread_control_block();
 s32 resume_thread();
 
@@ -14,11 +14,11 @@ s32 create_thread(s32 entryPoint, s32 stackSizeWords, s32 priority, s32 threadId
   s32 controlBlock;
   s32 stackBase;
 
-  controlBlock = memBlockAllocZeroed(0x230, 3, 0);
+  controlBlock = mem_block_alloc_zeroed(0x230, 3, 0);
   if (threadId == 0xA && priority == 0x7A) {
     stackBase = (s32) D_8004CA38;
   } else {
-    stackBase = memBlockAllocZeroed(stackSizeWords * 8, 3, 0);
+    stackBase = mem_block_alloc_zeroed(stackSizeWords * 8, 3, 0);
   }
   init_thread_control_block(controlBlock, threadId, entryPoint, 0, stackBase + stackSizeWords * 8, priority);
   resume_thread(controlBlock);

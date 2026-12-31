@@ -42,8 +42,8 @@ extern f32 D_8007B250;
 extern f32 D_8007B254;
 extern s16 D_80036410[];
 
-s32 playSound(s16, Vec3_D6A0 *, s32);
-s32 randomNext(void);
+s32 play_sound(s16, Vec3_D6A0 *, s32);
+s32 random_next(void);
 void update_object_rotation_matrix(Actor_D6A0 *);
 s32 refresh_actor_line_of_sight_if_due(void);
 void set_actor_state(u8);
@@ -90,8 +90,8 @@ void update_actor_home_guard_brain(void)
     }
     gActor->timer -= D_80052776;
     if (gActor->timer < 0) {
-        gActor->timer = randomNext() % 127 + 127;
-        playSound(0x34, &gBody->pos, 0);
+        gActor->timer = random_next() % 127 + 127;
+        play_sound(0x34, &gBody->pos, 0);
     }
     gBody->yaw = gActor->yaw;
     update_object_rotation_matrix(gBody);

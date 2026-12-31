@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 playSound(M2C_UNK, void *, s32);
+s32 play_sound(M2C_UNK, void *, s32);
 M2C_UNK stop_sound_voice(s32);
 extern s32 D_8002D4B4;
 extern s32 gSlideLoopVoice;
@@ -47,11 +47,11 @@ void update_reversing_slide_object(void *holder) {
  }
  case 1: { s32 nextState; objPos=((__repair_record_temp_s0*)obj)->slidePos;
  if (((__repair_record_temp_s1*)slideState)->startPos<objPos) { newPos=objPos-(gFrameDelta**(f32*)0x20340C); ((__repair_record_temp_s0*)obj)->slidePos=newPos; startPosTmp=((__repair_record_temp_s1*)slideState)->startPos; if(newPos<startPosTmp)((__repair_record_temp_s0*)obj)->slidePos=startPosTmp;
- } else if(gSlideLoopVoice!=-1){stop_sound_voice(gSlideLoopVoice);gSlideLoopVoice=-1;playSound(0x1BB,obj+0x24,0);}
- if (((__repair_record_temp_s0*)obj)->trigger==3){((__repair_record_temp_s0*)obj)->trigger=0; nextState=2; if(D_8002D4B4==1){((__repair_record_temp_s1*)slideState)->state=nextState;gSlideLoopVoice=playSound(0x1BA,obj+0x24,1);}} return; }
+ } else if(gSlideLoopVoice!=-1){stop_sound_voice(gSlideLoopVoice);gSlideLoopVoice=-1;play_sound(0x1BB,obj+0x24,0);}
+ if (((__repair_record_temp_s0*)obj)->trigger==3){((__repair_record_temp_s0*)obj)->trigger=0; nextState=2; if(D_8002D4B4==1){((__repair_record_temp_s1*)slideState)->state=nextState;gSlideLoopVoice=play_sound(0x1BA,obj+0x24,1);}} return; }
  case 2: { s32 nextState; objPosUp=((__repair_record_temp_s0*)obj)->slidePos;
  if(objPosUp<((__repair_record_temp_s1*)slideState)->endPos){newPos_2=objPosUp+gFrameDelta;((__repair_record_temp_s0*)obj)->slidePos=newPos_2;endPosTmp=((__repair_record_temp_s1*)slideState)->endPos;if(endPosTmp<newPos_2)((__repair_record_temp_s0*)obj)->slidePos=endPosTmp;
- } else if(gSlideLoopVoice!=-1){stop_sound_voice(gSlideLoopVoice);gSlideLoopVoice=-1;playSound(0x1BB,obj+0x24,0);}
- if (((__repair_record_temp_s0*)obj)->trigger==3){((__repair_record_temp_s0*)obj)->trigger=0;if(D_8002D4B4==0){nextState=1;((__repair_record_temp_s1*)slideState)->state=nextState;gSlideLoopVoice=playSound(0x1BA,obj+0x24,1);}} break; }
+ } else if(gSlideLoopVoice!=-1){stop_sound_voice(gSlideLoopVoice);gSlideLoopVoice=-1;play_sound(0x1BB,obj+0x24,0);}
+ if (((__repair_record_temp_s0*)obj)->trigger==3){((__repair_record_temp_s0*)obj)->trigger=0;if(D_8002D4B4==0){nextState=1;((__repair_record_temp_s1*)slideState)->state=nextState;gSlideLoopVoice=play_sound(0x1BA,obj+0x24,1);}} break; }
  }
 }

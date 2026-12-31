@@ -19,7 +19,7 @@ typedef struct FreeSpawnNode {
     u8 pad04[0x98];
 } FreeSpawnNode;
 
-void *setMem(void *addr, s32 value, s32 count);
+void *set_mem(void *addr, s32 value, s32 count);
 extern FreeSpawnNode *gFreeSpawnNodes;
 
 /**
@@ -35,6 +35,6 @@ FreeSpawnNode *pop_free_spawn_node(void) {
 
     node = gFreeSpawnNodes;
     gFreeSpawnNodes = node->next;
-    setMem(node, 0, 0x9C);
+    set_mem(node, 0, 0x9C);
     return node;
 }

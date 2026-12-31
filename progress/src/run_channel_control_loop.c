@@ -6,8 +6,8 @@ typedef struct { s32 c[4]; } ListNode16;
 void osCreateMesgQueue(void *, void **, s32);
 void list_insert_node(ListNode16 *, void *, s32);
 void list_remove_node(ListNode16 *);
-void receiveMessage(void *, ChannelMsg **, s32);
-void sendMessage(void *, void *, s32);
+void receive_message(void *, ChannelMsg **, s32);
+void send_message(void *, void *, s32);
 void send_channel_stop_message(void);
 extern ChannelQueueState gSineOnOffState;
 extern A8022B5F0 gEffectState;
@@ -39,23 +39,23 @@ void run_channel_control_loop(void)
     gSineOnOffState.clientRegistered = 0;
     list_insert_node(&clientPrio2, &gSineOnOffState, 2);
     for (;;) {
-        receiveMessage(&gSineOnOffState, &msg, 1);
+        receive_message(&gSineOnOffState, &msg, 1);
         if (msg == (ChannelMsg *)2) {
             if (gEffectState.unk5 == 0 || D_800458F0 != 0 || (gCameraMotion.unk1C & 4)) {
                 send_channel_stop_message();
             }
             if (D_8002D1E0[gSineOnOffState.channelIndex]()) {
                 gSineOnOffState.unk2E = 0;
-                sendMessage(gSineToggleQueue, gSineOffMessage, 0);
+                send_message(gSineToggleQueue, gSineOffMessage, 0);
                 list_remove_node(&clientPrio1);
                 gSineOnOffState.clientRegistered = 0;
             }
             continue;
         }
         if (msg == (ChannelMsg *)3) {
-            sendMessage(gSineToggleQueue, gSineOffMessage, 0);
+            send_message(gSineToggleQueue, gSineOffMessage, 0);
             for (;;) {
-                receiveMessage(&gSineOnOffState, &msg, 1);
+                receive_message(&gSineOnOffState, &msg, 1);
             }
         }
         {
@@ -89,12 +89,12 @@ void run_channel_control_loop(void)
                 gSineOnOffState.clientRegistered = 0;
             }
             gSineOnOffState.unk2E = 0;
-            sendMessage(gSineToggleQueue, gSineOffMessage, 1);
+            send_message(gSineToggleQueue, gSineOffMessage, 1);
         done:
             ;
         }
         if (msg->reply) {
-            sendMessage(msg->reply, 0, 0);
+            send_message(msg->reply, 0, 0);
         }
     }
 }

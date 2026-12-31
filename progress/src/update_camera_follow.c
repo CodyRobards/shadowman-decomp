@@ -100,7 +100,7 @@ extern Mesh *gActiveModel;
 extern f32 gLevelOrigin[];
 extern s16 gCameraMotionCounter;
 extern u32 gInputHeld;
-void normalizeVec(Vec3 *);
+void normalize_vec(Vec3 *);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 void try_move_camera(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
@@ -282,7 +282,7 @@ void update_camera_follow(void)
   pos.z = gCamera.pos.z;
   pos.y = gCamera.pos.y - F32_AT(0x217F90);
   end = gCamera.direction;
-  normalizeVec(&end);
+  normalize_vec(&end);
   {
     f32 x = *(volatile f32 *)&end.x;
     f32 scale = F32_AT(0x217F94);

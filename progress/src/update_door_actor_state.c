@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x24]; Vec3f pos; u8 pad30[4]; f32 mtx[9]; u8 pad58[0x1
 typedef struct { u8 pad0[0xC]; Vec3f move; } Kind;
 typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; s32 m10; s16 id; } Actor;
 typedef struct { s32 m0; s32 ticks; } Clock;
-s32 playSound(s32, Vec3f *, s32);
+s32 play_sound(s32, Vec3f *, s32);
 f32 distance_between_points(void *, void *);
 f32 distance_sq_between_points(void *, void *);
 s32 flagged_actor_within_dist(Obj *, f32);
@@ -40,7 +40,7 @@ static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
 }
 #define ADEF ((AnimDef *) door->def)
 #define SDEF ((SlideDef *) door->def)
-#define SOUND(s) playSound(s, &obj->pos, 0)
+#define SOUND(s) play_sound(s, &obj->pos, 0)
 #define FORWARD() { anim->tick += gFrameCounters.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame++; } }
 #define BACK() { anim->tick += gFrameCounters.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame--; } }
 #define MOVE() { \

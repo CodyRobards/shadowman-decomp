@@ -5,7 +5,7 @@ void finish_or_requeue_yielded_sp_task(void);
 void finish_current_sp_task(void);
 void queue_sp_task_descriptor(void *);
 void start_next_sp_task(void);
-s32 receiveMessage(void *, void **, s32);
+s32 receive_message(void *, void **, s32);
 
 /**
  * The RSP task thread's main loop: it blocks receiving messages from
@@ -18,7 +18,7 @@ void rsp_task_dispatch_loop(void) {
     void *message;
 
     for (;;) {
-        receiveMessage(&gRspTaskQueue, &message, 1);
+        receive_message(&gRspTaskQueue, &message, 1);
         switch ((s32)message) {
         case 1: finish_or_requeue_yielded_sp_task(); break;
         case 0: finish_current_sp_task(); break;

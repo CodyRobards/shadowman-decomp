@@ -3,7 +3,7 @@ typedef struct { s16 kind; u8 pad_2[2]; f32 posX, posY, posZ; f32 param10; f32 p
 typedef struct { s32 state; u8 pad4[0xC]; V3 savedPos; u8 pad1C[0x10]; AttachedLight *lights[3]; } RiserState;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[0x3C]; RiserState *data; u8 pad70; s8 modelId; u8 pad72[8]; s16 triggerFlag; } Obj;
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 find_free_entity_slot();
 extern s32 gActiveModelId;
 extern V3 gAttachedLightOffsets[];
@@ -35,7 +35,7 @@ void update_rising_object_lights(Actor *actor) {
         if (obj->triggerFlag == 1) {
             obj->pos = data->savedPos;
             data->state = 2;
-            playSound(0x174, D_8002E008, 0);
+            play_sound(0x174, D_8002E008, 0);
         }
         break;
     case 2:

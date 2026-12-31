@@ -29,7 +29,7 @@ extern u8 gWeaponSpawnDefs[];
 extern u8 D_21782C[];
 extern WeaponInfo gLevels[];
 extern f32 gCameraMatrix[3][3];
-extern s8 *setMem(s8 *, s8, s32);
+extern s8 *set_mem(s8 *, s8, s32);
 extern void build_rotation_matrix(Vec3f *, Mtx43 *, Vec3f *);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void trace_sweep(void *, Vec3f *, f32);
@@ -159,7 +159,7 @@ void fire_aimed_effect_channel(s32 mode)
         init_effect_channel(mode, 1);
         set_effect_channel_flag(mode, 0);
         if (spawnedEffect != 0) {
-            setMem((s8 *) &result, 0, sizeof(result));
+            set_mem((s8 *) &result, 0, sizeof(result));
             switch (mode) {
             case 0:
                 point.x = -26.0f;

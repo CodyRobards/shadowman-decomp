@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 randomOffset(f32);                             /* extern */
-f32 randomScaled(f32);                             /* extern */
+f32 random_offset(f32);                             /* extern */
+f32 random_scaled(f32);                             /* extern */
 M2C_UNK spawn_effect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32); /* extern */
 M2C_UNK play_effect_sound(void *, M2C_UNK);             /* extern */
 extern M2C_UNK gParticleVelBase;
@@ -35,11 +35,11 @@ void spawn_sweep_hit_effect(void *owner, s32 phase) {
 
     if (phase == 0) {
         jitter = *(f32 *)0x2169D4;
-        sweepPos[0] = M2C_FIELD((sweepStateBase = &gSweepState), f32 *, 0x80) + randomOffset(jitter);
-        sweepPos[1] = M2C_FIELD(sweepStateBase, f32 *, 0x84) + randomOffset(jitter);
-        sweepPos[2] = M2C_FIELD(sweepStateBase, f32 *, 0x88) + randomOffset(jitter);
-        effectScale = randomScaled(*(f32 *)0x2169D8) + *(f32 *)0x2169DC;
-        spawn_effect(0x3D, sweepPos, &gParticleVelBase, effectScale, randomScaled(*(f32 *)0x2169E0) + *(f32 *)0x2169E4, 1);
+        sweepPos[0] = M2C_FIELD((sweepStateBase = &gSweepState), f32 *, 0x80) + random_offset(jitter);
+        sweepPos[1] = M2C_FIELD(sweepStateBase, f32 *, 0x84) + random_offset(jitter);
+        sweepPos[2] = M2C_FIELD(sweepStateBase, f32 *, 0x88) + random_offset(jitter);
+        effectScale = random_scaled(*(f32 *)0x2169D8) + *(f32 *)0x2169DC;
+        spawn_effect(0x3D, sweepPos, &gParticleVelBase, effectScale, random_scaled(*(f32 *)0x2169E0) + *(f32 *)0x2169E4, 1);
         do { play_effect_sound(owner, 2); } while (0);
     }
     if (gEffectBounced == 0) {

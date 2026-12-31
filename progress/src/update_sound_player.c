@@ -29,7 +29,7 @@ void sndp_free_sound(void *, s16);
 void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 void alSndpStop(void *);
-s32 receiveMessage(void *, void *, s32);
+s32 receive_message(void *, void *, s32);
 void stop_all_playing_sound_slots(void *);
 void queue_music_track(void *);
 void stop_playing_sound_by_tag(void *, void *);
@@ -111,7 +111,7 @@ void update_sound_player(void) {
             break;
         }
     }
-    while (receiveMessage(gAudioMesgQueue, &message, 0) != -1) {
+    while (receive_message(gAudioMesgQueue, &message, 0) != -1) {
         switch (*message) {
         case 0:
             stop_all_playing_sound_slots(soundPlayer);

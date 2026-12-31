@@ -2,7 +2,7 @@ typedef struct { s32 state; f32 base; s32 dir; s32 angle; } RotState4F;
 typedef struct { u8 pad0[0x1C]; f32 baseYaw; u8 pad20[4]; f32 pos[3]; u8 pad30[0x3C]; RotState4F *rotState; } RotObject4F;
 typedef struct { u8 pad0[0x14]; f32 angle; u8 pad18[0x10]; u8 soundKind; } RotInfo4F;
 typedef struct { u8 pad0[8]; RotObject4F *obj; RotInfo4F *info; u8 pad10[4]; s16 objectType; } RotArg4F;
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 f32 yaw_between_points(void *, void *);
 s32 flag_is_set(s32);
 extern s32 gSoundGroupIndex;
@@ -52,7 +52,7 @@ void start_object_rotation(RotArg4F *arg0) {
                     break;
                 }
             }
-            playSound(sound, obj->pos, 0);
+            play_sound(sound, obj->pos, 0);
         }
         yawDiff = yaw_between_points(&gCameraPos, obj->pos) - rot->base;
         if (yawDiff < 0.0f) {
@@ -81,7 +81,7 @@ void start_object_rotation(RotArg4F *arg0) {
             if (flag_is_set(0xA0) == 0) {
                 rot->state = 0;
             } else {
-                playSound(0x168, obj->pos, 0);
+                play_sound(0x168, obj->pos, 0);
             }
         }
     }

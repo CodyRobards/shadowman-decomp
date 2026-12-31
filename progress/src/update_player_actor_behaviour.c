@@ -95,7 +95,7 @@ void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
 void update_actor_lunge_attack_step(void);
 void try_play_actor_anim_pair(s32, s32, s32);
-s32 randomNext(void);
+s32 random_next(void);
 void queue_sound(s32, s32, s32);
 void set_state_if_anim_done_with_weapon_init(s32);
 void force_play_actor_anim(s32, s32);
@@ -265,7 +265,7 @@ void update_player_actor_behaviour(void) {
         try_play_actor_anim_pair(0x11, 0x19, 0xA);
         if (set_state_if_anim_done(0xD) == 1) {
             if (gLevels[gLevelId].f8 == 0) {
-                queue_sound((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                queue_sound((random_next() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
         break;
@@ -279,7 +279,7 @@ void update_player_actor_behaviour(void) {
         turn_body_toward_actor_yaw(0xA);
         if (gActor->f3B != 0xA) return;
         {
-            s32 v = randomNext();
+            s32 v = random_next();
             s32 a;
             if (v % 100 < 50 || !(__builtin_fabs(gBody->f28 - gCameraPosY) < 200.0)) a = 0xD;
             else a = 8;
@@ -336,7 +336,7 @@ L27C:
         turn_body_toward_actor_yaw(0x17);
         if (gActor->f3B != 0x17) return;
         force_play_actor_anim(0x20, 0x64);
-        gActor->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);
+        gActor->fC4 = (f32)((random_next() & 0x1FF) + 0x1FF);
         return;
     case 23:
         update_aim_entries_7_through_9_toward_camera();
@@ -352,7 +352,7 @@ L27C:
             }
             if (set_state_if_anim_done(p->f3B) == 1) {
                 player_actor_attack_noop(-1);
-                r = randomNext() % 100;
+                r = random_next() % 100;
                 if (r < 0x64) force_play_actor_anim(0xF, 0x64);
                 if (r < 0x46) force_play_actor_anim(0x20, 0x64);
                 if (r < 0x32) force_play_actor_anim(9, 0x64);

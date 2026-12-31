@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void *spawn_effect(s32, f32 *, void *, f32, f32, s32);
 void *spawn_effect_actor(f32, s32, s32, s32);
 void play_sound_by_index(void *, s32);
@@ -63,12 +63,12 @@ void effect_contact_handler(EffectContactObject *effectObj, s32 message, Contact
       spawnPos[0] = effectObj->x;
       spawnPos[1] = effectObj->y;
       spawnPos[2] = effectObj->z;
-      spawn_effect(0x29, spawnPos, &gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+      spawn_effect(0x29, spawnPos, &gParticleVelBase, 8.0f, random_scaled(0.15f) + 0.15f, 1);
       for (sparkIndex = 0; sparkIndex < 6; sparkIndex++) {
-        spawnPos[0] = effectObj->x + randomOffset(75.0f);
-        spawnPos[1] = effectObj->y + randomOffset(75.0f);
-        spawnPos[2] = effectObj->z + randomOffset(75.0f);
-        spawn_effect(0x29, spawnPos, &gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+        spawnPos[0] = effectObj->x + random_offset(75.0f);
+        spawnPos[1] = effectObj->y + random_offset(75.0f);
+        spawnPos[2] = effectObj->z + random_offset(75.0f);
+        spawn_effect(0x29, spawnPos, &gParticleVelBase, random_scaled(4.0f) + 2.0f, random_scaled(0.45f) + 0.15f, 1);
       }
       spawn_effect_actor(40.0f, gEffectContactList, gEffectContactIndex, 1);
       effectObj->unk_30 = effectObj->unk_2C = 0.0f;
@@ -80,10 +80,10 @@ void effect_contact_handler(EffectContactObject *effectObj, s32 message, Contact
       effectObj->state = 2;
       effectObj->unk_30 = effectObj->unk_2C = 25.0f;
       for (sparkIndex = 0; sparkIndex < 6; sparkIndex++) {
-        spawnPos[0] = effectObj->x + randomOffset(50.0f);
-        spawnPos[1] = effectObj->y + randomOffset(50.0f);
-        spawnPos[2] = effectObj->z + randomOffset(50.0f);
-        spawn_effect(0x29, spawnPos, &gParticleVelBase, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
+        spawnPos[0] = effectObj->x + random_offset(50.0f);
+        spawnPos[1] = effectObj->y + random_offset(50.0f);
+        spawnPos[2] = effectObj->z + random_offset(50.0f);
+        spawn_effect(0x29, spawnPos, &gParticleVelBase, random_scaled(3.0f) + 1.5f, random_scaled(0.45f) + 0.15f, 1);
       }
     }
   }

@@ -20,7 +20,7 @@ typedef struct
   f32 animPhase;
 } PolylineRecord;
 void draw_line(PolylinePoint *, PolylinePoint *, f32, s32, s32, s32, s32, u8 *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 extern s32 gLoadedObject;
 
 /**
@@ -46,7 +46,7 @@ void draw_polyline(PolylineRecord *record)
     if (list == NULL) {
         return;
     }
-    gLoadedObject = acquireObject(0x26);
+    gLoadedObject = acquire_object(0x26);
     if (gLoadedObject == 0 || list->count == 0) {
         return;
     }

@@ -1,8 +1,8 @@
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { s32 bone[3]; } Bones;
 typedef struct { u8 pad0[0xC]; Vec3f vel; u8 pad18[0xC]; Vec3f pos; } Player;
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 void spawn_ambient_particle(Vec3f *, Vec3f *, s32);
 extern s32 gWaterLevel;
@@ -34,12 +34,12 @@ void spawn_camera_joint_particles(u32 count) {
         transform_motion_point(&gCameraMotion, bones[i], &offset, &joint);
         if (gWaterSurfaceHeightFromCamera + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
-                pos.x = joint.x + randomOffset(0.64f);
-                pos.y = joint.y + randomOffset(0.64f);
-                pos.z = joint.z + randomOffset(0.64f);
-                vel.x = gCamera.vel.x * randomScaled(1.0f);
-                vel.y = gCamera.vel.y * randomScaled(1.0f);
-                vel.z = gCamera.vel.z * randomScaled(1.0f);
+                pos.x = joint.x + random_offset(0.64f);
+                pos.y = joint.y + random_offset(0.64f);
+                pos.z = joint.z + random_offset(0.64f);
+                vel.x = gCamera.vel.x * random_scaled(1.0f);
+                vel.y = gCamera.vel.y * random_scaled(1.0f);
+                vel.z = gCamera.vel.z * random_scaled(1.0f);
                 spawn_ambient_particle(&pos, &vel, gWaterLevel);
             }
         }

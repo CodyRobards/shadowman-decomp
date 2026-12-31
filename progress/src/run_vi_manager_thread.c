@@ -7,8 +7,8 @@ extern u32 gOsTimerLastCount;
 extern u32 gViInterruptCount;
 extern u64 gOsTimerBaseTime;
 ViContext *get_current_vi_context(void);
-s32 receiveMessage(void *, void *, s32);
-s32 sendMessage(void *, void *, s32);
+s32 receive_message(void *, void *, s32);
+s32 send_message(void *, void *, s32);
 void vi_swap_context(void);
 u32 osGetCount(void);
 void __osTimerInterrupt(void);
@@ -35,7 +35,7 @@ void run_vi_manager_thread(void *arg) {
     }
     devMgr = (DevMgr *) arg;
     while (1) {
-        receiveMessage(devMgr->evtQueue, &evtMsg, 1);
+        receive_message(devMgr->evtQueue, &evtMsg, 1);
         switch (evtMsg->hdr.type) {
         case 13:
             vi_swap_context();
@@ -43,7 +43,7 @@ void run_vi_manager_thread(void *arg) {
             if (gViRetraceCount == 0) {
                 viContext = get_current_vi_context();
                 if (viContext->msgq != 0) {
-                    sendMessage(viContext->msgq, viContext->msg, 0);
+                    send_message(viContext->msgq, viContext->msg, 0);
                 }
                 gViRetraceCount = viContext->retraceCount;
             }

@@ -1,6 +1,6 @@
-s32 randomNext();
+s32 random_next();
 void build_rotation_matrix(void *, void *, void *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { char pad[0x18]; Vec3 rot; Vec3 out; } Cam;
 typedef struct {
@@ -18,7 +18,7 @@ extern Obj *gActor;
 void scatter_actor_around_base(void)
 {
   s32 rotation[12];
-  Vec3 randomOffset;
+  Vec3 random_offset;
   Cam *body;
   f32 zeroAngle;
   f32 yaw;
@@ -35,11 +35,11 @@ void scatter_actor_around_base(void)
   body->rot.y = yaw;
   body->rot.z = zeroAngle;
   build_rotation_matrix(&body->rot, rotation, &body->out);
-  transformVector(zeroAngle, zeroAngle, (f32)(randomNext() % gActor->unk9E), &randomOffset, rotation);
-  gActor->pos.x = gActor->base.x + randomOffset.x;
-  gActor->pos.y = gActor->base.y + randomOffset.y;
-  gActor->pos.z = gActor->base.z + randomOffset.z;
+  transform_vector(zeroAngle, zeroAngle, (f32)(random_next() % gActor->unk9E), &random_offset, rotation);
+  gActor->pos.x = gActor->base.x + random_offset.x;
+  gActor->pos.y = gActor->base.y + random_offset.y;
+  gActor->pos.z = gActor->base.z + random_offset.z;
   gActor->unk90 = 1;
-  gActor->unkA0 = (randomNext() & 0xFF) + 0x7F;
+  gActor->unkA0 = (random_next() & 0xFF) + 0x7F;
 }
 

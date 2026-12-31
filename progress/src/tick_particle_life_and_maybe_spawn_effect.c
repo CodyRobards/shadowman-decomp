@@ -1,6 +1,6 @@
 extern f32 gEffectDelta;
-s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-s32 randomNext(void);
+s32 spawn_effect_particle_full(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 random_next(void);
 
 /**
  * Per-frame update for one effect particle (called through a table): counts
@@ -17,7 +17,7 @@ void tick_particle_life_and_maybe_spawn_effect(EffectParticle *particle) {
     if (remainingLife <= 0.0f) {
         particle->life = 0.0f;
     }
-    if (!(randomNext() & 1)) {
-        spawnEffect(particle, (char *)particle + 0x18, 0.98f, 16.0f, *(f32 *)0x216224, 0x1C, (f32)(randomNext() % 3), particle->r, particle->g, particle->b, 2);
+    if (!(random_next() & 1)) {
+        spawn_effect_particle_full(particle, (char *)particle + 0x18, 0.98f, 16.0f, *(f32 *)0x216224, 0x1C, (f32)(random_next() % 3), particle->r, particle->g, particle->b, 2);
     }
 }

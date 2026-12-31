@@ -14,10 +14,10 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 randomNext();
-s32 setMem();
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next();
+s32 set_mem();
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 transform_motion_point();
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
@@ -57,7 +57,7 @@ void spawn_effect_particles(void *effect, void *actor, void *args) {
     void *stateBuf;
     void *prevPts;
 
-    setMem(localPos, 0, 0xC);
+    set_mem(localPos, 0, 0xC);
     *(F32x3 *)&vel[0] = *(F32x3 *)base_D_217D88;
     stateBuf = (*(s32 **)((s8 *)effect + 0x20));
     model = (*(s32 **)((s8 *)actor + 0x10C));
@@ -73,9 +73,9 @@ void spawn_effect_particles(void *effect, void *actor, void *args) {
             sizeBase = *(f32 *)0x217D9C;
             do {
                 do { transform_motion_point(model, i, localPos, point); } while (0);
-                jittered[0] = point[0] + randomOffset(jitterAmt);
-                jittered[1] = point[1] + randomOffset(jitterAmt);
-                jittered[2] = point[2] + randomOffset(jitterAmt);
+                jittered[0] = point[0] + random_offset(jitterAmt);
+                jittered[1] = point[1] + random_offset(jitterAmt);
+                jittered[2] = point[2] + random_offset(jitterAmt);
                 if (((*(u8 *)((s8 *)effect + 0x16)) == 1) && ((*(s32 **)((s8 *)effect + 0x20)) != NULL)) {
                     vx = (point[0] - (*(f32 *)((s8 *)((char *) (prevPts) + i * 0xC) + 0))) * dragK;
                     vel[0] = vx;
@@ -86,23 +86,23 @@ void spawn_effect_particles(void *effect, void *actor, void *args) {
                     point[1] -= vy;
                     vel[2] = vz;
                     point[2] -= vz;
-                    vel[1] += randomScaled(*(f32 *)0x217DA0) + *(f32 *)0x217DA4;
+                    vel[1] += random_scaled(*(f32 *)0x217DA0) + *(f32 *)0x217DA4;
                 } else {
-                    vel[1] = randomScaled(*(f32 *)0x217DA8) + *(f32 *)0x217DAC;
+                    vel[1] = random_scaled(*(f32 *)0x217DA8) + *(f32 *)0x217DAC;
                 }
-                if ((randomNext() % 10) >= 5) {
+                if ((random_next() % 10) >= 5) {
                     spawn_scatter_particle(point, vel, 0.9f, 15.0f, 2);
                 } else {
-                    effSize = randomScaled(*(f32 *)0x217DB0) + sizeBase;
-                    spawn_effect(0x2C, point, vel, effSize, randomScaled(*(f32 *)0x217DB4) + sizeBase, 1);
+                    effSize = random_scaled(*(f32 *)0x217DB0) + sizeBase;
+                    spawn_effect(0x2C, point, vel, effSize, random_scaled(*(f32 *)0x217DB4) + sizeBase, 1);
                 }
                 if (prevPts != NULL) {
                     *(F32x3 *)((char *)(((char *) (prevPts) + i * 0xC)) + 0x0) = *(F32x3 *)&point[0];
                 }
-                roll = randomNext();
+                roll = random_next();
                 if ((roll % 10) >= 9) {
-                    sizeB = randomScaled(*(f32 *)0x217DB8) + *(f32 *)0x217DBC;
-                    spawn_effect(0x2B, point, vel, sizeB, randomScaled(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
+                    sizeB = random_scaled(*(f32 *)0x217DB8) + *(f32 *)0x217DBC;
+                    spawn_effect(0x2B, point, vel, sizeB, random_scaled(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
                 }
                 i += 1;
             } while (i < (u32) (*(s16 *)((s8 *)model + 0x3E)));
@@ -115,12 +115,12 @@ void spawn_effect_particles(void *effect, void *actor, void *args) {
         point[1] = fzero;
         point[0] = fzero;
         do {
-            jittered[0] = (*(f32 *)((s8 *)args + 0x24)) + randomOffset(scatterAmt);
+            jittered[0] = (*(f32 *)((s8 *)args + 0x24)) + random_offset(scatterAmt);
             jittered[1] = (*(f32 *)((s8 *)args + 0x28));
             i += 1;
-            jittered[2] = (*(f32 *)((s8 *)args + 0x2C)) + randomOffset(scatterAmt);
-            scatterSize = randomScaled(*(f32 *)0x217DCC) + scatterAmt;
-            spawn_scatter_particle(point, vel, 0.98f, scatterSize, (randomNext() % 2) + 1);
+            jittered[2] = (*(f32 *)((s8 *)args + 0x2C)) + random_offset(scatterAmt);
+            scatterSize = random_scaled(*(f32 *)0x217DCC) + scatterAmt;
+            spawn_scatter_particle(point, vel, 0.98f, scatterSize, (random_next() % 2) + 1);
         } while (i < 0xAU);
     }
 }

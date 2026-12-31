@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound();
+s32 play_sound();
 s32 find_free_entity_slot();
 s32 register_actor_spawn();
 extern s32 gActiveModelId;
@@ -43,7 +43,7 @@ void refresh_actor_spawn_entity(void *ownerNode) {
         if (actorState != 0x7F) {
             register_actor_spawn(actor, 0x7F);
             (*(s16 *)((s8 *)actor + 0x7A)) = 0x7F;
-            playSound(-1, actor + 0x24, 0);
+            play_sound(-1, actor + 0x24, 0);
         }
         entitySlotPtr = (*(void ***)((s8 *)actor + 0x6C));
         if (((*(s8 *)((s8 *)actor + 0x71)) == gActiveModelId) && (gEntityPool == (*(s32 *)((s8 *)gCurrentLevel + 0x10)))) {

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0xD2]; u16 flags; } Ent8A;
 typedef struct { s32 pad; Ent8A *ent; } Mid8A;
 typedef struct { s32 pad; Mid8A *mid; } Root8A;
 s32 asset_length(void *, s32);
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void flush_menu_backdrop_cache(void);
 void open_menu_screen(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
@@ -54,7 +54,7 @@ void open_menu_over_current_frame(void) {
     sweep_texture_slots(0);
     D_8007DB68.w &= ~0x7F00;
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, D_109620);
-    waitPiDmaDone();
+    wait_pi_dma_done();
     gUnderwaterSound = 0;
     receive_reply_is_zero(gSaveMenuState);
     send_channel_stop_message();

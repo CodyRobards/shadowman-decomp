@@ -1,7 +1,7 @@
 f32 func_8011B7E0(f32, f32);
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 get_model_frame_count(s32);
 void spawn_typed_particle(void *, f32 *, f32, f32, f32, s32, f32, s32);
 void spawn_falling_particle(void *, f32 *);
@@ -32,18 +32,18 @@ void handle_contact_particle_burst(u8 *effect, s32 contactCase, void **contact) 
     burstBaseSpeed = *(f32 *)0x216648;
     burstLifetime = *(f32 *)0x21664C;
     for (i = 0; i < 32U; i++) {
-        velocity[0] = randomOffset(burstSpread);
-        velocity[1] = randomOffset(burstSpread);
-        velocity[2] = randomOffset(burstSpread);
-        burstSpeed = randomScaled(burstBaseSpeed) + burstBaseSpeed;
-        spawn_typed_particle(effect + 0x54, velocity, 0.98f, burstSpeed, burstLifetime, 4, (f32)((randomNext() % 7) + 1), 0);
+        velocity[0] = random_offset(burstSpread);
+        velocity[1] = random_offset(burstSpread);
+        velocity[2] = random_offset(burstSpread);
+        burstSpeed = random_scaled(burstBaseSpeed) + burstBaseSpeed;
+        spawn_typed_particle(effect + 0x54, velocity, 0.98f, burstSpeed, burstLifetime, 4, (f32)((random_next() % 7) + 1), 0);
     }
     fallScale = *(f32 *)0x216650;
     fallBase = *(f32 *)0x216654;
     for (i = 0; i < 5U; i++) {
-        velocity[0] = *(f32 *)(effect + 0x6C) * (randomScaled(fallScale) + fallBase);
-        velocity[1] = *(f32 *)(effect + 0x70) * (randomScaled(fallScale) + fallBase);
-        velocity[2] = *(f32 *)(effect + 0x74) * (randomScaled(fallScale) + fallBase);
+        velocity[0] = *(f32 *)(effect + 0x6C) * (random_scaled(fallScale) + fallBase);
+        velocity[1] = *(f32 *)(effect + 0x70) * (random_scaled(fallScale) + fallBase);
+        velocity[2] = *(f32 *)(effect + 0x74) * (random_scaled(fallScale) + fallBase);
         spawn_falling_particle(effect + 0x54, velocity);
     }
     if (contactCase == 3) {

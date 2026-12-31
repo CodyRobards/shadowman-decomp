@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 spawn_configured_particle(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
 s32 build_direction_matrix(void *, f32 *);
 s32 finish_expired_effect(void *);
@@ -49,9 +49,9 @@ void update_particle_trail_effect(Obj *effect)
   particleVelocity.y *= 0.1f;
   particleVelocity.z *= 0.1f;
   for (particleIndex = 0; particleIndex < 3; particleIndex++) {
-    spawnOffset.x = randomOffset(20.0f);
-    spawnOffset.y = randomOffset(2.0f);
-    spawnOffset.z = randomOffset(4.0f) + 5.0f;
+    spawnOffset.x = random_offset(20.0f);
+    spawnOffset.y = random_offset(2.0f);
+    spawnOffset.z = random_offset(4.0f) + 5.0f;
     if (spawnOffset.x < 0.0f) spawnOffset.x -= 22.0f;
     else if (spawnOffset.x > 0.0f) spawnOffset.x += 22.0f;
     {
@@ -64,8 +64,8 @@ void update_particle_trail_effect(Obj *effect)
     spawnPos.x += effect->pos.x;
     spawnPos.y += effect->pos.y;
     spawnPos.z += effect->pos.z;
-    particleLife = randomScaled(10.0f) + 10.0f;
-    spawn_configured_particle(&spawnPos, &particleVelocity, 0.96f, particleLife, randomScaled(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
+    particleLife = random_scaled(10.0f) + 10.0f;
+    spawn_configured_particle(&spawnPos, &particleVelocity, 0.96f, particleLife, random_scaled(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
   }
   effect->f30 -= gEffectFrameTimes.dt;
   if (effect->f30 <= 0.0f) effect->f30 = 0.0f;

@@ -40,8 +40,8 @@ typedef struct {
     u8 pad6[0x66];
 } KindInfo;
 
-s32 playSound(s32, s32, s32, s32);
-s32 randomNext(void);
+s32 play_sound(s32, s32, s32, s32);
+s32 random_next(void);
 s32 screen_fade_active(void);
 s32 update_object_rotation_matrix(BodyObject *);
 s32 flag_is_set(s32);
@@ -104,9 +104,9 @@ void update_actor_state(void) {
     }
     gActor->soundTimer -= (f32)gFrameTicks;
     if (gActor->soundTimer < 0.0f) {
-        randValue = randomNext();
+        randValue = random_next();
         gActor->soundTimer = randValue % 127 + 127;
-        playSound(0x12, (s32)(uintptr_t)&gBody->pos, 0, randValue / 127);
+        play_sound(0x12, (s32)(uintptr_t)&gBody->pos, 0, randValue / 127);
     }
     if (gActor->moveCommand == -1) {
         run_actor_move_step();

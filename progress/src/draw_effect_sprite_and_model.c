@@ -26,11 +26,11 @@ typedef struct {
     u8 pad78[0x0C];
     EffectVec rotation;
 } FadingEffectSource;
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void build_euler_matrix(void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 extern s32 gLoadedObject;
 extern s32 gEffectModelObjectId;
@@ -51,15 +51,15 @@ void draw_effect_sprite_and_model(FadingEffectSource *effect) {
 
     switch (effect->state) {
         case 0:
-            acquiredObject = acquireObject(0x26);
+            acquiredObject = acquire_object(0x26);
             gLoadedObject = acquiredObject;
             if (acquiredObject != 0) {
-                spawnSprite(effect->position.x, effect->position.y, effect->position.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, gEffectColor[0], gEffectColor[1], gEffectColor[2], gEffectColor[3], acquiredObject);
+                spawn_sprite(effect->position.x, effect->position.y, effect->position.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, gEffectColor[0], gEffectColor[1], gEffectColor[2], gEffectColor[3], acquiredObject);
             }
             break;
         case 1:
         case 2:
-            draw.object = acquireObject(gEffectModelObjectId);
+            draw.object = acquire_object(gEffectModelObjectId);
             if (draw.object != 0) {
                 brightness = (s32)((effect->lifeRemaining / effect->lifeTotal) * *(f32 *)0x21669C);
                 if (brightness > 0) {

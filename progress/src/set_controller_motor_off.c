@@ -3,10 +3,10 @@ extern u8 motorOffPifRam[];
 extern u8 gPifReadBuffer[];
 extern u8 gPifCommandType;
 extern u8 motorOffData[];
-void receiveMessage(s32, s32, s32);
+void receive_message(s32, s32, s32);
 u8 pfs_data_crc(void *);
 void init_si_queue_and_wait(void);
-void releasePadReadLock(void);
+void release_pad_read_lock(void);
 void __osSiRawStartDma(s32, void *);
 
 /* Controller-pak state handed in by the callers: the SI message queue to wait
@@ -47,9 +47,9 @@ u32 set_controller_motor_off(PakMotorState *pak)
   init_si_queue_and_wait();
   gPifCommandType = 3;
   __osSiRawStartDma(1, motorOffPifRam + (pak->channel << 6));
-  receiveMessage(pak->mesgQueue, 0, 1);
+  receive_message(pak->mesgQueue, 0, 1);
   __osSiRawStartDma(0, p);
-  receiveMessage(pak->mesgQueue, 0, 1);
+  receive_message(pak->mesgQueue, 0, 1);
   if (pak->channel != 0)
   {
     for (i = 0; i < pak->channel; i++)
@@ -59,6 +59,6 @@ u32 set_controller_motor_off(PakMotorState *pak)
   result = (reply.status & 0xC0) >> 4;
   if (result == 0 && pfs_data_crc(motorOffData) != reply.crc)
     result = 4;
-  releasePadReadLock();
+  release_pad_read_lock();
   return result;
 }

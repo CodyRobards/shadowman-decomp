@@ -16,8 +16,8 @@ typedef struct { u8 r, g, b; } Rgb8029798C;
 extern Time8029798C gEffectState;
 extern Rgb8029798C gSpriteParticleColor;
 extern s32 gLoadedObject;
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-s32 acquireObject(s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+s32 acquire_object(s32);
 void add_sine_wobble_to_position(void *, f32);
 void spawn_droplet_particle(void *);
 
@@ -47,10 +47,10 @@ void update_gravity_particle(Obj8029798C *particle) {
         particle->unk54 = zeroValue;
         spawn_droplet_particle(particle);
     }
-    gLoadedObject = acquireObject(0x1B);
+    gLoadedObject = acquire_object(0x1B);
     if (gLoadedObject != 0) {
         s = *(f32 *)0x215930;
-        spawnSprite(particle->x, particle->y, particle->z, s, s, particle->size, gSpriteParticleColor.r, gSpriteParticleColor.g, gSpriteParticleColor.b, 0xFF, gLoadedObject);
+        spawn_sprite(particle->x, particle->y, particle->z, s, s, particle->size, gSpriteParticleColor.r, gSpriteParticleColor.g, gSpriteParticleColor.b, 0xFF, gLoadedObject);
     }
 }
 

@@ -1,6 +1,6 @@
 /* gCameraMotion viewed far enough in to reach the motion-mode word at +0x1C. */
 typedef struct { u8 pad[0x1C]; u16 mode; } CameraMotionModeBits;
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void send_channel_stop_message(void);
 void receive_reply_is_zero(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -43,7 +43,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
         return;
     }
     if (flag_is_set(0x8A)) {
-        playSound(0xC0, gCameraPos, 0);
+        play_sound(0xC0, gCameraPos, 0);
         start_motion(gCameraPos - 9, motion, pick_random_impact_motion(), 0xA, 0x4B, 2);
         start_level_entry(0x10);
         return;
@@ -52,7 +52,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
     init_effect_channel(0, 0);
     init_effect_channel(1, 0);
     if (gUnderwater) {
-        playSound(0xC3, gCameraPos, 0);
+        play_sound(0xC3, gCameraPos, 0);
         start_motion(gCameraPos - 9, motion, 0x67, 0xA, 0x78, 2);
         if (kind == 3) {
             start_ambient_effect(3, impactPos, focusIndex, 0, 0x6E);
@@ -68,12 +68,12 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
         burst_actor(D_80075510);
         return;
     case 9:
-        playSound(0xC2, gCameraPos, 0);
+        play_sound(0xC2, gCameraPos, 0);
         start_ambient_effect(9, impactPos, focusIndex, 0, 0x6E);
         start_motion(gCameraPos - 9, motion, 0xB2, 0xA, 0x4B, 2);
         return;
     case 3:
-        playSound(0xC1, gCameraPos, 0);
+        play_sound(0xC1, gCameraPos, 0);
         start_ambient_effect(3, impactPos, focusIndex, 0, 0x6E);
         start_motion(gCameraPos - 9, motion, 0xB1, 0xA, 0x4B, 2);
         return;
@@ -81,7 +81,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
         switch (gCurEffectOwner->owner->rows[gCurEffectOwner->row].kind) {
         case 1:
             start_ambient_effect(3, impactPos, focusIndex, 1, 0x6E);
-            playSound(0xC1, gCameraPos, 0);
+            play_sound(0xC1, gCameraPos, 0);
             start_motion(gCameraPos - 9, motion, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
@@ -94,7 +94,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
             return;
         }
     default:
-        playSound(0xC0, gCameraPos, 0);
+        play_sound(0xC0, gCameraPos, 0);
         start_ambient_effect(kind, impactPos, focusIndex, 0, 0x6E);
         /* gCameraPos - 9 (in s32 units) is 36 bytes back: exactly &gCamera. */
         start_motion(gCameraPos - 9, &gCameraMotion, pick_random_impact_motion(), 0xA, 0x4B, 2);

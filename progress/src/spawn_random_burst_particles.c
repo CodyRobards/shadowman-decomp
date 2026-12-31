@@ -3,8 +3,8 @@ typedef struct {
     f32 x, y, z;
 } BurstVec3;
 
-s32 randomNext(void);
-void anglesToMatrix(BurstVec3 *, f32 (*)[3]);
+s32 random_next(void);
+void angles_to_matrix(BurstVec3 *, f32 (*)[3]);
 void spawn_burst_particle(void *, BurstVec3 *, f32, s32);
 extern BurstVec3 gRandomBurstBaseVector;
 
@@ -32,10 +32,10 @@ void spawn_random_burst_particles(void *effect) {
     f32 burstSpeed = *(f32 *)0x2163CC;
 
     for (particleIndex = 0; particleIndex < 20; particleIndex++) {
-        randomAngles.x = randomNext() % 360;
-        randomAngles.y = randomNext() % 360;
-        randomAngles.z = randomNext() % 360;
-        anglesToMatrix(&randomAngles, m);
+        randomAngles.x = random_next() % 360;
+        randomAngles.y = random_next() % 360;
+        randomAngles.z = random_next() % 360;
+        angles_to_matrix(&randomAngles, m);
         rotate_vector(&gRandomBurstBaseVector, m, &burstVelocity);
         burstVelocity.x *= burstSpeed;
         burstVelocity.y *= burstSpeed;

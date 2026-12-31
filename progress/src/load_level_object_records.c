@@ -1,4 +1,4 @@
-s16 *memBlockAllocZeroed(s32, s32, s32);
+s16 *mem_block_alloc_zeroed(s32, s32, s32);
 s32 unpack_archive_entry_sync(s32, void *, s32, s32 *);
 s32 asset_length(s32, s32);
 s32 free_texture_heap_slots_for_owner(void *);
@@ -52,7 +52,7 @@ valid:
     cursor = (u16 *)((u8 *)cursor + 0x24);
     if (*(s16 *)(objectRecord + 0x26) != 0)
     {
-      extractedData = memBlockAllocZeroed((*(s16 *)(objectRecord + 0x26) + 1) * 2, 2, 0);
+      extractedData = mem_block_alloc_zeroed((*(s16 *)(objectRecord + 0x26) + 1) * 2, 2, 0);
       *(s16 **)objectRecord = extractedData;
       for (j = 0; j < *(s16 *)(objectRecord + 0x26); j++)
         *extractedData++ = *cursor++;

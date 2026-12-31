@@ -1,4 +1,4 @@
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern s32 D_21788C;
 extern s32 gFrameTicks;
@@ -95,7 +95,7 @@ void update_object_effect_cycle(EffectCycleNode *node) {
             cycle->fired = 0;
             cycle->state = 2;
             cycle->timer = 0;
-            playSound(0x1B2, &obj->pos, 0);
+            play_sound(0x1B2, &obj->pos, 0);
             if (cycle->initialValue > EFFECT_CYCLE_SINK_STEP && cycle->cycleTarget > EFFECT_CYCLE_SINK_STEP) {
                 cycle->initialValue -= EFFECT_CYCLE_SINK_STEP;
                 cycle->cycleTarget -= EFFECT_CYCLE_SINK_STEP;

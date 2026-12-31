@@ -1,7 +1,7 @@
 extern s32 gFrameTicks;
 extern s32 tick_countdown_timer(TimedState44924 *);
 extern void complete_state_transition(TimedState44924 *);
-extern void transformVector(f32, f32, f32, f32 *, void *);
+extern void transform_vector(f32, f32, f32, f32 *, void *);
 
 /**
  * One step of the vertical variant of the timed partner state machine
@@ -39,7 +39,7 @@ s32 update_timed_partner_state_vertical(TimedState44924 *obj) {
             partner->flag = 1;
             obj->state = 3;
         }
-        transformVector(0.0f, gFrameTicks * 3, 0.0f, vec, partner->rotation);
+        transform_vector(0.0f, gFrameTicks * 3, 0.0f, vec, partner->rotation);
         partner->x += vec[0];
         partner->y += vec[1];
         partner->z += vec[2];

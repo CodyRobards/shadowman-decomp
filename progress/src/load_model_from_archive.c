@@ -10,11 +10,11 @@ extern s32 close_stream(s32);
 extern s32 stream_at_end(s32);
 extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 find_archive_stream_by_magic(void *, s16, s32);
-extern void *memBlockAllocZeroed(s32, s32, s32);
-extern void *allocZeroedBlock(s32, s32, s32);
+extern void *mem_block_alloc_zeroed(s32, s32, s32);
+extern void *alloc_zeroed_block(s32, s32, s32);
 extern void *alloc_zeroed_memory(s32);
 extern void *heap_allocate_blocks(s32, u16);
-extern void setMem(void *, s32, s32);
+extern void set_mem(void *, s32, s32);
 extern void free_texture_heap_slots_for_owner(void *);
 extern void compute_shape_bounds(void *, void *);
 extern void load_delta_vec3s(void *, u16);
@@ -125,10 +125,10 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
     switch (flags & 7)
     {
       case 0:
-        buffer = memBlockAllocZeroed(size, 2, 0);
+        buffer = mem_block_alloc_zeroed(size, 2, 0);
         break;
       case 1:
-        buffer = allocZeroedBlock(size, 2, 0);
+        buffer = alloc_zeroed_block(size, 2, 0);
         break;
       case 2:
         buffer = alloc_zeroed_memory(size);
@@ -138,7 +138,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         break;
       case 4:
         buffer = *modelOut;
-        setMem(buffer, 0, size);
+        set_mem(buffer, 0, size);
         break;
     }
     if (buffer == NULL)
@@ -229,10 +229,10 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
     switch (flags & 7)
     {
       case 0:
-        aux = memBlockAllocZeroed(size, 2, 0);
+        aux = mem_block_alloc_zeroed(size, 2, 0);
         break;
       case 1:
-        aux = allocZeroedBlock(size, 2, 0);
+        aux = alloc_zeroed_block(size, 2, 0);
         break;
       case 2:
         aux = alloc_zeroed_memory(size);
@@ -242,7 +242,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         break;
       case 4:
         aux = *modelOut;
-        setMem(aux, 0, size);
+        set_mem(aux, 0, size);
         break;
     }
     if (aux == NULL)
@@ -315,10 +315,10 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
     switch (flags & 7)
     {
       case 0:
-        aux = memBlockAllocZeroed(skinSize, 2, 0);
+        aux = mem_block_alloc_zeroed(skinSize, 2, 0);
         break;
       case 1:
-        aux = allocZeroedBlock(skinSize, 2, 0);
+        aux = alloc_zeroed_block(skinSize, 2, 0);
         break;
       case 2:
         aux = alloc_zeroed_memory(skinSize);
@@ -328,7 +328,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         break;
       case 4:
         aux = *auxOut;
-        setMem(aux, 0, skinSize);
+        set_mem(aux, 0, skinSize);
         break;
     }
     if (aux == NULL)

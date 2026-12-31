@@ -1,10 +1,10 @@
-s32 randomNext();
+s32 random_next();
 s32 transform_and_draw_object();
 s32 set_model_color();
 s32 apply_model_color();
 s32 get_effect_index();
 s32 update_effect_part_rotation();
-s32 acquireObject();
+s32 acquire_object();
 
 typedef struct { u8 type; s32 id; s32 frame; u8 opaque; u8 fixed; u8 alpha; u8 bank; u8 spin; } Part;
 typedef struct { u8 count; Part *parts; } Entry;
@@ -68,7 +68,7 @@ void setup_effect_object(Arg *arg) {
     for (i = 0; i < entry->count; i++) {
         part = &entry->parts[i];
         obj = arg->obj;
-        obj->tex = acquireObject(gModelTable[part->id].tex);
+        obj->tex = acquire_object(gModelTable[part->id].tex);
         obj->model = get_model(part->id, part->frame);
         if (obj->tex == 0 || obj->model == NULL) {
             return;
@@ -114,13 +114,13 @@ void setup_effect_object(Arg *arg) {
             obj->rz = 0.0f;
         }
         if (part->spin & 1) {
-            obj->rx = randomNext() % 360;
+            obj->rx = random_next() % 360;
         }
         if (part->spin & 2) {
-            obj->ry = randomNext() % 360;
+            obj->ry = random_next() % 360;
         }
         if (part->spin & 4) {
-            obj->rz = randomNext() % 360;
+            obj->rz = random_next() % 360;
         }
         update_effect_part_rotation(slot, obj, i);
         if (part->type == 3) {

@@ -33,7 +33,7 @@ typedef struct {
 } Fx802B1914;
 
 extern s32 D_8002C824;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -45,13 +45,13 @@ void draw_object(void *, s32, s32, s32);
  * model 0x1E, rotation (0, fixed yaw constant, 0), full alpha, and a
  * scale from compute_life_scale(source, 1.0, 0.95); the frame matrix
  * is built from the source direction at +0x6C. Nothing is drawn when
- * acquireObject(D_8002C824) returns 0. Sibling drawers differ only in
+ * acquire_object(D_8002C824) returns 0. Sibling drawers differ only in
  * model id, yaw constant and acquired-object slot.
  */
 void draw_aligned_object_model_0x1e(Obj802B1914 *source) {
     Fx802B1914 frame;
 
-    frame.object = acquireObject(D_8002C824);
+    frame.object = acquire_object(D_8002C824);
     if (frame.object != 0) {
         frame.position = source->pos;
         frame.model = get_model(0x1E, 0.0f);

@@ -25,13 +25,13 @@ typedef struct {
 /* per-update argument: obj at +8, type id at +0x14 (0xF1 gets sounds/wider alert) */
 typedef struct { u8 p0[8]; Obj *obj; u8 pC[8]; s16 unk14; } Arg;
 
-void transformVector(f32, f32, f32, Vec *, void *);
+void transform_vector(f32, f32, f32, Vec *, void *);
 f32 distance_between_points(void *, Vec *);
 void send_nearby_actors_to_node(Obj *, f32);
 u8 flagged_actor_within_dist(Obj *, f32);
 void seek_rising_mechanism_child_to_last_frame(Arg *);
 void register_actor_spawn(Obj *, s32);
-void playSound(s32, Vec *, s32);
+void play_sound(s32, Vec *, s32);
 extern char gCameraPos[];
 extern f32 gFrameDelta;
 
@@ -66,7 +66,7 @@ void update_rising_mechanism(Arg *arg0)
     switch (s->state) {
     case 0:
         seek_rising_mechanism_child_to_last_frame(arg0);
-        transformVector(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
+        transform_vector(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
         s->pos.x += obj->vel.x;
         s->pos.y += obj->vel.y;
         s->pos.z += obj->vel.z;
@@ -98,7 +98,7 @@ void update_rising_mechanism(Arg *arg0)
     case 3:
         if (distance_between_points(gCameraPos, &s->pos) < RO(0x203210)) {
             if (arg0->unk14 == 0xF1) {
-                playSound(0x180, &obj->home, 0);
+                play_sound(0x180, &obj->home, 0);
             }
             s->state = 4;
         }
@@ -120,7 +120,7 @@ void update_rising_mechanism(Arg *arg0)
             obj->home.y -= s->up * gFrameDelta;
             if (obj->home.y <= s->b.y) {
                 if (arg0->unk14 == 0xF1) {
-                    playSound(0x17F, &obj->home, 0);
+                    play_sound(0x17F, &obj->home, 0);
                 }
                 obj->home.y = s->b.y;
                 s->state = 3;

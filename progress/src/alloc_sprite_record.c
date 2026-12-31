@@ -1,4 +1,4 @@
-extern void *allocBuffer(s32);
+extern void *alloc_buffer(s32);
 extern SpriteBufferBlock *gSpriteListHead;
 extern SpriteBufferBlock *gSpriteCurrentBlock;
 extern void *gSpriteNextRecord;
@@ -23,7 +23,7 @@ void *alloc_sprite_record(void) {
             gSpriteNextRecord = NULL;
         }
     } else {
-        newBlock = (SpriteBufferBlock *)allocBuffer(SPRITE_BLOCK_SIZE);
+        newBlock = (SpriteBufferBlock *)alloc_buffer(SPRITE_BLOCK_SIZE);
         record = NULL;
         if (newBlock != NULL) {
             newBlock->usedCount = 1;

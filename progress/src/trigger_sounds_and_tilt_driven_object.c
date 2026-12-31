@@ -1,5 +1,5 @@
 s32 send_audio_sound_request(s32, s32, s32, s32);
-s32 playSound(s32, s32 *, s32);
+s32 play_sound(s32, s32 *, s32);
 s32 play_sound_at(void *, s32, s32);
 s32 invoke_callback_on_flagged_objects(s32, s32, s32 *);
 s32 set_flag(s32);
@@ -38,7 +38,7 @@ void trigger_sounds_and_tilt_driven_object(void *entry) {
         triggerFiredLatch = &gObjectTriggerFired;
         if ((*triggerFiredLatch) == 0) {
             send_audio_sound_request(0x1E, 0x1D, 1, 0x7F);
-            playSound(0xF5, &gCameraPos, 0);
+            play_sound(0xF5, &gCameraPos, 0);
             play_sound_at(object + 0x24, 0x7F, 0x17C);
             (*triggerFiredLatch) = 1;
             invoke_callback_on_flagged_objects(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)gObjectListHeads)->unk10->unk0, 2, &D_24BC14);

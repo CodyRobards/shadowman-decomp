@@ -12,7 +12,7 @@ extern u8 gCameraLevelKind[];
 extern f32 gDirectionalShadowFade;
 extern f32 gFrameDelta;
 
-s32 traceLineOfSight(void *, f32 *, f32, s32);
+s32 trace_line_of_sight(void *, f32 *, f32, s32);
 /**
  * Fades the directional light in and out of shadow: traces a long ray from the camera toward the light
  * direction, moves the 0..1 shadow fade toward 0 while the ray is blocked and back toward 1 when clear
@@ -42,7 +42,7 @@ void update_directional_light_shadow_fade(void) {
     fadeStep = gFrameDelta * 0.09f;
     lightTargetPos[1] = (gLightDirY * lightRayLength) + *(f32 *)(cameraPos + 0x28);
     lightTargetPos[2] = (gLightDirZ * lightRayLength) + *(f32 *)(cameraPos + 0x2C);
-    if (traceLineOfSight(cameraPos + 0x24, lightTargetPos, 8.0f, 1) != 0) {
+    if (trace_line_of_sight(cameraPos + 0x24, lightTargetPos, 8.0f, 1) != 0) {
         fadeLimit = __repair_fzero;
         if (gDirectionalShadowFade > 0.0f) {
             gDirectionalShadowFade -= fadeStep;

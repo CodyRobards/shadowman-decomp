@@ -8,9 +8,9 @@ typedef struct {
     s8 unk56; s8 unk57; u8 pad58[0xD]; s8 unk65; u8 pad66[2]; void *unk68; s32 unk6C; void *unk70; s32 unk74; s32 unk78; s32 unk7C;
     u8 pad80[0x84]; void *unk104; u8 pad108[0x18]; void *unk120; void *unk124; u8 pad128[8]; s32 unk130; s32 unk134;
 } S287258O;
-u32 memBlockAllocZeroed(s32, s32, s32);
+u32 mem_block_alloc_zeroed(s32, s32, s32);
 S287258O *make_pointer_from_halves(u16, u16);
-void normalizeVec(void *, void *);
+void normalize_vec(void *, void *);
 void apply_weapon_model(s32);
 void set_current_actor();
 void restore_current_actor();
@@ -46,7 +46,7 @@ void init_actor_object5(s32 body)
     gObjectTypeTable.unk70 = gActor->unk10C;
     force_play_actor_anim(5, 0);
     gActor->unk44 |= 0x200208A;
-    allocAddr = memBlockAllocZeroed(0x174, 2, 0);
+    allocAddr = mem_block_alloc_zeroed(0x174, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
     gCurrentScriptActor = obj = make_pointer_from_halves(gActor->unk94, gActor->unk92);
@@ -71,7 +71,7 @@ void init_actor_object5(s32 body)
     obj->unk130 = -1;
     obj->unk134 = 0;
     obj->unk3C = 0;
-    normalizeVec(&D_80034B84, gActorObjectLookupTable);
+    normalize_vec(&D_80034B84, gActorObjectLookupTable);
     obj->unk120 = &D_80034BB0;
     obj->unk124 = &D_28702C;
     obj->unk4A = 8;

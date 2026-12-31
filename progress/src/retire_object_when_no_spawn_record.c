@@ -1,4 +1,4 @@
-extern s32 playSound(s32, void *, s32);
+extern s32 play_sound(s32, void *, s32);
 extern void retire_actor(void *);
 extern void call_effect_channel_handler(s32, s32);
 extern s32 find_object_spawn_arg(void *);
@@ -29,7 +29,7 @@ void retire_object_when_no_spawn_record(NoSpawnObjectEntry *entry) {
     NoSpawnObjectBody *object = entry->object;
 
     if (!(gCameraMotionMode & 4) && find_object_spawn_arg(object) == -1) {
-        playSound(0xEC, gCameraPos, 0);
+        play_sound(0xEC, gCameraPos, 0);
         retire_actor(entry);
         call_effect_channel_handler(8, 1);
         do { register_actor_spawn(object, 0); } while (0);

@@ -34,9 +34,9 @@ typedef struct {
 extern EffectClock gEffectState;
 extern S_D_80075568_Layout gCamera;
 extern EffectFrame *gLoadedObject;
-s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, EffectFrame *);
+s32 spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, EffectFrame *);
 void trigger_effect_activation_sound(EffectObject *, s32);
-EffectFrame *acquireObject(s32);
+EffectFrame *acquire_object(s32);
 void update_effect_child_particle(void *, EffectObject *);
 
 /**
@@ -89,7 +89,7 @@ void update_effect_parent(EffectObject *effect)
             }
         }
     }
-    gLoadedObject = acquireObject(0x17);
+    gLoadedObject = acquire_object(0x17);
     if (gLoadedObject != NULL) {
         if (effect->state == 0) {
             alpha = (u32) (effect->remaining / effect->lifetime * 255.0f);
@@ -107,7 +107,7 @@ void update_effect_parent(EffectObject *effect)
             colors[i].a = alpha;
         }
         if (gLoadedObject != NULL) {
-            spawnSprite(effect->pos.x, effect->pos.y, effect->pos.z, drawSize, drawSize, 1.0f, colors[0].r, colors[0].g, colors[0].b, colors[0].a, gLoadedObject);
+            spawn_sprite(effect->pos.x, effect->pos.y, effect->pos.z, drawSize, drawSize, 1.0f, colors[0].r, colors[0].g, colors[0].b, colors[0].a, gLoadedObject);
         }
     }
 }

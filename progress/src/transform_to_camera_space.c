@@ -1,4 +1,4 @@
-s32 buildYawMatrix(f32);
+s32 build_yaw_matrix(f32);
 s32 transform_vec3(f32 *, void *, s32 *);
 extern s32 gYawMatrix;
 extern void *gView;
@@ -22,7 +22,7 @@ void transform_to_camera_space(Vec3 *outCameraSpace, Vec3 *worldPosition) {
             relativePosition[0] = (f32)worldPosition->x - cameraFloats[9];
             relativePosition[1] = (f32)worldPosition->y - cameraFloats[10];
             relativePosition[2] = (f32)worldPosition->z - cameraFloats[11];
-            buildYawMatrix(cameraFloats[7]);
+            build_yaw_matrix(cameraFloats[7]);
             transform_vec3(relativePosition, outCameraSpace, &gYawMatrix);
         }
     } else {

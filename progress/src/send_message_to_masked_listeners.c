@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK send_message(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern void *gMaskedMessageListenerHead;
 
 /**
@@ -27,7 +27,7 @@ void send_message_to_masked_listeners(s32 listenerMask, M2C_UNK message) {
     if (listener != NULL) {
         do {
             if (M2C_FIELD(listener, s32 *, 0) & listenerMask) {
-                sendMessage(M2C_FIELD(listener, s32 *, 4), message, 0);
+                send_message(M2C_FIELD(listener, s32 *, 4), message, 0);
             }
             listener = M2C_FIELD(listener, void **, 8);
         } while (listener != NULL);

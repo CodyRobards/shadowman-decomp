@@ -17,7 +17,7 @@ extern s32 gCameraSweepSoundNode;
 
 /**
  * Stops the camera-sweep sound: calls stop_sound on gCameraSweepSoundNode, the sound node handle saved
- * by update_camera_sweep_task after play_sound_at(..., 0x145). Reached from executeScriptCommand's
+ * by update_camera_sweep_task after play_sound_at(..., 0x145). Reached from execute_script_command's
  * 0x1C script opcode; stop_sound tolerates a NULL handle.
  */
 void stop_camera_sweep_sound(void) {

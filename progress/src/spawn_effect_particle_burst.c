@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
-f32 randomOffset(f32);                             /* extern */
-f32 randomScaled(f32);                             /* extern */
-M2C_UNK spawnEffect(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
+s32 random_next();                                /* extern */
+f32 random_offset(f32);                             /* extern */
+f32 random_scaled(f32);                             /* extern */
+M2C_UNK spawn_effect_particle_full(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
 M2C_UNK init_effect_lifetime();                            /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
@@ -45,16 +45,16 @@ void spawn_effect_particle_burst(void *emitter) {
     sizeBase = *(f32 *)0x216AAC;
     do {
         *(F32x3 *)&position[0] = *(F32x3 *)((char *)(emitter) + 0x54);
-        position[0] += randomOffset(positionJitter);
-        position[2] += randomOffset(positionJitter);
-        position[1] += randomOffset(*(f32 *)0x216AB0);
-        velocity[0] = randomOffset(velocityJitter);
-        velocity[2] = randomOffset(velocityJitter);
-        velocity[1] = randomScaled(velocityYBase) + velocityYBase;
-        particleSize = randomScaled(sizeBase) + sizeBase;
+        position[0] += random_offset(positionJitter);
+        position[2] += random_offset(positionJitter);
+        position[1] += random_offset(*(f32 *)0x216AB0);
+        velocity[0] = random_offset(velocityJitter);
+        velocity[2] = random_offset(velocityJitter);
+        velocity[1] = random_scaled(velocityYBase) + velocityYBase;
+        particleSize = random_scaled(sizeBase) + sizeBase;
         count += 1;
-        particleLife = randomOffset(positionJitter) + *(f32 *)0x216AB4;
-        spawnEffect(position, velocity, 0.985f, particleSize, particleLife, 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 1);
+        particleLife = random_offset(positionJitter) + *(f32 *)0x216AB4;
+        spawn_effect_particle_full(position, velocity, 0.985f, particleSize, particleLife, 0x1C, (f32) (random_next() % 3), 0xFF, 0xFF, 0xFF, 1);
     } while (count < 6U);
 }
 

@@ -11,14 +11,14 @@ typedef struct ListHead {
 } ListHead;
 
 extern ListHead gHeapBlockHead;
-s32 memBlockAppend(void *, s32);
+s32 mem_block_append(void *, s32);
 
 /**
  * Removes the heap block with the given id from the allocated doubly-linked list
  * (gHeapBlockHead.head): if the block's flags have bit 4 set it is left in place, otherwise it is
  * unlinked, its prev/next are cleared, and it is appended to the free list headed by
- * gHeapBlockHead.val via memBlockAppend. Returns 0 when the block was found either way, or -1 when no
- * block has that id. Called by memBlockFree, which coalesces the heap on success.
+ * gHeapBlockHead.val via mem_block_append. Returns 0 when the block was found either way, or -1 when no
+ * block has that id. Called by mem_block_free, which coalesces the heap on success.
  */
 s32 unlink_heap_block_by_id(s32 id) {
     ListHead *listHead = &gHeapBlockHead;
@@ -35,7 +35,7 @@ s32 unlink_heap_block_by_id(s32 id) {
                 }
                 node->prev = NULL;
                 node->next = NULL;
-                memBlockAppend(node, gHeapBlockHead.val);
+                mem_block_append(node, gHeapBlockHead.val);
                 return 0;
             }
             return 0;

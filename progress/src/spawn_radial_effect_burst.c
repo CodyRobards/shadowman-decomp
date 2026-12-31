@@ -1,8 +1,8 @@
-s32 randomNext(void);
+s32 random_next(void);
 void queue_camera_command(s32, f32, f32, f32);
 void for_each_object(void *);
-void buildYawMatrix(f32);
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
+void build_yaw_matrix(f32);
 void spawn_effect_at(EffectVec *, EffectVec *, void *, s32, s32, s32);
 void play_sound_by_index(EffectCopySource *, s32);
 void run_contact_callback(EffectCopySource *, void *);
@@ -41,13 +41,13 @@ void spawn_radial_effect_burst(EffectCopySource *burstSource, s32 contactType, v
         EffectVec ringOffset;
         EffectVec *baseDirection;
         ringIndex = 0;
-        angle = randomNext() % 360;
+        angle = random_next() % 360;
         gRadialBurstOrigin = burstSource;
         gRadialBurstSpawnCount = 0;
         for_each_object(D_2ADCB4);
         for (; ringIndex < (5 - gRadialBurstSpawnCount); ringIndex++)
         {
-            buildYawMatrix(angle);
+            build_yaw_matrix(angle);
             baseDirection = &D_80036DD8;
             rotate_vec_by_matrix(&ringOffset, baseDirection, gYawMatrix);
             ringOffset.x *= 20.0f;

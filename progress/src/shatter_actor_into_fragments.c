@@ -46,12 +46,12 @@ typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; void *func; s16 id; } Actor;
 typedef struct { u8 pad0[0x52]; s16 mode; } Game;
 typedef struct { s32 pad[2]; s16 unk8; s16 unkA; u8 padC[0x28]; } Ent209890;
 
-s32 playSound();
-u32 randomNext();
-void *setMem();
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-s32 anglesToMatrix();
+s32 play_sound();
+u32 random_next();
+void *set_mem();
+f32 random_offset(f32);
+f32 random_scaled(f32);
+s32 angles_to_matrix();
 Actor *spawn_object();
 s32 retire_actor();
 s32 task_is_active();
@@ -109,7 +109,7 @@ void shatter_actor_into_fragments(Actor *actor) {
     n = 0;
     game = gEffectContactOwner;
     total = 0;
-    setMem(&rot, 0, 0xC);
+    set_mem(&rot, 0, 0xC);
     spawned = NULL;
     if (gFragLifeTicks != 0) {
         retire_actor(D_80073328);
@@ -125,34 +125,34 @@ void shatter_actor_into_fragments(Actor *actor) {
     switch (actor->id) {
     case 0x29:
     case 0x2B:
-        playSound(0xE5, &obj->pos, 0);
+        play_sound(0xE5, &obj->pos, 0);
         break;
     case 0xE2:
         spawned = spawn_object(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
-        playSound(0xD7, &obj->pos, 0);
+        play_sound(0xD7, &obj->pos, 0);
         break;
     case 0x40:
     case 0x17A:
     case 0x1CE ... 0x1CF:
-        playSound(0x150, &obj->pos, 0);
+        play_sound(0x150, &obj->pos, 0);
         break;
     case 0x17C:
-        playSound(0x173, &obj->pos, 0);
+        play_sound(0x173, &obj->pos, 0);
         break;
     case 0x6B ... 0x6C:
     case 0x17B:
     case 0x1C1:
     case 0x1CD:
-        playSound(0xD7, &obj->pos, 0);
+        play_sound(0xD7, &obj->pos, 0);
         break;
     case 0x34:
     case 0x71:
     case 0x171:
     case 0x1C5:
-        playSound(-1, &obj->pos, 0);
+        play_sound(-1, &obj->pos, 0);
         break;
     default:
-        playSound(0xD2, &obj->pos, 0);
+        play_sound(0xD2, &obj->pos, 0);
         break;
     }
     if (obj->m80 != NULL) {
@@ -171,17 +171,17 @@ dst = gFragmentModel.tris;outVert = gFragmentModel.verts;outMesh = gFragmentMode
             if (game != NULL) {
                 if (game->mode == 3) {
                     for (i = 0; i < 8; i++) {
-                        pos.x = obj->center.x + randomOffset(obj->model->radius);
-                        pos.y = obj->center.y + randomOffset(obj->model->radius);
-                        pos.z = obj->center.z + randomOffset(obj->model->radius);
-                        spawn_effect(0xF, &pos, &rot, randomScaled(4.0f) + 3.0f, randomScaled(0.2f) + 0.2f, 1);
+                        pos.x = obj->center.x + random_offset(obj->model->radius);
+                        pos.y = obj->center.y + random_offset(obj->model->radius);
+                        pos.z = obj->center.z + random_offset(obj->model->radius);
+                        spawn_effect(0xF, &pos, &rot, random_scaled(4.0f) + 3.0f, random_scaled(0.2f) + 0.2f, 1);
                     }
                     D_8002DC44 = 2;
                 } else {
                     D_8002DC44 = 0x19;
                 }
             }
-            spawn_effect(3, &obj->center, &rot, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
+            spawn_effect(3, &obj->center, &rot, random_scaled(16.0f) + 4.0f, random_scaled(0.125f) + 0.1f, 1);
             mesh = obj->model->meshes;
             for (i = 0; (obj->model->meshCount < 0x80 ? obj->model->meshCount : 0x80) > i; i++, mesh++, outMesh++) {
                 Tri *srcTri;
@@ -195,13 +195,13 @@ dst = gFragmentModel.tris;outVert = gFragmentModel.verts;outMesh = gFragmentMode
                     dst[j].index = n;
                     dst[j].unk4 = 0;
                 }
-                gFragVelocity[i].x = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
-                gFragVelocity[i].y = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.25f;
-                gFragVelocity[i].z = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
-                rot.x = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.y = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.z = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
-                anglesToMatrix(&rot, gFragRotation[i]);
+                gFragVelocity[i].x = (s32)random_next() % D_8002DC44 - D_8002DC44 * 0.5f;
+                gFragVelocity[i].y = (s32)random_next() % D_8002DC44 - D_8002DC44 * 0.25f;
+                gFragVelocity[i].z = (s32)random_next() % D_8002DC44 - D_8002DC44 * 0.5f;
+                rot.x = (s32)random_next() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.y = (s32)random_next() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.z = (s32)random_next() % D_8002DC46 - D_8002DC46 * 0.5f;
+                angles_to_matrix(&rot, gFragRotation[i]);
             }
 gFragmentModel.m32 = cnt = total < 0x201 ? total : 0x200; gFragmentModel.m36 = cnt; gFragmentModel.m38 = cnt;            gFragmentModel.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
             gFragmentModel.m1C = obj->model->m1C;

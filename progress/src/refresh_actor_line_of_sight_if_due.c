@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK traceLineOfSight(void *, void *, f32, M2C_UNK); /* extern */
+M2C_UNK trace_line_of_sight(void *, void *, f32, M2C_UNK); /* extern */
 extern s32 gTraceResult;
 extern u16 gLineOfSightTraceBudget;
 extern void *gActor;
@@ -49,7 +49,7 @@ s32 refresh_actor_line_of_sight_if_due(void) {
         if (gLineOfSightTraceBudget != 0) {
             gLineOfSightTraceBudget -= 1;
             ((ActorLineOfSightNode *)gActor)->losRecheckTimer = 0.0f;
-            traceLineOfSight(((ActorLineOfSightNode *)gActor)->losFrom, ((ActorLineOfSightNode *)gActor)->losTo, (f32)((ActorLineOfSightNode *)gActor)->losRadius, 3);
+            trace_line_of_sight(((ActorLineOfSightNode *)gActor)->losFrom, ((ActorLineOfSightNode *)gActor)->losTo, (f32)((ActorLineOfSightNode *)gActor)->losRadius, 3);
             if (gTraceResult == 1) {
                 ((ActorLineOfSightNode *)gActor)->losRecheckTimer = *(f32 *)0x213F08;
             }

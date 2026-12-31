@@ -49,7 +49,7 @@ extern void *gActiveModel;
 
 extern float sqrtf(float);
 
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void transform_vec3(void *, void *, void *);
 
 /**
@@ -98,7 +98,7 @@ s16 *__repair_phase_src;
 
     sphereRadius = sqrtf(actorA->velX * actorA->velX + actorA->velY * actorA->velY + actorA->velZ * actorA->velZ);
     sphereA[3] += sphereRadius;
-    transformVector(sphereA[0], sphereA[1], sphereA[2], relPosPtr, actorA->mtx);
+    transform_vector(sphereA[0], sphereA[1], sphereA[2], relPosPtr, actorA->mtx);
     relPos[0] = (relPos[0] + actorA->posX) - actorB->posX;
     relPos[1] = (relPos[1] + actorA->posY) - actorB->posY;
     relPos[2] = (relPos[2] + actorA->posZ) - actorB->posZ;

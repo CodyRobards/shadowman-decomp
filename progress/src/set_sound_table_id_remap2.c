@@ -3,7 +3,7 @@ extern ShadowmanSoundTableEntry gSoundTable[];
 /**
  * Set the second sound-id remap callback for a sound.
  *
- * When playSound plays a sound below 0x1FF, it runs the two optional
+ * When play_sound plays a sound below 0x1FF, it runs the two optional
  * id-remap callbacks stored in the sound's gSoundTable entry, each of
  * which may rewrite the sound id. This stores the given callback in the
  * second slot; load_stream_entries calls it with the callback picked

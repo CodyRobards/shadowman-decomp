@@ -2,8 +2,8 @@ extern int gParticleVelBase;
 extern int D_80036B20;
 extern int D_80036B24;
 extern char D_80036D80[];
-u32 randomNext(void);
-f32 randomScaled(f32);
+u32 random_next(void);
+f32 random_scaled(f32);
 void *spawn_particle(s32, int *, char *);
 
 typedef struct { s32 a; s32 b; s32 c; } Words3;
@@ -39,13 +39,13 @@ void *spawn_droplet_particle(s32 position) {
 
     particle = spawn_particle(position, &gParticleVelBase, D_80036D80);
     if (particle != NULL) {
-        randomValue = randomNext();
+        randomValue = random_next();
         scaleBase = *(f32 *)0x215934;
         lifetime = (f32)((randomValue % 40) + 0x46);
         particle->duration = lifetime;
         particle->life = lifetime;
-        particle->scale = randomScaled(scaleBase) + scaleBase;
-        particle->size = randomScaled(*(f32 *)0x215938) + *(f32 *)0x21593C;
+        particle->scale = random_scaled(scaleBase) + scaleBase;
+        particle->size = random_scaled(*(f32 *)0x215938) + *(f32 *)0x21593C;
         particle->rotation = *(Words3 *)&gParticleVelBase;
     }
     return particle;

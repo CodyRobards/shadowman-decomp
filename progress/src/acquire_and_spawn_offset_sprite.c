@@ -1,7 +1,7 @@
 extern s32 gLoadedObject;
 extern u8 gEffectColor[];
-extern s32 acquireObject(s32);
-extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
+extern s32 acquire_object(s32);
+extern void spawn_sprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 
 /**
  * Acquires the object named at effect+0x6C (stored to gLoadedObject) and, on success,
@@ -17,14 +17,14 @@ void acquire_and_spawn_offset_sprite(void *effect, void *parent) {
     s32 object;
     s32 objectIndex;
 
-    object = acquireObject(*(s32 *)((u8 *)effect + 0x6C));
+    object = acquire_object(*(s32 *)((u8 *)effect + 0x6C));
     gLoadedObject = object;
     if (object != 0) {
         worldPos[0] = *(f32 *)((u8 *)effect + 0x0) + *(f32 *)((u8 *)parent + 0x54);
         worldPos[1] = *(f32 *)((u8 *)effect + 0x4) + *(f32 *)((u8 *)parent + 0x58);
         worldPos[2] = *(f32 *)((u8 *)effect + 0x8) + *(f32 *)((u8 *)parent + 0x5C);
         objectIndex = (s32)*(f32 *)((u8 *)effect + 0x58);
-        spawnSprite(worldPos[0], worldPos[1], *(s32 *)&worldPos[2], *(s32 *)((u8 *)effect + 0x4C),
+        spawn_sprite(worldPos[0], worldPos[1], *(s32 *)&worldPos[2], *(s32 *)((u8 *)effect + 0x4C),
                       *(f32 *)((u8 *)effect + 0x4C), *(f32 *)0x216834, gEffectColor[0],
                       gEffectColor[1], gEffectColor[2], gEffectColor[3],
                       object + objectIndex * 16);

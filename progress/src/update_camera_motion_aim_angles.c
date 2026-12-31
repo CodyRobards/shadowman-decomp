@@ -17,7 +17,7 @@ typedef struct {
   MotionVec3 pos;
 } CameraPosCB;
 f32 func_8011B7E0(f32, f32);
-s32 setMem(void *, s32, s32);
+s32 set_mem(void *, s32, s32);
 extern s32 D_800458F0;
 extern s32 gFrameCounters[];
 /* Alias kept as its own symbol on purpose: gCameraMotionEntriesPtr is the ents field of
@@ -56,7 +56,7 @@ void update_camera_motion_aim_angles(void)
   s32 tick;
   CameraMotionEntryCB *entry;
   MotionVec3 *aimTarget;
-  setMem(&aimAngles, 0, 0xC);
+  set_mem(&aimAngles, 0, 0xC);
   entryIndex = 5;
   if (((gAimTargetPos == 0) || (gAimTargetPos != gPrevAimTargetPos)) || (D_800458F0 != 0))
   {

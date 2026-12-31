@@ -42,20 +42,20 @@ extern unsigned char D_8007B377;
 #define D_8007B372 (((u8 *)&gSparkleColors)[2])
 extern unsigned char gSparkleColors;
 #define D_8007B371 (((u8 *)&gSparkleColors)[1])
-s32 playSound();
+s32 play_sound();
 s32 stop_sound_voice();
-s32 randomNext();
+s32 random_next();
 f32 math_sin(f32);                             /* extern */
-s32 setMem();
+s32 set_mem();
 s16 *alloc_vertices();
 s32 queue_primitive();
-s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
-s32 anglesToMatrix();
+s32 spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
+s32 angles_to_matrix();
 s32 transform_vec_by_matrix();
 s32 transform_motion_point();
 s32 get_state_value();
 s32 evaluate_bspline_curve();
-void *acquireObject();
+void *acquire_object();
 extern void *gLoadedObject;
 extern s32 gObjectListHeads;
 extern f32 D_80036968;
@@ -291,10 +291,10 @@ void update_timed_camera_sparkle_effect(void *arg0) {
             temp_fs1_2 = -32.0f;
             temp_fs0f_2 = 32.0f;
             do {
-                ((Rec660 *)D_8007B660)[var_s4_3].a = randomNext() % 64;
-                ((Rec660 *)D_8007B660)[var_s4_3].b = randomNext() % 64;
-                ((Rec660 *)D_8007B660)[var_s4_3].c = randomNext() % 12;
-                ((Rec660 *)D_8007B660)[var_s4_3].d = randomNext() % 2;
+                ((Rec660 *)D_8007B660)[var_s4_3].a = random_next() % 64;
+                ((Rec660 *)D_8007B660)[var_s4_3].b = random_next() % 64;
+                ((Rec660 *)D_8007B660)[var_s4_3].c = random_next() % 12;
+                ((Rec660 *)D_8007B660)[var_s4_3].d = random_next() % 2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v0.x = ((Rec660 *)D_8007B660)[var_s4_3].v0.y = ((Rec660 *)D_8007B660)[var_s4_3].v2.x = temp_fs1_2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v1.x = ((Rec660 *)D_8007B660)[var_s4_3].v1.y = ((Rec660 *)D_8007B660)[var_s4_3].v2.y = temp_fs0f_2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v3.x = ((Rec660 *)D_8007B660)[var_s4_3].v3.y = ((Rec660 *)D_8007B660)[var_s4_3].v3.z = ((Rec660 *)D_8007B660)[var_s4_3].v0.z = ((Rec660 *)D_8007B660)[var_s4_3].v2.z = 0.0f;
@@ -317,14 +317,14 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                     (&D_8007B388)[var_a0_2] = six;
                 }
             }
-            temp_ret_2 = randomNext();
+            temp_ret_2 = random_next();
             ((S2B0 *)&D_8007B2B0)->b4 = (f32) (temp_ret_2 % 360);
-            temp_v0_2 = randomNext();
+            temp_v0_2 = random_next();
             ((S2B0 *)&D_8007B2B0)->b8 = 0;
             ((S2B0 *)&D_8007B2B0)->b0 = (f32) (temp_v0_2 % 360);
-            setMem(&D_8007B930, 0, 0xF0);
+            set_mem(&D_8007B930, 0, 0xF0);
             D_8007B2CC = -1;
-            D_8007B2D4 = playSound(-1, gCameraPos, 0);
+            D_8007B2D4 = play_sound(-1, gCameraPos, 0);
             D_8007B2D8 = -1;
             return;
         }
@@ -349,8 +349,8 @@ void update_timed_camera_sparkle_effect(void *arg0) {
         if (temp_fv1f < temp_fv0f_2) {
             ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
         }
-        anglesToMatrix(&D_8007B2B0, D_8007B2E0);
-        gLoadedObject = acquireObject(0x14);
+        angles_to_matrix(&D_8007B2B0, D_8007B2E0);
+        gLoadedObject = acquire_object(0x14);
         if (gLoadedObject != NULL) {
             for (var_s6 = 0; var_s6 < var_s7; var_s6++) {
                 if (gLoadedObject == NULL) {
@@ -358,7 +358,7 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                 }
                 temp_s1 = &((Rec660 *)D_8007B660)[var_s6];
                 if (D_8007B2CC != var_s7) {
-                    playSound(0xD3, &((Vec93208 *)D_8007BA28)[var_s6], 0);
+                    play_sound(0xD3, &((Vec93208 *)D_8007BA28)[var_s6], 0);
                     D_8007B2CC = var_s7;
                 }
                 pts[0] = ((Vec93208 *)D_8007BA28)[var_s6];
@@ -494,11 +494,11 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                     if (gLoadedObject != NULL) {
                         temp_fs0_3 = 8.0f;
                         temp_fs0f_3 = 1.0f;
-                        spawnSprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
+                        spawn_sprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                         if (gLoadedObject != NULL) {
-                            spawnSprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
+                            spawn_sprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                             if (gLoadedObject != NULL) {
-                                spawnSprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
+                                spawn_sprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                             }
                         }
                     }
@@ -506,7 +506,7 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                         temp_a3 = temp_s1->cnt << 5;
                         if (gLoadedObject != NULL) {
                             temp_fv0_5 = temp_a3;
-                            spawnSprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], (char *)gLoadedObject + temp_s1->cnt * 0x10);
+                            spawn_sprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], (char *)gLoadedObject + temp_s1->cnt * 0x10);
                         }
                         temp_s1->cnt++;
                         if (temp_s1->cnt == 8) {
@@ -515,7 +515,7 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                     }
             }
         }
-        gLoadedObject = acquireObject(2);
+        gLoadedObject = acquire_object(2);
         if (gLoadedObject != NULL) {
             vC8.y = vC8.x = 0.0f;
             for (var_s4_3 = 5; var_s4_3 >= 0; var_s4_3--) {
@@ -527,11 +527,11 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                     temp_fs0_4 = 32.0f;
                     transform_motion_point(gCameraMotion, **(s32 **)((s32 **)D_80036A88 + var_s4_3), gParticleVelBase, &vE8);
                     for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
-                    vC8.z = randomNext() % 360;
-                    anglesToMatrix(&vC8, D_8007B310);
-                    tri[0].x = randomNext() % 32 - 16;
-                    tri[0].y = randomNext() % 32 - 32;
-                    tri[0].z = randomNext() % 32 - 32;
+                    vC8.z = random_next() % 360;
+                    angles_to_matrix(&vC8, D_8007B310);
+                    tri[0].x = random_next() % 32 - 16;
+                    tri[0].y = random_next() % 32 - 32;
+                    tri[0].z = random_next() % 32 - 32;
                     transform_vec_by_matrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
@@ -587,7 +587,7 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                 }
             }
         }
-        gLoadedObject = acquireObject(0x1C);
+        gLoadedObject = acquire_object(0x1C);
         if (gLoadedObject != NULL) {
             var_s4_3 = 12;
             var_s1_4 = (Part93208 *)&D_8007B930;
@@ -596,11 +596,11 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                 var_v1 = (char *)&gSparkleColors;
                 if (var_s1_4->life == 0) {
                     transform_motion_point(gCameraMotion, *tbl93[var_s4_3 & 7], gParticleVelBase, &var_s1_4->pos);
-                    var_s1_4->life = randomNext() % 64 + 1;
+                    var_s1_4->life = random_next() % 64 + 1;
                     var_s1_4->speed = 4 / var_s1_4->life;
-                    var_s1_4->pos.x += randomNext() % 64 - 32;
-                    var_s1_4->pos.y += randomNext() % 24 - 12;
-                    var_s1_4->pos.z += randomNext() % 64 - 32;
+                    var_s1_4->pos.x += random_next() % 64 - 32;
+                    var_s1_4->pos.y += random_next() % 24 - 12;
+                    var_s1_4->pos.z += random_next() % 64 - 32;
                 }
                 temp_v0_12 = (var_s1_4->life >> 1) + 0x20;
                 ((u8 *)var_v1)[15] = temp_v0_12;
@@ -610,7 +610,7 @@ void update_timed_camera_sparkle_effect(void *arg0) {
                 var_s1_4->pos.y += var_s1_4->speed;
                 var_s1_4->life--;
                 if (gLoadedObject != NULL) {
-                    spawnSprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&gSparkleColors)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gLoadedObject);
+                    spawn_sprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&gSparkleColors)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gLoadedObject);
                 }
             }
         }

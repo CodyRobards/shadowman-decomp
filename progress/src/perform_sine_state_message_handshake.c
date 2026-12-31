@@ -1,6 +1,6 @@
 extern s32 receive_reply_is_zero(void *);
-extern s32 sendMessage(void *, void *, s32);
-extern s32 receiveMessage(void *, void *, s32);
+extern s32 send_message(void *, void *, s32);
+extern s32 receive_message(void *, void *, s32);
 extern char gSineOnOffState[];
 extern char gSaveMenuState[];
 
@@ -27,7 +27,7 @@ void perform_sine_state_message_handshake(void) {
     } else {
         sineMessage.sp10 = 1;
     }
-    sendMessage(gSineOnOffState, &sineMessage, 1);
-    receiveMessage(gSaveMenuState, reply, 1);
+    send_message(gSineOnOffState, &sineMessage, 1);
+    receive_message(gSaveMenuState, reply, 1);
 }
 

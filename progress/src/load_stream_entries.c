@@ -4,7 +4,7 @@ extern Words8 D_211DE4;
 extern s32 D_202970[];
 s32 stream_read_s16(void *);
 s32 stream_read_u8(void *);
-s32 randomNext(void);
+s32 random_next(void);
 void set_sound_table_id_remap2(s32, s32);
 
 /**
@@ -36,7 +36,7 @@ void load_stream_entries(void *stream, s32 entryCount, StreamEntry *entries) {
         do { do { do { do { stream_read_u8(stream); } while (0); } while (0); } while (0); } while (0);
         do { entries->secondaryValue = 0; entries->field8 = 0; } while (0);
         do { do { do { candidateCount = stream_read_u8(stream); } while (0); } while (0); } while (0);
-        randomCandidate = randomNext() % candidateCount;
+        randomCandidate = random_next() % candidateCount;
         entries->chosenId = -1;
         do { for (candidateIndex = candidateCount - 1; candidateIndex != -1; candidateIndex--, randomCandidate--) {
             if (randomCandidate == 0) {

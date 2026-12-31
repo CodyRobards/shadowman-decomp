@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(s32);                         /* extern */
+M2C_UNK mem_block_free(s32);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
 /**
@@ -25,7 +25,7 @@ void free_trail_buffer_and_retire_effect(void *effectOwner) {
 
     trailBufferBlockId = M2C_FIELD(effectOwner, s32 *, 0xC);
     if (trailBufferBlockId != 0) {
-        memBlockFree(trailBufferBlockId);
+        mem_block_free(trailBufferBlockId);
     }
     finish_expired_effect(effectOwner);
 }

@@ -60,7 +60,7 @@ extern u8 D_80035270[], D_80035278[], D_80035280[], D_80035288[];
 extern void *jtbl_2150D0[];
 
 void stop_sound(s8 *);
-u32 randomNext(void);
+u32 random_next(void);
 s32 attempt_actor_attack(s32);
 s32 refresh_actor_line_of_sight_if_due(void);
 s32 try_start_actor_attack(f32, s32);
@@ -213,7 +213,7 @@ Lcase4:
         goto Ldone;
     }
     try_enter_actor_state16_when_in_range(D_00212078[gActor->unk40].unk40, 0x7F);
-    gActor->unk9C = (randomNext() & 4) * 10;
+    gActor->unk9C = (random_next() & 4) * 10;
     goto Ldone;
 Lcase5:
     if ((u8)attempt_actor_attack(2) == 1) {

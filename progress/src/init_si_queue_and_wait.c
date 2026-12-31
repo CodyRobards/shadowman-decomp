@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 receiveMessage(s32 *, s32 *, s32);
-s32 sendMessage(s32 *, s32, s32);
+s32 receive_message(s32 *, s32 *, s32);
+s32 send_message(s32 *, s32, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32) __attribute__((pure));
 extern s32 gSiQueueInitialized;
 extern s32 gSiMesgBuffer;
@@ -33,7 +33,7 @@ void init_si_queue_and_wait(void) {
   } else {
   }
   osCreateMesgQueue(&data_8004F088,&gSiMesgBuffer,1);
-  sendMessage(&gSiMesgQueue,0,0);
+  send_message(&gSiMesgQueue,0,0);
  }
- receiveMessage(&gSiMesgQueue,&receivedMsg,1);
+ receive_message(&gSiMesgQueue,&receivedMsg,1);
 }

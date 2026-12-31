@@ -12,8 +12,8 @@ typedef struct { u8 pad00[4]; u16 flags; u8 pad06[0x32]; } AnimEntry;
 typedef struct { u8 pad00[4]; s16 cur; u8 pad06[0x2A]; AnimEntry *entries; } AnimObj;
 typedef struct { u8 pad00[4]; f32 unk04; u8 pad08[0x14]; f32 angle; u8 pad20[4]; Vec3f pos; } PlayerObj;
 
-void setMem(void *, s32, s32);
-void buildYawMatrix(f32);
+void set_mem(void *, s32, s32);
+void build_yaw_matrix(f32);
 void transform_motion_point(AnimObj *, s32, Vec3f *, Vec3f *);
 extern f32 gYawMatrix[3][3];
 extern s32 gInputPressed;
@@ -54,7 +54,7 @@ void update_camera_mode5(CamState *cam) {
     s32 stick;
     s32 stickPastDeadzone;
 
-    setMem(&workVec, 0, sizeof(Vec3f));
+    set_mem(&workVec, 0, sizeof(Vec3f));
     stick = gPadStickX;
     if (stick > 10) {
         stickPastDeadzone = stick - 10;
@@ -80,7 +80,7 @@ void update_camera_mode5(CamState *cam) {
     }
     transform_motion_point(&gCameraMotion, 5, &workVec, &anchor);
     anchor.y -= D_20DDD4;
-    buildYawMatrix(gCamera.angle);
+    build_yaw_matrix(gCamera.angle);
     workVec.y = 0.0f;
     workVec.z = D_20DDD8;
     workVec.x = 0.0f;

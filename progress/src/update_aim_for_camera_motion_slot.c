@@ -1,4 +1,4 @@
-s8 *setMem();
+s8 *set_mem();
 void update_aim_entry();
 typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } MotionEntry802BC8F0;
 typedef struct { s16 ids[2]; u16 thirdMotionId; u8 pad6[0x2A]; MotionEntry802BC8F0 *entries; } CameraMotion802BC8F0;
@@ -17,7 +17,7 @@ void update_aim_for_camera_motion_slot(s32 slot) {
     char zeroedVector[0x10];
     s32 aimEntryIndex;
 
-    setMem(zeroedVector, 0, 0xC);
+    set_mem(zeroedVector, 0, 0xC);
     aimEntryIndex = 0xA;
     if (slot == 0) {
         aimEntryIndex = 6;

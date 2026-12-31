@@ -1,4 +1,4 @@
-s32 allocZeroedBlock(s32, s32, s32);
+s32 alloc_zeroed_block(s32, s32, s32);
 s32 read_word(s32);
 extern s32 *gSharedChunkTable;
 
@@ -37,7 +37,7 @@ void build_entry_chunk_table(s32 *archive, s32 entryIndex, EntryChunkInfo *outIn
         outInfo->table = 0;
         outInfo->count = 1;
         if (outInfo->flags & 2) {
-            outInfo->table = (s32 *)allocZeroedBlock(4, 3, 0);
+            outInfo->table = (s32 *)alloc_zeroed_block(4, 3, 0);
         } else {
             outInfo->table = gSharedChunkTable;
         }
@@ -46,7 +46,7 @@ void build_entry_chunk_table(s32 *archive, s32 entryIndex, EntryChunkInfo *outIn
     }
     chunkIndex = (u32)(entrySize + 0x4000) >> 14;
     if (outInfo->flags & 2) {
-        outInfo->table = (s32 *)allocZeroedBlock(chunkIndex * 4, 3, 0);
+        outInfo->table = (s32 *)alloc_zeroed_block(chunkIndex * 4, 3, 0);
     } else {
         outInfo->table = gSharedChunkTable;
     }

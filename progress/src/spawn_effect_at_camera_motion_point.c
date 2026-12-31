@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK transform_motion_point(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
 s32 spawn_effect_at(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK play_indexed_sound(M2C_UNK *, M2C_UNK);          /* extern */
@@ -29,7 +29,7 @@ void spawn_effect_at_camera_motion_point(void) {
     char zeroPoint[0x10];
     char motionPoint[0x10];
 
-    setMem(zeroPoint, 0, 0xC);
+    set_mem(zeroPoint, 0, 0xC);
     transform_motion_point(&gCameraMotion, D_80072BCC, zeroPoint, motionPoint);
     if (spawn_effect_at(motionPoint, zeroPoint, &D_21792C, 0, 0, 0) == 0) {
         play_indexed_sound(motionPoint, 0x48);

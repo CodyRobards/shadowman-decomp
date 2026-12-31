@@ -4,9 +4,9 @@ typedef struct {
   u8 b;
   u8 a;
 } EffectColorRGBA;
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, EffectFrame *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, EffectFrame *);
 s32 get_particle_frame_count(s32);
-EffectFrame *acquireObject(s32);
+EffectFrame *acquire_object(s32);
 void sweep_effect_particle(void *, f32);
 extern EffectFrame *gLoadedObject;
 extern EffectColorRGBA gEffectColor;
@@ -45,7 +45,7 @@ void update_effect_particle_sprite(EffectParticle *particle)
   {
     particle->life = 0.0f;
   }
-  gLoadedObject = acquireObject(particle->texture);
+  gLoadedObject = acquire_object(particle->texture);
   if (gLoadedObject != 0)
   {
     (void)&frame;
@@ -57,7 +57,7 @@ void update_effect_particle_sprite(EffectParticle *particle)
     }
     if (gLoadedObject != 0)
     {
-      spawnSprite(particle->x, particle->y, particle->z, particle->scale, particle->scale, *((f32 *) 0x215B88), gEffectColor.r, gEffectColor.g, gEffectColor.b, gEffectColor.a, &gLoadedObject[frame]);
+      spawn_sprite(particle->x, particle->y, particle->z, particle->scale, particle->scale, *((f32 *) 0x215B88), gEffectColor.r, gEffectColor.g, gEffectColor.b, gEffectColor.a, &gLoadedObject[frame]);
     }
   }
 }

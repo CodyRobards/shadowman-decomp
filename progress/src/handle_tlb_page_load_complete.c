@@ -1,4 +1,4 @@
-void link_list_node(void *, void *); void prepend_list_node(void *, void *); void map_pages_to_tlb_slot(s16, void *, u8, u8 *); s32 sendMessage(s32 *, void *, s32); void resume_thread(void *); void invalidate_dcache(s32, s32); void invalidate_icache(s32, s32); extern s32 gTlbFreeEntryQueue[]; extern s32 gTlbMappedNodeList[];
+void link_list_node(void *, void *); void prepend_list_node(void *, void *); void map_pages_to_tlb_slot(s16, void *, u8, u8 *); s32 send_message(s32 *, void *, s32); void resume_thread(void *); void invalidate_dcache(s32, s32); void invalidate_icache(s32, s32); extern s32 gTlbFreeEntryQueue[]; extern s32 gTlbMappedNodeList[];
 typedef struct {
     u8 pad00[0x0E];
     s16 page;
@@ -28,5 +28,5 @@ void handle_tlb_page_load_complete(TlbLoadCompleteMessage *message) {
 L_shared:
     message->faultingThread->state = 2;
     resume_thread(message->faultingThread);
-    sendMessage(gTlbFreeEntryQueue, message, 1);
+    send_message(gTlbFreeEntryQueue, message, 1);
 }

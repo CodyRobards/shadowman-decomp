@@ -1,6 +1,6 @@
 typedef struct { s32 w[3]; } Words3;
 s32 play_sound_at();
-s32 playSound();
+s32 play_sound();
 extern f32 gFrameDelta;
 
 /* State at object+0x6C: phase 0/1/2, the position words captured at
@@ -70,7 +70,7 @@ void update_pingpong_slide_object(PingPongSlideArg *node) {
         limit = *(f32 *)0x203894;
         state->offset = newOffset;
         if (limit < newOffset) {
-            playSound(0x1D2, &object->positionWords, 0);
+            play_sound(0x1D2, &object->positionWords, 0);
             state->offset = limit;
             state->phase = 2;
         }
@@ -80,7 +80,7 @@ void update_pingpong_slide_object(PingPongSlideArg *node) {
         newOffset2 = state->offset - (gFrameDelta * *(f32 *)0x203898);
         state->offset = newOffset2;
         if (newOffset2 < 0.0f) {
-            playSound(0x1D2, &object->positionWords, 0);
+            play_sound(0x1D2, &object->positionWords, 0);
             state->offset = 0.0f;
             state->phase = 1;
         }

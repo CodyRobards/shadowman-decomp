@@ -16,10 +16,10 @@ extern char D_800317F0[];
 extern char D_80031840[];
 extern char D_80031878[];
 s32 is_actor_beyond_weapon_range(void);
-s32 randomNext(void);
+s32 random_next(void);
 void append_candidate_entry(void *, char *, u16 *);
 char *pick_random_candidate_entry(void *, void *, u16);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 
 /**
  * Builds a weighted candidate list for this actor and picks one at random from
@@ -48,7 +48,7 @@ char *pick_weighted_candidate_entry_facing(WeightedActor *actor) {
     beyondRange = is_actor_beyond_weapon_range();
     weights = actor->weights;
     totalWeight = weights->weight[0] + weights->weight[1] + weights->weight[2];
-    roll = randomNext() % totalWeight;
+    roll = random_next() % totalWeight;
     if (roll < weights->weight[0]) {
         switch (beyondRange) {
         case 0:
@@ -62,8 +62,8 @@ char *pick_weighted_candidate_entry_facing(WeightedActor *actor) {
             break;
         case 1:
             append_candidate_entry(candidates, D_800316C8, &candidateCount);
-            transformVector(0.0f, 0.0f, 1.0f, &forward, gCameraTransform.m);
-            if (forward.x * actor->x + forward.z * actor->z < 0.0f || randomNext() % 8 == beyondRange) {
+            transform_vector(0.0f, 0.0f, 1.0f, &forward, gCameraTransform.m);
+            if (forward.x * actor->x + forward.z * actor->z < 0.0f || random_next() % 8 == beyondRange) {
                 append_candidate_entry(candidates, D_80031730, &candidateCount);
             }
             break;

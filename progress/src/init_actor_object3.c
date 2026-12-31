@@ -26,11 +26,11 @@ extern ActorObject3 *gType3Object;
 extern char D_28334C[];
 void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
-u32 memBlockAllocZeroed(s32, s32, s32);
+u32 mem_block_alloc_zeroed(s32, s32, s32);
 ActorObject3 *make_pointer_from_halves(u16, u16);
 void apply_weapon_model(s32);
 void set_actor_state(s32);
-void normalizeVec();
+void normalize_vec();
 void restore_current_actor(void);
 
 /**
@@ -41,7 +41,7 @@ void restore_current_actor(void);
  * split across the actor's unk92/unk94 halves) and marks it type 3 in
  * gType3Object, loads weapon models 0x2B and 0x22, switches the actor to
  * state 2, then fills in the object's table pointers and weapon/animation
- * bytes, normalizes the two ROM vectors passed to normalizeVec, and finally
+ * bytes, normalizes the two ROM vectors passed to normalize_vec, and finally
  * restores the previous actor.
  */
 void init_actor_object3(s32 body) {
@@ -54,7 +54,7 @@ void init_actor_object3(s32 body) {
     gAimYawLimits = 0;
     force_play_actor_anim(0, 0);
     gActor->unk44 = (gActor->unk44 | 0x200208A) & ~0x10;
-    allocAddr = memBlockAllocZeroed(0x150, 2, 0);
+    allocAddr = mem_block_alloc_zeroed(0x150, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
     gType3Object = make_pointer_from_halves(gActor->unk94, gActor->unk92);
@@ -87,8 +87,8 @@ void init_actor_object3(s32 body) {
     obj->unk4B = 0x1E;
     obj->unk134 = 0;
     obj->unk4C = 0xC;
-    normalizeVec(D_80033758);
-    normalizeVec(D_80033790);
+    normalize_vec(D_80033758);
+    normalize_vec(D_80033790);
     obj->unk124 = D_28334C;
     restore_current_actor();
 }

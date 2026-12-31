@@ -1,8 +1,8 @@
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 /**
  * Computes the world axis-aligned bounds of an actor's collision object: scans the mesh's s16 vertex
  * triples for per-axis minima/maxima, then adds the object position (at +0x58) to each, writing
- * min/max X, Y and Z into outBounds. The minimum corner is also passed through transformVector with
+ * min/max X, Y and Z into outBounds. The minimum corner is also passed through transform_vector with
  * the object's rotation matrix, as in the original.
  */
 void compute_object_world_bounds(void *actor, void *outBounds)
@@ -59,7 +59,7 @@ void compute_object_world_bounds(void *actor, void *outBounds)
     }
     while (vertexIndex < count);
   }
-  transformVector(minX, minY, minZ, &transformedMin, (char *)object + 0x34);
+  transform_vector(minX, minY, minZ, &transformedMin, (char *)object + 0x34);
   *((f32 *) (((char *) outBounds) + 0)) = minX + *((f32 *) (((char *) object) + 0x58));
   *((f32 *) (((char *) outBounds) + 4)) = maxX + *((f32 *) (((char *) object) + 0x58));
   *((f32 *) (((char *) outBounds) + 8)) = minY + *((f32 *) (((char *) object) + 0x5C));

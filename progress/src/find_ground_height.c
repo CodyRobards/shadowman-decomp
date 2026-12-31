@@ -6,7 +6,7 @@ typedef struct { char pad0[8]; u16 surfaceIndex; } SweepHitPart;
 typedef struct { char pad0[0x78]; s32 hitType; f32 dist; f32 pos[3]; SweepHitSurface *hitSurface; SweepHitPart *hitPart; s32 unk94; s32 unk98; } SweepResult;
 typedef struct { char pad0[0x30]; f32 heightOffset; char pad34[0x38]; } BodyTypeInfo;
 typedef struct { char pad0[0x28]; f32 groundHeight; } BodyInfo;
-void normalizeVec(f32 *);
+void normalize_vec(f32 *);
 void run_trace_sweep_with_mode(f32 *, f32 *, s32, s32);
 extern BodyTypeInfo gWeaponInfo[];
 extern BodyInfo *gBody;
@@ -32,7 +32,7 @@ f32 find_ground_height(Vec3fGroundHeight pos, f32 moveDirX, f32 moveDirZ)
     probeStart[0] = moveDirX;
     probeStart[1] = 0.0f;
     probeStart[2] = moveDirZ;
-    normalizeVec(probeStart);
+    normalize_vec(probeStart);
     probeStart[0] *= gActor->probeRadius;
     probeStart[2] *= gActor->probeRadius;
     probeStart[0] += pos.x;

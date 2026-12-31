@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 spawn_particle_type47(f32 *, f32 *);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
 extern s32 gParticleVelBase;
@@ -23,19 +23,19 @@ void spawn_impact_particle_burst(void *source) {
 
     for (effectIndex = 0U; effectIndex < 4U; effectIndex++) {
         sp28words = *(struct VecWords *)((s8 *)source + 0x54);
-        { ((f32 *)sp28words.w)[0] += randomOffset(positionJitter);
-        ((f32 *)sp28words.w)[1] += randomOffset(positionJitter);
-        ((f32 *)sp28words.w)[2] += randomOffset(positionJitter);
-        randomValue = randomScaled(*(f32 *)0x216AEC) + velocityXBase;
-        velocityY = randomScaled(*(f32 *)0x216AF0) + velocityYBase;
+        { ((f32 *)sp28words.w)[0] += random_offset(positionJitter);
+        ((f32 *)sp28words.w)[1] += random_offset(positionJitter);
+        ((f32 *)sp28words.w)[2] += random_offset(positionJitter);
+        randomValue = random_scaled(*(f32 *)0x216AEC) + velocityXBase;
+        velocityY = random_scaled(*(f32 *)0x216AF0) + velocityYBase;
         spawn_effect(0x46, sp28words.w, &gParticleVelBase, randomValue, velocityY, 1); }
     }
     particleIndex = 0;
     randomValue = *(f32 *)0x216AF4;
     for (; particleIndex < 0x20U; particleIndex++) {
-        sp18[0] = randomOffset(randomValue);
-        sp18[1] = randomOffset(randomValue);
-        sp18[2] = randomOffset(randomValue);
+        sp18[0] = random_offset(randomValue);
+        sp18[1] = random_offset(randomValue);
+        sp18[2] = random_offset(randomValue);
         spawn_particle_type47((s8 *)source + 0x54, sp18);
     }
 }

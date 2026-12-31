@@ -22,7 +22,7 @@ extern s32 D_80074BFC;
 extern H_3C8 *D_80075510;
 extern f32 gAimConeHalfAngle;
 extern u8 D_2C1034[];
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void reset_active_entities(void *);
 void invoke_callback_on_flagged_objects(void *, s32, void *);
 void set_active_model(s32, s32, s32);
@@ -37,7 +37,7 @@ void activate_model_and_snap_camera(Vec3_3C8 *cameraPos, s32 modelId)
 {
     set_active_model(gObjectList, modelId, 1);
     gActiveModelId = modelId;
-    playSound(0x1FB, &gCameraPos, 0);
+    play_sound(0x1FB, &gCameraPos, 0);
     gCameraSnapFrames = 5;
     D_80075510->unk16 = 2;
     gCameraPos.pos = *cameraPos;

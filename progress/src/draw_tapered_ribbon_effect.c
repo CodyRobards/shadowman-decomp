@@ -53,9 +53,9 @@ typedef struct
 } Tex;
 void *alloc_vertices(s32);
 void emit_textured_strip(void *, s32, s32, void *, void *);
-void buildZRotationMatrix(f32);
+void build_z_rotation_matrix(f32);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(void *, f32 *);
 f32 compute_life_scale(void *, f32, f32);
@@ -135,7 +135,7 @@ void draw_tapered_ribbon_effect(Arg *effect)
     l1.f70 = (u32) ((effect->unk30 * 255.0f) / effect->unk2C);
   }
   l1.f30 = compute_life_scale(effect, 1.0f, 0.95f);
-  l1.f80 = acquireObject(D_8002C844);
+  l1.f80 = acquire_object(D_8002C844);
   if (effect->unk51 == 0)
   {
     build_direction_matrix(&effect->unk6C, l1.m34);
@@ -212,7 +212,7 @@ void draw_tapered_ribbon_effect(Arg *effect)
     I.z -= effect->unk54.z;
     G.x = 100.0f;
     xstep = G.x / d;
-    buildZRotationMatrix(outer);
+    build_z_rotation_matrix(outer);
     G.x -= xstep;
     xform(&H, &G, gZRotationMatrix);
     xform(&C, &H, l1.m34);
@@ -234,7 +234,7 @@ void draw_tapered_ribbon_effect(Arg *effect)
       verts[j * 4 + 1].ob[1] = B.y;
       verts[j * 4 + 1].ob[2] = B.z;
       inner += angStep;
-      buildZRotationMatrix(inner);
+      build_z_rotation_matrix(inner);
       xform(&H, &G, gZRotationMatrix);
       I.x += F.x;
       I.y += F.y;

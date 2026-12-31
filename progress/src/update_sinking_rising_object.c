@@ -31,7 +31,7 @@ typedef struct { u8 pad0[0x24]; SinkingVec3 pos; } CameraPosition;
 typedef struct { s32 unk0; s32 frameTicks; } FrameTickPair;
 extern CameraPosition gCamera;
 extern FrameTickPair gFrameCounters;
-extern s32 playSound(s32, void *, s32);
+extern s32 play_sound(s32, void *, s32);
 extern f32 distance_sq_between_points(SinkingVec3 *, SinkingVec3 *);
 /**
  * Updates a sinking/rising object. While its countdown (framesLeft) is
@@ -57,9 +57,9 @@ void update_sinking_rising_object(SinkingEntry *entry)
     if (state->elapsed == 0.0f)
     {
       if (entry->kindId == 0x211) {
-        playSound(0x1d1, &object->pos, 0);
+        play_sound(0x1d1, &object->pos, 0);
       } else {
-        playSound(0x12e, &object->pos, 0);
+        play_sound(0x12e, &object->pos, 0);
       }
     }
     verticalStep = gFrameCounters.frameTicks;

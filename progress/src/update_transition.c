@@ -27,7 +27,7 @@ extern void queue_sound(s16, s32, s32);
 extern void noop_hook();
 extern void send_channel_stop_message(void);
 extern void receive_reply_is_zero(void *);
-extern void transformVector(f32, f32, f32, void *, void *);
+extern void transform_vector(f32, f32, f32, void *, void *);
 extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void finish_transition_actor_replacement(void *);
@@ -143,7 +143,7 @@ void update_transition(Transition *transition)
     else
     {
       angle = *((f32 *) 0x202F48);
-      transformVector(angle, angle, 20.0f, &position, ((u8 *)&gCameraMatrix));
+      transform_vector(angle, angle, 20.0f, &position, ((u8 *)&gCameraMatrix));
     }
     position.x += data->offset.x;
     position.y += data->offset.y;

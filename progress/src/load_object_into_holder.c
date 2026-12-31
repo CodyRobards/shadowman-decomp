@@ -45,8 +45,8 @@ typedef struct {
     s16 m14;
 } Holder;
 
-void *allocZeroedBlock();
-void *memBlockAllocZeroed();
+void *alloc_zeroed_block();
+void *mem_block_alloc_zeroed();
 void empty_pre_archive_load_hook();
 s32 init_stream_reader();
 void close_stream();
@@ -156,9 +156,9 @@ void load_object_into_holder(Holder *holder, u8 useTrackedAlloc) {
     size5 = size4 + ((colorCount * 8 + 3) & ~3);
     totalSize = size5 + ((floatPointCount * 16 + 3) & ~3);
     if (useTrackedAlloc) {
-        mem = allocZeroedBlock(totalSize, 2, 0);
+        mem = alloc_zeroed_block(totalSize, 2, 0);
     } else {
-        mem = memBlockAllocZeroed(totalSize, 2, 0);
+        mem = mem_block_alloc_zeroed(totalSize, 2, 0);
     }
     obj = (Obj *)(mem + size0);
     obj->m14 = mem + 0x54;
@@ -205,18 +205,18 @@ void load_object_into_holder(Holder *holder, u8 useTrackedAlloc) {
         stream_read_u32(r);
         if (useTrackedAlloc) {
             partCount = stream_read_s16(r);
-            obj->parts = allocZeroedBlock(partCount * 12, 2, 0);
+            obj->parts = alloc_zeroed_block(partCount * 12, 2, 0);
             obj->parts->count = partCount;
             obj->parts->n1 = stream_read_s16(r);
-            obj->parts->p4 = allocZeroedBlock(obj->parts->n1, 2, 0);
-            ptr = allocZeroedBlock((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->p4 = alloc_zeroed_block(obj->parts->n1, 2, 0);
+            ptr = alloc_zeroed_block((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
             partCount = stream_read_s16(r);
-            obj->parts = memBlockAllocZeroed(partCount * 12, 2, 0);
+            obj->parts = mem_block_alloc_zeroed(partCount * 12, 2, 0);
             obj->parts->count = partCount;
             obj->parts->n1 = stream_read_s16(r);
-            obj->parts->p4 = memBlockAllocZeroed(obj->parts->n1, 2, 0);
-            ptr = memBlockAllocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->p4 = mem_block_alloc_zeroed(obj->parts->n1, 2, 0);
+            ptr = mem_block_alloc_zeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         }
         read_stream_bytes(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {

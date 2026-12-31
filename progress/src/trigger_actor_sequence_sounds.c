@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK queue_sound(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK play_sound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK advance_actor_sequence();                            /* extern */
 M2C_UNK dispatch_flagged_object_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
@@ -35,8 +35,8 @@ void trigger_actor_sequence_sounds(void *step) {
         advance_actor_sequence();
         dispatch_flagged_object_callbacks(2, &D_248C7C);
         queue_sound(0x1D, 0x3F, 0x7FFF);
-        playSound(-1, objectPos, 0);
-        playSound(0x165, objectPos, 0);
+        play_sound(-1, objectPos, 0);
+        play_sound(0x165, objectPos, 0);
         set_flag(0xA7);
         M2C_FIELD(triggerObject, s16 *, 0x7A) = 0x7F;
     }

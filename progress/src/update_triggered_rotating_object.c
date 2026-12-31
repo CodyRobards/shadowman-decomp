@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK play_sound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK multiply_3x4_matrices(M2C_UNK *, M2C_UNK *, void *); /* extern */
-M2C_UNK buildYawMatrix(f32);                         /* extern */
-M2C_UNK buildZRotationMatrix(f32);                         /* extern */
+M2C_UNK build_yaw_matrix(f32);                         /* extern */
+M2C_UNK build_z_rotation_matrix(f32);                         /* extern */
 M2C_UNK build_matrix(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
@@ -50,10 +50,10 @@ void update_triggered_rotating_object(void *task) {
         if (((M2C_FIELD(object, s8 *, 0x71) == 0) && (flag_is_set(0x5F) != 0)) || ((M2C_FIELD(object, s8 *, 0x71) == 6) && (flag_is_set(0x60) != 0))) {
             build_matrix(object + 0x18, localMatrix, object + 0x24);
             if (M2C_FIELD(object, f32 *, 0x18) == 0.0f) {
-                buildZRotationMatrix(*(f32 *)0x2037AC);
+                build_z_rotation_matrix(*(f32 *)0x2037AC);
                 multiply_3x4_matrices(&gZRotationMatrix, localMatrix, object + 0x34);
             } else {
-                buildYawMatrix(*(f32 *)0x2037B0);
+                build_yaw_matrix(*(f32 *)0x2037B0);
                 multiply_3x4_matrices(&gYawMatrix, localMatrix, object + 0x34);
             }
             M2C_FIELD(swing, s32 *, 0) = 3;
@@ -72,13 +72,13 @@ void update_triggered_rotating_object(void *task) {
         M2C_FIELD(swing, s32 *, 0) = 2;
         return;
 case1_zero:
-        playSound(0x1C2, object + 0x24, 0);
+        play_sound(0x1C2, object + 0x24, 0);
         set_flag(0x5F);
         M2C_FIELD(swing, f32 *, 8) = 0.0f;
         M2C_FIELD(swing, s32 *, 0) = 2;
         return;
 case1_six:
-        playSound(0x1C1, object + 0x24, 0);
+        play_sound(0x1C1, object + 0x24, 0);
         set_flag(0x60);
         M2C_FIELD(swing, f32 *, 8) = 0.0f;
         M2C_FIELD(swing, s32 *, 0) = 2;
@@ -93,10 +93,10 @@ case1_six:
         }
         build_matrix(object + 0x18, localMatrix, object + 0x24);
         if (M2C_FIELD(object, f32 *, 0x18) == 0.0f) {
-            buildZRotationMatrix(-M2C_FIELD(swing, f32 *, 8));
+            build_z_rotation_matrix(-M2C_FIELD(swing, f32 *, 8));
             multiply_3x4_matrices(&gZRotationMatrix, localMatrix, object + 0x34);
         } else {
-            buildYawMatrix(M2C_FIELD(swing, f32 *, 8));
+            build_yaw_matrix(M2C_FIELD(swing, f32 *, 8));
             multiply_3x4_matrices(&gYawMatrix, localMatrix, object + 0x34);
         }
         break;

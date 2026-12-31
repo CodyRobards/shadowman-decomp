@@ -16,9 +16,9 @@ f64 sqrt(f64);
 f64 asin(f64);
 f64 cos(f64);
 f64 sin(f64);
-u32 randomNext(void);
-s32 playSound(s32, PuzzleVec *, s32);
-void spawnEffect(PuzzleVec *, PuzzleVec *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+u32 random_next(void);
+s32 play_sound(s32, PuzzleVec *, s32);
+void spawn_effect_particle_full(PuzzleVec *, PuzzleVec *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern const PuzzleVec D_2035C8;
 extern f32 gFrameDelta;
 
@@ -63,7 +63,7 @@ void update_puzzle_mechanism(PuzzleState *state) {
         s32 rnd;
         s32 rnd2;
         vel = D_2035C8;
-        rnd = randomNext();
+        rnd = random_next();
         if (state->angle > 1.5707964f && state->angle < 4.712389f) {
             if (rnd & 1) {
                 pos.x = state->platform->pos.x + 128.0f;
@@ -74,29 +74,29 @@ void update_puzzle_mechanism(PuzzleState *state) {
             }
             pos.y = 640.0f;
             pos.z = state->platform->pos.z + (rnd & 0x1FF) - 256.0f;
-            spawnEffect(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
+            spawn_effect_particle_full(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) random_next() % 3, 0xFF, 0xFF, 0xFF, 2);
         } else if (rnd & 0x400) {
             vel.z = state->index >= 2 ? 8.0f : -8.0f;
             pos.x = (rnd & 0x7F) + state->arm1->pos.x - 64.0f;
             pos.y = 1792.0f;
-            rnd2 = randomNext() & 0x7F;
+            rnd2 = random_next() & 0x7F;
             pos.z = state->index >= 2 ? rnd2 - 0x81A : rnd2 + 0x4E7;
-            spawnEffect(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
+            spawn_effect_particle_full(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) random_next() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
         if (state->angle > 3.1415927f && state->angle - state->speed * gFrameDelta < 3.1415927f) {
             pos.x = state->platform->pos.x;
             pos.y = 640.0f;
             pos.z = state->platform->pos.z;
-            playSound(0x190, &pos, 0);
+            play_sound(0x190, &pos, 0);
         }
     }
     if (state->angle - state->speed * gFrameDelta < 0.0f) {
         pos2.x = state->arm1->pos.x;
         pos2.y = 1792.0f;
         pos2.z = state->index >= 2 ? -2010.0f : 1319.0f;
-        playSound(0x190, &pos2, 0);
+        play_sound(0x190, &pos2, 0);
     }
     if (state->angle > 4.712389f && state->angle - state->speed * gFrameDelta < 4.712389f) {
-        playSound(0x1A3, &state->arm2->pos, 0);
+        play_sound(0x1A3, &state->arm2->pos, 0);
     }
 }

@@ -1,4 +1,4 @@
-s32 receiveMessage(void *, s16 **, s32);
+s32 receive_message(void *, s16 **, s32);
 void handle_tlb_page_fault(void);
 void handle_tlb_page_load_complete(s16 *);
 void allocate_tlb_page_group(s16 *);
@@ -15,7 +15,7 @@ void run_tlb_page_manager_message_loop(void) {
     s16 *pageMessage;
 
     for (;;) {
-        receiveMessage(gTlbPageManagerQueue, &pageMessage, 1);
+        receive_message(gTlbPageManagerQueue, &pageMessage, 1);
         switch (*pageMessage) {
         case 0:
             handle_tlb_page_fault();

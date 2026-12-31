@@ -12,7 +12,7 @@ extern s32 gSpriteShowTexture;
 extern u8 gMenuArchive[];
 extern s32 gPadPressed;
 s32 load_texture_asset(void *, s32);
-void memBlockFree(s32);
+void mem_block_free(s32);
 void mark_object_finished(void *);
 void queue_sprite(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
@@ -45,7 +45,7 @@ void update_fading_sprite_sequence(Obj *obj) {
                       gSpriteShowEntries[gSpriteShowIndex].w * screenScaleX, gSpriteShowEntries[gSpriteShowIndex].h * screenScaleY,
                       gSpriteShowEntries[gSpriteShowIndex].w, gSpriteShowEntries[gSpriteShowIndex].h, gSpriteShowTexture, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
         if (gSpriteShowFrame >= 240.0f) {
-            memBlockFree(gSpriteShowTexture);
+            mem_block_free(gSpriteShowTexture);
             gSpriteShowTexture = 0;
             gSpriteShowIndex++;
             if (gSpriteShowEntries[gSpriteShowIndex].id == -1) {

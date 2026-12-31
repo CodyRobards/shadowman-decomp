@@ -5,7 +5,7 @@ typedef struct { u32 w[8]; } OSTimer;
 typedef struct { u32 ramarray[15]; u32 pifstatus; } PifRam;
 void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 s32 osSetTimer(OSTimer *, OSTime, OSTime, OSMesgQueue *, OSMesg);
-s32 receiveMessage(OSMesgQueue *, OSMesg *, s32);
+s32 receive_message(OSMesgQueue *, OSMesg *, s32);
 OSTime osGetTime(void);
 s32 __osSiRawStartDma(s32, void *);
 void build_pif_status_request(u8);
@@ -43,14 +43,14 @@ s32 init_controller_pif(OSMesgQueue *siMesgQueue, u8 *connectedPattern, void *co
     if (currentTime < 0x165A0BC) {
         osCreateMesgQueue(&timerMesgQueue, &receivedMesg, 1);
         osSetTimer(&timer, 0x165A0BC - currentTime, 0, &timerMesgQueue, &receivedMesg);
-        receiveMessage(&timerMesgQueue, &receivedMesg, 1);
+        receive_message(&timerMesgQueue, &receivedMesg, 1);
     }
     gControllerCount = 4;
     build_pif_status_request(0);
     dmaResult = __osSiRawStartDma(1, &gPifRam);
-    receiveMessage(siMesgQueue, &receivedMesg, 1);
+    receive_message(siMesgQueue, &receivedMesg, 1);
     dmaResult = __osSiRawStartDma(0, &gPifRam);
-    receiveMessage(siMesgQueue, &receivedMesg, 1);
+    receive_message(siMesgQueue, &receivedMesg, 1);
     parse_pif_status_responses(connectedPattern, controllerStatus);
     gPifCommandType = 0;
     init_si_queue();

@@ -32,7 +32,7 @@ typedef struct
   u8 pad0[0x8];
   LiftObj *obj;
 } LiftArg;
-s32 playSound(s32, Vec3f *, s32);
+s32 play_sound(s32, Vec3f *, s32);
 s32 play_sound_at(Vec3f *, s32, s32);
 void stop_sound(s32);
 void stop_sound_voice(s32);
@@ -90,7 +90,7 @@ void update_lift_platform(LiftArg *liftArg)
         if (lift->pos.y != liftState->target)
       {
         liftState->state = 2;
-        gLiftMoveHandle = playSound(gLiftSfxPairs[pairIdx].moveSfx, &lift->pos, 1);
+        gLiftMoveHandle = play_sound(gLiftSfxPairs[pairIdx].moveSfx, &lift->pos, 1);
       }
         break;
 
@@ -101,7 +101,7 @@ void update_lift_platform(LiftArg *liftArg)
         lift->pos.y = liftState->target;
         liftState->state = 1;
         stop_sound_voice(gLiftMoveHandle);
-        playSound(gLiftSfxPairs[pairIdx].arriveSfx, &lift->pos, 0);
+        play_sound(gLiftSfxPairs[pairIdx].arriveSfx, &lift->pos, 0);
       }
         break;
 
@@ -128,7 +128,7 @@ void update_lift_platform(LiftArg *liftArg)
         lift->pos.y = liftState->target;
         liftState->state = 1;
         init_burst_effect();
-        playSound(0x1B4, &lift->pos, 0);
+        play_sound(0x1B4, &lift->pos, 0);
         stop_sound(liftState->handle);
       }
         break;

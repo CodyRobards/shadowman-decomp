@@ -1,5 +1,5 @@
-s32 playSound(s32, void *, s32);
-f32 randomScaled(f32);
+s32 play_sound(s32, void *, s32);
+f32 random_scaled(f32);
 s32 point_hits_box_list(void *, f32, s32);
 void *spawn_particle(void *, s32, s32 *);
 extern s32 D_80036D10;
@@ -22,10 +22,10 @@ void update_periodic_particle_emitter(EmitterActor *actor) {
 
     if (timer <= step) {
         if (point_hits_box_list(actor, 100.0f, 0)) {
-            playSound(0x10E, actor, 0);
+            play_sound(0x10E, actor, 0);
             spawn = spawn_particle(actor, 0, &D_80036D10);
             if (spawn) {
-                f32 random = randomScaled(*(f32 *)(uintptr_t)0x215EA4);
+                f32 random = random_scaled(*(f32 *)(uintptr_t)0x215EA4);
                 f32 baseValue = *(f32 *)(uintptr_t)0x215EA8;
                 spawn->field58 = 0;
                 spawn->field54 = *(f32 *)(uintptr_t)0x215EAC;
@@ -33,7 +33,7 @@ void update_periodic_particle_emitter(EmitterActor *actor) {
                 spawn->field4C = random + baseValue;
             }
         }
-        actor->timer = actor->intervalScale * (randomScaled(*(f32 *)(uintptr_t)0x215EB4) + *(f32 *)(uintptr_t)0x215EB8);
+        actor->timer = actor->intervalScale * (random_scaled(*(f32 *)(uintptr_t)0x215EB4) + *(f32 *)(uintptr_t)0x215EB8);
     } else {
         actor->timer = timer - step;
     }

@@ -4,7 +4,7 @@ extern s32 D_80036B24;
 extern u32 gCappedParticleCount;
 extern char D_80036CE0[];
 typedef struct { s32 w[3]; } Words3;
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 void *spawn_particle(void *, s32, char *);
 
 /**
@@ -39,7 +39,7 @@ void *spawn_capped_particle(void *position, s32 velocity, f32 duration) {
         *(Words3 *)(particle + 0xC) = *(Words3 *)position;
         *(f32 *)(particle + 0x54) = duration;
         *(f32 *)(particle + 0x50) = duration;
-        *(void **)(particle + 0x44) = allocZeroedBlock(0x9C, 2, 0);
+        *(void **)(particle + 0x44) = alloc_zeroed_block(0x9C, 2, 0);
         {
             void *auxBlock = *(void **)(particle + 0x44);
             if (auxBlock != NULL) {

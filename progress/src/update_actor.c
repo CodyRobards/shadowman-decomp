@@ -39,7 +39,7 @@ typedef struct {
 
 u16 object_visibility_test(GameObj *);
 s32 point_hits_box_list(GameObj *, f32, s32);
-void buildRotationMatrix(f32 *, f32 (*)[3]);
+void build_euler_rotation_matrix(f32 *, f32 (*)[3]);
 void draw_object_model(GameObj *);
 void advance_object_animation(GameObj *);
 void set_rotated_frame_draw_order(Actor *);
@@ -109,7 +109,7 @@ void update_actor(Actor *actor) {
         }
     }
     if (!(obj->flags & 0x800)) {
-        buildRotationMatrix(obj->rotation, obj->mtx);
+        build_euler_rotation_matrix(obj->rotation, obj->mtx);
     }
     obj->mtx[3][0] = obj->position[0];
     obj->mtx[3][1] = obj->position[1];

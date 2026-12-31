@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 randomOffset(f32);                             /* extern */
-f32 randomScaled(f32);                             /* extern */
+f32 random_offset(f32);                             /* extern */
+f32 random_scaled(f32);                             /* extern */
 void *spawn_effect(s32, s32, s32, f32, f32, s32); /* extern */
 M2C_UNK play_contact_sound(void *);                      /* extern */
 extern M2C_UNK gParticleVelBase;
@@ -33,11 +33,11 @@ void spawn_sweep_contact_effect(void *owner, s32 phase) {
 
     if (phase == 0) {
         jitter = *(f32 *)0x216968;
-        sweepPos[0] = gSweepState[0x20] + randomOffset(jitter);
-        sweepPos[1] = M2C_FIELD(&gSweepState, f32 *, 0x84) + randomOffset(jitter);
-        sweepPos[2] = M2C_FIELD(&gSweepState, f32 *, 0x88) + randomOffset(jitter);
-        effectScale = randomScaled(*(f32 *)0x21696C) + *(f32 *)0x216970;
-        spawn_effect(0x34, sweepPos, &gParticleVelBase, effectScale, randomScaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
+        sweepPos[0] = gSweepState[0x20] + random_offset(jitter);
+        sweepPos[1] = M2C_FIELD(&gSweepState, f32 *, 0x84) + random_offset(jitter);
+        sweepPos[2] = M2C_FIELD(&gSweepState, f32 *, 0x88) + random_offset(jitter);
+        effectScale = random_scaled(*(f32 *)0x21696C) + *(f32 *)0x216970;
+        spawn_effect(0x34, sweepPos, &gParticleVelBase, effectScale, random_scaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
         if (!(M2C_FIELD(owner, const u8 *, 0x50) & 4)) {
             play_contact_sound(owner);
             M2C_FIELD(owner, u8 *, 0x50) = (u8) (M2C_FIELD(owner, const u8 *, 0x50) | 4);

@@ -18,7 +18,7 @@ extern f32 gAimMaxDistSq;
 extern u8 D_8007DB9B;
 void for_each_flagged_object(s32 *);
 void for_each_object(s32 *);
-void evaluateTargetCandidate(Obj296C *, s32);
+void evaluate_target_candidate(Obj296C *, s32);
 
 /**
  * Slot-2 fallback auto-aim pass, run after update_aim_targets from the main loop. If camera-motion
@@ -26,7 +26,7 @@ void evaluateTargetCandidate(Obj296C *, s32);
  * fallback target and returns; if a camera-motion item already pins slot 0 or slot 1, it copies that
  * target into the fallback slot. Otherwise it resets the aim defaults (slot 2, best score 0, ROM
  * max-distance/cone constants), re-evaluates the previous fallback target unless its entry kind is
- * 0x10, then sweeps flagged and all objects through the throttled evaluateTargetCandidate callback.
+ * 0x10, then sweeps flagged and all objects through the throttled evaluate_target_candidate callback.
  */
 void update_aim_target_fallback(void) {
     G296C *cameraMotion = &gCameraMotion;
@@ -65,7 +65,7 @@ void update_aim_target_fallback(void) {
         targetEntry = (Obj296C *)previousTarget;
         gAimTargets.cur = NULL;
         if (targetEntry->unk16 != 0x10) {
-            evaluateTargetCandidate(targetEntry, targetEntry->unk8);
+            evaluate_target_candidate(targetEntry, targetEntry->unk8);
         }
     }
     for_each_flagged_object(&D_002C1E7C);

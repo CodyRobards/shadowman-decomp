@@ -17,10 +17,10 @@ extern s32 gLevelId;
 extern BodyObject gCamera;
 extern ActorReaction *gActor;
 extern s32 gActorTriggerCooldown;
-s32 randomNext(void);
+s32 random_next(void);
 void play_actor_anim(s32, s32);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void set_actor_state(s32);
 s16 random_below(s32);
 
@@ -39,7 +39,7 @@ s16 random_below(s32);
 void update_actor_idle_reaction(void) {
     if (gActor->idleTimer == 0) {
         if (gActor->subObject->mode != 5) {
-            gActor->idleTimer = (randomNext() & 0x3F) + 0x3F;
+            gActor->idleTimer = (random_next() & 0x3F) + 0x3F;
             play_actor_anim(5, 0x64);
         }
     } else {
@@ -49,12 +49,12 @@ void update_actor_idle_reaction(void) {
         if (distance_within_radius(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z,
                           gBody->pos.x, gBody->pos.y, gBody->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {
-            playSound(0x62, &gBody->pos, 0);
+            play_sound(0x62, &gBody->pos, 0);
             play_actor_anim(1, 0x64);
             gActor->subState = 2;
             set_actor_state(3);
         } else if ((s16)(random_below(0xFF) % 200) == 0) {
-            playSound(0x62, &gBody->pos, 0);
+            play_sound(0x62, &gBody->pos, 0);
             play_actor_anim(1, 0x64);
             { ActorReaction *actor = gActor; actor->state = 3; actor->subState = 2; }
             gActor->flags &= ~1;

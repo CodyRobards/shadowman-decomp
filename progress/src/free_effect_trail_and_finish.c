@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(void *);                         /* extern */
+M2C_UNK mem_block_free(void *);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
 /**
- * Frees an effect's trail-history block (pointer at effect+0xC, if present) via memBlockFree, then calls finish_expired_effect to stop its sound and move it to the free list. Called by update_effect_trail_history when the effect's life timer expires.
+ * Frees an effect's trail-history block (pointer at effect+0xC, if present) via mem_block_free, then calls finish_expired_effect to stop its sound and move it to the free list. Called by update_effect_trail_history when the effect's life timer expires.
  */
 void free_effect_trail_and_finish(void *effect) {
     void *trailBlock;
 
     trailBlock = M2C_FIELD(effect, void **, 0xC);
     if (trailBlock != NULL) {
-        memBlockFree(trailBlock);
+        mem_block_free(trailBlock);
     }
     finish_expired_effect(effect);
 }

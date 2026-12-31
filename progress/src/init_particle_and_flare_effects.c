@@ -5,7 +5,7 @@ typedef struct ParticleNode {
 } ParticleNode;
 typedef struct { u8 r, g, b, a; } EffectColor;
 typedef struct { s32 first; s32 second; } EmitterSoundState;
-void *memBlockAllocZeroed(s32 size, s32 arg1, s32 arg2);
+void *mem_block_alloc_zeroed(s32 size, s32 arg1, s32 arg2);
 void init_trail_set(void);
 extern s8 gEmitterSoundActive;
 extern s32 gCameraParticleEffect;
@@ -41,8 +41,8 @@ void init_particle_and_flare_effects(void) {
     init_trail_set();
     gCappedParticleCount = 0;
     gFlareCount = 0;
-    gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);
-    particlePool = memBlockAllocZeroed(0xB540, 2, 0);
+    gFlareEntries = mem_block_alloc_zeroed(0x708, 2, 0);
+    particlePool = mem_block_alloc_zeroed(0xB540, 2, 0);
     D_8007BB1C = particlePool;
     gFreeParticles = particlePool;
     gActiveParticles = 0;

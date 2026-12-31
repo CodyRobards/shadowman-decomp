@@ -1,4 +1,4 @@
-s32 play_sound_at(); f32 randomScaled(f32); s32 get_particle_frame_count(); void *spawn_particle(); extern char D_80036D38[];
+s32 play_sound_at(); f32 random_scaled(f32); s32 get_particle_frame_count(); void *spawn_particle(); extern char D_80036D38[];
 typedef struct { unsigned char p0[12]; float size; unsigned char p10[20]; float rotX,rotY,rotZ; unsigned char p30[20]; int sound; unsigned char p48[4]; float scale,duration,life,frame,drag; unsigned char p60[19]; signed char state;} R;
 static const f32 zero_value=0.0f;
 /**
@@ -31,7 +31,7 @@ void *spawn_particle_with_sound(s32 position, f32 scale)
         ((R *)particle)->rotZ = zeroAngle;
         ((R *)particle)->rotY = zeroAngle;
         ((R *)particle)->rotX = zeroAngle;
-        ((R *)particle)->frame = randomScaled((f32)(get_particle_frame_count(0x1D) - 1));
+        ((R *)particle)->frame = random_scaled((f32)(get_particle_frame_count(0x1D) - 1));
         ((R *)particle)->sound = play_sound_at(particle, 0xff, 0x104);
         ((R *)particle)->drag = *(f32 *)0x215DB8;
     }

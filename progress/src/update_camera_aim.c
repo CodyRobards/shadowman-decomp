@@ -25,10 +25,10 @@ typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0xC]; VecB pos; u8 pad30[0x3
 
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
 
-void calcAnglesToTarget(void *, void *, f32 *);
-void buildYawMatrix(f32);
+void calc_angles_to_target(void *, void *, f32 *);
+void build_yaw_matrix(f32);
 void transform_vec3(void *, void *, void *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 extern KindB gWeaponInfo[];
 extern s32 gYawMatrix;
 extern s32 gInputHeld;
@@ -68,7 +68,7 @@ void update_camera_aim(ObjB *obj)
   dy = gCamera.pos.y - (gBody->pos.y + gWeaponInfo[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->flags2 & 0x80)) {
-    calcAnglesToTarget(&gCamera.pos, &actor->pos, (f32 *)&angles);
+    calc_angles_to_target(&gCamera.pos, &actor->pos, (f32 *)&angles);
     path->yaw = angles.y;
     if (dist != 0.0f) {
       path->dist = dist;
@@ -97,10 +97,10 @@ void update_camera_aim(ObjB *obj)
             if (angle > 190.0f) angles.y -= 45.0f;
             else angles.y += 45.0f;
           }
-          buildYawMatrix(angles.y);
+          build_yaw_matrix(angles.y);
           if (D_800458F0 == 0) {
             transform_vec3(&gCamera.pos0C, &tmp, &gYawMatrix);
-            transformVector(0.0f, 0.0f, -4.0f, &move, &gYawMatrix);
+            transform_vector(0.0f, 0.0f, -4.0f, &move, &gYawMatrix);
             gCamera.pos0C.x += move.x;
             gCamera.pos0C.z += move.z;
             if (gCamera.pos0C.y > 0.0f) gCamera.pos0C.y = 0.0f;
@@ -109,10 +109,10 @@ void update_camera_aim(ObjB *obj)
               gCamera.pos0C.x = 0.0f;
             }
             if (path->mode != 3) {
-              buildYawMatrix(angles.y + 180.0f);
+              build_yaw_matrix(angles.y + 180.0f);
               transform_vec3(&actor->pos0C, &tmp, &gYawMatrix);
               if (tmp.z > 0.5f) {
-                transformVector(0.0f, 0.0f, -5.0f, &move, &gYawMatrix);
+                transform_vector(0.0f, 0.0f, -5.0f, &move, &gYawMatrix);
                 actor->pos0C.x += move.x;
                 actor->pos0C.y += move.y;
                 actor->pos0C.z += move.z;

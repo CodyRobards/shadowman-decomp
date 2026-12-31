@@ -18,7 +18,7 @@ extern Music *gCurrentLevel;
 extern s32 D_800312C0;
 extern s32 gEntityPool;
 extern s32 gEntityPoolCount;
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void set_active_model(s32, s32, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void reset_active_entities(void);
@@ -29,7 +29,7 @@ void reset_active_entities(void);
  * levels that use one, and resets the entity pool when the level defines one.
  */
 void init_camera_at_active_object(s32 objectId) {
-    waitPiDmaDone();
+    wait_pi_dma_done();
     gOverlayEffectAngle = 1;
     set_active_model(gObjectList, objectId, 1);
     gCamera.activeModelId = objectId;

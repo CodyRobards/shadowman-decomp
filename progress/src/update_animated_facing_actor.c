@@ -31,13 +31,13 @@ typedef struct
   u8 pad60[0x13];
   s8 f73;
 } Obj;
-u32 randomNext(void);
+u32 random_next(void);
 f32 yaw_between_points(void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 s32 get_particle_frame_count(s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 void spawn_effect_actor(f32, void *, s32, s32);
 extern s32 D_2158DC[];
@@ -101,7 +101,7 @@ void update_animated_facing_actor(Obj *actor)
           add_camera_shake(f, actor, 3, 0x16);
         }
         effectTable = D_2158DC;
-        spawn_effect_actor(*((f32 *) 0x215DE0), gCameraMotion, effectTable[((s32) randomNext()) % 4], 0);
+        spawn_effect_actor(*((f32 *) 0x215DE0), gCameraMotion, effectTable[((s32) random_next()) % 4], 0);
         actor->fC = *((f32 *) 0x215DE4);
       }
     }
@@ -110,7 +110,7 @@ void update_animated_facing_actor(Obj *actor)
       actor->fC -= gEffectFrameTimes[1];
     }
   }
-  drawBlock.f80 = acquireObject(0x1D) + (((s32) actor->f58) * 0x10);
+  drawBlock.f80 = acquire_object(0x1D) + (((s32) actor->f58) * 0x10);
   if (drawBlock.f80 != 0)
   {
     drawBlock.f24 = actor->pos;

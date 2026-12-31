@@ -1,8 +1,8 @@
-s32 randomNext();
-f32 randomScaled(f32);
-f32 randomOffset(f32);
+s32 random_next();
+f32 random_scaled(f32);
+f32 random_offset(f32);
 s32 transform_motion_point(s32 *, s32, s32 *, void *);
-s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawn_effect_particle_full(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 gParticleVelBase;
 extern s32 gCameraMotion;
 extern s32 gEffectFrameTimes;
@@ -27,7 +27,7 @@ typedef struct {
  * camera motion using its textureId, and on the first step (state 0)
  * paints it red (255,0,0), sets flag bit 2, loads the float at +0x60 from
  * the ROM constant at 0x216230 and advances the state byte. It then spawns
- * a child effect at a randomized offset (randomOffset/randomScaled around
+ * a child effect at a randomized offset (random_offset/random_scaled around
  * the ROM constants at 0x216234..0x216244, life from the last pair, red,
  * flags 2) and ticks its own life down by this frame's delta
  * (gEffectFrameTimes + 4), clamped at zero. */
@@ -52,11 +52,11 @@ void update_emitter_particle(EmitterParticle *particle)
     *((u8 *) (((char *) particle) + 0x73)) = newState;
   }
   randomRange = *((f32 *) 0x216234);
-  spawnPos[0] = randomOffset(randomRange);
-  spawnPos[1] = randomScaled(*((f32 *) 0x216238)) + (*((f32 *) 0x21623C));
-  spawnPos[2] = randomOffset(randomRange);
-  childLife = randomScaled(*((f32 *) 0x216240)) + (*((f32 *) 0x216244));
-  spawnEffect(particle, spawnPos, 0.95f, 8.0f, childLife, 0x1C, (f32) (randomNext() % 3), 0xFF, 0, 0, 2);
+  spawnPos[0] = random_offset(randomRange);
+  spawnPos[1] = random_scaled(*((f32 *) 0x216238)) + (*((f32 *) 0x21623C));
+  spawnPos[2] = random_offset(randomRange);
+  childLife = random_scaled(*((f32 *) 0x216240)) + (*((f32 *) 0x216244));
+  spawn_effect_particle_full(particle, spawnPos, 0.95f, 8.0f, childLife, 0x1C, (f32) (random_next() % 3), 0xFF, 0, 0, 2);
   remainingLife = particle->life - (*((f32 *) (((char *) (&gEffectFrameTimes)) + 4)));
   particle->life = remainingLife;
   if (remainingLife <= 0.0f)

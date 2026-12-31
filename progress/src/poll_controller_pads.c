@@ -14,7 +14,7 @@ extern ContState gPadState;
 extern u8 gPadThreadMessages[];
 extern u8 gSineToggleQueue[];
 s32 set_interrupt_mask(s32);
-s32 sendMessage(void *, void *, s32);
+s32 send_message(void *, void *, s32);
 
 /**
  * Per-frame controller poll called from the main loop: copies the freshly read controller data (next)
@@ -48,7 +48,7 @@ void poll_controller_pads(void) {
         gPadState.pressed[padIndex] = buttons & ~gPadState.held[padIndex];
         gPadState.held[padIndex] = buttons;
     }
-    sendMessage(gSineToggleQueue, gPadThreadMessages, 1);
-    sendMessage(gSineToggleQueue, gPadThreadMessages + 0xC, 1);
+    send_message(gSineToggleQueue, gPadThreadMessages, 1);
+    send_message(gSineToggleQueue, gPadThreadMessages + 0xC, 1);
 }
 

@@ -14,7 +14,7 @@ typedef struct { u8 pad[0x10C]; f32 localOffsetX, localOffsetY; s32 localOffsetZ
  * is set when the downward probe found something. */
 typedef struct { u8 pad[0x78]; s32 resultFlag; } SweepResult;
 
-void transformVector(f32, f32, s32, CameraVec3 *, void *);
+void transform_vector(f32, f32, s32, CameraVec3 *, void *);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
 void trace_sweep(CameraVec3 *, CameraVec3 *, f32);
 extern CameraVec3 D_218548;
@@ -45,7 +45,7 @@ void sweep_camera_floor(void)
     SweepResult *result;
     f32 (*cameraMatrix)[3] = gCamera.m;
 
-    transformVector(contacts->localOffsetX, contacts->localOffsetY, contacts->localOffsetZ, &fromPoint, cameraMatrix);
+    transform_vector(contacts->localOffsetX, contacts->localOffsetY, contacts->localOffsetZ, &fromPoint, cameraMatrix);
     fromPoint.x += gCamera.pos.x;
     fromPoint.y += gCamera.pos.y;
     fromPoint.z += gCamera.pos.z;

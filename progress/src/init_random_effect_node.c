@@ -1,7 +1,7 @@
 extern const s16 D_216C3E;
-s32 randomNext();
+s32 random_next();
 s32 init_effect_lifetime(void *);
-f32 randomOffset(f32);
+f32 random_offset(f32);
 s32 play_sound_at(void *, s32, s16);
 
 typedef struct {
@@ -27,8 +27,8 @@ typedef struct {
 /**
  * Init hook for one effect node: initialises its lifetime, sets the
  * 0/0xB4/0xFF tint bytes and flags bit 1, loads the duration constant,
- * gives it a random angle (randomNext % 360) and a signed rate
- * (randomOffset of the rate constant, pushed away from zero so it
+ * gives it a random angle (random_next % 360) and a signed rate
+ * (random_offset of the rate constant, pushed away from zero so it
  * never lands near zero), clears unk68/unk51, then starts positional
  * sound 0x7F with pitch D_216C3E and stores the sound handle.
  */
@@ -47,10 +47,10 @@ void init_random_effect_node(void *effect) {
     ((__repair_record_arg0 *)effect)->colorRed = 0;
     ((__repair_record_arg0 *)effect)->flags = flags | 1;
     ((__repair_record_arg0 *)effect)->duration = durationConst;
-    randomValue = randomNext();
+    randomValue = random_next();
     ((__repair_record_arg0 *)effect)->angleDegrees = (f32)((s32)randomValue % 360);
     rateScale = *(f32 *)0x216A14;
-    signedRateValue = randomOffset(rateScale);
+    signedRateValue = random_offset(rateScale);
     ((__repair_record_arg0 *)effect)->signedRate = signedRateValue;
     if (signedRateValue < 0.0f) {
         signedRateValue -= rateScale;

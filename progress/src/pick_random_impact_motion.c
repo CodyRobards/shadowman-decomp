@@ -1,13 +1,13 @@
-s32 randomNext(void);
+s32 random_next(void);
 
 /**
- * Picks one of five camera-impact motion ids at random (randomNext() % 5): 0x4F for roll 0 (also the
+ * Picks one of five camera-impact motion ids at random (random_next() % 5): 0x4F for roll 0 (also the
  * default) or 0xAC-0xAF for rolls 1-4, and returns it. play_camera_impact passes the result to
  * start_motion as the motion to play.
  */
 s32 pick_random_impact_motion(void) {
     s32 motionId;
-    switch (randomNext() % 5) {
+    switch (random_next() % 5) {
     case 0:
     default:
         motionId = 0x4F;

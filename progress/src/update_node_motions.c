@@ -18,7 +18,7 @@ extern void *gBody;
 extern s32 D_8006A504;
 extern u8 gCamera[];
 void load_texture_entry_with_eviction_retries(AnimSeq *);
-void anglesToMatrix(f32 *, f32 *);
+void angles_to_matrix(f32 *, f32 *);
 void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void tick_motion_events(MotionState *, u8 *);
@@ -34,7 +34,7 @@ void update_node_motions(u8 *node, MotionState *motions) {
     s32 slot;
 
     gBody = node;
-    anglesToMatrix((f32 *)(node + 0x18), (f32 *)(node + 0x34));
+    angles_to_matrix((f32 *)(node + 0x18), (f32 *)(node + 0x34));
     if (node == gCamera) {
         update_object_rotation_matrix(node);
     }

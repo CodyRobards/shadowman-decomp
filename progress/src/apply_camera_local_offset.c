@@ -1,5 +1,5 @@
 extern char gCameraMatrix[];
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 extern void *gCameraTargets;
 extern u8 gCameraTransform[];
 
@@ -16,7 +16,7 @@ void apply_camera_local_offset(f32 offsetX, f32 offsetY, f32 offsetZ) {
     s16 *targetFields;
     f32 posX, posY, posZ;
 
-    transformVector(offsetX, offsetY, offsetZ, transformed, ((u8 *)&gCameraMatrix));
+    transform_vector(offsetX, offsetY, offsetZ, transformed, ((u8 *)&gCameraMatrix));
     offsetX *= *(f32 *)0x217F34;
     offsetY *= *(f32 *)0x217F34;
     offsetZ *= *(f32 *)0x217F34;

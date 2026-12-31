@@ -1,4 +1,4 @@
-s32 sendMessage(void *, void *, s32);
+s32 send_message(void *, void *, s32);
 extern u8 gSavePakScanViaQueue;
 extern u8 gSineToggleQueue[];
 extern u8 D_80046380[];
@@ -20,10 +20,10 @@ u8 *__repair_phase_p;
     gSaveRequest[4] = slotIndex;
     if (gSavePakScanViaQueue != 0) {
         messageQueue = gSineToggleQueue;
-        sendMessage(messageQueue, (void *)D_80046380, 1);
+        send_message(messageQueue, (void *)D_80046380, 1);
     } else {
         messageQueue = gSaveMenuState;
-        sendMessage(messageQueue, (void *)0, 1);
+        send_message(messageQueue, (void *)0, 1);
     }
     gSavePakScanViaQueue = 0;
     __repair_phase_p = gSaveMenuState;

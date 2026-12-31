@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK sendMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK send_message(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gSiQueueInitialized;
 extern M2C_UNK gSiMesgBuffer;
 extern M2C_UNK gSiMesgQueue;
@@ -27,6 +27,6 @@ extern M2C_UNK gSiMesgQueue;
 void init_si_queue(void) {
     gSiQueueInitialized = 1;
     osCreateMesgQueue(&gSiMesgQueue, &gSiMesgBuffer, 1);
-    sendMessage(&gSiMesgQueue, 0, 0);
+    send_message(&gSiMesgQueue, 0, 0);
 }
 

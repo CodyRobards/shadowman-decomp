@@ -9,9 +9,9 @@ extern u8 gPifReadBuffer[];
 s32 prepare_pif_controller_read(s32);
 void parse_pif_controller_read_buffer();
 void init_si_queue_and_wait();
-void releasePadReadLock();
+void release_pad_read_lock();
 s32 __osSiRawStartDma();
-s32 receiveMessage(s32, s32 *, s32);
+s32 receive_message(s32, s32 *, s32);
 inline static int channels_incomplete(s32 channelIndex, u8 controllerCount)
 {
   return channelIndex != controllerCount;
@@ -41,9 +41,9 @@ s32 poll_controller_status_via_pif_dma(s32 queue, u8 *pattern)
   {
     prepare_pif_controller_read(0);
     __osSiRawStartDma(1, pifBuffer);
-    receiveMessage(queue, &message, 1);
+    receive_message(queue, &message, 1);
     dmaResult = __osSiRawStartDma(0, pifBuffer);
-    receiveMessage(queue, &message, 1);
+    receive_message(queue, &message, 1);
     parse_pif_controller_read_buffer(&rawPattern, statuses);
     for (channelIndex = 0; channelIndex < gControllerCount; channelIndex++)
     {
@@ -69,7 +69,7 @@ s32 poll_controller_status_via_pif_dma(s32 queue, u8 *pattern)
     }
   }
 
-  releasePadReadLock();
+  release_pad_read_lock();
   *pattern = connectedMask;
   return dmaResult;
 }

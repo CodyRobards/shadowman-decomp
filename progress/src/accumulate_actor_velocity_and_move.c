@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; s16 entryIndex; u8 pad6[0x16]; s16 animFlags; u8 pa
 typedef struct { u8 pad0[0x44]; s32 actorFlags; u8 pad48[0xC4]; ActorAnim *anim; } Actor;
 typedef struct { u8 pad0[0xC]; Vec vel; u8 pad18[0x1C]; u8 rotationMatrix[4]; } Camera;
 typedef struct { u8 pad0[0x1C]; Vec displacement; } SweepState;
-extern void transformVector(f32, f32, f32, Vec *, void *);
+extern void transform_vector(f32, f32, f32, Vec *, void *);
 extern void move_body_with_sweep_collision(void);
 extern void move_actor(f32, f32, f32, s16);
 extern s32 gFrameCounters[];
@@ -40,7 +40,7 @@ void accumulate_actor_velocity_and_move(void) {
         velY = body->vel.y;
         velZ = body->vel.z;
         damping = anim->entries[anim->entryIndex].damping;
-        transformVector(anim->entries[anim->entryIndex].accelX, anim->entries[anim->entryIndex].accelY, anim->entries[anim->entryIndex].accelZ, &worldAccel, body->rotationMatrix);
+        transform_vector(anim->entries[anim->entryIndex].accelX, anim->entries[anim->entryIndex].accelY, anim->entries[anim->entryIndex].accelZ, &worldAccel, body->rotationMatrix);
         for (i = 0; i < gFrameCounters[1]; i++) {
             velX += worldAccel.x;
             velY += worldAccel.y;

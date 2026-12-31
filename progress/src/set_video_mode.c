@@ -35,7 +35,7 @@ void interpolate_viewport_config(s32, s32, s32);
 void recalculate_vi_mode_ranges(s32, s32, s32, s32);
 void update_frame_buffer_addresses(void);
 void osViSwapBuffer(s32);
-void setMem(s32, s32, s32, s32);
+void set_mem(s32, s32, s32, s32);
 void osWritebackDCacheAll(void);
 void apply_vi_mode(VidRegs *);
 void osViSetSpecialFeatures(s32);
@@ -80,7 +80,7 @@ void set_video_mode(s32 videoMode)
   screenScaleX = gScreenWidth * 0.003125f; screenScaleY = gScreenHeight * 0.004166667f; gScreenScaleInvX = 1.0f / screenScaleX; gScreenScaleInvY = 1.0f / screenScaleY;
   osViSwapBuffer(gFrameBuffers[gFrameBufferIndex]);
   nextBufferIndex = gFrameBufferIndex + 1; nextBufferIndex -= nextBufferIndex / 2 * 2; gFrameBufferIndex = nextBufferIndex;
-  setMem(gFrameBuffers[0], 0, (gScreenWidth * gScreenHeight) * 4, gScreenWidth);
+  set_mem(gFrameBuffers[0], 0, (gScreenWidth * gScreenHeight) * 4, gScreenWidth);
   if (modeChanged)
   {
     osWritebackDCacheAll();

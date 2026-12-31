@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK play_sound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK send_nearby_actors_to_node(void *, f32);             /* extern */
 M2C_UNK register_actor_spawn(void *, M2C_UNK);             /* extern */
 extern f32 gFrameDelta;
@@ -73,7 +73,7 @@ state1:
     if (M2C_FIELD(actor, s16 *, 0x7A) == phase) {
         register_actor_spawn(actor, 0x7F);
         ((ActorRiseState *) riseState)->phase = 2;
-        playSound(-1, actor + 0x24, 0);
+        play_sound(-1, actor + 0x24, 0);
     }
     return;
 state2:
@@ -85,7 +85,7 @@ state2:
     if (currentHeight <= __repair_temp_fv1_1) {
         M2C_FIELD(actor, f32 *, 0x28) = currentHeight;
         ((ActorRiseState *) riseState)->phase = 3;
-        playSound(0x1CE, actor + 0x24, 0);
+        play_sound(0x1CE, actor + 0x24, 0);
     }
     return;
 state3:

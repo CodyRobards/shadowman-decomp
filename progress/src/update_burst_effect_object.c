@@ -45,9 +45,9 @@ f32 math_cos(f32);
 f32 math_sin(f32);
 f32 powf(f32, f32);
 void queue_camera_command(s32, f32, f32, f32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void anglesToMatrix(Vec3 *, f32 *);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+void angles_to_matrix(Vec3 *, f32 *);
 void free_effect_emitter_if_expired(Part *);
 void spawn_effect(s32, Vec3 *, s32 *, f32, f32, s32);
 void spawn_capped_particle(Vec3 *, f32 *, f32, Vec3 *);
@@ -109,7 +109,7 @@ void update_burst_effect_object(Obj *arg0) {
                     sp50.y *= f;
                     sp50.z *= f;
                 }
-                anglesToMatrix(&p->rot, sp60);
+                angles_to_matrix(&p->rot, sp60);
                 x = sp50.x;
                 y = sp50.y;
                 z = sp50.z;
@@ -167,31 +167,31 @@ void update_burst_effect_object(Obj *arg0) {
                 spawn_capped_particle(&sp30, sp20, 48.0f, &arg0->pos);
             }
             queue_camera_command(1, 90.0f, 15.0f, 20.0f);
-            spawn_effect(0x29, &arg0->pos, &gParticleVelBase, 16.0f, randomScaled(0.15f) + 0.15f, 1);
+            spawn_effect(0x29, &arg0->pos, &gParticleVelBase, 16.0f, random_scaled(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
-                sp30.x += randomOffset(75.0f);
-                sp30.y += randomOffset(75.0f);
-                sp30.z += randomOffset(75.0f);
-                spawn_effect(0x29, &sp30, &gParticleVelBase, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
+                sp30.x += random_offset(75.0f);
+                sp30.y += random_offset(75.0f);
+                sp30.z += random_offset(75.0f);
+                spawn_effect(0x29, &sp30, &gParticleVelBase, random_scaled(4.0f) + 8.0f, random_scaled(0.45f) + 0.15f, 1);
             }
             spawn_child_effect_with_fields(&arg0->pos, &gParticleVelBase, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:
         if (arg0->timer > 10.0f) {
-            if (randomScaled(10.0f) > 7.0f) {
+            if (random_scaled(10.0f) > 7.0f) {
                 sp30 = arg0->pos;
-                sp30.x += randomOffset(240.0f);
-                sp30.y += randomOffset(240.0f);
-                sp30.z += randomScaled(140.0f);
-                spawn_effect(0x29, &sp30, &gParticleVelBase, 16.0f, randomScaled(0.15f) + 0.15f, 1);
+                sp30.x += random_offset(240.0f);
+                sp30.y += random_offset(240.0f);
+                sp30.z += random_scaled(140.0f);
+                spawn_effect(0x29, &sp30, &gParticleVelBase, 16.0f, random_scaled(0.15f) + 0.15f, 1);
                 for (i = 0; i < 6; i++) {
                     sp40 = sp30;
-                    sp40.x += randomOffset(75.0f);
-                    sp40.y += randomOffset(75.0f);
-                    sp40.z += randomOffset(75.0f);
-                    spawn_effect(0x29, &sp40, &gParticleVelBase, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
+                    sp40.x += random_offset(75.0f);
+                    sp40.y += random_offset(75.0f);
+                    sp40.z += random_offset(75.0f);
+                    spawn_effect(0x29, &sp40, &gParticleVelBase, random_scaled(4.0f) + 8.0f, random_scaled(0.45f) + 0.15f, 1);
                 }
             }
         }

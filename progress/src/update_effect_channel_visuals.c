@@ -63,10 +63,10 @@ extern u8 gCamera[];
 extern s16 D_216C56;
 
 void *spawn_effect_emitter();
-s32 randomNext();
-void setMem();
+s32 random_next();
+void set_mem();
 void transform_motion_point();
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
 void spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 get_state_value();
@@ -86,7 +86,7 @@ void multiply_3x4_matrices();
 void build_instance_vertex_lights();
 void project_and_draw_model();
 void pop_view_matrix();
-s32 acquireObject();
+s32 acquire_object();
 void *get_model();
 void start_screen_fade();
 void spawn_center_flash_particle();
@@ -137,9 +137,9 @@ void update_effect_channel_visuals(s32 arg0) {
         if (gEffectState.unk48[arg0] != 1) {
             break;
         }
-        if (randomNext() % 10 >= 8) {
+        if (random_next() % 10 >= 8) {
             f32 a;
-            setMem(&v28, 0, 0xC);
+            set_mem(&v28, 0, 0xC);
             switch (arg0) {
             case 0:
                 transform_motion_point(gCameraMotion, D_80072BC8, &v28, &v38);
@@ -149,14 +149,14 @@ void update_effect_channel_visuals(s32 arg0) {
                 break;
             }
             v18.x = v18.z = 0.0f;
-            v18.y = randomScaled(0.5f) + 0.05f;
-            a = randomScaled(3.5f) + 5.0f;
-            spawn_effect(0xD, &v38, &v18, a, randomScaled(0.3f) + 0.05f, 3);
+            v18.y = random_scaled(0.5f) + 0.05f;
+            a = random_scaled(3.5f) + 5.0f;
+            spawn_effect(0xD, &v38, &v18, a, random_scaled(0.3f) + 0.05f, 3);
         }
         if (gOverlayEffectAngle & 3) {
             break;
         }
-        setMem(&v48, 0, 0xC);
+        set_mem(&v48, 0, 0xC);
         switch (arg0) {
         case 0:
             transform_motion_point(gCameraMotion, D_80072BC8, &v48, &v58);
@@ -172,7 +172,7 @@ void update_effect_channel_visuals(s32 arg0) {
             break;
         }
         if (gEffectState.unk48[arg0] == 1) {
-            setMem(&v68, 0, 0xC);
+            set_mem(&v68, 0, 0xC);
             if (gMarkCount < 29) {
                 switch (arg0) {
                 case 0:
@@ -256,9 +256,9 @@ void update_effect_channel_visuals(s32 arg0) {
             for (i = 0; (f32)i < gEffectState.e[arg0].f6C * 0.125f; i++) {
                 f32 a;
                 v18.x = v18.z = 0.0f;
-                v18.y = randomScaled(0.5f) + 0.05f;
-                a = gEffectState.e[arg0].f6C * 0.041666668f + randomScaled(0.2f);
-                spawn_effect(0x2C, &v28, &v18, a, randomScaled(0.5f) + 0.08f, 1);
+                v18.y = random_scaled(0.5f) + 0.05f;
+                a = gEffectState.e[arg0].f6C * 0.041666668f + random_scaled(0.2f);
+                spawn_effect(0x2C, &v28, &v18, a, random_scaled(0.5f) + 0.08f, 1);
             }
             if (gEffectState.e[arg0].f6C < 48.0f) {
                 gEffectState.e[arg0].f6C += gEffectState.unk14 * 0.15f;
@@ -289,7 +289,7 @@ void update_effect_channel_visuals(s32 arg0) {
         if (gEffectState.unk48[arg0] != 2) {
             break;
         }
-        setMem(mtx, 0, 0x30);
+        set_mem(mtx, 0, 0x30);
         {
             u32 c = gEffectState.e[arg0].f6C;
             color = c;
@@ -306,7 +306,7 @@ void update_effect_channel_visuals(s32 arg0) {
             mtx[0] = 1.0f;
             mtx[4] = 1.0f;
             mtx[8] = 1.0f;
-            model.unk80 = acquireObject(0x13);
+            model.unk80 = acquire_object(0x13);
             model.unk64 = get_model(0xA, 0);
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
             stamp_per_vertex_byte(&model, 0);
@@ -335,7 +335,7 @@ void update_effect_channel_visuals(s32 arg0) {
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
-            model.unk80 = acquireObject(7);
+            model.unk80 = acquire_object(7);
             stamp_per_vertex_byte(&model, 2);
             push_view_matrix(gView + 0x3C);
             update_object_rotation_matrix(&model);

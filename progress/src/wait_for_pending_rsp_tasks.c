@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK receiveMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK receive_message(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 gPendingRspTaskCount;
 extern s8 gCurrentViewChanged;
 extern M2C_UNK gRspTaskDoneQueue;
@@ -27,7 +27,7 @@ void wait_for_pending_rsp_tasks(void) {
 
     if (gPendingRspTaskCount != 0) {
         do {
-            receiveMessage(&gRspTaskDoneQueue, 0, 1);
+            receive_message(&gRspTaskDoneQueue, 0, 1);
             remainingCount = gPendingRspTaskCount - 1;
             gPendingRspTaskCount = remainingCount;
         } while (remainingCount != 0);

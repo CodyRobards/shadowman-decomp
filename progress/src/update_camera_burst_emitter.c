@@ -20,10 +20,10 @@ typedef struct {
 } EmitterA4940;
 typedef struct { s32 field_0; f32 dt; } FrameTimeA4940;
 
-s32 randomNext(void);
+s32 random_next(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 PuffA4940 *spawn_swirl_particle(Vec3A4940 *, s32);
 DebrisA4940 *spawn_effect_at(Vec3A4940 *, Vec3A4940 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
@@ -79,12 +79,12 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
             largeRange = 60.0f;
             smallBias = 1.25f;
 
-            puff = spawn_swirl_particle(&gCamera, randomNext() % 2);
+            puff = spawn_swirl_particle(&gCamera, random_next() % 2);
             if (puff != NULL)
             {
-                puff->vel.x = randomOffset(smallRange);
-                puff->vel.y = randomScaled(20.0f);
-                puff->vel.z = randomOffset(smallRange);
+                puff->vel.x = random_offset(smallRange);
+                puff->vel.y = random_scaled(20.0f);
+                puff->vel.z = random_offset(smallRange);
             }
             debris = spawn_effect_at(&gCamera, &gParticleVelBase, &D_21782C, 0, 1, 0);
             if (debris != NULL)
@@ -92,7 +92,7 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
                 if (((u32) count) >= 5U)
                 {
                     f32 posTempBig;
-                    randVel = randomOffset(4.0f);
+                    randVel = random_offset(4.0f);
                     debris->vel.x = randVel;
                     if (randVel < 0.0f)
                     {
@@ -103,17 +103,17 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
                         velAdjustBig = randVel + largeBias;
                     }
                     debris->vel.x = velAdjustBig;
-                    randVel2 = randomOffset(4.0f);
+                    randVel2 = random_offset(4.0f);
                     debris->vel.z = randVel2;
                     debris->vel.z = (randVel2 < 0.0f) ? ((f32) (randVel2 - largeBias)) : ((f32) (randVel2 + largeBias));
-                    posTempBig = debris->pos.x + randomOffset(largeRange);
+                    posTempBig = debris->pos.x + random_offset(largeRange);
                     posRange = largeRange;
                     debris->pos.x = posTempBig;
                 }
                 else
                 {
                     f32 posTempSmall;
-                    randVel = randomOffset(1.0f);
+                    randVel = random_offset(1.0f);
                     debris->vel.x = randVel;
                     if (randVel < 0.0f)
                     {
@@ -124,7 +124,7 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
                         velAdjustSmall = randVel + smallBias;
                     }
                     debris->vel.x = velAdjustSmall;
-                    randVel2 = randomOffset(1.0f);
+                    randVel2 = random_offset(1.0f);
                     debris->vel.z = randVel2;
                     if (randVel2 < 0.0f)
                     {
@@ -138,12 +138,12 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
                         velAdjustZ2 = randVel2 + smallBias;
                         debris->vel.z = velAdjustZ2;
                     }
-                    posTempSmall = debris->pos.x + randomOffset(smallRange);
+                    posTempSmall = debris->pos.x + random_offset(smallRange);
                     posRange = smallRange;
                     debris->pos.x = posTempSmall;
                 }
-                debris->pos.z = debris->pos.z + randomOffset(posRange);
-                do { debris->vel.y = 6.0f; debris->pos.y = debris->pos.y + (randomScaled(40.0f) + 20.0f); } while (0);
+                debris->pos.z = debris->pos.z + random_offset(posRange);
+                do { debris->vel.y = 6.0f; debris->pos.y = debris->pos.y + (random_scaled(40.0f) + 20.0f); } while (0);
             }
         }
         if (((u32) count) >= 5U)

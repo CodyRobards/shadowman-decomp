@@ -14,15 +14,15 @@ typedef struct {
   f32 unk54;
 } PObj;
 typedef struct { f32 unk0; f32 unk4; } PTime;
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 PObj *spawn_particle(PVec *, PVec *, void *);
-s32 randomNext(void);
+s32 random_next(void);
 extern u8 D_80036D90[];
 extern PTime gEffectFrameTimes;
 
 static inline u32 ftou(f32 f) { return f; }
-static inline f32 rnd(f32 s) { return randomOffset(s); }
+static inline f32 rnd(f32 s) { return random_offset(s); }
 /**
  * Count down this effect emitter's remaining life; during the first four seconds of its life, spawn a
  * burst of particles above it with random sideways and upward velocity, each given an 8-second life
@@ -43,19 +43,19 @@ void update_rising_particle_emitter(PObj *emitter)
   if (emitter->unk50 - 4.0f < emitter->unk54) {
     count = ftou(emitter->unk14);
     pos = emitter->pos;
-    pos.x += randomOffset(5.0f);
-    pos.z += randomOffset(5.0f);
+    pos.x += random_offset(5.0f);
+    pos.z += random_offset(5.0f);
     pos.y += 10.0f;
     for (i = 0; i < count; i++) {
       vel.x = rnd(emitter->unk0C);
       vel.z = rnd(emitter->unk0C);
-      vel.y = randomScaled(emitter->unk10) + 5.0f;
+      vel.y = random_scaled(emitter->unk10) + 5.0f;
       p = spawn_particle(&pos, &vel, D_80036D90);
       if (p != NULL) {
         p->unk50 = p->unk54 = 8.0f;
         p->unk4C = 1.0f;
-        p->unk24 = randomNext() % 360;
-        p->unk30 = randomOffset(4.0f);
+        p->unk24 = random_next() % 360;
+        p->unk30 = random_offset(4.0f);
       }
     }
   }

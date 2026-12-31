@@ -16,7 +16,7 @@ extern void *D_8007BE9C;
 extern void *D_8007BDEC;
 extern char D_2C1E7C[];
 f32 get_aim_range();
-void evaluateTargetCandidate();
+void evaluate_target_candidate();
 void for_each_flagged_object();
 void for_each_object();
 
@@ -61,7 +61,7 @@ void update_aim_targets(void) {
             gAimConeHalfAngle = *(f32 *)0x218378;
             if (D_8007BE98[0] != NULL) {
                 prevTargetEntry = ((void **)D_8007BE98[0])[0x88 / 4];
-                evaluateTargetCandidate(prevTargetEntry, ((s32 *)prevTargetEntry)[2]);
+                evaluate_target_candidate(prevTargetEntry, ((s32 *)prevTargetEntry)[2]);
             }
             if (!(gInputHeld & 0x01800020) || (gAimTargets[0] == NULL)) {
                 for_each_flagged_object(D_2C1E7C);
@@ -71,7 +71,7 @@ void update_aim_targets(void) {
         if ((D_8007551A != -1) && (gAimSlot = 1, gAimBestScore = 0, aimRangeSecond = get_aim_range(D_8002DBE4), aimRangeSecondSq = aimRangeSecond * aimRangeSecond, gAimConeHalfAngle = *(f32 *)0x21837C, gAimMaxDistSq = aimRangeSecondSq, (aimRangeSecondSq > 0.0f))) {
             if (D_8007BE9C != NULL) {
                 prevTargetEntrySecond = ((void **)D_8007BE9C)[0x88 / 4];
-                evaluateTargetCandidate(prevTargetEntrySecond, ((s32 *)prevTargetEntrySecond)[2]);
+                evaluate_target_candidate(prevTargetEntrySecond, ((s32 *)prevTargetEntrySecond)[2]);
             }
             if (!(gInputHeld & 0x01800020) || (gAimTargets[1] == NULL) || (gAimTargets[0] == gAimTargets[1])) {
                 for_each_flagged_object(D_2C1E7C);

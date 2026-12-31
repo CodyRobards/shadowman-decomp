@@ -1,6 +1,6 @@
-s32 memBlockFree(s32);
-s32 receiveMessage(s32 *, s32 *, s32);
-s32 sendMessage(s32 *, void *, s32);
+s32 mem_block_free(s32);
+s32 receive_message(s32 *, s32 *, s32);
+s32 send_message(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 gTlbPageManagerQueue;
 
@@ -19,7 +19,7 @@ typedef struct {
  * node block. Creates a one-slot reply queue, sends the type-2 release
  * request for the group at pageGroupAddress (the manager frees every
  * used TLB slot page of the group and unlinks it), waits for the reply,
- * and frees the returned group node with memBlockFree. Called through a
+ * and frees the returned group node with mem_block_free. Called through a
  * table, so it has no direct callers in the ROM.
  */
 void release_tlb_page_group_and_free_node(s32 pageGroupAddress)
@@ -31,7 +31,7 @@ void release_tlb_page_group_and_free_node(s32 pageGroupAddress)
   releaseRequest.type = 2;
   releaseRequest.pageGroupAddress = pageGroupAddress;
   releaseRequest.replyQueue = replyQueue;
-  sendMessage(&gTlbPageManagerQueue, &releaseRequest, 1);
-  receiveMessage(replyQueue, &replyBuffer[1], 1);
-  memBlockFree(replyBuffer[1]);
+  send_message(&gTlbPageManagerQueue, &releaseRequest, 1);
+  receive_message(replyQueue, &replyBuffer[1], 1);
+  mem_block_free(replyBuffer[1]);
 }

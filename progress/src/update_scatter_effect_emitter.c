@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 randomNext();                                /* extern */
-f32 randomOffset(f32);                             /* extern */
+s32 random_next();                                /* extern */
+f32 random_offset(f32);                             /* extern */
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32); /* extern */
 s32 finish_expired_effect(void *);                      /* extern */
 s32 update_effect();                            /* extern */
@@ -31,7 +31,7 @@ void update_scatter_effect_emitter(void *emitter) {
     spawnIndex = 0;
     do {/*__repair_loop_weight*/do {
         spawnIndex += 1;} while (0);
-        spawn_scatter_particle(emitter + 0x54, emitter + 0x6C, 0.85f, 15.0f, (randomNext() % 2) + 3);
+        spawn_scatter_particle(emitter + 0x54, emitter + 0x6C, 0.85f, 15.0f, (random_next() % 2) + 3);
     } while (spawnIndex < 3U);
     burstPlane = (*(void **)((char *)(emitter) + 0xC));
     if (burstPlane != NULL) {
@@ -40,10 +40,10 @@ void update_scatter_effect_emitter(void *emitter) {
             burstDirectionRange = *(f32 *)0x216664;
             (*(f32 *)((char *)(emitter) + 0x30)) = 0.0f;
             do {
-                randomDirection[0] = randomOffset(burstDirectionRange);
-                randomDirection[1] = randomOffset(burstDirectionRange);
-                randomDirection[2] = randomOffset(burstDirectionRange);
-                spawn_scatter_particle(emitter + 0x54, randomDirection, 0.95f, 15.0f, (randomNext() % 2) + 3);
+                randomDirection[0] = random_offset(burstDirectionRange);
+                randomDirection[1] = random_offset(burstDirectionRange);
+                randomDirection[2] = random_offset(burstDirectionRange);
+                spawn_scatter_particle(emitter + 0x54, randomDirection, 0.95f, 15.0f, (random_next() % 2) + 3);
                 burstIndex += 1;
             } while (burstIndex < 0x20U);
         }

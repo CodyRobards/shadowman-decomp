@@ -68,11 +68,11 @@ extern u8 *gLoadedObject;
 extern s32 gSpiritObjectId;
 
 void stop_sound(s8 *);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void set_model_color(u8, u8, u8, u8);
 void draw_object(void *, s32, s32, s32);
 u8 collect_entry(void *);
-u8 *acquireObject(s32);
+u8 *acquire_object(s32);
 s32 get_model(s32, s32);
 s32 get_model_frame_count(s32);
 void draw_trail(void *);
@@ -137,15 +137,15 @@ void update_spirit(SpiritObject *obj) {
         mode = 4;
         alpha = 255;
     }
-    gLoadedObject = acquireObject(0x16);
+    gLoadedObject = acquire_object(0x16);
     if (gLoadedObject != NULL) {
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
         if (gLoadedObject != NULL) {
-            spawnSprite(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
+            spawn_sprite(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
                           gEffectColors[0].r, gEffectColors[0].g, gEffectColors[0].b, gEffectColors[0].a, gLoadedObject);
         }
     }
-    draw.display = acquireObject(gSpiritObjectId);
+    draw.display = acquire_object(gSpiritObjectId);
     if (draw.display != NULL) {
         draw.pos = obj->pos;
         draw.angles = obj->angles;

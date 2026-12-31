@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x20]; } WeaponDef;
 
 f64 cos(f64);
-void normalizeVec(Vec *);
+void normalize_vec(Vec *);
 void transform_motion_point(Skeleton *, s32, Muzzle *, Vec *);
 void spawn_spin_particle(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void spawn_effect_at(Vec *, Vec *, WeaponDef *, s32, s32, s32);
@@ -52,7 +52,7 @@ void spawn_weapon_muzzle_effect(Muzzle *muzzle, Vec *target) {
     aimDelta.x = target->x - muzzlePos.x;
     aimDelta.y = target->y - muzzlePos.y;
     aimDelta.z = target->z - muzzlePos.z;
-    normalizeVec(&aimDelta);
+    normalize_vec(&aimDelta);
     coneCosLimit = cos(muzzle->angle * 0.017453294f);
     spinVec.x = 0.0f;
     spinVec.y = muzzle->speed;

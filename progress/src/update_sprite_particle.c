@@ -1,8 +1,8 @@
 extern EffectClock gEffectState;
 extern u8 *gLoadedObject;
 extern u8 gSpriteParticleColor[];
-u8 *acquireObject(s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
+u8 *acquire_object(s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 /* Sprite-drawn effect particle: world position/velocity, scale, frame
  * count/life/frame/frame speed, texture id, and flags (bit 0: no gravity,
  * bit 1: fade alpha with life). */
@@ -26,7 +26,7 @@ typedef struct {
  * Steps one sprite particle by one frame: integrates position (with gravity
  * on Y unless flag bit 0 is set), advances the animation frame and clamps it
  * to the last frame (zeroing life at the end), then queues the particle as a
- * flat sprite through spawnSprite. Alpha fades with life/frameCount when
+ * flat sprite through spawn_sprite. Alpha fades with life/frameCount when
  * flag bit 1 is set, otherwise it is fully opaque; objects 0x2C and 0x3A are
  * drawn at half size.
  */
@@ -48,7 +48,7 @@ void update_sprite_particle(SpriteParticle *particle) {
         particle->frame = lastFrame;
         particle->life = 0.0f;
     }
-    gLoadedObject = acquireObject(particle->texture);
+    gLoadedObject = acquire_object(particle->texture);
     if (gLoadedObject != 0) {
         if (particle->flags & 2) {
             *(s32 *)&alpha.w = (particle->life / particle->frameCount) * *(f32 *)0x215A80;
@@ -62,7 +62,7 @@ void update_sprite_particle(SpriteParticle *particle) {
             spriteSize = 16;
         }
         if (gLoadedObject != 0) {
-            spawnSprite(particle->x, particle->y, particle->z, spriteSize, *(f32 *)0x215A84, particle->scale,
+            spawn_sprite(particle->x, particle->y, particle->z, spriteSize, *(f32 *)0x215A84, particle->scale,
                           gSpriteParticleColor[0], gSpriteParticleColor[1], gSpriteParticleColor[2], alpha.b[3],
                           gLoadedObject + (frameIndex << 4));
         }

@@ -1,4 +1,4 @@
-extern s32 transformVector(f32, f32, f32, f32 *, void *);
+extern s32 transform_vector(f32, f32, f32, f32 *, void *);
 extern u8 *gView;
 
 /**
@@ -14,7 +14,7 @@ s32 classify_sphere_vs_frustum(f32 *sphere) {
     f32 scaledRadius;
     s32 ret;
     ret = 1;
-    transformVector(sphere[0] - ((f32 *)gView)[0], sphere[1] - ((f32 *)gView)[1], sphere[2] - ((f32 *)gView)[2], viewPos, gView + 0x3C);
+    transform_vector(sphere[0] - ((f32 *)gView)[0], sphere[1] - ((f32 *)gView)[1], sphere[2] - ((f32 *)gView)[2], viewPos, gView + 0x3C);
     radius = sphere[3];
     if (viewPos[2] + radius <= 0.0f) {
         return 1;

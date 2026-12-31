@@ -16,8 +16,8 @@ typedef struct { u8 pad0[8]; SlidingDoor *door; } SlidingDoorEntry;
 s32 send_nearby_actors_to_node(void *, f32);
 s32 flag_is_set(s32);
 f32 distance_between_points(void *, void *);
-s32 playSound(s16, void *, s32);
-void transformVector(f32, f32, f32, void *, void *);
+s32 play_sound(s16, void *, s32);
+void transform_vector(f32, f32, f32, void *, void *);
 extern u8 gCameraPos[];
 
 #define SLIDE_STATE_INIT    0
@@ -54,7 +54,7 @@ void update_sliding_door_z(SlidingDoorEntry *entry) {
         if (distance_between_points(gCameraPos, &door->pos) < *(f32 *)0x20315C) {
             state->timer = 0;
             state->state = SLIDE_STATE_SLIDING_OUT;
-            playSound(SLIDE_OPEN_SOUND, &door->pos, 0);
+            play_sound(SLIDE_OPEN_SOUND, &door->pos, 0);
         }
         break;
     case SLIDE_STATE_SLIDING_OUT:
@@ -65,7 +65,7 @@ void update_sliding_door_z(SlidingDoorEntry *entry) {
             state->timer = state->limit;
             state->state = SLIDE_STATE_WAIT_FAR;
         }
-        transformVector(0.0f, 0.0f, (f32)slideStep, &moveVec, door->mtx);
+        transform_vector(0.0f, 0.0f, (f32)slideStep, &moveVec, door->mtx);
         door->pos.x += moveVec.x;
         door->pos.y += moveVec.y;
         door->pos.z += moveVec.z;
@@ -83,9 +83,9 @@ void update_sliding_door_z(SlidingDoorEntry *entry) {
             slideStep += state->timer - state->limit;
             state->timer = state->limit;
             state->state = SLIDE_STATE_WAIT_NEAR;
-            playSound(SLIDE_CLOSE_SOUND, &door->pos, 0);
+            play_sound(SLIDE_CLOSE_SOUND, &door->pos, 0);
         }
-        transformVector(0.0f, 0.0f, (f32)-slideStep, &moveVec, door->mtx);
+        transform_vector(0.0f, 0.0f, (f32)-slideStep, &moveVec, door->mtx);
         door->pos.x += moveVec.x;
         door->pos.y += moveVec.y;
         door->pos.z += moveVec.z;

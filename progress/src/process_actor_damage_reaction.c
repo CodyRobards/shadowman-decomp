@@ -40,7 +40,7 @@ void apply_actor_damage(void *);
 void handle_anim_state_2_and_start_sound(void);
 void trigger_actor_reaction_once(void);
 void stop_sound(s8 *);
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 void set_actor_state(u8);
 
 static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
@@ -84,7 +84,7 @@ void process_actor_damage_reaction(void) {
             handle_anim_state_2_and_start_sound();
             stop_sound(gActor->unk108);
             gActor->unk108 = 0;
-            playSound(0xEE, (s32)&gBody->unk24, 0);
+            play_sound(0xEE, (s32)&gBody->unk24, 0);
         }
         if (gActor->unkA0 != 0) {
             if (gFrameTicks >= gActor->unkA0) {

@@ -34,7 +34,7 @@ typedef struct
   u8 pad10[4];
   s16 id;
 } Arg;
-s32 playSound(s32, Vec *, s32);
+s32 play_sound(s32, Vec *, s32);
 s32 play_sound_at(Vec *, s32, s32);
 s32 stop_sound(s32);
 f32 distance_between_points(void *, Vec *);
@@ -82,11 +82,11 @@ void update_moving_platform(Arg *a0)
         s->state = 2;
         if (a0->id == 0x21F)
         {
-          playSound(0x184, pos, 0);
+          play_sound(0x184, pos, 0);
         }
         if (gLevelId == 0xE)
         {
-          playSound(-1, pos, 0);
+          play_sound(-1, pos, 0);
         }
       }
     }
@@ -102,7 +102,7 @@ void update_moving_platform(Arg *a0)
       s->state = 0;
       if (gLevelId == 0xE)
       {
-        playSound(0x1CE, &obj->pos, 0);
+        play_sound(0x1CE, &obj->pos, 0);
       }
       obj->pos = s->pos;
       if (a0->id == 0x164)
@@ -114,7 +114,7 @@ void update_moving_platform(Arg *a0)
     }
         if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < prevT)) && (s->t <= (*((f32 *) 0x202E38))))
     {
-      playSound(0x182, &obj->pos, 0);
+      play_sound(0x182, &obj->pos, 0);
     }
         v.x = s->t * info->off.x;
         v.y = s->t * info->off.y;
@@ -134,7 +134,7 @@ void update_moving_platform(Arg *a0)
       s->state = 3;
       if (a0->id == 0x21F)
       {
-        playSound(0x183, &obj->pos, 0);
+        play_sound(0x183, &obj->pos, 0);
       }
       if (a0->id == 0x164)
       {

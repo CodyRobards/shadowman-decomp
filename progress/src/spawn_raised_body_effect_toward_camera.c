@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3_80289890;
 typedef struct { u8 pad[0x24]; f32 x, y, z; } Cam_80289890;
-u32 randomNext(void);
-void transformVector(f32, f32, f32, void *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, void *, void *);
 void spawn_spin_particle(void *, void *, void *, s32, f32, f32, s32);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
@@ -10,7 +10,7 @@ extern Cam_80289890 gCamera;
 extern u8 *gActor;
 
 static inline s32 rnd_80289890(u16 n) {
-    s32 r = randomNext();
+    s32 r = random_next();
     return r % n + 1;
 }
 
@@ -35,7 +35,7 @@ void spawn_raised_body_effect_toward_camera(void) {
     heightOffset = *(f32 *)0x2151A4;
     rot.y = *(f32 *)(gBody + 0x1C) - heightOffset;
     *(s32 *)&rot.z = 0;
-    transformVector(zero, zero, 110.0f, &pos, gBody + 0x34);
+    transform_vector(zero, zero, 110.0f, &pos, gBody + 0x34);
     pos.x += *(f32 *)(gBody + 0x24);
     pos.y += *(f32 *)(gBody + 0x28) + heightOffset;
     pos.z += *(f32 *)(gBody + 0x2C);

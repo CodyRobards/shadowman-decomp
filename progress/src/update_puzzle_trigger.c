@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int gFrameTicks;
-s32 playSound();
+s32 play_sound();
 s32 find_free_entity_slot();
 s32 flag_is_set();
 extern s32 D_8002D4B4;
@@ -144,7 +144,7 @@ state3:
         if (need == 3) {
             if ((u32) (D_8002D4B4 - 1) < 3U) {
                 M2C_FIELD(state, s32 *, 4) += 1;
-                playSound(0x1BF, puzzle + 0x24, 0);
+                play_sound(0x1BF, puzzle + 0x24, 0);
                 if (M2C_FIELD(state, s32 *, 4) == need) {
                     M2C_FIELD(M2C_FIELD(puzzle, void **, 0x68), s32 *, 0xC) = 2;
                     M2C_FIELD(state, s32 *, 0) = 2;

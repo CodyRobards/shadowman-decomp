@@ -22,9 +22,9 @@ void unlink_list_node(void *, void *);
 void map_pages_to_tlb_slot(s16, void *, u8, u8 *);
 void link_list_node(void *, void *);
 void resume_thread(void *);
-void receiveMessage(void *, void *, s32);
+void receive_message(void *, void *, s32);
 void *acquire_free_tlb_slot();
-void sendMessage(void *, void *, s32);
+void send_message(void *, void *, s32);
 void handle_unexpected_exception(void *);
 
 /**
@@ -66,7 +66,7 @@ void handle_tlb_page_fault(void) {
                 thread->state = 2;
                 resume_thread(thread);
             } else {
-                receiveMessage(gTlbPageManager.loadQueue, &loadMsg, 1);
+                receive_message(gTlbPageManager.loadQueue, &loadMsg, 1);
                 if (isCompressed) {
                     gTlbPageManager.compressedLoadCount++;
                     {
@@ -87,7 +87,7 @@ void handle_tlb_page_fault(void) {
                 loadMsg->page = faultPage;
                 loadMsg->frameTableEntry = frameIndex;
                 loadMsg->faultingThread = thread;
-                sendMessage(D_8004C680, loadMsg, 1);
+                send_message(D_8004C680, loadMsg, 1);
             }
             return;
         }

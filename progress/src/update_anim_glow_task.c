@@ -8,8 +8,8 @@ extern AnimEmitter gAnimEmitterB;
 extern u8 gAnimationArchive[];
 s32 get_anim_track(void *, s32);
 void advance_anim_player(AnimEmitter *);
-void calcAnglesToTarget(AnimEmitter *, AnimEmitter *, AnimVec *);
-void anglesToMatrix(AnimVec *, AnimMatrix *);
+void calc_angles_to_target(AnimEmitter *, AnimEmitter *, AnimVec *);
+void angles_to_matrix(AnimVec *, AnimMatrix *);
 void spawn_glow_particle(AnimVec *, f32, f32, s32, s32, s32);
 
 static inline void facingOffset(AnimVec *out, AnimMatrix *mtx, f32 k) {
@@ -53,10 +53,10 @@ void update_anim_glow_task(AnimTask *task) {
         obj->pos.x = gAnimEmitterA.pos.x;
         obj->pos.y = gAnimEmitterA.pos.y - *(f32 *)0x2031C8;
         obj->pos.z = gAnimEmitterA.pos.z;
-        calcAnglesToTarget(&gAnimEmitterA, &gAnimEmitterB, &obj->rot);
+        calc_angles_to_target(&gAnimEmitterA, &gAnimEmitterB, &obj->rot);
         obj->rot.y -= *(f32 *)0x2031CC;
         aimAngles = obj->rot;
-        anglesToMatrix(&aimAngles, &matrix);
+        angles_to_matrix(&aimAngles, &matrix);
         reach = *(f32 *)0x2031D0;
         forward.x = forward.y = 0.0f;
         forward.z = reach;

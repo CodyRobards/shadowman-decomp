@@ -1,4 +1,4 @@
-extern void setMem(void *, int, int);
+extern void set_mem(void *, int, int);
 extern void transform_motion_point(int, int, void *, void *);
 extern void forward_actor_sound_command(int, int, int);
 extern int D_80072BC8;
@@ -16,7 +16,7 @@ void update_effect_node_motion_or_sound(void *node, void *ownerObject) {
     int motionObject;
 
     if (*(unsigned char *)((char *)node + 0x16) == 1) {
-        setMem(originPoint, 0, 0xC);
+        set_mem(originPoint, 0, 0xC);
         motionObject = *(int *)((char *)ownerObject + 0x10C);
         if (motionObject != 0) {
             transform_motion_point(motionObject, D_80072BC8, originPoint, transformedPoint);

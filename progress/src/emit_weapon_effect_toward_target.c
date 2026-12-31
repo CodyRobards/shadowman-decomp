@@ -15,7 +15,7 @@ typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Bone;
 typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
 f64 cos(f64);
-void normalizeVec(Vec3 *);
+void normalize_vec(Vec3 *);
 void transform_motion_point(Model *, s32, Vec3 *, Vec3 *);
 void spawn_spin_particle(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
 void spawn_effect_at(Vec3 *, Vec3 *, void *, s32, s32, s32);
@@ -57,7 +57,7 @@ void emit_weapon_effect_toward_target(Emitter *emitter, Vec3 *target) {
     toTarget.y = target->y - spawnPos.y;
     toTarget.z = target->z - spawnPos.z;
     boneAxis.x = axisXTerm + dirY * m01 + dirZ * m02;
-    normalizeVec(&toTarget);
+    normalize_vec(&toTarget);
     if ((f32)cos(emitter->angle * 0.017453294f) <= fabs(toTarget.x * boneAxis.x + toTarget.y * boneAxis.y + toTarget.z * boneAxis.z)) {
         spawn_effect_at(&spawnPos, &toTarget, gWeaponSpawnDefs[emitter->type], 0, 1, gActor->unk40);
     } else {

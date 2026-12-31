@@ -11,7 +11,7 @@ void emit_textured_strip(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 void copy_matrix_3x4(f32 *, f32 *);
-TexB808 *acquireObject(s32);
+TexB808 *acquire_object(s32);
 extern TexB808 *gLoadedObject;
 extern f32 D_8002D330[];
 extern CamB808 *gView;
@@ -50,7 +50,7 @@ void draw_menu_wave_overlay(u8 alpha)
     f32 totalWidth = 255.0f;
     f32 halfHeight = 24.0f;
 
-    gLoadedObject = acquireObject(0x4A);
+    gLoadedObject = acquire_object(0x4A);
     push_view_matrix(gView->mtx);
     copy_matrix_3x4(D_8002D330, gView->mtx);
     rowShade = shadeStepPerRow = alpha >> 2;

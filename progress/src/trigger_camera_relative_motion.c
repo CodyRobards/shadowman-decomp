@@ -19,7 +19,7 @@ extern f32 gYawMatrix[];
 extern s32 gInputHeld;
 extern Obj5290 gCameraMotion;
 extern Obj5290 gCamera;
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void restore_slot_actors(s32);
 s32 any_contact_point_below_threshold(void);
@@ -46,7 +46,7 @@ void trigger_camera_relative_motion(void) {
         baseVelocity.x = 0.0f;
         baseVelocity.y = *(f32 *)0x218488;
         baseVelocity.z = *(f32 *)0x21848C;
-        buildYawMatrix(gCamera.angle);
+        build_yaw_matrix(gCamera.angle);
         rotate_vec_by_yaw_matrix(&baseVelocity, gYawMatrix, &gCamera.vel);
         start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
         restore_slot_actors(1);
@@ -55,7 +55,7 @@ void trigger_camera_relative_motion(void) {
         baseVelocity.x = 0.0f;
         baseVelocity.y = *(f32 *)0x218490;
         baseVelocity.z = *(f32 *)0x218494;
-        buildYawMatrix(gCamera.angle);
+        build_yaw_matrix(gCamera.angle);
         rotate_vec_by_yaw_matrix(&baseVelocity, gYawMatrix, &gCamera.vel);
         start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x14, 2);
         restore_slot_actors(1);

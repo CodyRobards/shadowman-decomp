@@ -1,6 +1,6 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void anglesToMatrix(f32 *, f32 *);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+void angles_to_matrix(f32 *, f32 *);
 extern s32 D_80036D98;
 
 typedef struct {
@@ -43,20 +43,20 @@ Rec *spawn_scatter_particle(f32 *position, f32 *direction, f32 directionScale, f
     r = spawn_particle(position, 0, &D_80036D98);
     if (r != 0) {
         r->f6C = 7; r->f50 = r->f54 = 15.0f; r->f58 = 2.0f; r->fC = r->f4C = 48.0f;
-        r->f0 += randomOffset(1.2f);
-        r->f4 += randomOffset(1.2f);
-        r->f8 += randomOffset(1.2f);
-        in[0] = randomOffset(40.0f);
-        in[1] = randomOffset(40.0f);
+        r->f0 += random_offset(1.2f);
+        r->f4 += random_offset(1.2f);
+        r->f8 += random_offset(1.2f);
+        in[0] = random_offset(40.0f);
+        in[1] = random_offset(40.0f);
         in[2] = 0;
-        anglesToMatrix(in, m);
+        angles_to_matrix(in, m);
         x = direction[0];
         y = direction[1];
         z = direction[2];
         out[0] = x * m[0] + y * m[1] + z * m[2];
         out[1] = x * m[3] + y * m[4] + z * m[5];
         out[2] = x * m[6] + y * m[7] + z * m[8];
-        scale = randomScaled(0.2f) + 0.8f;
+        scale = random_scaled(0.2f) + 0.8f;
         r->f18 = out[0] * scale;
         r->f1C = out[1] * scale;
         r->f20 = out[2] * scale;

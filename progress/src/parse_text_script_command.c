@@ -17,7 +17,7 @@ M2C_UNK parse_text_entries(s32);                         /* extern */
 /* One 8-byte script command record: the word at +0 selects the command
  * (not read here, the dispatcher already used it), and the word at +4 is
  * this command's first operand. Neighbouring handlers (for example
- * executeCameraScriptCommand) take the same record and return the next one. */
+ * execute_camera_script_command) take the same record and return the next one. */
 typedef struct {
     s32 command;
     s32 textSourceIndex;

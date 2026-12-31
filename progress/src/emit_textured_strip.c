@@ -33,7 +33,7 @@ extern LCam *gView;
 void convert_float_matrix_to_fixed(f32 (*)[4], void *);
 void *alloc_fixed_matrix(void);
 void *alloc_display_list(s32);
-void freeBuffer(void *);
+void free_buffer(void *);
 s32 build_view_matrix(f32 *, f32 (*)[4]);
 void emit_othermode_layer0(s32);
 void emit_othermode_layer1(s32);
@@ -91,7 +91,7 @@ void emit_textured_strip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offse
     }
     mtx = alloc_fixed_matrix();
     if (mtx == NULL) {
-        freeBuffer(dlStart);
+        free_buffer(dlStart);
         return;
     }
     if (offset != NULL) {

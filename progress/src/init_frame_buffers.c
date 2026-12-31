@@ -1,4 +1,4 @@
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 extern s32 gFrameBufferPtrs;
 
 /**
@@ -11,7 +11,7 @@ void init_frame_buffers(void) {
     s16 bufferIndex;
     s32 bufferPtr;
 
-    bufferPtr = memBlockAllocZeroed(0x44000, 3, 0);
+    bufferPtr = mem_block_alloc_zeroed(0x44000, 3, 0);
     bufferIndex = 0;
     do {
         *(s32 *)(((s32) (bufferIndex << 0x10) >> 0xE) + (u8 *)&gFrameBufferPtrs) = bufferPtr;

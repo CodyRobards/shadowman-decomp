@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocBuffer(s32 size_bytes);                     /* extern */
+s32 alloc_buffer(s32 size_bytes);                     /* extern */
 
 /**
  * Allocates the 64 bytes (0x40) for one 4x4 fixed-point matrix from the
@@ -21,5 +21,5 @@ s32 allocBuffer(s32 size_bytes);                     /* extern */
  * then fill the result via convert_float_matrix_to_fixed.
  */
 s32 alloc_fixed_matrix(void) {
-    return allocBuffer(0x40);
+    return alloc_buffer(0x40);
 }

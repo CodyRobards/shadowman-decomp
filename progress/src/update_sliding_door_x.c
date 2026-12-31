@@ -16,8 +16,8 @@ typedef struct { u8 pad0[8]; SlidingDoor *door; } SlidingDoorEntry;
 s32 send_nearby_actors_to_node(void *, f32);
 s32 flag_is_set(s32);
 f32 distance_between_points(void *, void *);
-s32 playSound(s16, void *, s32);
-void transformVector(f32, f32, f32, void *, void *);
+s32 play_sound(s16, void *, s32);
+void transform_vector(f32, f32, f32, void *, void *);
 extern u8 gCameraPos[];
 
 #define SLIDE_STATE_INIT    0
@@ -54,7 +54,7 @@ void update_sliding_door_x(SlidingDoorEntry *entry) {
         if (distance_between_points(gCameraPos, &door->pos) < *(f32 *)0x203130) {
             state->timer = 0;
             state->state = SLIDE_STATE_OPENING;
-            playSound(SLIDE_OPEN_SOUND, &door->pos, 0);
+            play_sound(SLIDE_OPEN_SOUND, &door->pos, 0);
         }
         break;
     case SLIDE_STATE_OPENING:
@@ -65,7 +65,7 @@ void update_sliding_door_x(SlidingDoorEntry *entry) {
             state->timer = state->limit;
             state->state = SLIDE_STATE_WAIT_FAR;
         }
-        transformVector((f32)slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
+        transform_vector((f32)slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
         door->pos.x += moveVec.x;
         door->pos.y += moveVec.y;
         door->pos.z += moveVec.z;
@@ -74,7 +74,7 @@ void update_sliding_door_x(SlidingDoorEntry *entry) {
         if (*(f32 *)0x203138 < distance_between_points(gCameraPos, &door->pos)) {
             state->timer = 0;
             state->state = SLIDE_STATE_CLOSING;
-            playSound(SLIDE_CLOSE_SOUND, &door->pos, 0);
+            play_sound(SLIDE_CLOSE_SOUND, &door->pos, 0);
         }
         break;
     case SLIDE_STATE_CLOSING:
@@ -85,7 +85,7 @@ void update_sliding_door_x(SlidingDoorEntry *entry) {
             state->timer = state->limit;
             state->state = SLIDE_STATE_WAIT_NEAR;
         }
-        transformVector((f32)-slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
+        transform_vector((f32)-slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
         door->pos.x += moveVec.x;
         door->pos.y += moveVec.y;
         door->pos.z += moveVec.z;

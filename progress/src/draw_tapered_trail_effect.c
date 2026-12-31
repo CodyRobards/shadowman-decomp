@@ -57,11 +57,11 @@ extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *alloc_vertices(s32);
 extern void emit_textured_strip(TrailVertex *, s32, s32, u8 *, TrailVec *);
-extern f32 randomOffset(f32);
+extern f32 random_offset(f32);
 extern void multiply_3x4_matrices(TrailMatrix *, f32 (*)[4], TrailMatrix *);
-extern void buildZRotationMatrix(f32);
+extern void build_z_rotation_matrix(f32);
 extern void draw_object(TrailRender *, s32, s32, s32);
-extern u8 *acquireObject(s32);
+extern u8 *acquire_object(s32);
 extern s32 get_model(s32, s32);
 extern void build_direction_matrix(TrailVec *, TrailMatrix *);
 extern f32 compute_life_scale(TrailObject *, f32, f32);
@@ -126,7 +126,7 @@ void draw_tapered_trail_effect(TrailObject *trail)
   render.alpha = (u32)((trail->progress / trail->duration) * 255.0f);
   render.opacity = compute_life_scale(trail, 1.0f, 0.95f);
   build_direction_matrix(&trail->direction, &render.basis);
-  render.resource = acquireObject(D_8002C844);
+  render.resource = acquire_object(D_8002C844);
   if (render.resource != NULL && trail->flag51 == 0)
   {
     render.renderMode = get_model(0x20, 0);
@@ -136,7 +136,7 @@ void draw_tapered_trail_effect(TrailObject *trail)
   {
     render.offset.x = render.offset.y = render.offset.z = 0.0f;
   }
-  gLoadedObject = acquireObject(12);
+  gLoadedObject = acquire_object(12);
   if (gLoadedObject == NULL)
   {
     return;
@@ -152,7 +152,7 @@ void draw_tapered_trail_effect(TrailObject *trail)
   step.x = delta.x * 0.03125f;
   step.y = delta.y * 0.03125f;
   step.z = delta.z * 0.03125f;
-  buildZRotationMatrix(trail->angle + 90.0f);
+  build_z_rotation_matrix(trail->angle + 90.0f);
   multiply_3x4_matrices(&render.basis, gZRotationMatrix, &render.basis);
   side[0].x = D_80036E0C.x * render.basis.m[0][0] + D_80036E0C.y * render.basis.m[0][1] + D_80036E0C.z * render.basis.m[0][2];
   side[0].y = D_80036E0C.x * render.basis.m[1][0] + D_80036E0C.y * render.basis.m[1][1] + D_80036E0C.z * render.basis.m[1][2];
@@ -267,10 +267,10 @@ loop1:
     step.z = delta.z * 0.03125f;
     noise = 70.0f;
     sparkBase = trail->end;
-    jitter.x = trail->end.x + randomOffset(noise);
-    jitter.y = trail->end.y + randomOffset(noise);
+    jitter.x = trail->end.x + random_offset(noise);
+    jitter.y = trail->end.y + random_offset(noise);
     i = 0;
-    jitter.z = trail->end.z + randomOffset(noise);
+    jitter.z = trail->end.z + random_offset(noise);
     do {
     left = right = jitter;
     left.x += side[0].x;
@@ -299,9 +299,9 @@ loop3:
       sparkBase.x += step.x;
       sparkBase.y += step.y;
       sparkBase.z += step.z;
-      jitter.x = sparkBase.x + randomOffset(noise);
-      jitter.y = sparkBase.y + randomOffset(noise);
-      jitter.z = sparkBase.z + randomOffset(noise);
+      jitter.x = sparkBase.x + random_offset(noise);
+      jitter.y = sparkBase.y + random_offset(noise);
+      jitter.z = sparkBase.z + random_offset(noise);
       i++;
       count += 4;
       w += 4;

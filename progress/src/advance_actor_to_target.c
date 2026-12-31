@@ -1,5 +1,5 @@
 extern char gFrameTicks[];
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 point_in_trigger_volume(f32, f32, s32);
 s32 retire_actor(void *);
 s32 dispatch_flagged_callbacks(s32, void *);
@@ -57,7 +57,7 @@ void advance_actor_to_target(ActorAdvanceEntry *entry) {
         if ((point_in_trigger_volume(actor->position.x, newY, *(s32 *)&actor->position.z) != 0) && (actor->position.y < gTriggerVolumeBound)) {
             actor->position = state->savedPosition;
             register_actor_spawn(actor, 0);
-            playSound(0x151, &actor->position, 0);
+            play_sound(0x151, &actor->position, 0);
             retire_actor(entry);
         }
     }

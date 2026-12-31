@@ -6,7 +6,7 @@ void update_camera_mode2(void *);
 void dispatch_camera_update(void);
 void update_camera_mode4(void *);
 void update_camera_mode5(void *);
-void updateCameraShot(void *);
+void update_camera_shot(void *);
 void refresh_view_camera_matrices(void *);
 void rebuild_view_projection_matrices(void);
 extern void *gObjectList;
@@ -71,7 +71,7 @@ Lcase5:
   refresh_view_camera_matrices(&gMode5Camera);
   goto Lskip;
 Lcase6:
-  updateCameraShot(&gMode6Camera);
+  update_camera_shot(&gMode6Camera);
   refresh_view_camera_matrices(&gMode6Camera);
   goto Lskip;
 Lcase7:

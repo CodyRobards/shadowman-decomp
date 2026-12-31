@@ -47,8 +47,8 @@ extern FlareEntry *gFlareEntries;
 extern s32 gFrameTicks;
 
 s32 point_hits_box_list(FlareVec3 *, f32, s32);
-s32 acquireObject(s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+s32 acquire_object(s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 static inline void transform(f32 *out, f32 *in, f32 *m) {
     f32 x = in[0], y = in[1], z = in[2];
@@ -121,7 +121,7 @@ void update_flare_source(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        gLoadedObject = acquireObject(7);
+        gLoadedObject = acquire_object(7);
         if (gLoadedObject != 0) {
             pos.x -= gView->pos.x;
             pos.y -= gView->pos.y;
@@ -134,7 +134,7 @@ void update_flare_source(FlareSource *source) {
                 dist -= 40000.0f;
                 dist *= 1.6666667e-06f;
                 alpha = dist * 255.0f;
-                spawnSprite(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
+                spawn_sprite(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
                               source->size * source->brightness * 0.25f,
                               source->red, source->green, source->blue,
                               alpha & 0xFF, gLoadedObject);

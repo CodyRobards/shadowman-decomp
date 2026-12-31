@@ -82,7 +82,7 @@ typedef struct {
 } LoadedTexture;
 extern LoadedTexture *gLoadedObject;
 
-TexturePackage *memBlockAllocZeroed(s32, s32, s32);
+TexturePackage *mem_block_alloc_zeroed(s32, s32, s32);
 void close_stream(s32);
 s32 stream_get_saved_pos(s32);
 void read_stream_bytes(void *, s32, s32, s32);
@@ -130,7 +130,7 @@ void load_texture_package(TexturePackageHolder *holder, s32 stream) {
     packageSize = (packageSize + 0xF) & ~0xF;
     block4Size = (u16)stream_read_s16(stream);
     alignMask = ~7;
-    package = memBlockAllocZeroed(packageSize + block4Size, 3, 0);
+    package = mem_block_alloc_zeroed(packageSize + block4Size, 3, 0);
     packageData = (u8 *)(((uintptr_t)package + 0x5B) & alignMask);
     blockPtr = packageData;
     if (block1Size != 0) {

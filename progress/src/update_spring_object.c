@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; OscillatingObject *obj; } ObjectHolder;
 typedef struct { ObjectListNode *first; } ObjectListHead;
 extern ObjectListHead **gObjectListHeads;
 extern s32 gFrameCounters[];
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void build_matrix(void *, void *, void *);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
@@ -49,7 +49,7 @@ void update_spring_object(ObjectHolder *holder) {
         if (obj->triggered == 1) {
             spring->state = 2;
             spring->vel = 0.0f;
-            playSound(0x1CC, obj->position, 0);
+            play_sound(0x1CC, obj->position, 0);
         }
         break;
     case 2:

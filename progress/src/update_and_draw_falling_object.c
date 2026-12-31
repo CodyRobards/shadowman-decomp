@@ -29,9 +29,9 @@ typedef struct {
 typedef union { u32 w; u8 b[4]; } Col_8029A504;
 typedef struct { u8 pad[0x14]; f32 dt; } Time_8029A504;
 extern Time_8029A504 gEffectState;
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 
 /* Absolute ROM float constants for this effect variant. */
@@ -56,7 +56,7 @@ void update_and_draw_falling_object(Obj_8029A504 *obj)
     s32 modelId;
 
     obj->pos.y += obj->verticalVelocity;
-    obj->verticalVelocity += (randomScaled(RAND_SCALE) + RAND_BIAS) * gEffectState.dt;
+    obj->verticalVelocity += (random_scaled(RAND_SCALE) + RAND_BIAS) * gEffectState.dt;
     obj->vel.y += obj->yAcceleration;
     obj->yAcceleration += gEffectState.dt * GRAVITY_STEP;
     if (obj->timer > 0.0f) {
@@ -86,7 +86,7 @@ void update_and_draw_falling_object(Obj_8029A504 *obj)
             colorUnion.w = colorInt;
         }
         drawRec.colorByte = ((u8 *)&colorUnion.w)[3];
-        drawRec.objectData = acquireObject(8) + 0x10;
+        drawRec.objectData = acquire_object(8) + 0x10;
         draw_object(&drawRec, 0, 6, 0);
     }
 }

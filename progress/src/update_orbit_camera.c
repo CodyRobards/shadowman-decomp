@@ -23,8 +23,8 @@ void reset_contact_entry_count(void);
 s32 begin_contact_query(f32 *, f32);
 void sweep_with_collision_response(CameraView *, f32);
 s32 gather_sphere_contacts(f32 *, f32);
-void calcAnglesToTarget(f32 *, f32 *, f32 *);
-void buildYawMatrix(f32);
+void calc_angles_to_target(f32 *, f32 *, f32 *);
+void build_yaw_matrix(f32);
 extern s32 D_8002D320;
 extern f32 gYawMatrix[9];
 extern s32 gInputHeld;
@@ -96,7 +96,7 @@ void update_orbit_camera(Camera *camera) {
         gCameraModeIndex = 6;
         gAltViewActive = 1;
         gSavedCamAngle = gCamera.angle;
-        buildYawMatrix(gSavedCamAngle);
+        build_yaw_matrix(gSavedCamAngle);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
         gMode5Camera.pos.y = gCamera.pos.y + 50.0f;
         gMode5Camera.pos.x = gCamera.pos.x + sp50.out.x * 30.0f;
@@ -136,9 +136,9 @@ void update_orbit_camera(Camera *camera) {
             gCameraSlotCounter = 1;
         }
         if (gCameraSlotCounter < 3) {
-            buildYawMatrix(gCameraYaw + D_80030C78 * 60);
+            build_yaw_matrix(gCameraYaw + D_80030C78 * 60);
         } else {
-            buildYawMatrix(gCameraYaw);
+            build_yaw_matrix(gCameraYaw);
         }
     }
     if ((D_80044FB8 != 0) || (gCameraMotion.flags & 0x200) || (gCameraMotion.mode == 0x40)) {
@@ -208,7 +208,7 @@ void update_orbit_camera(Camera *camera) {
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
-    calcAnglesToTarget(&camera->pos.x, sp10, &camera->rot2.x);
+    calc_angles_to_target(&camera->pos.x, sp10, &camera->rot2.x);
     camera->rot2.x = 360.0f - camera->rot2.x;
     camera->rot2.y = 360.0f - camera->rot2.y;
     angleDelta = camera->rot2.x - camera->rot.x;

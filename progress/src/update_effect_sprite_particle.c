@@ -31,9 +31,9 @@ typedef struct
 extern Time802987DC gEffectState;
 extern Rgba802987DC D_80061A04;
 extern s32 gLoadedObject;
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 get_particle_frame_count(s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 inline static f32 inline_fn(EffectSpriteParticle *arg0)
 {
   return arg0->z;
@@ -71,9 +71,9 @@ void update_effect_sprite_particle(EffectSpriteParticle *particle)
   {
     particle->frame = ((s32) particle->frame) % lastFrame;
   }
-  gLoadedObject = acquireObject(2);
+  gLoadedObject = acquire_object(2);
   if (gLoadedObject != 0)
   {
-    spawnSprite(particle->x, particle->y, (particle->z), particle->scale * (*((f32 *) 0x2159D8)), particle->scale * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, gLoadedObject + (((s32) inline_fn2(particle)) * 0x10));
+    spawn_sprite(particle->x, particle->y, (particle->z), particle->scale * (*((f32 *) 0x2159D8)), particle->scale * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, gLoadedObject + (((s32) inline_fn2(particle)) * 0x10));
   }
 }

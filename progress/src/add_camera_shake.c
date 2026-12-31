@@ -31,8 +31,8 @@ void play_camera_impact(void *, s32, s32);
 void apply_camera_impulse(u32);
 int get_state_value(int);
 s32 sound_effect_suppression_active(void);
-u32 randomNext(void);
-void playSound(s32, void *, s32);
+u32 random_next(void);
+void play_sound(s32, void *, s32);
 
 /**
  * Shake the camera when something hits, explodes or otherwise jolts it.
@@ -74,7 +74,7 @@ void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
             } else {
                 start_random_underwater_motion();
             }
-            playSound(0xC6, gCameraPos, 0);
+            play_sound(0xC6, gCameraPos, 0);
         } else {
             switch (gCameraMotionId) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
@@ -89,7 +89,7 @@ void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
-                switch ((s32)randomNext() % 3) {
+                switch ((s32)random_next() % 3) {
                 case 0:
                     start_motion(&gCamera, &gCameraMotion, 0x6A, 0, 0, 2);
                     break;
@@ -118,12 +118,12 @@ void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
                 if (kind != 3) {
                     s32 soundThreshold = get_state_value(1) * 2;
                     if (get_state_value(0) < soundThreshold) {
-                        playSound(0xC6, gCameraPos, 0);
+                        play_sound(0xC6, gCameraPos, 0);
                     } else {
-                        playSound(0xCA, gCameraPos, 0);
+                        play_sound(0xCA, gCameraPos, 0);
                     }
                 } else {
-                    playSound(0xBF, gCameraPos, 0);
+                    play_sound(0xBF, gCameraPos, 0);
                 }
             }
         }

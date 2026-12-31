@@ -15,7 +15,7 @@ void send_channel_stop_message(void);
 void set_collected_entry_bit(s32);
 s32 get_state_value(s32);
 void set_state_value(s32, s32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void set_camera_mode(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void queue_sound(s32, s32, s32);
@@ -63,13 +63,13 @@ s32 collect_entry(s32 spiritObject) {
         }
         set_state_value(3, collectionLevel * 1000);
         if (previousGauge != get_state_value(3)) {
-            playSound(0xDA, gCameraPos, 0);
+            play_sound(0xDA, gCameraPos, 0);
             set_camera_mode(1);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
             leveledUp = 1;
             queue_sound(0x6F, 0x3F, 0x7FFF);
         } else {
-            playSound(0xD9, gCameraPos, 0);
+            play_sound(0xD9, gCameraPos, 0);
             set_camera_mode(0);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x39, 10, 0, 2);
             queue_sound(0x71, 0x3F, 0x7FFF);

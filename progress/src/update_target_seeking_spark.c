@@ -14,12 +14,12 @@ typedef struct {
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *alloc_vertices(s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 emit_textured_strip(void *, u32, s32, void *, void *);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 f32 vec3_normalize(Vec3f *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 void spawn_jittered_particle(Vec3f *, Vec3f *);
 extern Texture *gLoadedObject;
 extern Vec3f *gView;
@@ -62,22 +62,22 @@ void update_target_seeking_spark(Spark *spark) {
     spark->pos.y += spark->vel.y * gEffectState.dt;
     spark->pos.z += spark->vel.z * gEffectState.dt;
     for (i = 2; i != 0; i--) {
-        vel.x = spark->vel.x * randomScaled(2.0f) * -0.25f;
-        vel.y = spark->vel.y * randomScaled(2.0f) * -0.25f;
-        vel.z = spark->vel.z * randomScaled(2.0f) * -0.25f;
-        pos.x = spark->pos.x + randomOffset(3.0f);
-        pos.y = spark->pos.y + randomOffset(3.0f);
-        pos.z = spark->pos.z + randomOffset(3.0f);
+        vel.x = spark->vel.x * random_scaled(2.0f) * -0.25f;
+        vel.y = spark->vel.y * random_scaled(2.0f) * -0.25f;
+        vel.z = spark->vel.z * random_scaled(2.0f) * -0.25f;
+        pos.x = spark->pos.x + random_offset(3.0f);
+        pos.y = spark->pos.y + random_offset(3.0f);
+        pos.z = spark->pos.z + random_offset(3.0f);
         spawn_jittered_particle(&pos, &vel);
     }
     spark->life -= gEffectState.dt;
     if (spark->life <= 0.0f) {
         spark->life = 0.0f;
     }
-    headTexture = (Texture *)acquireObject(0x17);
+    headTexture = (Texture *)acquire_object(0x17);
     gLoadedObject = headTexture;
     if (headTexture != NULL) {
-        spawnSprite(spark->pos.x, spark->pos.y, spark->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, headTexture);
+        spawn_sprite(spark->pos.x, spark->pos.y, spark->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, headTexture);
     }
     if (trail != NULL) {
         trail->count++;
@@ -85,13 +85,13 @@ void update_target_seeking_spark(Spark *spark) {
             trail->count = 10;
         }
         for (i = trail->count - 1; i > 0; i--) {
-            trail->points[i].x = trail->points[i - 1].x + randomOffset(8.0f);
-            trail->points[i].y = trail->points[i - 1].y + randomOffset(8.0f);
-            trail->points[i].z = trail->points[i - 1].z + randomOffset(8.0f);
+            trail->points[i].x = trail->points[i - 1].x + random_offset(8.0f);
+            trail->points[i].y = trail->points[i - 1].y + random_offset(8.0f);
+            trail->points[i].z = trail->points[i - 1].z + random_offset(8.0f);
         }
         trail->points[0] = spark->pos;
         if (trail->count >= 2) {
-            gLoadedObject = (Texture *)acquireObject(0x18);
+            gLoadedObject = (Texture *)acquire_object(0x18);
             if (gLoadedObject != NULL) {
                 trailVerts = alloc_vertices((trail->count - 1) * 4);
                 if (trailVerts != NULL) {

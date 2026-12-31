@@ -14,9 +14,9 @@ extern Cam_80250150 gCamera;
 s32 play_sound_at(u8 *, s32, s32);
 s32 get_anim_track(void *, s32);
 void advance_anim_player(Emit_80250150 *);
-void calcAnglesToTarget(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
-void buildYawMatrix(f32);
-void transformVector(f32, f32, f32, Vec_80250150 *, void *);
+void calc_angles_to_target(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
+void build_yaw_matrix(f32);
+void transform_vector(f32, f32, f32, Vec_80250150 *, void *);
 
 /**
  * Scripted camera-sweep task. On its first frame (state 0) it loads the
@@ -47,17 +47,17 @@ void update_camera_sweep_task(Task_80250150 *task) {
         heightOffset = *(f32 *)0x2031B0;
         obj->pos.y = gAnimEmitterA.pos.y - *(f32 *)0x2031AC + heightOffset;
         obj->pos.z = gAnimEmitterA.pos.z;
-        calcAnglesToTarget(&gAnimEmitterA, &gAnimEmitterB, &obj->rot);
+        calc_angles_to_target(&gAnimEmitterA, &gAnimEmitterB, &obj->rot);
         gCamera.rot.x = obj->rot.x;
         gCamera.rot.y = obj->rot.y;
         gCamera.rot.z = obj->rot.z;
-        buildYawMatrix(obj->rot.y);
-        transformVector(0.0f, *(f32 *)0x2031B4, 170.0f, &cameraOffset, gYawMatrix);
+        build_yaw_matrix(obj->rot.y);
+        transform_vector(0.0f, *(f32 *)0x2031B4, 170.0f, &cameraOffset, gYawMatrix);
         gCamera.pos.x = gAnimEmitterA.pos.x + cameraOffset.x;
         gCamera.pos.y = gAnimEmitterA.pos.y + cameraOffset.y + heightOffset;
         gCamera.pos.z = gAnimEmitterA.pos.z + cameraOffset.z;
         sideOffset = *(f32 *)0x2031B8;
-        transformVector(0.0f, sideOffset, sideOffset, &cameraOffset, gYawMatrix);
+        transform_vector(0.0f, sideOffset, sideOffset, &cameraOffset, gYawMatrix);
         gCameraSweepPosition.x = gAnimEmitterA.pos.x + cameraOffset.x;
         gCameraSweepPosition.y = gAnimEmitterA.pos.y + cameraOffset.y + heightOffset;
         gCameraSweepPosition.z = gAnimEmitterA.pos.z + cameraOffset.z;

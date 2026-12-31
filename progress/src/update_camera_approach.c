@@ -1,6 +1,6 @@
-s32 playSound(s32, void *, s32);
-s32 randomNext();
-s32 buildYawMatrix(f32);
+s32 play_sound(s32, void *, s32);
+s32 random_next();
+s32 build_yaw_matrix(f32);
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
 s32 trace_sweep(void *, f32 *, f32);
 f32 trace_line_mode1(void *, f32 *, f32);
@@ -61,7 +61,7 @@ void update_camera_approach(void)
   probe_offset.v[0] = 0.0f;
   probe_offset.v[1] = *((f32 *) 0x218590);
   probe_offset.v[2] = *((f32 *) 0x218594);
-  buildYawMatrix(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
+  build_yaw_matrix(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
   offset_bytes = (s8 *) probe_offset.v;
   offset_y = *((f32 *) (offset_bytes + 4));
   offset_z = *((f32 *) (offset_bytes + 8));
@@ -91,11 +91,11 @@ void update_camera_approach(void)
   {
     start_motion(inline_fn(), &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
-  if ((((u32) ((*((u8 *) (((s8 *) approach_data) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&gFrameCounters)) + 4))) >= (randomNext() & 0x1F)))
+  if ((((u32) ((*((u8 *) (((s8 *) approach_data) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&gFrameCounters)) + 4))) >= (random_next() & 0x1F)))
   {
     do
     {
-      playSound(0x130, camera_pos_ptr, 0);
+      play_sound(0x130, camera_pos_ptr, 0);
     }
     while (0);
   }

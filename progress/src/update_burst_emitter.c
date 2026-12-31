@@ -20,10 +20,10 @@ typedef struct {
     s8 state;
 } Emitter;
 typedef struct { s32 field_0; f32 dt; } FrameTime;
-s32 randomNext(void);
+s32 random_next(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 Puff *spawn_swirl_particle(void *, s32);
 Debris *spawn_effect_at(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
@@ -54,49 +54,49 @@ void update_burst_emitter(Emitter *emitter) {
             emitter->time = 0.0f;
         } else {
             for (i = 0; i < count; i++) {
-                vel.x = randomOffset(30.0f);
-                vel.y = randomScaled(20.0f);
-                vel.z = randomOffset(30.0f);
-                puff = spawn_swirl_particle(emitter, randomNext() % 2);
+                vel.x = random_offset(30.0f);
+                vel.y = random_scaled(20.0f);
+                vel.z = random_offset(30.0f);
+                puff = spawn_swirl_particle(emitter, random_next() % 2);
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
                 debris = spawn_effect_at(emitter, &gParticleVelBase, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
-                        debris->vel.x = randomOffset(4.0f);
+                        debris->vel.x = random_offset(4.0f);
                         if (debris->vel.x < 0.0f) {
                             debris->vel.x -= 3.25f;
                         } else {
                             debris->vel.x += 3.25f;
                         }
                         debris->vel.y = 3.0f;
-                        debris->vel.z = randomOffset(4.0f);
+                        debris->vel.z = random_offset(4.0f);
                         if (debris->vel.z < 0.0f) {
                             debris->vel.z -= 3.25f;
                         } else {
                             debris->vel.z += 3.25f;
                         }
-                        debris->pos.x += randomOffset(60.0f);
-                        debris->pos.z += randomOffset(60.0f);
+                        debris->pos.x += random_offset(60.0f);
+                        debris->pos.z += random_offset(60.0f);
                     } else {
-                        debris->vel.x = randomOffset(1.0f);
+                        debris->vel.x = random_offset(1.0f);
                         if (debris->vel.x < 0.0f) {
                             debris->vel.x -= 1.25f;
                         } else {
                             debris->vel.x += 1.25f;
                         }
                         debris->vel.y = 6.0f;
-                        debris->vel.z = randomOffset(1.0f);
+                        debris->vel.z = random_offset(1.0f);
                         if (debris->vel.z < 0.0f) {
                             debris->vel.z -= 1.25f;
                         } else {
                             debris->vel.z += 1.25f;
                         }
-                        debris->pos.x += randomOffset(30.0f);
-                        debris->pos.z += randomOffset(30.0f);
+                        debris->pos.x += random_offset(30.0f);
+                        debris->pos.z += random_offset(30.0f);
                     }
-                    debris->pos.y += randomScaled(40.0f) + 20.0f;
+                    debris->pos.y += random_scaled(40.0f) + 20.0f;
                     debris->origin = *origin;
                     debris->flags |= 4;
                 }

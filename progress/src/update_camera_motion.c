@@ -54,7 +54,7 @@ extern MotionOutput gCameraSweep;
 extern const MotionMap gLevels[];
 
 f32 powf(f32, f32);
-void transformVector(f32, f32, f32, MotionVec *, f32 *);
+void transform_vector(f32, f32, f32, MotionVec *, f32 *);
 
 static inline f32 weight(f32 t, f32 decay) {
     if (t == 1.0f) {
@@ -88,7 +88,7 @@ void update_camera_motion(MotionObject *obj) {
     index = gCameraMotion.index;
     entries = gCameraMotion.entries;
     decay = powf(entries[index].factor, gFrameDelta);
-    transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &worldMotion, obj->matrix);
+    transform_vector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &worldMotion, obj->matrix);
     len = gCameraOffset.x * gCameraOffset.x + gCameraOffset.y * gCameraOffset.y + gCameraOffset.z * gCameraOffset.z;
     if (gExternalMotionActive || len > 1.0f) {
         external = 1;
@@ -126,7 +126,7 @@ void update_camera_motion(MotionObject *obj) {
             worldMotion.y = worldMotion.y + -1.0f - D_80045418;
         }
     }
-    transformVector(gMotionAccum.motion.x, gMotionAccum.motion.y, gMotionAccum.motion.z, &worldAccum, obj->matrix);
+    transform_vector(gMotionAccum.motion.x, gMotionAccum.motion.y, gMotionAccum.motion.z, &worldAccum, obj->matrix);
     worldMotion.x += worldAccum.x;
     worldMotion.y += worldAccum.y;
     worldMotion.z += worldAccum.z;

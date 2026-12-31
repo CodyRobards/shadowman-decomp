@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void *spawn_effect(s32, EffectVec *, EffectVec *, f32, f32, s32);
 void finish_expired_effect(void *);
 void update_effect(void);
@@ -29,7 +29,7 @@ extern f32 gEffectDelta;
  * origin at +0x54). In state 0 it first runs update_effect, then spawns
  * three particles per frame at the origin jittered in x/z by the tuning
  * float at 0x216678, with a random upward velocity and the two spawn
- * parameters randomScaled(0x216680)+base and randomScaled(0x216684)+base,
+ * parameters random_scaled(0x216680)+base and random_scaled(0x216684)+base,
  * where base is the tuning float at 0x21667C. Outside state 2 the remaining
  * life counts down by the effect clock's frame delta and the cycle timer
  * advances by that delta times the tuning float at 0x216688, wrapping to
@@ -51,10 +51,10 @@ void tick_particle_emitter_effect(ParticleEmitterEffect *effect) {
         particleVel.x = particleVel.z = 0.0f;
         for (spawnIndex = 0; spawnIndex < 3; spawnIndex++) {
             particlePos = effect->position;
-            particlePos.x += randomOffset(jitterRange);
-            particlePos.z += randomOffset(jitterRange);
-            particleVel.y = randomScaled(jitterRange);
-            spawn_effect(0x2C, &particlePos, &particleVel, randomScaled(*(f32 *)(uintptr_t)0x216680) + spawnBase, randomScaled(*(f32 *)(uintptr_t)0x216684) + spawnBase, 1);
+            particlePos.x += random_offset(jitterRange);
+            particlePos.z += random_offset(jitterRange);
+            particleVel.y = random_scaled(jitterRange);
+            spawn_effect(0x2C, &particlePos, &particleVel, random_scaled(*(f32 *)(uintptr_t)0x216680) + spawnBase, random_scaled(*(f32 *)(uintptr_t)0x216684) + spawnBase, 1);
         }
     }
     if (effect->state != 2) {

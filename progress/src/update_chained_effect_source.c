@@ -16,10 +16,10 @@ typedef struct {
 } ChainEffectSource;
 typedef struct { u8 pad0[0x14]; f32 delta; } ChainClock;
 typedef struct { u8 pad0[4]; f32 delta; u8 pad8[0xC]; } ChainDelta;
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void spawnEffect(ChainVec3 *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+void spawn_effect_particle_full(ChainVec3 *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void finish_expired_effect(void *);
 void update_effect(void *);
 extern u8 gParticleVelBase[];
@@ -58,7 +58,7 @@ void update_chained_effect_source(ChainEffectSource *source) {
         trailPos.z = source->position.z - source->direction.z;
         sizeBase = *(f32 *)0x216A1C;
         for (copyIndex = 0; copyIndex < 8; copyIndex++) {
-            switch (randomNext() % 3) {
+            switch (random_next() % 3) {
             default:
                 texU = 0xDC;
                 texV = 0xBE;
@@ -72,9 +72,9 @@ void update_chained_effect_source(ChainEffectSource *source) {
                 texV = 0x32;
                 break;
             }
-            size = randomScaled(sizeBase) + sizeBase;
-            life = randomOffset(*(f32 *)0x216A20) + *(f32 *)0x216A24;
-            spawnEffect(&trailPos, gParticleVelBase, 0.95f, size, life, 0x1C, (f32)(randomNext() % 3), texU, texV, 0xFF, 1);
+            size = random_scaled(sizeBase) + sizeBase;
+            life = random_offset(*(f32 *)0x216A20) + *(f32 *)0x216A24;
+            spawn_effect_particle_full(&trailPos, gParticleVelBase, 0.95f, size, life, 0x1C, (f32)(random_next() % 3), texU, texV, 0xFF, 1);
             trailPos.x += trailStep.x;
             trailPos.y += trailStep.y;
             trailPos.z += trailStep.z;

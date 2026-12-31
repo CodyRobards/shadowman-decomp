@@ -6,12 +6,12 @@ extern s32 gFrameCounters[];
 extern s32 loadedObject;
 void *play_sound_at(uintptr_t, s32, u16);
 void stop_sound(void *);
-u32 randomNext(void);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-void anglesToMatrix(f32 *, f32 *);
+u32 random_next(void);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void angles_to_matrix(f32 *, f32 *);
 void spawn_camera_motion_sparkles(void);
-void updateEffectParticles(ParticleEffectState *, EffectVec *, s32, s32);
-s32 acquireObject(s32);
+void update_effect_particles(ParticleEffectState *, EffectVec *, s32, s32);
+s32 acquire_object(s32);
 static inline void mul(EffectVec *out, EffectVec *in, f32 *m) {
     f32 x = in->x;
     f32 y = in->y;
@@ -32,7 +32,7 @@ void update_particle_burst(void)
   s32 i;
   EffectVec point;
   f32 m[12];
-  loadedObject = acquireObject(0x17);
+  loadedObject = acquire_object(0x17);
   if (gBurstEffect2 == NULL)
   {
     return;
@@ -44,7 +44,7 @@ void update_particle_burst(void)
     {
       gBurstEffect2->sound = play_sound_at((uintptr_t) (&gCamera.pos), 0x7F, 0x1AE);
     }
-      updateEffectParticles(gBurstEffect2, gBurstLines2, 0x46, 0x40);
+      update_effect_particles(gBurstEffect2, gBurstLines2, 0x46, 0x40);
       if (gBurstEffect2->age < 0xA0)
     {
       gBurstEffect2->age += gFrameCounters[1];
@@ -58,16 +58,16 @@ void update_particle_burst(void)
       break;
 
     case 1:
-      updateEffectParticles(gBurstEffect2, gBurstLines2, 0x46, 0x40);
+      update_effect_particles(gBurstEffect2, gBurstLines2, 0x46, 0x40);
       i = gBurstEffect2->count;
       if (i < 0x100)
     {
             do {
-                gBurstEffect2->velocity[i].x -= gBurstEffect2->velocity[i].x / (f32)((s32)randomNext() % 32 + 48);
-                gBurstEffect2->velocity[i].y -= gBurstEffect2->velocity[i].y / (f32)((s32)randomNext() % 32 + 48);
-                gBurstEffect2->velocity[i].z -= gBurstEffect2->velocity[i].z / (f32)((s32)randomNext() % 32 + 48);
+                gBurstEffect2->velocity[i].x -= gBurstEffect2->velocity[i].x / (f32)((s32)random_next() % 32 + 48);
+                gBurstEffect2->velocity[i].y -= gBurstEffect2->velocity[i].y / (f32)((s32)random_next() % 32 + 48);
+                gBurstEffect2->velocity[i].z -= gBurstEffect2->velocity[i].z / (f32)((s32)random_next() % 32 + 48);
                 point = gBurstEffect2->velocity[i];
-                anglesToMatrix(&gBurstEffect2->rotation[i].x, m);
+                angles_to_matrix(&gBurstEffect2->rotation[i].x, m);
                 gBurstEffect2->rotation[i].x += 4.0f;
                 gBurstEffect2->rotation[i].y += 16.0f;
                 gBurstEffect2->rotation[i].z += 8.0f;
@@ -79,7 +79,7 @@ void update_particle_burst(void)
                 point.y += gCamera.pos.y + 48.0f;
                 point.z += gCamera.pos.z;
                 if (loadedObject != 0) {
-                    spawnSprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
+                    spawn_sprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
                                   gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
                                   loadedObject);
                 }

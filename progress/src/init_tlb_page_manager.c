@@ -31,7 +31,7 @@ void dma_transfer_and_wait(void *, void *, s32);
 void start_tlb_page_threads(void);
 void link_list_node(void *, void *);
 void set_tlb_entry(s32, s32, s32, s32, s32, s32);
-void sendMessage(void *, void *, s32);
+void send_message(void *, void *, s32);
 void invalidate_dcache(u32, u32);
 void invalidate_icache(u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
@@ -85,7 +85,7 @@ void init_tlb_page_manager(void) {
     invalidate_dcache(0x80000000, 0x800000);
     invalidate_icache(0x80000000, 0x800000);
     for (i = 0; i < 8; i++) {
-        sendMessage(gTlbPageManager.freeEntryQueue, &gTlbPageManager.entries[i], 1);
+        send_message(gTlbPageManager.freeEntryQueue, &gTlbPageManager.entries[i], 1);
     }
     start_tlb_page_threads();
 }

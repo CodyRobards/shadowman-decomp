@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(void *);                      /* extern */
+M2C_UNK mem_block_free(void *);                      /* extern */
 
 /**
  * Close a chunked asset stream.
@@ -24,11 +24,11 @@ M2C_UNK memBlockFree(void *);                      /* extern */
  */
 s32 close_stream(ChunkedStream *stream) {
     if (stream->flags & 2) {
-        memBlockFree((void *)stream->unpackState);
-        memBlockFree(stream->blockBuffer);
-        memBlockFree((void *)stream->unpackScratch);
-        memBlockFree(stream->blockTable);
-        memBlockFree(stream);
+        mem_block_free((void *)stream->unpackState);
+        mem_block_free(stream->blockBuffer);
+        mem_block_free((void *)stream->unpackScratch);
+        mem_block_free(stream->blockTable);
+        mem_block_free(stream);
     } else {
         stream->flags = 0;
     }

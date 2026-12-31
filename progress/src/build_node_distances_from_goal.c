@@ -12,7 +12,7 @@ extern s32 *gNodeBucketCounts;
 extern s32 gNodeBucketBase;
 extern s32 *gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
-void *setMem(void *, s32, s32);
+void *set_mem(void *, s32, s32);
 s32 process_current_distance_bucket(void);
 s32 dispatch_node_neighbours(s32);
 
@@ -31,8 +31,8 @@ void build_node_distances_from_goal(s16 goalNode, s16 maxDepth)
   {
     return;
   }
-  setMem(gNodeGoalDistances, -1, gNodesHeader.nodeCount * 4);
-  setMem(gNodeBucketCounts, 0, gNodesHeader.bucketCount * 4);
+  set_mem(gNodeGoalDistances, -1, gNodesHeader.nodeCount * 4);
+  set_mem(gNodeBucketCounts, 0, gNodesHeader.bucketCount * 4);
   gNodeBucketBase = 0;
   D_8003693C = goalNode;
   gNodeGoalDistances[goalNode] = 0;

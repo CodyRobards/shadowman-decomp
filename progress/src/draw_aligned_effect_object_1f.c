@@ -29,7 +29,7 @@ typedef struct {
 } AlignedEffectDrawFrame;
 
 extern s32 D_8002C834;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -47,7 +47,7 @@ void draw_object(void *, s32, s32, s32);
 void draw_aligned_effect_object_1f(AlignedEffectSource *source) {
     AlignedEffectDrawFrame frame;
 
-    frame.object = acquireObject(D_8002C834);
+    frame.object = acquire_object(D_8002C834);
     if (frame.object != 0) {
         frame.position = source->position;
         frame.model = get_model(0x1F, 0.0f);

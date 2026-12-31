@@ -4,8 +4,8 @@ typedef struct { u8 unk0; u8 unk1; u8 pad2[2]; f32 unk4; f32 unk8; f32 unkC; u8 
 void append_candidate_entry(s32 *, void *, u16 *);
 void *pick_random_candidate_entry(void *, s32 *, u16);
 s32 is_actor_beyond_weapon_range(void);
-u32 randomNext(void);
-void transformVector(f32, f32, f32, void *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, void *, void *);
 extern char D_8003489C[];
 extern char D_800348E0[];
 extern char D_80034924[];
@@ -39,7 +39,7 @@ void *pick_weighted_camera_candidate_entry(Obj8028702C *actor) {
     beyondRange = is_actor_beyond_weapon_range();
     weightSet = actor->weights;
     total = weightSet->a + weightSet->b + weightSet->c;
-    roll = (s32)randomNext() % total;
+    roll = (s32)random_next() % total;
     if (roll < weightSet->a) {
         switch (beyondRange) {
         case 0:
@@ -48,8 +48,8 @@ void *pick_weighted_camera_candidate_entry(Obj8028702C *actor) {
             append_candidate_entry(candidates, D_80034924, &candidateCount);
             break;
         case 1:
-            transformVector(0.0f, 0.0f, 1.0f, &cameraForward, gCameraMatrix);
-            if (cameraForward.x * actor->unk4 + cameraForward.z * actor->unkC < 0.0f || (s32)randomNext() % 8 == 1) {
+            transform_vector(0.0f, 0.0f, 1.0f, &cameraForward, gCameraMatrix);
+            if (cameraForward.x * actor->unk4 + cameraForward.z * actor->unkC < 0.0f || (s32)random_next() % 8 == 1) {
                 append_candidate_entry(candidates, D_80034A90, &candidateCount);
             } else {
                 append_candidate_entry(candidates, D_80034B00, &candidateCount);

@@ -1,6 +1,6 @@
-f32 randomOffset(f32);
+f32 random_offset(f32);
 void *spawn_particle(void *, void *, void *);
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 void *spawn_particle_with_random_velocity(f32 *);
 extern s32 D_80036CC0;
 
@@ -66,7 +66,7 @@ void *spawn_particle_scatter(void *position, f32 amount) {
             count = 20;
             particle->height = *(f32 *)0x215D6C;
         }
-        particle->scatterList = allocZeroedBlock(count * 4 + 8, 2, 0);
+        particle->scatterList = alloc_zeroed_block(count * 4 + 8, 2, 0);
         if (particle->scatterList != NULL) {
             i = 0;
             list = particle->scatterList;
@@ -77,9 +77,9 @@ void *spawn_particle_scatter(void *position, f32 amount) {
                 do { do { do { zero = 0.0f; } while (0); } while (0); } while (0);
                 offset = *(f32 *)0x215D74;
                 do {
-                    vec[0] = randomOffset(range);
-                    vec[1] = randomOffset(range);
-                    vec[2] = randomOffset(range);
+                    vec[0] = random_offset(range);
+                    vec[1] = random_offset(range);
+                    vec[2] = random_offset(range);
                     if (vec[0] < zero) {
                         vec[0] -= offset;
                     } else {

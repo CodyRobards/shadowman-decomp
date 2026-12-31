@@ -59,13 +59,13 @@ extern u32 D_8006A9C0;
 extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
 void queue_sound(s16, s32, s32);
-s32 playSound(s16, EventVec *, s32);
+s32 play_sound(s16, EventVec *, s32);
 void stop_sound_voice(s32);
-u32 randomNext(void);
+u32 random_next(void);
 void queue_sprite();
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void transformVector(f32, f32, f32, EventVec *, f32 (*)[3]);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+void transform_vector(f32, f32, f32, EventVec *, f32 (*)[3]);
 void start_motion(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 tick_countdown_timer(EventState *);
 void vec3_normalize(EventVec *);
@@ -108,7 +108,7 @@ s32 update_timed_camera_event(EventState *event)
             break;
         }
         if (tick_countdown_timer(event)) {
-            D_8006A9C8 = playSound(0xD6, &actor->origin, 1);
+            D_8006A9C8 = play_sound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
             update_timed_camera_sparkle_effect(event);
             gTimedCameraOverrideState = 1;
@@ -122,7 +122,7 @@ s32 update_timed_camera_event(EventState *event)
             event->state = 2;
             event->limit = event->scale * 100;
             D_8002D48C = event->limit;
-            D_8006A9CC = playSound(0xD5, &gCamera.origin, 1);
+            D_8006A9CC = play_sound(0xD5, &gCamera.origin, 1);
             D_8006A9C4 = 255;
             D_80075510->state = 1;
         }
@@ -178,9 +178,9 @@ s32 update_timed_camera_event(EventState *event)
                     control->mode = 2;
                     stop_sound_voice(D_8006A9C8);
                     stop_sound_voice(D_8006A9CC);
-                    playSound(0xD4, &actor->origin, 0);
+                    play_sound(0xD4, &actor->origin, 0);
                     coord = actor->coord;
-                    transformVector(coord->x, coord->y, coord->z, &position, actor->matrix);
+                    transform_vector(coord->x, coord->y, coord->z, &position, actor->matrix);
                     position.x += actor->translation.x;
                     position.y += actor->translation.y;
                     position.z += actor->translation.z;
@@ -194,19 +194,19 @@ s32 update_timed_camera_event(EventState *event)
                         f32 speed;
                         s32 size;
                         particle = direction;
-                        particle.x += randomOffset(spread);
-                        particle.y += randomOffset(*(f32 *)0x2028CC);
-                        particle.z += randomOffset(spread);
-                        variant = (s32)randomNext();
+                        particle.x += random_offset(spread);
+                        particle.y += random_offset(*(f32 *)0x2028CC);
+                        particle.z += random_offset(spread);
+                        variant = (s32)random_next();
                         variant %= 3;
-                        speed = randomScaled(*(f32 *)0x2028D0) + *(f32 *)0x2028D4;
-                        size = (s32)randomNext() % 50 + 100;
+                        speed = random_scaled(*(f32 *)0x2028D0) + *(f32 *)0x2028D4;
+                        size = (s32)random_next() % 50 + 100;
                         spawn_debris_particle(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                     goto penalty;
                 } else {
                     start_motion(&gCamera, &gCameraMotion, 0x77, 10, 30, 2);
-                    playSound(0xCE, &gCamera.origin, 0);
+                    play_sound(0xCE, &gCamera.origin, 0);
                     control->mode = 0;
                     event->state = 0;
                     gTimedCameraOverrideState = 0;

@@ -1,5 +1,5 @@
 f32 math_cos(f32);
-s32 randomNext(void);
+s32 random_next(void);
 f32 math_sin(f32);
 s32 queue_sprite(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -56,21 +56,21 @@ void update_ring_effect(Effect *effect)
       particle->f54 = particle->f50 = 70.0f;
       particle->rot.x = particle->rot.z = 0.0f;
       particle->vel.y = 4.0f;
-      particle->rot.y = randomNext() % 360;
+      particle->rot.y = random_next() % 360;
       particle->flags |= 8;
       particle->f4C = 2.0f;
     }
   }
   cam = &gCamera;
-  pos.x = cam->pos.x + math_sin((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
-  pos.z = cam->pos.z + -math_cos((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
+  pos.x = cam->pos.x + math_sin((f32) (random_next() % 360) * 0.017453294f) * 200.0f;
+  pos.z = cam->pos.z + -math_cos((f32) (random_next() % 360) * 0.017453294f) * 200.0f;
   particle = spawn_particle(&pos, 0, &D_80036D50);
   if (particle != NULL) {
     particle->vel.y = 0.0f;
     zero = particle->vel.y;
     particle->f54 = particle->f50 = 30.0f;
     particle->rot.x = particle->rot.z = zero;
-    particle->rot.y = randomNext() % 360;
+    particle->rot.y = random_next() % 360;
     particle->spin.y = zero;
     particle->flags |= 8;
     particle->f4C = 2.0f;

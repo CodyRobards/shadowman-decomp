@@ -5,7 +5,7 @@ extern CameraLayout gCamera;
 extern TraceSweepState gSweepState;
 extern f32 gYawMatrix[3][3];
 extern s32 gTraceMode;
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 f32 trace_sweep(CameraVec3 *, CameraVec3 *, f32);
 
 static inline void apply_yaw_matrix(CameraVec3 *out, CameraVec3 *in) {
@@ -31,7 +31,7 @@ f32 trace_camera_sweep2_clearance(CameraVec3 *cameraPos) {
     f32 dropHeight;
     f32 secondSweepResult;
 
-    buildYawMatrix(gCamera.yaw);
+    build_yaw_matrix(gCamera.yaw);
     offsetY = *(f32 *)0x218634;
     offsetVec.y = offsetY;
     offsetVec.x = *(f32 *)0x218630;
@@ -47,7 +47,7 @@ f32 trace_camera_sweep2_clearance(CameraVec3 *cameraPos) {
     gTraceMode = 3;
     trace_sweep(&sweepStart, &sweepEnd, 5.0f);
     if (gSweepState.traceResult == 0) {
-        buildYawMatrix(gCamera.yaw);
+        build_yaw_matrix(gCamera.yaw);
         offsetVec.x = *(f32 *)0x218640;
         offsetVec.y = offsetY;
         offsetVec.z = *(f32 *)0x218644;

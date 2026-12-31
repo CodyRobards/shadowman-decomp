@@ -2,7 +2,7 @@
 #define W(p, off) (*(s32 *)((u8 *)(p) + (off)))
 #define H(p, off) (*(s16 *)((u8 *)(p) + (off)))
 
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 start_or_update_positional_sound(s16, s32, void *);
 void stop_sound_voice(s32);
 void set_flag(s32);
@@ -68,7 +68,7 @@ void update_sound_glide_state(void *owner) {
             F(soundBlock, 0x1C) = F(glideState, 4);
             set_flag(0x2D);
             stop_sound_voice(W(glideState, 0xC));
-            playSound(0x178, soundBlock + 0x24, 0);
+            play_sound(0x178, soundBlock + 0x24, 0);
             return;
         }
         F(soundBlock, 0x1C) = F(soundBlock, 0x1C) + F(glideState, 8);

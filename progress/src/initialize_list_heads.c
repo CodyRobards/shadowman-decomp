@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 memBlockAllocZeroed();
+s32 mem_block_alloc_zeroed();
 s32 create_list_head();
 extern s32 D_8002D490;
 extern s32 D_8002D494;
@@ -40,7 +40,7 @@ void initialize_list_heads(void) {
 
     if (gObjectListHeads == 0) {
         objectCount = gHighestModelEntryIndex + 1;
-        objectHeads = memBlockAllocZeroed(objectCount * 4, 2, 0);
+        objectHeads = mem_block_alloc_zeroed(objectCount * 4, 2, 0);
         gObjectListHeads = objectHeads;
         if (objectHeads != 0) {
             objectIndex = 0;
@@ -55,7 +55,7 @@ void initialize_list_heads(void) {
     }
     if (gTeamListHeads == 0) {
         teamCount = gHighestModelEntryIndex + 1;
-        teamHeads = memBlockAllocZeroed(teamCount * 4, 2, 0);
+        teamHeads = mem_block_alloc_zeroed(teamCount * 4, 2, 0);
         gTeamListHeads = teamHeads;
         if (teamHeads != 0) {
             teamIndex = 0;

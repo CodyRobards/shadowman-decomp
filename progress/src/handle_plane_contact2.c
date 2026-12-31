@@ -1,6 +1,6 @@
 f32 func_8011B7E0(f32, f32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, s32 *, f32, f32, s32);
 s32 spawn_scaled_particle(f32 *, s32 *, f32, f32);
@@ -66,21 +66,21 @@ void handle_plane_contact2(EffectInstance *effect, s32 contactType, void *contac
     if (lookup_effect_kind(*((u8 *) (((char *) targetEffect) + 0x40))) != 2)
     {
       jitter = *(f32 *)0x216320;
-      hitPos[0] += randomOffset(jitter);
-      hitPos[1] += randomOffset(jitter);
-      hitPos[2] += randomOffset(jitter);
-      size = randomScaled(*(f32 *)0x216324) + *(f32 *)0x216328;
+      hitPos[0] += random_offset(jitter);
+      hitPos[1] += random_offset(jitter);
+      hitPos[2] += random_offset(jitter);
+      size = random_scaled(*(f32 *)0x216324) + *(f32 *)0x216328;
       life = *(f32 *)0x21632C;
-      spawn_scaled_particle(hitPos, &gParticleVelBase, size, randomScaled(life) + life);
+      spawn_scaled_particle(hitPos, &gParticleVelBase, size, random_scaled(life) + life);
       effect->state = 0;
       return;
     }
     burstJitter = *(f32 *)0x216330;
-    hitPos[0] += randomOffset(burstJitter);
-    hitPos[1] += randomOffset(burstJitter);
-    hitPos[2] += randomOffset(burstJitter);
-    burstSize = randomScaled(*(f32 *)0x216334) + *(f32 *)0x216338;
-    spawn_effect(0x2D, hitPos, &gParticleVelBase, burstSize, randomScaled(*(f32 *)0x21633C) + *(f32 *)0x216340, contactType);
+    hitPos[0] += random_offset(burstJitter);
+    hitPos[1] += random_offset(burstJitter);
+    hitPos[2] += random_offset(burstJitter);
+    burstSize = random_scaled(*(f32 *)0x216334) + *(f32 *)0x216338;
+    spawn_effect(0x2D, hitPos, &gParticleVelBase, burstSize, random_scaled(*(f32 *)0x21633C) + *(f32 *)0x216340, contactType);
     effect->state = 0;
     return;
   }

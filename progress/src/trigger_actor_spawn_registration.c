@@ -34,7 +34,7 @@ joined:
             register_spawn_at(position, 0);
             entryTotals = (s32 *)&gEntryTotals;
             entryTotals[11] = entryTotals[11] | (1 << flagIndex);
-            playSound(8, 0, 0);
+            play_sound(8, 0, 0);
             spawn_center_screen_particle();
             modelIndexTable = (s16 *)&gAcquiredObjectTable;
             evict_model_cache_entry(modelIndexTable[0xD1]);

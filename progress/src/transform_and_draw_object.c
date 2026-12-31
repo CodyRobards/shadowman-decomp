@@ -3,7 +3,7 @@ extern s32 build_instance_vertex_lights(void *);
 extern void push_view_matrix(f32 *);
 extern void pop_view_matrix(f32 *);
 extern void multiply_3x4_matrices(f32 *, f32 *, f32 *);
-extern void anglesToMatrix(void *, f32 *);
+extern void angles_to_matrix(void *, f32 *);
 extern void build_rotation_matrix(void *, void *, void *);
 extern s32 gLoadedObject;
 extern s32 gActorSlots[];
@@ -44,7 +44,7 @@ void transform_and_draw_object(EffectDrawObject *object, s32 slot) {
     object->rx = *((f32 *) 0x202C68);
     object->rz = 0;
     object->ry = *((f32 *) 0x202C68);
-    anglesToMatrix(&object->rx, &row0[0]);
+    angles_to_matrix(&object->rx, &row0[0]);
     row2[1] = object->pos[0];
     row2[2] = object->pos[1];
     row2[3] = object->pos[2];

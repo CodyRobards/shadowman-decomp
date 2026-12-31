@@ -20,7 +20,7 @@ extern u8 gLevelGaugeFrameBuffers[];
 extern u8 gLevelGaugePart1DefaultOn;
 s32 *load_relocated_archive_entry();
 void set_level_gauge_flag();
-void setMem();
+void set_mem();
 
 /**
  * Set up the level gauge for a level load (called from load_level with the
@@ -62,7 +62,7 @@ s32 init_level_gauge_state(f32 gaugeX, f32 gaugeY, s32 unused, u8 assetVariant) 
     state->slots[2].value = 0xB4;
     state->slots[3].enabled = 1;
     state->slots[3].value = 0xB4;
-    setMem(state->scratch, 0, 0x28);
-    setMem(gLevelGaugeFrameBuffers, 0, 0x400);
+    set_mem(state->scratch, 0, 0x28);
+    set_mem(gLevelGaugeFrameBuffers, 0, 0x400);
     return 1;
 }

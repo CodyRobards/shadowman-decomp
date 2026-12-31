@@ -1,4 +1,4 @@
-s32 randomNext(void);
+s32 random_next(void);
 void set_current_actor(void);
 void restore_current_actor(void);
 void force_play_actor_anim(s32, s32, void *, ...);
@@ -19,11 +19,11 @@ void setup_actor_teleport_behaviour(void) {
     gActor->teleportRange = 0x60;
     gActor->teleportHome = 1;
     gActor->field92 = 1;
-    gActor->field96 = (randomNext() & 3) + 1;
+    gActor->field96 = (random_next() & 3) + 1;
     gActor->flags44 = gActor->flags44 | 0x22088;
     gActor->flags48 = gActor->flags48 | 0x10;
     force_play_actor_anim(3, 0x4B, gActor);
-    gActor->field96 = (randomNext() & 3) + 2;
+    gActor->field96 = (random_next() & 3) + 2;
     if (gActor->mode == 1) {
         gActor->flags44 = gActor->flags44 & ~0x80;
         force_play_actor_anim(8, 0, gActor);

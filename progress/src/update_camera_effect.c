@@ -39,7 +39,7 @@ extern s32 sound_effect_suppression_active(void);
 extern s32 play_sound_at(s32, s32, s16);
 extern s16 D_216C08;
 extern void noop_hook();
-extern void setMem(void *, s32, s32);
+extern void set_mem(void *, s32, s32);
 extern void queue_camera_command(s32, f32, f32, f32);
 extern void build_rotation_matrix(Vec3 *, f32 (*)[3], f32 *);
 extern void transform_motion_point(void *, s32, void *, void *);
@@ -88,8 +88,8 @@ void update_camera_effect(s32 slot)
   Vec3 *originPtr;
   f32 speed;
   s32 spawned;
-  setMem(&zero0, 0, sizeof(zero0));
-  setMem(&zero1, 0, sizeof(zero1));
+  set_mem(&zero0, 0, sizeof(zero0));
+  set_mem(&zero1, 0, sizeof(zero1));
   switch (slot)
   {
     case 0:

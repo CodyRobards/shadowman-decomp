@@ -55,7 +55,7 @@ typedef struct
   f32 step;
 } TrailTime;
 extern TrailTime gEffectState;
-f32 randomOffset(f32);
+f32 random_offset(f32);
 f32 vec3_normalize(TrailVec *);
 void quat_from_vectors(TrailVec *, TrailVec *, TrailQuat *);
 void quat_limit_w(TrailQuat *, f32);
@@ -82,9 +82,9 @@ void update_trail_object(TrailObject *object)
     if (base != NULL)
     {
       s32 i = 9;
-do {base->points[strip][i].x = base->points[strip][i-1].x + randomOffset(8.0f);
-base->points[strip][i].y = base->points[strip][i-1].y + randomOffset(8.0f);
-base->points[strip][i].z = base->points[strip][i-1].z + randomOffset(8.0f);
+do {base->points[strip][i].x = base->points[strip][i-1].x + random_offset(8.0f);
+base->points[strip][i].y = base->points[strip][i-1].y + random_offset(8.0f);
+base->points[strip][i].z = base->points[strip][i-1].z + random_offset(8.0f);
  i--; } while (i != 0);
       base->points[strip][0] = object->position;
       if ((++base->counts[strip]) > 10U)

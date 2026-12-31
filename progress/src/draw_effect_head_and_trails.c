@@ -40,7 +40,7 @@ extern Texture *gTextureEntries;
 Vertex *alloc_vertices(s32);
 void emit_textured_strip(Vertex *, u32, s32, Texture *, s32);
 void draw_object(void *, s32, s32, s32);
-Texture *acquireObject(s32);
+Texture *acquire_object(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(void *, void *);
 f32 compute_life_scale(void *, f32, f32);
@@ -95,7 +95,7 @@ void draw_effect_head_and_trails(Effect *effect) {
                 render.image = get_model(2, 3.0f);
                 break;
             }
-            render.texture = acquireObject(6);
+            render.texture = acquire_object(6);
             if (render.texture != 0) {
                 render.pos = effect->pos;
                 render.axis = gParticleVelBase;
@@ -115,7 +115,7 @@ void draw_effect_head_and_trails(Effect *effect) {
         }
     }
     if (trails == 0) return;
-    gLoadedObject = acquireObject(0x18);
+    gLoadedObject = acquire_object(0x18);
     if (gLoadedObject == 0) return;
     if (level8_current_actor_fx_suppressed() == 1) {
         red = 0x4A;

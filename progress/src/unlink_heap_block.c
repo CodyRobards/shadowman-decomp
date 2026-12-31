@@ -45,7 +45,7 @@ extern HeapBlockDescriptor *gCachedFreeDescriptor;
  * the block was first or tail, clears its state byte to 0 (free in the
  * descriptor pool) and caches it in gCachedFreeDescriptor, where
  * take_free_block will try it first. Called by coalesce_heap_blocks when
- * merging/freeing blocks and by memBlockAllocAligned.
+ * merging/freeing blocks and by mem_block_alloc_aligned.
  */
 void unlink_heap_block(HeapBlockDescriptor *block) {
     HeapBlockDescriptor *prev;

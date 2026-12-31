@@ -1,6 +1,6 @@
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawn_scatter_particle(f32 *, f32 *, s32, f32, s32);
@@ -26,41 +26,41 @@ void update_particle_emitter(void *emitter)
 
     jitterScale = *(f32 *)0x215FC8;
     transform_motion_point(*(s32 *)((char *)emitter + 0x44), *(s32 *)((char *)emitter + 0x6C), gParticleVelBase, emitter);
-    sp28[0] = *(f32 *)((char *)emitter + 0) + randomOffset(jitterScale);
-    sp28[1] = *(f32 *)((char *)emitter + 4) + randomOffset(jitterScale);
-    sp28[2] = *(f32 *)((char *)emitter + 8) + randomOffset(jitterScale);
+    sp28[0] = *(f32 *)((char *)emitter + 0) + random_offset(jitterScale);
+    sp28[1] = *(f32 *)((char *)emitter + 4) + random_offset(jitterScale);
+    sp28[2] = *(f32 *)((char *)emitter + 8) + random_offset(jitterScale);
     zeroVel = 0.0f;
     sp18[2] = zeroVel;
     sp18[0] = zeroVel;
-    sp18[1] = randomScaled(*(f32 *)0x215FCC) + *(f32 *)0x215FD0;
-    if ((randomNext() % 10) >= 5) {
+    sp18[1] = random_scaled(*(f32 *)0x215FCC) + *(f32 *)0x215FD0;
+    if ((random_next() % 10) >= 5) {
         spawn_scatter_particle(sp28, sp18, 0x3F666666, jitterScale, 2);
     } else {
         if (*(f32 *)((char *)emitter + 0xC) == 0.0f) {
-            lifeScale = randomScaled(*(f32 *)0x215FD4);
+            lifeScale = random_scaled(*(f32 *)0x215FD4);
             jitterScale = *(f32 *)0x215FD8;
             lifeScale += jitterScale;
-            sizeScale = randomScaled(*(f32 *)0x215FDC);
+            sizeScale = random_scaled(*(f32 *)0x215FDC);
             n = 0xF;
         } else {
-            lifeScale = randomScaled(*(f32 *)0x215FE0);
+            lifeScale = random_scaled(*(f32 *)0x215FE0);
             jitterScale = *(f32 *)0x215FE4;
             lifeScale += jitterScale;
-            sizeScale = randomScaled(*(f32 *)0x215FE8);
+            sizeScale = random_scaled(*(f32 *)0x215FE8);
             n = 0x2C;
         }
         spawn_effect(n, sp28, sp18, lifeScale, sizeScale + jitterScale, 1);
     }
-    roll = randomNext();
+    roll = random_next();
     if ((roll % 10) >= 9) {
         if (*(f32 *)((char *)emitter + 0xC) == 0.0f) {
-            lifeScale = randomScaled(*(f32 *)0x215FEC) + *(f32 *)0x215FF0;
-            sizeScale = randomScaled(*(f32 *)0x215FF4);
+            lifeScale = random_scaled(*(f32 *)0x215FEC) + *(f32 *)0x215FF0;
+            sizeScale = random_scaled(*(f32 *)0x215FF4);
             n = 3;
           spawn_effect(n, sp28, sp18, lifeScale, sizeScale + *(f32 *)0x216004, 1);
         } else {
-            lifeScale = randomScaled(*(f32 *)0x215FF8) + *(f32 *)0x215FFC;
-            sizeScale = randomScaled(*(f32 *)0x216000);
+            lifeScale = random_scaled(*(f32 *)0x215FF8) + *(f32 *)0x215FFC;
+            sizeScale = random_scaled(*(f32 *)0x216000);
             n = 0x2B;
           spawn_effect(n, sp28, sp18, lifeScale, sizeScale + *(f32 *)0x216004, 1);
         }

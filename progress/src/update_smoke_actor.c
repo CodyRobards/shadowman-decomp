@@ -44,9 +44,9 @@ typedef struct {
 
 extern SmokeClock gEffectState;
 extern s32 gParticleVelBase;
-extern s32 randomNext(void);
-extern f32 randomOffset(f32);
-extern f32 randomScaled(f32);
+extern s32 random_next(void);
+extern f32 random_offset(f32);
+extern f32 random_scaled(f32);
 extern void *spawn_effect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void spawn_configured_particle(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
 extern void play_sound_by_index(SmokeActor *, s32);
@@ -102,12 +102,12 @@ f32 __repair_phase_randomA;
             position.y += F(0x216480);
             puffDelay = F(0x216480);
             velocity.x = velocity.z = 0.0f;
-            velocity.y = randomScaled(F(0x216484)) + F(0x216488);
+            velocity.y = random_scaled(F(0x216484)) + F(0x216488);
             sizeRand = F(0x21648C);
             actor->started = 1;
             actor->delay = puffDelay;
             actor->timer = puffDelay;
-            spawn_effect(0x2D, &position, &velocity, randomScaled(sizeRand) + F(0x216490), F(0x216494), 1);
+            spawn_effect(0x2D, &position, &velocity, random_scaled(sizeRand) + F(0x216490), F(0x216494), 1);
             spawn_child_effect_with_fields(origin, &gParticleVelBase, 150.0f, 0x14, 1, 0x13, 0);
             play_sound_by_index(actor, 0x41);
         }
@@ -118,29 +118,29 @@ f32 __repair_phase_randomA;
             velocity.x = velocity.z = 0.0f;
             do {
                 position = actor->position;
-                position.x += randomOffset(scatterRadius);
-                position.y += randomOffset(scatterRadius);
-                position.z += randomOffset(scatterRadius);
-                velocity.y = randomScaled(F(0x21649C)) + F(0x2164A0);
-                randomA = randomScaled(F(0x2164A4)) + F(0x2164A8);
-                randomB = randomScaled(F(0x2164AC)) + F(0x2164B0);
+                position.x += random_offset(scatterRadius);
+                position.y += random_offset(scatterRadius);
+                position.z += random_offset(scatterRadius);
+                velocity.y = random_scaled(F(0x21649C)) + F(0x2164A0);
+                randomA = random_scaled(F(0x2164A4)) + F(0x2164A8);
+                randomB = random_scaled(F(0x2164AC)) + F(0x2164B0);
                 ++i;
-                spawn_configured_particle(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(randomNext() % 3), F(0x2164B4), 3);
+                spawn_configured_particle(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(random_next() % 3), F(0x2164B4), 3);
             } while (i < 3);
             actor->emissionTime -= gEffectState.delta;
         }
     } else {
-        random = randomNext();
+        random = random_next();
         if (random % 10 >= 6) {
             __repair_phase_spread = F(0x2164B8);
             position = actor->position;
-            position.x += randomOffset(__repair_phase_spread);
-            position.y += randomScaled(F(0x2164BC)) + F(0x2164C0);
-            position.z += randomOffset(__repair_phase_spread);
+            position.x += random_offset(__repair_phase_spread);
+            position.y += random_scaled(F(0x2164BC)) + F(0x2164C0);
+            position.z += random_offset(__repair_phase_spread);
             velocity.x = velocity.z = 0.0f;
-            velocity.y = randomScaled(F(0x2164C4)) + F(0x2164C8);
-            __repair_phase_randomA = randomScaled(F(0x2164CC)) + F(0x2164D0);
-            spawn_effect(0x2D, &position, &velocity, __repair_phase_randomA, randomScaled(F(0x2164D4)) + F(0x2164D8), 1);
+            velocity.y = random_scaled(F(0x2164C4)) + F(0x2164C8);
+            __repair_phase_randomA = random_scaled(F(0x2164CC)) + F(0x2164D0);
+            spawn_effect(0x2D, &position, &velocity, __repair_phase_randomA, random_scaled(F(0x2164D4)) + F(0x2164D8), 1);
         }
         if (actor->timer <= 0.0f && info->onExpire != NULL) {
             info->onExpire(actor);

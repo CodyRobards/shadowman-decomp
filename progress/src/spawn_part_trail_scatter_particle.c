@@ -1,4 +1,4 @@
-s32 randomNext();
+s32 random_next();
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 
 /* One orbiting part of the effect in update_burst_effect_object: current position at +0x00
@@ -36,7 +36,7 @@ void spawn_part_trail_scatter_particle(TrailPart *part, TrailEffectObject *effec
     direction[0] = (part->pos[0] - part->prevPos[0]) * displacementScale;
     do { direction[1] = (part->pos[1] - part->prevPos[1]) * displacementScale;
     direction[2] = (part->pos[2] - part->prevPos[2]) * displacementScale; } while (0);
-    randomValue = randomNext();
+    randomValue = random_next();
     randomValue = randomValue - (randomValue / 2) * 2;
     spawn_scatter_particle(spawnPos, direction, 0.95f, 25.0f, randomValue + 1);
 }

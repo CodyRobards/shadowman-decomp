@@ -18,7 +18,7 @@ extern Obj0700 *gBody;
 extern State0700 *gActor;
 void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
-s32 randomNext(void);
+s32 random_next(void);
 void set_actor_state(s32);
 void spawn_actor_at_body(f32, f32, f32, s32, s32);
 void restore_current_actor(void);
@@ -37,7 +37,7 @@ void init_actor_and_spawn_children(void) {
     set_current_actor();
     force_play_actor_anim(0, 0);
     {
-        f32 angle = randomNext() % 360;
+        f32 angle = random_next() % 360;
         f32 originX = *(f32 *)0x214A2C;
         f32 originZ = *(f32 *)0x214A30;
         gBody->angle = angle;

@@ -3,7 +3,7 @@ extern char gWeaponInfo[];
 extern s32 gBody;
 extern void *gActor;
 s32 apply_weapon_camera_shake(f32);
-void playSound();
+void play_sound();
 
 /**
  * Weapon-action callback (called through a table): passes the current weapon's shake parameter
@@ -15,6 +15,6 @@ void weapon_shake_sound_67(void) {
     u8 *weaponInfo;
     weaponInfo = gWeaponInfo;
     if ((apply_weapon_camera_shake(*(f32 *)((((u8 *)gActor)[0x40] * 0x6C) + weaponInfo + 0x10)) & 0xFF) == 1) {
-        playSound(67, gBody + 0x24, 0);
+        play_sound(67, gBody + 0x24, 0);
     }
 }

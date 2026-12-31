@@ -13,7 +13,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-f32 randomOffset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 spawn_child_effect_with_fields(void*,s32*,f32,s32,s32,s32,s32);
+f32 random_offset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 spawn_child_effect_with_fields(void*,s32*,f32,s32,s32,s32,s32);
 extern s32 gParticleVelBase; extern void *gView; extern s32 gEffectFrameTimes;
 typedef struct {f32 x,y,z;} Vec3f;
 /**
@@ -38,9 +38,9 @@ jitterAmount=*(f32*)0x216AB8;
 scaleFields=*(void* volatile*)((s8*)scaleFields+0x7c14);
 fieldAt10=*(f32*)((s8*)scaleFields+0x10); fieldAt08=*(f32*)((s8*)scaleFields+8);
 
-((Vec3f*)gView)->x += randomOffset(jitterAmount);
-((Vec3f*)gView)->y += randomOffset(jitterAmount);
-((Vec3f*)gView)->z += randomOffset(jitterAmount);
+((Vec3f*)gView)->x += random_offset(jitterAmount);
+((Vec3f*)gView)->y += random_offset(jitterAmount);
+((Vec3f*)gView)->z += random_offset(jitterAmount);
 timerRemaining=*(f32*)((s8*)effect+0x30);
 initialTimer=*(f32*)((s8*)effect+0x2c);
 threshold=*(f32*)0x216ABC;

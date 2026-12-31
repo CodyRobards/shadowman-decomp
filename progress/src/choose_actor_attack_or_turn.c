@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } VecR;
 typedef struct { u8 pad0[0x24]; VecR pos; } CamR;
 typedef struct { u8 pad0[0x5C]; s8 turnAmount; u8 pad5D[0x13]; VecR savedCameraPos; u8 pad7C[0x1B]; s8 turnMagnitude; } PathR;
-extern s32 randomNext(void);
+extern s32 random_next(void);
 extern s32 set_actor_state(s32);
 extern s32 force_play_actor_anim(s32, s32);
 extern f32 get_actor_yaw_difference(void);
@@ -28,7 +28,7 @@ void choose_actor_attack_or_turn(void) {
     gActor->savedCameraPos.y = gCamera.pos.y;
     gActor->savedCameraPos.z = gCamera.pos.z;
     if (yawDifference > 150.0f && yawDifference < 210.0f) {
-        randomPercent = randomNext() % 100;
+        randomPercent = random_next() % 100;
         if (randomPercent < 50) {
             force_play_actor_anim(8, 0x4B);
             set_actor_state(0x14);

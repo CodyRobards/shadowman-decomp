@@ -28,7 +28,7 @@ extern u8 gEffectState[];
 typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
 extern Ent menuEntries[];
 /**
- * Menu-frame input handling between update_input_state and drawMenuScreen: d-pad bits move a 4-column
+ * Menu-frame input handling between update_input_state and draw_menu_screen: d-pad bits move a 4-column
  * by 5-row cursor (and the linear selection index) with wraparound, and an action button (bits 8-10)
  * confirms the selection — for entries below 0x11 with a set flag it records the choice, queues actor
  * slots, swaps actors/scenes, starts the camera motion and effect channel, and clears input; selection

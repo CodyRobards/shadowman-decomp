@@ -61,7 +61,7 @@ typedef struct {
 void *alloc_vertices(s32);
 s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(void *, void *);
 f32 compute_life_scale(void *, f32, f32);
@@ -98,7 +98,7 @@ void draw_effect_trail_and_glow(Obj802B *arg0)
     s32 intensity;
 
     intensity = (s32)arg0->m60 * 16;
-    fx.unk80 = acquireObject(D_8002C804) + intensity;
+    fx.unk80 = acquire_object(D_8002C804) + intensity;
     if (fx.unk80 != 0) {
         zero = 0.0f;
         fx.unk24 = arg0->pos.i;

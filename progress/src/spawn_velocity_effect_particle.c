@@ -14,7 +14,7 @@ typedef struct {
     s8 byte73;
 } SpawnVelocityParticle;
 
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 SpawnVelocityParticle *spawn_particle(void *, void *, void *);
 extern char D_80036CE8[];
 
@@ -25,7 +25,7 @@ extern char D_80036CE8[];
  * copies the caller's direction triple to +0x18, stores the two caller
  * floats at +0x5C and +0xC, clears +0x10 and byte +0x73, stores the ROM
  * float constant at 0x215EC0 to +0x50, and computes +0x54 as
- * (limit - value5C) * (randomScaled(ROM float at 0x215EC4) + limit),
+ * (limit - value5C) * (random_scaled(ROM float at 0x215EC4) + limit),
  * where limit is the ROM float at 0x215EC8. Returns the particle, or NULL
  * when the particle pool was empty. The three ROM float constants live in
  * an unmapped part of the ROM, so they are read by absolute address.
@@ -37,7 +37,7 @@ SpawnVelocityParticle *spawn_velocity_effect_particle(void *position, ParticleWo
         particle->velocity = *velocityDir;
         particle->value5C = value5CArg;
         particle->value50 = *(f32 *)0x215EC0;
-        randomScale = randomScaled(*(f32 *)0x215EC4);
+        randomScale = random_scaled(*(f32 *)0x215EC4);
         initialValue = particle->value5C;
         limitValue = *(f32 *)0x215EC8;
         computedValue = (limitValue - initialValue) * (randomScale + limitValue);

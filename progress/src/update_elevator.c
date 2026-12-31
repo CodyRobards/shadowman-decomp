@@ -52,7 +52,7 @@ extern LiftActor gCamera;
 extern Position gCameraPos;
 extern Position gPrevCameraPos;
 
-s32 playSound(s16, void *, s32);
+s32 play_sound(s16, void *, s32);
 void stop_sound_voice(s32);
 void update_object_rotation_matrix(void *);
 void activate_object_and_reset_entity_pool(s32);
@@ -128,13 +128,13 @@ void update_elevator(ActorNode *node)
     case 3:
         state->column = phase;
         state->phase = 2;
-        playSound(0x15D, &gCameraPos, 0);
+        play_sound(0x15D, &gCameraPos, 0);
         break;
 
     case 4:
         state->column = 0;
         state->phase = 2;
-        playSound(0x15D, &gCameraPos, 0);
+        play_sound(0x15D, &gCameraPos, 0);
         break;
 
 }
@@ -163,8 +163,8 @@ void update_elevator(ActorNode *node)
         player->surface = surfaces.value[state->row][state->column];
         actor->surface = surfaces.value[state->row][state->column];
         activate_object_and_reset_entity_pool(surfaces.value[state->row][state->column]);
-        playSound(0x162, &player->pos, 0);
-        D_80072C3C = playSound(0x160, &player->pos, 1);
+        play_sound(0x162, &player->pos, 0);
+        D_80072C3C = play_sound(0x160, &player->pos, 1);
         break;
 
     case 3:
@@ -174,9 +174,9 @@ void update_elevator(ActorNode *node)
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
                 stop_sound_voice(D_80072C3C);
-                playSound(0x163, &gCameraPos, 0);
+                play_sound(0x163, &gCameraPos, 0);
             } else if (D_80072C3C == 0) {
-                D_80072C3C = playSound(0x160, &gCameraPos, 1);
+                D_80072C3C = play_sound(0x160, &gCameraPos, 1);
             }
         } else {
             state->phase = 4;
@@ -190,7 +190,7 @@ void update_elevator(ActorNode *node)
         } else {
             actor->event = 0;
             state->phase = 1;
-            playSound(0x161, &gCameraPos, 0);
+            play_sound(0x161, &gCameraPos, 0);
         }
         break;
     }

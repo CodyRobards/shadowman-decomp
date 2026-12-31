@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);      /* extern */
+s32 *alloc_zeroed_block(M2C_UNK, M2C_UNK, M2C_UNK);      /* extern */
 
 /**
- * Allocates the effect's 0x1C0-byte ring-effect data block with allocZeroedBlock, stores it at
+ * Allocates the effect's 0x1C0-byte ring-effect data block with alloc_zeroed_block, stores it at
  * effect+0x20, and clears its first word when the allocation succeeds. update_effect_nodes calls this
  * lazily, only while that pointer is still null.
  */
 void allocate_ring_effect_data(void *effect) {
     s32 *ringData;
 
-    ringData = allocZeroedBlock(0x1C0, 2, 0);
+    ringData = alloc_zeroed_block(0x1C0, 2, 0);
     M2C_FIELD(effect, s32 **, 0x20) = ringData;
     if (ringData != NULL) {
         *ringData = 0;

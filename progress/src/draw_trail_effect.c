@@ -33,7 +33,7 @@ void *alloc_vertices(s32);
 s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(void *, void *);
 f32 compute_life_scale(void *, f32, f32);
@@ -64,7 +64,7 @@ void draw_trail_effect(Effect *effect) {
     f32 t;
     f32 dt;
 
-    draw.displayList = acquireObject(D_8002C7A4);
+    draw.displayList = acquire_object(D_8002C7A4);
     if (draw.displayList == 0) {
         return;
     }
@@ -87,7 +87,7 @@ void draw_trail_effect(Effect *effect) {
         set_model_color(alpha, alpha, alpha, alpha);
         draw_object(&draw, 6, 0x46, -1);
     }
-    gLoadedObject = (Texture *)acquireObject(0xC);
+    gLoadedObject = (Texture *)acquire_object(0xC);
     if (gLoadedObject == NULL) {
         return;
     }

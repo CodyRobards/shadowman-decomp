@@ -26,9 +26,9 @@ typedef struct {
   f32 rotationStepZ;
 } EffectSmallBufferNode;
 void init_effect_lifetime(EffectSmallBufferNode *);
-s32 randomNext(void);
-void *allocZeroedBlock(s32, s32, s32);
-f32 randomScaled(f32);
+s32 random_next(void);
+void *alloc_zeroed_block(s32, s32, s32);
+f32 random_scaled(f32);
 s32 play_sound_at(void *, s32, s16);
 extern const s16 D_216C26;
 extern Camera982C gCamera;
@@ -47,12 +47,12 @@ void init_effect_node_with_small_buffer_pair(EffectSmallBufferNode *node)
 {
   init_effect_lifetime(node);
   node->copiedPosition.x = node->rotationStepX = node->rotationStepZ = 0.0f;
-  node->rotationY = randomNext() % 360;
-  node->rotationStepY = randomScaled(32.0f) + 24.0f;
+  node->rotationY = random_next() % 360;
+  node->rotationStepY = random_scaled(32.0f) + 24.0f;
   {
     u8 *bufferCursor;
     EffectSmallBufferBlock *bufferBlock;
-    bufferCursor = allocZeroedBlock(0xA8, 2, 0);
+    bufferCursor = alloc_zeroed_block(0xA8, 2, 0);
     if (bufferCursor != NULL) {
       bufferBlock = (EffectSmallBufferBlock *)bufferCursor;
       node->bufferBlock = bufferBlock;

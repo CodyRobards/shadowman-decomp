@@ -1,6 +1,6 @@
 s32 unpack_archive_entry_sync(s32, s32, s32 *, s32 *);
 s32 stop_sound(s32);
-s32 waitPiDmaDone();
+s32 wait_pi_dma_done();
 s32 flush_menu_backdrop_cache();
 s32 send_channel_stop_message();
 s32 receive_reply_is_zero(s32 *);
@@ -68,7 +68,7 @@ void init_menu_screen(void)
     u8 flags;
     D_80074C40 = 0;
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, &D_109620);
-    waitPiDmaDone();
+    wait_pi_dma_done();
     gUnderwaterSound = 0;
     receive_reply_is_zero(&gSaveMenuState);
     send_channel_stop_message();

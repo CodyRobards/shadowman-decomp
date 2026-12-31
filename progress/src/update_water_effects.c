@@ -22,8 +22,8 @@ extern WaterObject gCamera;
 extern Vec3f gCameraPos;
 extern s32 gUnderwater;
 
-s32 playSound(s16, void *, s32);
-u32 randomNext(void);
+s32 play_sound(s16, void *, s32);
+u32 random_next(void);
 void transform_motion_point(void *, s32, void *, void *);
 s32 camera_under_water(void);
 void add_camera_shake(f32, void *, s32, s32);
@@ -59,7 +59,7 @@ void update_water_effects(void) {
                     spawnPos = gCamera.pos;
                     spawnPos.y = gWaterLevel;
                     spawn_splash_particle(&spawnPos);
-                    playSound(0x10F, &gCamera.pos, 0);
+                    play_sound(0x10F, &gCamera.pos, 0);
                 }
                 gSplashDone = 1;
             }
@@ -71,26 +71,26 @@ void update_water_effects(void) {
             gUnderwater = 0;
         } else if (nodePos.y < gWaterLevel - (*(const f32 *)0x20DF3C)) {
             if (gUnderwater == 0 && gCamera.unk10 < (*(const f32 *)0x20DF40)) {
-                playSound(0x142, &gCamera.pos, 0);
+                play_sound(0x142, &gCamera.pos, 0);
             }
             gUnderwater = 1;
         } else {
             if (gUnderwater != 0) {
-                playSound(0xBE, &gCameraPos, 0);
+                play_sound(0xBE, &gCameraPos, 0);
             }
             gUnderwater = 0;
         }
-        if (camera_under_water() == 1 && (s32)randomNext() % 20 >= 19 && gUnderwater == 0) {
-            spawnPos.x = gCamera.pos.x + (f32)((s32)randomNext() % 50 - 25);
+        if (camera_under_water() == 1 && (s32)random_next() % 20 >= 19 && gUnderwater == 0) {
+            spawnPos.x = gCamera.pos.x + (f32)((s32)random_next() % 50 - 25);
             spawnPos.y = gWaterLevel;
-            spawnPos.z = gCamera.pos.z + (f32)((s32)randomNext() % 50 - 25);
+            spawnPos.z = gCamera.pos.z + (f32)((s32)random_next() % 50 - 25);
             spawn_droplet_particle(&spawnPos);
         }
     } else {
         gSplashDone = 0;
         gWaterSurfaceHeightFromCamera = (*(const f32 *)0x20DF44);
         if (gUnderwater != 0) {
-            playSound(0xBE, &gCameraPos, 0);
+            play_sound(0xBE, &gCameraPos, 0);
         }
         gUnderwater = 0;
     }
@@ -98,7 +98,7 @@ void update_water_effects(void) {
         if (!(gCameraEventFlags & 4)) {
             if (!(gCameraMotionMode & 4)) {
                 add_camera_shake((*(const f32 *)0x20DF48), &gCameraPos, 9, 0);
-                playSound(0xC2, &gCameraPos, 0);
+                play_sound(0xC2, &gCameraPos, 0);
             }
         } else if (gCameraMotionMode & 0x100) {
             spawn_effect_once(4, 9);

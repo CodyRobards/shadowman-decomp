@@ -28,8 +28,8 @@ typedef struct
 extern G17 gEffectState;
 extern s32 gLoadedObject;
 extern char gEffectColor[];
-s32 randomNext();
-s32 acquireObject();
+s32 random_next();
+s32 acquire_object();
 void spawn_scatter_particle(O17 *, V17 *, f32, f32, s32);
 void draw_line(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
 /**
@@ -58,9 +58,9 @@ void update_effect_trail(O17 *emitter)
     if ((trailBuf->head--) == 0)
     {
       trailBuf->head = 11;
- } do { trailBuf->pts[trailBuf->head] = emitter->pos; if ((++trailBuf->count) > 12) { trailBuf->count = 12; } } while (0); if ((gLoadedObject = acquireObject(0x26)) != 0) { s32 pointIndex = trailBuf->head; u32 segment; segment = 0;
+ } do { trailBuf->pts[trailBuf->head] = emitter->pos; if ((++trailBuf->count) > 12) { trailBuf->count = 12; } } while (0); if ((gLoadedObject = acquire_object(0x26)) != 0) { s32 pointIndex = trailBuf->head; u32 segment; segment = 0;
 if (segment < (trailBuf->count - 1)) {
-do { s32 lineType = 0; V17 *fromPoint; s32 fade; f64 fadeFloat; if (segment != 0) { lineType = 3; if (segment != (trailBuf->count - 1)) { lineType = (randomNext() % 2) + 1; } } fromPoint = &trailBuf->pts[pointIndex]; if ((++pointIndex) == 12) { pointIndex = 0; } fade = 0x30 - ((segment * 0x30) / trailBuf->count); fadeFloat = fade; if (fade < 0) { fadeFloat += *((f64 *) 0x215F90);
+do { s32 lineType = 0; V17 *fromPoint; s32 fade; f64 fadeFloat; if (segment != 0) { lineType = 3; if (segment != (trailBuf->count - 1)) { lineType = (random_next() % 2) + 1; } } fromPoint = &trailBuf->pts[pointIndex]; if ((++pointIndex) == 12) { pointIndex = 0; } fade = 0x30 - ((segment * 0x30) / trailBuf->count); fadeFloat = fade; if (fade < 0) { fadeFloat += *((f64 *) 0x215F90);
         }
         draw_line(fromPoint, &trailBuf->pts[pointIndex], (f32) fadeFloat, lineType, 0xFF, 0x46, 0, gEffectColor);
 segment++;

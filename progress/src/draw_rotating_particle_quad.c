@@ -3,7 +3,7 @@ f32 math_sin(f32);
 EffectVertex *alloc_vertices(s32);
 void transform_and_queue_sprite(void *, s32, s32, void *);
 s32 get_particle_frame_count(s32);
-EffectFrame *acquireObject(s32);
+EffectFrame *acquire_object(s32);
 extern EffectFrame *gLoadedObject;
 extern EffectClock gEffectState;
 
@@ -82,7 +82,7 @@ void draw_rotating_particle_quad(SpinningParticle *particle)
     {
         particle->frame = (f32)((s32)alphaBias % frameCountMinus1);
     }
-    acquiredObject = acquireObject(particle->texture);
+    acquiredObject = acquire_object(particle->texture);
     gLoadedObject = acquiredObject;
     if (acquiredObject != NULL)
     {

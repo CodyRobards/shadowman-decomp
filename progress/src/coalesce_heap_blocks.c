@@ -15,7 +15,7 @@ Block **find_scratch_space(s32);
  * blocks into scratch space (find_scratch_space, sized for one pointer per block via
  * count_heap_blocks), bubble-sorts them by address, and repeatedly merges any block whose end
  * (addr+size) meets the next block's start, unlinking the absorbed block and restarting the scan.
- * Called from memBlockFree before a block is freed.
+ * Called from mem_block_free before a block is freed.
  */
 void coalesce_heap_blocks(void) {
     Block *currentBlock;

@@ -50,9 +50,9 @@ extern f32 gRotMatrix[];
 extern MotionAccum673F0 gMotionAccum;
 f32 powf(f32, f32);
 void set_matrix_rot_x(f32);
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 void multiply_3x4_matrices(f32 *, f32 *, f32 *);
-void transformVector(f32, f32, f32, MotionVec673F0 *, f32 *);
+void transform_vector(f32, f32, f32, MotionVec673F0 *, f32 *);
 
 inline static f32 blend_weight(f32 t, f32 decay)
 {
@@ -85,9 +85,9 @@ void update_camera_motion_rotated(MotionObject673F0 *obj)
 
   decay = powf(entry->factor, gFrameDelta);
   set_matrix_rot_x(gCamera.pitch);
-  buildYawMatrix(gCamera.yaw);
+  build_yaw_matrix(gCamera.yaw);
   multiply_3x4_matrices(gYawMatrix, gRotMatrix, combinedMatrix);
-  transformVector(entry->motion.x, entry->motion.y, entry->motion.z, &worldMotion, combinedMatrix);
+  transform_vector(entry->motion.x, entry->motion.y, entry->motion.z, &worldMotion, combinedMatrix);
   amount = blend_weight(entry->factor, decay);
   x = x * decay + amount * worldMotion.x;
   y = y * decay + amount * worldMotion.y;

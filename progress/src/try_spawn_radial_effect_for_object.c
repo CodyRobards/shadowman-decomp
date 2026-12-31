@@ -2,8 +2,8 @@ typedef struct { u8 pad00[0x44]; s32 flags; u8 pad48[0x38]; f32 field80; } Radia
 typedef struct { EffectVec position; u8 pad0C[0x60]; RadialBurstActorInfo *actorInfo; } RadialBurstObject;
 typedef struct { u8 pad00[0x98]; void *objectNode; } RadialBurstEffectOwner;
 typedef struct { u8 pad00[0xC]; RadialBurstEffectOwner *ownerInfo; } RadialBurstEffectNode;
-f32 randomOffset(f32);
-s32 traceLineOfSight(EffectVec *, EffectVec *, f32, s32);
+f32 random_offset(f32);
+s32 trace_line_of_sight(EffectVec *, EffectVec *, f32, s32);
 RadialBurstEffectNode *spawn_effect_at(EffectVec *, EffectVec *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 gTraceMode;
@@ -39,10 +39,10 @@ void try_spawn_radial_effect_for_object(void *objectNode, RadialBurstObject *obj
             traceStart.y += riseHeight;
             gTraceMode = 3;
             traceEnd = object->position;
-            if (traceLineOfSight(&traceStart, &traceEnd, 1.0f, 3) == 0) {
+            if (trace_line_of_sight(&traceStart, &traceEnd, 1.0f, 3) == 0) {
                 randomRange = *(f32 *)0x2166B8;
-                velocity.x = randomOffset(randomRange);
-                velocity.z = randomOffset(randomRange);
+                velocity.x = random_offset(randomRange);
+                velocity.z = random_offset(randomRange);
                 velocity.y = riseHeight;
                 spawnedEffect = spawn_effect_at(&gRadialBurstOrigin->position, &velocity, D_00217A0C, 0, 0, 0);
                 if (spawnedEffect != NULL) {

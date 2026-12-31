@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
+s32 random_next();                                /* extern */
 
 /**
  * Picks one of two sound IDs at random: returns 0x153 if the low bit of the next random value is set,
@@ -20,7 +20,7 @@ s32 randomNext();                                /* extern */
  */
 s32 random_sound_id_0x153_or_0x13f(void) {
 
-    if (randomNext() & 1) {
+    if (random_next() & 1) {
         return 0x153;
     }
     return 0x13F;

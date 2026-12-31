@@ -1,5 +1,5 @@
 void turn_body_yaw_scaled(f32);
-void normalizeVec(f32 *);
+void normalize_vec(f32 *);
 extern void *gBody;
 
 /**
@@ -24,7 +24,7 @@ s32 turn_body_toward_target_point_until_in_range(u8 *actor, f32 rangeSq) {
     if ((dx * dx + dz * dz) < rangeSq) {
         return 1;
     }
-    normalizeVec(direction);
+    normalize_vec(direction);
     facingDot = *(f32 *)(actor + 0x10) * direction[0] + *(f32 *)(actor + 0x18) * direction[2];
     turnStep = *(f32 *)0x102000;
     if (*(f32 *)0x101FFC < facingDot) {

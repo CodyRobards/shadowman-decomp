@@ -9,7 +9,7 @@ extern s32 gPendingOtherModeLMask;
 extern s16 D_8007DB74;
 extern u8 gEffectState[];
 void unload_textures_for_owner(s32);
-void memBlockFree(s32);
+void mem_block_free(s32);
 void free_texture_entries(void *, s32);
 void restore_heap_block_lists(void);
 void build_gamma_lut(void);
@@ -25,8 +25,8 @@ void set_pending_other_mode_l_bit_0x40(void);
  */
 void cleanup_and_switch_view(void) {
     unload_textures_for_owner(D_8007DB68[0]);
-    memBlockFree(D_8007DB68[2]);
-    memBlockFree(gFonts[3]);
+    mem_block_free(D_8007DB68[2]);
+    mem_block_free(gFonts[3]);
     gFonts[3] = 0;
     free_texture_entries(D_8004635C, 1);
     restore_heap_block_lists();

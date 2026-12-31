@@ -32,8 +32,8 @@ typedef struct
 } LocalQuad;
 VtxS *alloc_vertices(s32);
 s32 queue_primitive(void *, s32, s32, s32, s32, void *);
-s32 buildYawMatrix(f32);
-u8 *acquireObject(s32);
+s32 build_yaw_matrix(f32);
+u8 *acquire_object(s32);
 extern u8 *gLoadedObject;
 extern f32 gYawMatrix[3][3];
 extern Vec3F *gView;
@@ -86,12 +86,12 @@ void draw_expanding_effect_quad(ExpandingQuadSource *obj)
   {
     return;
   }
-  gLoadedObject = acquireObject(0x15);
+  gLoadedObject = acquire_object(0x15);
   if (gLoadedObject == NULL)
   {
     return;
   }
-  buildYawMatrix(obj->yawAngle);
+  build_yaw_matrix(obj->yawAngle);
   quad.shadeCount = (s32) ((obj->lifeRemaining / obj->lifeTotal) * (*((f32 *) 0x215944)));
   if (quad.shadeCount == 0)
   {

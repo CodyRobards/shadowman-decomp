@@ -64,12 +64,12 @@ extern f32 gSavedTargetNodeRange;
 extern f32 gYawMatrix;
 extern f32 D_80031C6C;
 
-s32 randomNext(void);
+s32 random_next(void);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
-void buildYawMatrix(f32);
-void buildZRotationMatrix(f32);
-void transformVector(f32, f32, f32, f32 *, void *);
+void build_yaw_matrix(f32);
+void build_z_rotation_matrix(f32);
+void transform_vector(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 f32 absolute_yaw_difference(f32, f32);
@@ -77,7 +77,7 @@ f32 get_actor_range_or_sentinel(f32);
 f32 get_actor_yaw_difference(void);
 void handle_anim_state_2_and_start_sound(void);
 void trigger_actor_reaction_once(void);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void stop_sound(s32, void *);
 u8 refresh_actor_line_of_sight_if_due(void);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
@@ -121,7 +121,7 @@ void update_actor_aim_behaviour(void) {
         gActor->aimDelayTimer--;
     }
     if (--gActor->pitchTimer <= 0) {
-        gActor->pitchTimer = randomNext() % 15 + 15;
+        gActor->pitchTimer = random_next() % 15 + 15;
         if (gBody->pitch > *(f32 *)0x2143F0) {
             gActor->pitchStep = *(f32 *)0x2143F4;
         }
@@ -134,16 +134,16 @@ void update_actor_aim_behaviour(void) {
     }
     if (gActor->loopSoundStarted == 0) {
         gActor->loopSoundStarted = 1;
-        playSound(-1, &gBody->posX, 0);
+        play_sound(-1, &gBody->posX, 0);
     }
     if (gActor->kind == 0x33) {
         gFixedSpotLightActive = 1;
-        transformVector(0.0f, 0.0f, 187.0f, &spotlightPos.x, gBody->matrix34);
+        transform_vector(0.0f, 0.0f, 187.0f, &spotlightPos.x, gBody->matrix34);
         spotlightPos.x += gBody->posX;
         spotlightPos.y += gBody->posY - *(f32 *)0x214400;
         spotlightPos.z += gBody->posZ;
-        buildYawMatrix(gBody->yaw + *(f32 *)0x214404);
-        buildZRotationMatrix(gBody->roll + *(f32 *)0x214408);
+        build_yaw_matrix(gBody->yaw + *(f32 *)0x214404);
+        build_z_rotation_matrix(gBody->roll + *(f32 *)0x214408);
         push_view_matrix(&gYawMatrix);
         pop_view_matrix(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = spotlightPos;
@@ -153,7 +153,7 @@ void update_actor_aim_behaviour(void) {
         if (gActor->aimDelayTimer < 0x33) {
             if (gActor->effectRestartFlag != 0) {
                 gActor->effectRestartFlag = 0;
-                playSound(-1, &gBody->posX, 0);
+                play_sound(-1, &gBody->posX, 0);
                 gActor->effectTimer += 0x28;
             }
             if (gActor->effectTimer != 0) {
@@ -225,7 +225,7 @@ void update_actor_aim_behaviour(void) {
             stop_sound(actor->soundHandle, actor);
             handle_anim_state_2_and_start_sound();
         }
-        turn_body_yaw((randomNext() & 0xF) + 0xF);
+        turn_body_yaw((random_next() & 0xF) + 0xF);
         if (gBody->pitch < *(f32 *)0x214440) {
             gBody->pitch = gBody->pitch + *(f32 *)0x214444;
         }
@@ -239,7 +239,7 @@ void update_actor_aim_behaviour(void) {
         dy = targetNode->y - body->posY;
         dz = targetNode->z - body->posZ;
         if (fabsf(dx) + fabsf(dz) + fabsf(dy) < *(f32 *)0x214448 || body->posY < targetNode->y) {
-            playSound(0x52, &body->posX, 0);
+            play_sound(0x52, &body->posX, 0);
             trigger_actor_reaction_once();
             set_actor_state(1);
         }

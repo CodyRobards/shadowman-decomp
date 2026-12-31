@@ -6,9 +6,9 @@ typedef struct { u8 pad0[0x78]; s32 hasResult; u8 pad7C[0x14]; ContactSoundConfi
 extern SweepSoundState gSweepState;
 extern u8 gContactCategoryTable[];
 extern s32 gTextureEntries;
-s32 randomNext(void);
+s32 random_next(void);
 void play_sound_by_index(void *, s32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 
 /**
  * Play the contact sound for an effect instance (its position is at +0x54).
@@ -18,7 +18,7 @@ void playSound(s32, void *, s32);
  * blocks sound (soundInfo->soundBlocked), which silences the contact.
  * Categories 1, 3, 6, 7, 12, 14, 15 and 18 play a random sound id in
  * 0x37..0x3C at the effect position, and categories 2 and 17 call
- * playSound(-1, effect + 0x54, 0); any other category plays nothing.
+ * play_sound(-1, effect + 0x54, 0); any other category plays nothing.
  */
 void play_contact_sound(u8 *effect)
 {
@@ -48,11 +48,11 @@ void play_contact_sound(u8 *effect)
         case 14:
         case 15:
         case 18:
-            play_sound_by_index(effect, randomNext() % 6 + 0x37);
+            play_sound_by_index(effect, random_next() % 6 + 0x37);
             break;
         case 2:
         case 17:
-            playSound(-1, effect + 0x54, 0);
+            play_sound(-1, effect + 0x54, 0);
             break;
     }
 }

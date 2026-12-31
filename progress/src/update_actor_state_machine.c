@@ -55,7 +55,7 @@ extern f32 gTriggerVolumeBound;
 extern S_D_80075568_Layout gCamera;
 extern Rec212 gWeaponInfo[];
 
-s32 randomNext(void);
+s32 random_next(void);
 s32 apply_weapon_camera_shake(f32);
 s32 try_set_actor_state_when_target_in_range(f32, s32);
 void set_actor_state(u8);
@@ -122,22 +122,22 @@ void update_actor_state_machine(void) {
                 gActor->m9C--;
             } else if (--gActor->mA8 <= 0) {
                 gActor->mA8 = 150;
-                if ((randomNext() & 0x1F) >= 0x10) {
-                    gActor->m9E = (randomNext() & 6) - 3;
-                    gActor->mA0 = (randomNext() & 0x14) + 0x14;
+                if ((random_next() & 0x1F) >= 0x10) {
+                    gActor->m9E = (random_next() & 6) - 3;
+                    gActor->mA0 = (random_next() & 0x14) + 0x14;
                     set_actor_state(0x14);
                 } else {
-                    gActor->m9E = (randomNext() & 4) - 2;
-                    gActor->mA0 = (randomNext() & 0xA) + 0xA;
+                    gActor->m9E = (random_next() & 4) - 2;
+                    gActor->mA0 = (random_next() & 0xA) + 0xA;
                     set_actor_state(0x16);
                 }
             }
-            if (randomNext() % 100 < 20) {
+            if (random_next() % 100 < 20) {
                 gActor->mBC = 0;
-                if (randomNext() % 100 < 16) {
+                if (random_next() % 100 < 16) {
                     gActor->mBC = *(f32 *)0x2146AC;
                 }
-                if (randomNext() % 100 < 4) {
+                if (random_next() % 100 < 4) {
                     gActor->mBC = *(f32 *)0x2146B0;
                 }
             }
@@ -154,19 +154,19 @@ void update_actor_state_machine(void) {
         turn_body_toward_actor_yaw(2);
         break;
     case 3:
-        turn_body_yaw((f32)(randomNext() & 7));
+        turn_body_yaw((f32)(random_next() & 7));
         gActor->m54 = 10;
         set_actor_state(2);
         break;
     case 15:
         if (gActor->m92 == 0) {
             gActor->m92 = 1;
-            if ((randomNext() & 0x3F) >= 0x20) {
+            if ((random_next() & 0x3F) >= 0x20) {
                 gActor->m9E = -10;
             } else {
                 gActor->m9E = 10;
             }
-            gActor->mA0 = randomNext() % 3 + 15;
+            gActor->mA0 = random_next() % 3 + 15;
         } else if (--gActor->mA0 > 0) {
             turn_body_yaw(gActor->m9E);
         } else {
@@ -187,10 +187,10 @@ void update_actor_state_machine(void) {
     case 21:
         gBody->m1C += gActor->m9E;
         if (gActor->mA0-- <= 0) {
-            s32 r = randomNext();
+            s32 r = random_next();
             gActor->mBC = 0;
             gActor->mA2 = r % 25 + 25;
-            gActor->mA0 = randomNext() % 10 + 15;
+            gActor->mA0 = random_next() % 10 + 15;
             set_actor_state(0x18);
         }
         break;
@@ -198,7 +198,7 @@ void update_actor_state_machine(void) {
         gBody->m1C += gActor->m9E;
         if (gActor->mA0-- <= 0) {
             gActor->m9E -= gActor->m9E * 2;
-            gActor->mA0 = randomNext() % 10 + 15;
+            gActor->mA0 = random_next() % 10 + 15;
             set_actor_state(0x15);
         }
         break;
@@ -206,20 +206,20 @@ void update_actor_state_machine(void) {
         gBody->m1C += gActor->m9E;
         if (gActor->mA0-- <= 0) {
             gActor->m9E -= gActor->m9E * 2;
-            gActor->mA0 = randomNext() % 10 + 15;
+            gActor->mA0 = random_next() % 10 + 15;
             set_actor_state(2);
         }
         break;
     case 22:
         gBody->m1C += gActor->m9E;
         if (gActor->mA0-- <= 0) {
-            gActor->mA0 = randomNext() % 10 + 15;
+            gActor->mA0 = random_next() % 10 + 15;
             set_actor_state(2);
         }
         break;
     case 25:
-        gActor->m9E = (randomNext() & 0x18) - 12;
-        gActor->mA0 = (randomNext() & 0xA) + 10;
+        gActor->m9E = (random_next() & 0x18) - 12;
+        gActor->mA0 = (random_next() & 0xA) + 10;
         maybe_set_actor_state_by_chance(0x7F, 0x17);
         break;
     }
@@ -257,7 +257,7 @@ void update_actor_state_machine(void) {
                     gActor->mAA = 2;
                 }
                 gActor->mAC = 2;
-                if ((randomNext() & 0x3F) >= 0x20) {
+                if ((random_next() & 0x3F) >= 0x20) {
                     gActor->m9E = -30;
                 } else {
                     gActor->m9E = 30;

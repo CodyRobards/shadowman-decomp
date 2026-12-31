@@ -64,14 +64,14 @@ extern RingActor *gActor;
 extern f32 gEffectDelta;
 extern u8 gFreezeUpdates;
 
-s32 randomNext(void);
-void setMem(void *, s32, s32);
+s32 random_next(void);
+void set_mem(void *, s32, s32);
 s32 alloc_vertices(s32);
 void queue_primitive(s32, s32, s32, s32, s32, s32 *);
 void set_vertex(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void anglesToMatrix(Vec3f *, f32 *);
+f32 random_offset(f32);
+f32 random_scaled(f32);
+void angles_to_matrix(Vec3f *, f32 *);
 void transform_motion_point(Model *, u32, Vec3f *, Vec3f *);
 void spawn_spinning_particle(Vec3f *, Vec3f *);
 void spawn_debris_particle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
@@ -157,12 +157,12 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
       ring->count++;
       for (k = 0; k < 15; k++)
       {
-        ring->rot[k].x = randomNext() % 360;
-        ring->rot[k].y = randomNext() % 360;
-        ring->rot[k].z = randomNext() % 360;
-        ring->vel[k].x = randomOffset(a1) + b1;
-        ring->vel[k].y = randomOffset(a1) + b1;
-        ring->vel[k].z = randomOffset(a1) + b1;
+        ring->rot[k].x = random_next() % 360;
+        ring->rot[k].y = random_next() % 360;
+        ring->rot[k].z = random_next() % 360;
+        ring->vel[k].x = random_offset(a1) + b1;
+        ring->vel[k].y = random_offset(a1) + b1;
+        ring->vel[k].z = random_offset(a1) + b1;
         ring->height[k] = 0;
       }
       if (arg1->kind == 0x19)
@@ -197,7 +197,7 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
       }
       if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->flags[0] == 0)
       {
-        setMem(&pointPos, 0, 12);
+        set_mem(&pointPos, 0, 12);
         gActor = arg1;
         arg1->flags |= 0x10;
         ring->flags[0] = 1;
@@ -215,19 +215,19 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
           c2 = 0.4f;
           for (i = 0; (f32)i < lim; i++)
           {
-            spawnOffset.x = randomOffset(a2);
-            spawnOffset.y = randomScaled(15.0f) + 5.0f;
-            spawnOffset.z = randomOffset(a2);
-            spawnRot.x = randomScaled(b2);
-            spawnRot.y = randomScaled(b2);
-            spawnRot.z = randomScaled(b2);
-            spawnVel.x = randomOffset(c2);
-            spawnVel.y = randomOffset(c2);
-            spawnVel.z = randomOffset(c2);
-            obj = randomNext();
+            spawnOffset.x = random_offset(a2);
+            spawnOffset.y = random_scaled(15.0f) + 5.0f;
+            spawnOffset.z = random_offset(a2);
+            spawnRot.x = random_scaled(b2);
+            spawnRot.y = random_scaled(b2);
+            spawnRot.z = random_scaled(b2);
+            spawnVel.x = random_offset(c2);
+            spawnVel.y = random_offset(c2);
+            spawnVel.z = random_offset(c2);
+            obj = random_next();
             obj %= 3;
-            t = randomScaled(1.5f) + 0.5f;
-            spawn_debris_particle(13, obj, &ring->pos, &spawnOffset, &spawnRot, &spawnVel, t, randomNext() % 50 + 100);
+            t = random_scaled(1.5f) + 0.5f;
+            spawn_debris_particle(13, obj, &ring->pos, &spawnOffset, &spawnRot, &spawnVel, t, random_next() % 50 + 100);
           }
         }
         else
@@ -258,24 +258,24 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
               for (j = 0; j < n; j++)
               {
                 transform_motion_point(model, i, &pointPos, &surfacePoint);
-                spawnOffset.x = randomOffset(a3);
-                spawnOffset.y = randomScaled(5.5f) + 2.5f;
-                spawnOffset.z = randomOffset(a3);
-                spawnRot.x = randomNext() % 360;
-                spawnRot.y = randomNext() % 360;
-                spawnRot.z = randomNext() % 360;
-                spawnVel.x = randomOffset(b3);
-                spawnVel.y = randomOffset(b3);
-                spawnVel.z = randomOffset(b3);
-                obj_c = randomNext();
+                spawnOffset.x = random_offset(a3);
+                spawnOffset.y = random_scaled(5.5f) + 2.5f;
+                spawnOffset.z = random_offset(a3);
+                spawnRot.x = random_next() % 360;
+                spawnRot.y = random_next() % 360;
+                spawnRot.z = random_next() % 360;
+                spawnVel.x = random_offset(b3);
+                spawnVel.y = random_offset(b3);
+                spawnVel.z = random_offset(b3);
+                obj_c = random_next();
                 obj_c %= 3;
-                t = randomScaled(1.5f) + 0.5f;
-                spawn_debris_particle(13, obj_c, &surfacePoint, &spawnOffset, &spawnRot, &spawnVel, t, randomNext() % 50 + 100);
+                t = random_scaled(1.5f) + 0.5f;
+                spawn_debris_particle(13, obj_c, &surfacePoint, &spawnOffset, &spawnRot, &spawnVel, t, random_next() % 50 + 100);
               }
               spawnOffset.x = spawnOffset.y = spawnOffset.z = 0.0f;
-              spawnOffset.y = randomScaled(0.6f) + 0.15f;
-              t = randomScaled(4.5f) + 3.0f;
-              spawn_scaled_particle(&surfacePoint, &spawnOffset, t, randomScaled(200.0f) + 180.0f);
+              spawnOffset.y = random_scaled(0.6f) + 0.15f;
+              t = random_scaled(4.5f) + 3.0f;
+              spawn_scaled_particle(&surfacePoint, &spawnOffset, t, random_scaled(200.0f) + 180.0f);
               i++;
             }
             while (i < model->count);
@@ -316,7 +316,7 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
           model = arg1->model;
           if (model != NULL)
           {
-            setMem(&actorPoint, 0, 12);
+            set_mem(&actorPoint, 0, 12);
             transform_motion_point(model, 0, &actorPoint, &effectOrigin);
           }
           else
@@ -381,7 +381,7 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
           spA0[3].y -= ringTop.y * 0.2f;
           spA0[4] = ringCenter;
           spA0[4].x += cc;
-          anglesToMatrix(&ring->rot[ic], rotMatrix);
+          angles_to_matrix(&ring->rot[ic], rotMatrix);
           for (j = 0; j < 5; j++)
           {
             xform(&spA0[j], &spE0[j], rotMatrix);
@@ -406,12 +406,12 @@ void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingAr
         }
         while (ic < ring->count);
       }
-      if (randomNext() % 10 >= 4)
+      if (random_next() % 10 >= 4)
       {
         a = 6.0f;
-        spinVel.x = randomOffset(a);
-        spinVel.y = randomOffset(a);
-        spinVel.z = randomOffset(a);
+        spinVel.x = random_offset(a);
+        spinVel.y = random_offset(a);
+        spinVel.z = random_offset(a);
         spawn_spinning_particle(&effectOrigin, &spinVel);
       }
     }

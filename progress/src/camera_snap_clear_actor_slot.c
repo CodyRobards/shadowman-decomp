@@ -1,7 +1,7 @@
 extern char gCameraMatrix[];
 extern short gBeamVoicePlayer1;
 extern short D_80075F5C;
-s32 setMem();
+s32 set_mem();
 s32 set_slot_actor();
 s32 decrement_actor_instance_count();
 s32 maybe_spawn_id27_object();
@@ -28,7 +28,7 @@ void camera_snap_clear_actor_slot(void)
   void *cameraMatrix;
   char *vectorBytes;
   sourceVector = *((Vec3Raw *) D_218584);
-  setMem(zeroedOffset, 0, 0xC);
+  set_mem(zeroedOffset, 0, 0xC);
   gCameraSnapFrames = 2;
   gCameraSlotCounter = gSavedCameraSlotCounter;
   set_slot_actor(-1, 1);

@@ -1,4 +1,4 @@
-s32 *memBlockAllocZeroed(s32, s32, s32);
+s32 *mem_block_alloc_zeroed(s32, s32, s32);
 extern s32 gAssetCacheEndNode;
 extern s32 *gAssetCacheLastEntry;
 extern s32 gAssetCacheStartNode;
@@ -50,7 +50,7 @@ CachedAssetEntry *acquire_cached_asset_entry(void *archive, s32 entryId, void (*
         entry->refCount = entry->refCount + 1;
         return entry;
     }
-    do { newEntry = (CachedAssetEntry *)memBlockAllocZeroed(0x18, 2, 0); } while (0);
+    do { newEntry = (CachedAssetEntry *)mem_block_alloc_zeroed(0x18, 2, 0); } while (0);
     result = NULL;
     if (newEntry != NULL) {
         newEntry->prev = entry->prev;

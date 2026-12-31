@@ -7,8 +7,8 @@ s32 unpack_controller_pad_data();
 s32 init_controller_pif();
 s32 set_controller_motor_off();
 s32 pfs_init_pak();
-s32 receiveMessage();
-s32 sendMessage();
+s32 receive_message();
+s32 send_message();
 s32 set_os_event_message();
 u32 dispatch_pfs_file_command();
 u32 dispatch_controller_pak_command();
@@ -37,7 +37,7 @@ void run_controller_pak_thread(void) {
     init_controller_pif(gPadState, gPadState + 0x17C, gPadState + 0x1C);
     start_controller_pad_read_dma(gPadState);
     do {
-    } while (receiveMessage(gPadState, NULL, 0) == -1);
+    } while (receive_message(gPadState, NULL, 0) == -1);
     controllerField = (s32 *)D_80058F34;
     unpack_controller_pad_data(controllerField);
     controllerData = (s32 *)((char *)controllerField - 0x2C);
@@ -51,17 +51,17 @@ void run_controller_pak_thread(void) {
 for (;;)
 {
 loop_4:
-    receiveMessage(pakMesgQueue, &msg, 1);
+    receive_message(pakMesgQueue, &msg, 1);
     replyValue = (u32)msg[0];
     switch (replyValue) {
     case 1:
         start_controller_pad_read_dma(controllerData);
-        receiveMessage(controllerData, NULL, 1);
+        receive_message(controllerData, NULL, 1);
         unpack_controller_pad_data((char *)pakMesgQueue - 0xE8);
         break;
     case 2:
         start_controller_status_dma(controllerData);
-        receiveMessage(controllerData, NULL, 1);
+        receive_message(controllerData, NULL, 1);
         unpack_controller_status_data((char *)pakMesgQueue - 0xF8);
         break;
     case 4:
@@ -77,6 +77,6 @@ loop_4:
     }
 break;
 }
-    sendMessage(replyQueue, replyValue, 0);
+    send_message(replyQueue, replyValue, 0);
     goto loop_4;
 }

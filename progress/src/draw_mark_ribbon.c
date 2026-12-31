@@ -10,7 +10,7 @@ extern State_D250 gEffectState;
 u8 *alloc_vertices(s32);
 void queue_primitive(u8 *, s32, s32, u8, u8, u8 *);
 void set_vertex(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
-u8 *acquireObject(s32);
+u8 *acquire_object(s32);
 
 /**
  * Draws the fading ribbon trail: for each pair of consecutive marks it emits one textured quad whose
@@ -43,7 +43,7 @@ void draw_mark_ribbon(void)
     if (gMarkCount == 0) {
         return;
     }
-    gLoadedObject = acquireObject(12);
+    gLoadedObject = acquire_object(12);
     du = 0.06666667f;
     dr = (end.r - start.r) * 0.033333335f;
     dg = (end.g - start.g) * 0.033333335f;

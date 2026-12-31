@@ -44,7 +44,7 @@ extern f32 gSavedActorTimer;
 extern f32 gAimYawNearLimit;
 extern f32 gAimYawFarLimit;
 
-s32 randomNext(void);
+s32 random_next(void);
 void actor_enter_state_3(void);
 void set_actor_state(u8);
 s16 find_next_node_toward_goal(s16, s16);
@@ -103,7 +103,7 @@ void update_actor_attack_or_move_to_goal_node(s32 attackState) {
         if (gActor->unk18 == gCameraGoalNode && gNodeSearchGoal == gActor->unk18) {
             goalDistance = gNodeGoalDistances[node];
             if (goalDistance == -1) {
-                if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
+                if (gActor->kind == 0x24 && random_next() % 100 < 50 && (gActor->unk48 & 0x1000)) {
                     gActor->unk3C = 2;
                     gActor->unk22 = goalDistance;
                     actor_enter_state_3();
@@ -201,8 +201,8 @@ void update_actor_attack_or_move_to_goal_node(s32 attackState) {
     if (gSavedActorTimer > 0.0f) {
         gActor->unk44 &= ~0x40000000;
         if (get_actor_weapon_stat_decile() != 9 && get_actor_weapon_stat_decile() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
-            (randomNext() & 0x7F) > 60) {
-            gActor->unk4F = (randomNext() & 3) + 2;
+            (random_next() & 0x7F) > 60) {
+            gActor->unk4F = (random_next() & 3) + 2;
             gActor->unk18 = gActor->unk22 = gCameraGoalNode;
         }
         if (get_actor_weapon_stat_decile() != 9) {

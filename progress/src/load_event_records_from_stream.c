@@ -27,7 +27,7 @@ extern ZoneTriggerRecord gZoneTriggers[];
 s32 open_event_stream(s32, s16);
 s16 stream_read_s16(s32);
 void read_event_record_from_stream(void *, s32);
-s8 *setMem(s8 *, s8, s32);
+s8 *set_mem(s8 *, s8, s32);
 s32 close_stream(void *);
 
 /**
@@ -56,7 +56,7 @@ void load_event_records_from_stream(void *owner) {
         for (; index < gZoneTriggerCount; index++) {
             read_event_record_from_stream(&source, stream);
             trigger = &gZoneTriggers[index];
-            setMem((s8 *)trigger, 0, 0x54);
+            set_mem((s8 *)trigger, 0, 0x54);
             trigger->flags = source.flags;
             trigger->state = 0;
             trigger->zoneId = source.zoneId;

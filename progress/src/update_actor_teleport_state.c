@@ -7,8 +7,8 @@ typedef struct { u8 pad0[0x24]; f32 pos[3]; } ActorBody;
 extern TeleportActor *gActor;
 extern ActorBody *gBody;
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
-s32 playSound();
-u32 randomNext(void);
+s32 play_sound();
+u32 random_next(void);
 void turn_body_yaw(f32);
 void apply_actor_damage(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
@@ -41,10 +41,10 @@ void update_actor_teleport_state(void) {
                 return;
             }
             if (--gActor->turnStartTimer <= 0) {
-                playSound(0x7F, gBody->pos, 0);
-                gActor->turnTimer = (s32)randomNext() % 360 / 6;
+                play_sound(0x7F, gBody->pos, 0);
+                gActor->turnTimer = (s32)random_next() % 360 / 6;
                 gActor->turnRate = -6;
-                if (randomNext() & 1) {
+                if (random_next() & 1) {
                     gActor->turnRate = 6;
                 }
             }
@@ -53,8 +53,8 @@ void update_actor_teleport_state(void) {
             turn_body_yaw(gActor->turnRate);
             if (--gActor->turnTimer <= 0) {
                 gActor->teleportTimer = 0;
-                gActor->turnStartTimer = (randomNext() & 0x1F) + 0x1F;
-                gActor->turnWaitTimer = (randomNext() & 0x1F) + 0xF;
+                gActor->turnStartTimer = (random_next() & 0x1F) + 0x1F;
+                gActor->turnWaitTimer = (random_next() & 0x1F) + 0xF;
             }
             return;
         }

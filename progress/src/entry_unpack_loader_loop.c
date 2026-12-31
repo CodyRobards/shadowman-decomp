@@ -9,8 +9,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK unpack_entry_chunks(s32, s32, s32, s32);
 s32 read_word(s32);
-M2C_UNK receiveMessage(M2C_UNK *, void **, M2C_UNK);
-M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);
+M2C_UNK receive_message(M2C_UNK *, void **, M2C_UNK);
+M2C_UNK send_message(s32, M2C_UNK, M2C_UNK);
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK);
 extern M2C_UNK gEntryUnpackRequestQueue;
 extern M2C_UNK gEntryUnpackRequestMsgBuffer;
@@ -34,11 +34,11 @@ void entry_unpack_loader_loop(void) {
     osCreateMesgQueue(&gEntryUnpackRequestQueue, &gEntryUnpackRequestMsgBuffer, 0xA);
     osCreateMesgQueue(&gEntryUnpackReplyQueue, &gEntryUnpackReplyMsgBuffer, 0xA);
     for (;;) {
-        receiveMessage(&gEntryUnpackRequestQueue, &request, 1);
+        receive_message(&gEntryUnpackRequestQueue, &request, 1);
         archiveBasePtr = M2C_FIELD(request, s32 **, 0);
         entryOffset = M2C_FIELD(request, s16 *, 0xE) * 0xC;
         entrySrc = read_word(*archiveBasePtr + entryOffset) + *archiveBasePtr;
         unpack_entry_chunks(entrySrc, M2C_FIELD(request, s32 *, 4), read_word(*archiveBasePtr + entryOffset + 8), read_word(*archiveBasePtr + entryOffset + 4));
-        sendMessage(M2C_FIELD(request, s32 *, 0x14), completionMagic, 1);
+        send_message(M2C_FIELD(request, s32 *, 0x14), completionMagic, 1);
     }
 }

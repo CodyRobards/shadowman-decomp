@@ -14,9 +14,9 @@ struct PooledListNode {
  * it, this function pops from it); NULL when the pool is empty. */
 extern PooledListNode *gFreeListHead;
 
-/* memBlockAllocZeroed returns the block address as an s32 in this codebase. */
+/* mem_block_alloc_zeroed returns the block address as an s32 in this codebase. */
 PooledListNode *take_or_alloc_list_node(void);
-s32 memBlockAllocZeroed(s32 size, s32 alignmentShift, s32 unused);
+s32 mem_block_alloc_zeroed(s32 size, s32 alignmentShift, s32 unused);
 
 /**
  * Returns a detached list node (next and prev both NULL) ready to be linked
@@ -32,7 +32,7 @@ PooledListNode *take_or_alloc_list_node(void) {
     if (node != NULL) {
         gFreeListHead = node->next;
     } else {
-        node = (PooledListNode *)memBlockAllocZeroed(0x1C, 2, 0);
+        node = (PooledListNode *)mem_block_alloc_zeroed(0x1C, 2, 0);
     }
     node->next = NULL;
     node->prev = NULL;

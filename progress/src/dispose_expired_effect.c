@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(s32);                         /* extern */
+M2C_UNK mem_block_free(s32);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
 /**
@@ -25,7 +25,7 @@ void dispose_expired_effect(void *effect) {
 
     ownedBlock = M2C_FIELD(effect, s32 *, 0xC);
     if (ownedBlock != 0) {
-        memBlockFree(ownedBlock);
+        mem_block_free(ownedBlock);
     }
     finish_expired_effect(effect);
 }

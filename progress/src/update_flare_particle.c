@@ -22,8 +22,8 @@ extern s32 gLoadedObject;
 /* RGBA tint preset by the effect init (r=0x64, g=b=0); byte 3 (alpha)
  * is rewritten from the particle's remaining life below. */
 extern u8 gParticleColorRed[];
-s32 acquireObject(s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+s32 acquire_object(s32);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 /**
  * Advances one flare particle by one frame and queues it as a projected
@@ -33,7 +33,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
  * integrates velocity with a constant downward pull on vy, and the
  * scale then grows by a constant amount every frame. If the particle's
  * texture object loads, its frame's alpha byte is set from the fraction
- * of life remaining, and spawnSprite() projects the particle at its
+ * of life remaining, and spawn_sprite() projects the particle at its
  * world position with the scaled size and tint colour.
  * The float constants are absolute ROM values whose segment is not
  * split yet, so they are read through their addresses.
@@ -61,7 +61,7 @@ void update_flare_particle(FlareParticle *particle) {
     particle->z += particle->vz * gEffectState.delta;
     particle->vy -= gEffectState.delta * *(f32 *)0x215C90;
     particle->scale += *(f32 *)0x215C94;
-    gLoadedObject = acquireObject(particle->texture);
+    gLoadedObject = acquire_object(particle->texture);
     if (gLoadedObject != 0) {
         {
             f32 alphaFloat = particle->life / particle->duration * *(f32 *)0x215C98;
@@ -76,7 +76,7 @@ void update_flare_particle(FlareParticle *particle) {
         }
         gParticleColorRed[3] = ((u8 *)&alpha)[3];
         if (gLoadedObject != 0) {
-            spawnSprite(particle->x, particle->y, particle->z, particle->scale * *(f32 *)0x215CA8,
+            spawn_sprite(particle->x, particle->y, particle->z, particle->scale * *(f32 *)0x215CA8,
                           particle->scale * *(f32 *)0x215CA8, *(f32 *)0x215CA0,
                           gParticleColorRed[0], gParticleColorRed[1], gParticleColorRed[2], gParticleColorRed[3],
                           gLoadedObject + ({

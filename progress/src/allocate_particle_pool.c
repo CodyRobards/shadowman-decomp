@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
+void *mem_block_alloc_zeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 extern void *gFreeParticles;
 
 typedef struct Particle Particle;
@@ -35,7 +35,7 @@ void allocate_particle_pool(s32 count) {
     Particle *baseParticle;
     Particle *particle;
 
-    particle = memBlockAllocZeroed(count * 0x74, 2, 0);
+    particle = mem_block_alloc_zeroed(count * 0x74, 2, 0);
     gFreeParticles = particle;
     if (count != 1) {
         linkCount = count - 1;

@@ -2,7 +2,7 @@ typedef struct Node { struct Node *next; u16 key; u16 cnt; u32 pad[2]; u8 *list;
 extern Node gPageNodeListHead;
 extern char gTlbPageNodes[];
 extern s32 release_tlb_slot_page();
-extern s32 sendMessage();
+extern s32 send_message();
 
 /**
  * TLB page-manager message type 2 handler: finds the page group matching message[1]>>12, unlinks it,
@@ -38,6 +38,6 @@ void release_tlb_page_group(s32 *arg0) {
             i++;
         } while (i < n->cnt);
     }
-    sendMessage(arg0[2], n, 1);
+    send_message(arg0[2], n, 1);
 }
 

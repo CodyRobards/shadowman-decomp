@@ -4,10 +4,10 @@ extern f32 screenScaleY;
 f32 math_cos(f32);
 f32 math_sin(f32);
 void queue_sprite_quad(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 typedef struct { u8 pad0[4]; u8 w; u8 h; u8 pad6[6]; s32 data; } Tex_9FE00;
-Tex_9FE00 *acquireObject(s32);
+Tex_9FE00 *acquire_object(s32);
 extern Tex_9FE00 *gLoadedObject;
 extern s32 gOverlayEffectAngle;
 typedef struct { f32 x, y; u8 pad8[4]; f32 cx, cy; u8 pad14[0x3C]; f32 total; f32 left; u8 pad58[0x14]; s32 tex; } Obj_9FE00;
@@ -22,13 +22,13 @@ void draw_effect_sprite(Obj_9FE00 *o)
   u32 alpha;
   f32 fadeT, r, x, y, sx, sy, dx, dy;
 
-  o->x = o->cx + randomOffset(4.5f);
-  o->y = o->cy + randomOffset(4.5f);
+  o->x = o->cx + random_offset(4.5f);
+  o->y = o->cy + random_offset(4.5f);
   o->left -= gEffectFrameTimes.b;
   if (o->left <= 0.0f) {
     o->left = 0.0f;
   }
-  gLoadedObject = acquireObject(o->tex);
+  gLoadedObject = acquire_object(o->tex);
   if (gLoadedObject != NULL) {
     fadeT = o->left;
     if (fadeT > 100.0f) {
@@ -44,8 +44,8 @@ void draw_effect_sprite(Obj_9FE00 *o)
     sy = screenScaleY + (f32)(0xA0 / gLoadedObject->h);
     queue_sprite_quad(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx, sy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, alpha);
     if (o->left < 200.0f) {
-      dx = randomScaled(0.0625f);
-      dy = randomScaled(0.083333336f);
+      dx = random_scaled(0.0625f);
+      dy = random_scaled(0.083333336f);
     } else {
       dx = dy = 0.0f;
     }

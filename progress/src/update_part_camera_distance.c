@@ -7,9 +7,9 @@ typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; f32 mtx[9]; V3 origin; Part
 typedef struct { u8 pad[8]; PartObj *obj; } PartUpdateArg;
 extern s32 gFrameTicks;
 extern V3 gCameraPos;
-void playSound(s16, void *, s32);
+void play_sound(s16, void *, s32);
 f32 distance_between_points(V3 *, V3 *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 
 /* Part states: 0 idle, 1 playing forward, 2 held at the last frame, 3 rewinding. */
 
@@ -30,7 +30,7 @@ void update_part_camera_distance(PartUpdateArg *arg) {
     V3 worldPos;
     f32 dist;
 
-    transformVector(def->x, def->y, def->z, &worldPos, obj->mtx);
+    transform_vector(def->x, def->y, def->z, &worldPos, obj->mtx);
     worldPos.x += obj->origin.x;
     worldPos.y += obj->origin.y;
     worldPos.z += obj->origin.z;
@@ -40,7 +40,7 @@ void update_part_camera_distance(PartUpdateArg *arg) {
         if (dist < obj->def->range * *(f32 *)0x202E60) {
             st->state = 1;
             st->timer = 0;
-            playSound(0x136, &obj->pos, 0);
+            play_sound(0x136, &obj->pos, 0);
         }
         break;
     case 1:
@@ -63,7 +63,7 @@ void update_part_camera_distance(PartUpdateArg *arg) {
         if (obj->def->range * *(f32 *)0x202E68 < dist) {
             st->state = 3;
             st->timer = 0;
-            playSound(0x137, &obj->pos, 0);
+            play_sound(0x137, &obj->pos, 0);
         }
         break;
     case 3:

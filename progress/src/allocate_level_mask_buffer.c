@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);           /* extern */
+s32 mem_block_alloc_zeroed(s32, M2C_UNK, M2C_UNK);           /* extern */
 extern void *gCurrentLevel;
 
 /**
@@ -40,7 +40,7 @@ void allocate_level_mask_buffer(void) {
         if (byteCount < 0) {
             byteCount = bitCount + 0xE;
         }
-        M2C_FIELD(gCurrentLevel, s32 *, 0x18) = memBlockAllocZeroed(byteCount >> 3, 2, 0);
+        M2C_FIELD(gCurrentLevel, s32 *, 0x18) = mem_block_alloc_zeroed(byteCount >> 3, 2, 0);
         index = 0;
 for (;;)
 {

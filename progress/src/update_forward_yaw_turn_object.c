@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 stop_sound_voice(s32);
 s32 flag_is_set(s32);
 extern f32 gFrameDelta;
@@ -36,7 +36,7 @@ void update_forward_yaw_turn_object(void *holder) {
         if (*(s16 *)(actor + 0x7A) == stateId) {
             *(f32 *)(state + 0) = 0.0f;
             *(f32 *)(state + 4) = *(f32 *)(actor + 0x1C);
-            *(s32 *)(state + 0xC) = playSound(-1, actor + 0x24, 1);
+            *(s32 *)(state + 0xC) = play_sound(-1, actor + 0x24, 1);
             *(s32 *)(state + 8) = 3;
         }
         break;

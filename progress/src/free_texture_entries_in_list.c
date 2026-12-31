@@ -18,7 +18,7 @@ M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* exter
  * using altOwner instead of owner; bits1-2: skip freeing; bit3: keep the
  * owner words instead of clearing them), then the two owner ids handed to
  * free_texture_heap_slots_for_owner. Kept candidate-local: putting these in
- * the shared header broke acquireObject's match. */
+ * the shared header broke acquire_object's match. */
 typedef struct TextureListEntry TextureListEntry;
 struct TextureListEntry {
     u8 pad00[0x0E];

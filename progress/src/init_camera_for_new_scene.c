@@ -1,5 +1,5 @@
 s32 send_audio_sound_request(s32, s32, s32, s32);
-s32 waitPiDmaDone();
+s32 wait_pi_dma_done();
 s32 send_channel_stop_message();
 s32 receive_reply_is_zero(s32 *);
 s32 init_viewport_rect(s32 *, f32, f32, f32, f32, f32, f32);
@@ -115,7 +115,7 @@ s32 init_camera_for_new_scene(void) {
     (*(s8 *)((s8 *)sceneState + 0x389)) = 0;
     (*(s32 *)((s8 *)sceneState + 0x384)) = -1;
     (*(s32 *)((s8 *)sceneState + 0x36C)) = (s32) ((*(s32 *)((s8 *)sceneState + 4)) + 4);
-    waitPiDmaDone();
+    wait_pi_dma_done();
     assetId = (s16) *(volatile u16 *) &D_8004DF18;
     if ((assetId != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
         send_audio_sound_request(0x28, -1, 1, 0x7F);

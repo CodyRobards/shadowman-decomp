@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *allocate_audio_message_buffer();                              /* extern */
-M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK send_message(M2C_UNK *, void *, M2C_UNK);  /* extern */
 extern M2C_UNK gAudioMesgQueue;
 
 /**
@@ -31,7 +31,7 @@ void stop_sound_voice(s32 voiceId) {
         M2C_FIELD(message, s32 *, 0) = 5;
         M2C_FIELD(message, s32 *, 4) = 2;
         M2C_FIELD(message, s8 *, 8) = voiceId;
-        sendMessage(&gAudioMesgQueue, message, 1);
+        send_message(&gAudioMesgQueue, message, 1);
     }
 }
 

@@ -1,4 +1,4 @@
-void *__allocParam();
+void *__alloc_param();
 
 /* Queues a pan change for a voice. If the voice has a unit (voice+8) and a
  * parameter block can be allocated, the block gets type 0xC, the pan value
@@ -24,7 +24,7 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
   panValue = pan;
   if (voiceUnit != NULL)
   {
-    event = __allocParam();
+    event = __alloc_param();
     if (event != NULL)
     {
       voiceUnit = *((s32 (**)(void *, s32, void *)) (((char *) voiceArg) + 8));

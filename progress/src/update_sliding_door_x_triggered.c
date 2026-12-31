@@ -26,9 +26,9 @@ typedef struct {
 } SlidingDoor;
 typedef struct { u8 pad0[8]; SlidingDoor *door; } SlidingDoorEntry;
 s32 send_nearby_actors_to_node(void *, f32);
-s32 playSound(s16, void *, s32);
+s32 play_sound(s16, void *, s32);
 void stop_sound_voice(s32);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 extern void *gView;
 extern s32 gSlideSoundVoice;
 
@@ -58,8 +58,8 @@ void update_sliding_door_x_triggered(SlidingDoorEntry *entry) {
     case SLIDE_T_STATE_WAIT_TRIGGER:
         if (door->modelState == SLIDE_T_ACTIVATED) {
             state->state = SLIDE_T_STATE_SLIDING;
-            playSound(SLIDE_T_START_SOUND, gView, 0);
-            gSlideSoundVoice = playSound(-1, &door->pos, 1);
+            play_sound(SLIDE_T_START_SOUND, gView, 0);
+            gSlideSoundVoice = play_sound(-1, &door->pos, 1);
             return;
         }
         return;
@@ -75,7 +75,7 @@ void update_sliding_door_x_triggered(SlidingDoorEntry *entry) {
                 gSlideSoundVoice = -1;
             }
         }
-        transformVector((f32)slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
+        transform_vector((f32)slideStep, 0.0f, 0.0f, &moveVec, door->mtx);
         door->pos.x += moveVec.x;
         door->pos.y += moveVec.y;
         door->pos.z += moveVec.z;

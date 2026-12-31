@@ -1,6 +1,6 @@
 f32 sqrtf(f32, f32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawn_scaled_particle(f32 *, f32 *, f32, f32);
@@ -69,21 +69,21 @@ void handle_plane_contact(void *effect, s32 contactType, void *contact)
     if (lookup_effect_kind(*(u8 *)((char *)targetEffect + 0x40)) != 2)
     {
       temp_f20 = *(f32 *)0x216354;
-      hitPos.x += randomOffset(temp_f20);
-      hitPos.y += randomOffset(temp_f20);
-      hitPos.z += randomOffset(temp_f20);
-      temp_f21_arm = randomScaled(*(f32 *)0x216358) + *(f32 *)0x21635C;
+      hitPos.x += random_offset(temp_f20);
+      hitPos.y += random_offset(temp_f20);
+      hitPos.z += random_offset(temp_f20);
+      temp_f21_arm = random_scaled(*(f32 *)0x216358) + *(f32 *)0x21635C;
       temp_f20_2 = *(f32 *)0x216360;
-      spawn_scaled_particle(&hitPos.x, &gParticleVelBase, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
+      spawn_scaled_particle(&hitPos.x, &gParticleVelBase, temp_f21_arm, random_scaled(temp_f20_2) + temp_f20_2);
       *(s32 *)((char *)effect + 0x30) = 0;
       return;
     }
     temp_f20_3 = *(f32 *)0x216364;
-    hitPos.x += randomOffset(temp_f20_3);
-    hitPos.y += randomOffset(temp_f20_3);
-    hitPos.z += randomOffset(temp_f20_3);
-    temp_f20_3 = randomScaled(*(f32 *)0x216368) + *(f32 *)0x21636C;
-    spawn_effect(0x2D, &hitPos.x, &gParticleVelBase, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
+    hitPos.x += random_offset(temp_f20_3);
+    hitPos.y += random_offset(temp_f20_3);
+    hitPos.z += random_offset(temp_f20_3);
+    temp_f20_3 = random_scaled(*(f32 *)0x216368) + *(f32 *)0x21636C;
+    spawn_effect(0x2D, &hitPos.x, &gParticleVelBase, temp_f20_3, random_scaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
     *(s32 *)((char *)effect + 0x30) = 0;
     return;
   }
@@ -141,10 +141,10 @@ void handle_plane_contact(void *effect, s32 contactType, void *contact)
       dir.x = zero;
       point.z = sweepZ - scaled_z;
     }
-    dir.y = randomScaled(temp_f21_2) + *(f32 *)0x216380;
+    dir.y = random_scaled(temp_f21_2) + *(f32 *)0x216380;
     temp_f20_5 = *(f32 *)0x216384;
-    temp_f21 = randomScaled(temp_f20_5) + *(f32 *)0x216388;
-    spawn_effect(3, &point.x, &dir.x, temp_f21, randomScaled(temp_f20_5) + *(f32 *)0x21638C, 1);
+    temp_f21 = random_scaled(temp_f20_5) + *(f32 *)0x216388;
+    spawn_effect(3, &point.x, &dir.x, temp_f21, random_scaled(temp_f20_5) + *(f32 *)0x21638C, 1);
     spawn_effect(5, &point.x, NULL, temp_f21_2, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)effect + 0x50) & 4))
     {

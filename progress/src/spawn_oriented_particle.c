@@ -1,6 +1,6 @@
 typedef struct { s32 x,y,z; } Vec3;
 void *spawn_particle(s32, s32, void *);
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 extern s32 D_80036C30;
 
 /**
@@ -20,7 +20,7 @@ EffectParticle *spawn_oriented_particle(s32 position, s32 velocity, Vec3 *rotati
  Vec3 *orientationBlock;
  particle=(EffectParticle *)spawn_particle(position,velocity,&D_80036C30);
  if (particle != 0) {
-  orientationBlock=(Vec3 *)allocZeroedBlock(0x18,2,0);
+  orientationBlock=(Vec3 *)alloc_zeroed_block(0x18,2,0);
   *((void **)((char*)particle+0x44))=orientationBlock;
   if (orientationBlock != 0) {
    particle->texture=0x11;

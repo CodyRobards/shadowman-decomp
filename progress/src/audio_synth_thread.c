@@ -1,7 +1,7 @@
 s32 list_insert_node();
 u32 render_audio_buffer();
 s32 get_ai_status();
-s32 receiveMessage();
+s32 receive_message();
 s32 set_os_event_message();
 extern s32 gAudioFrameCounter;
 extern char gAudioFrameBuffers[];
@@ -24,7 +24,7 @@ void audio_synth_thread(void) {
     set_os_event_message(6, gAudioThreadQueue, 4);
     list_insert_node(threadNode, gAudioThreadQueue, 3);
     for (;;) {
-        receiveMessage(gAudioThreadQueue, &message, 1);
+        receive_message(gAudioThreadQueue, &message, 1);
         switch (message) {
             case 3:
                 goto hang;

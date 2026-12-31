@@ -8,7 +8,7 @@ typedef struct {
   float unk5C;
 } AmbientParticle;
 extern char gAmbientParticleTemplate[];
-s32 randomNext(void);
+s32 random_next(void);
 void *spawn_particle(s32, s32, void *);
 
 /**
@@ -17,7 +17,7 @@ void *spawn_particle(s32, s32, void *);
  * active list and returns NULL when the particle pool is empty).
  * Sets the particle's unk50 and size fields from ROM float constants,
  * its floor height to waterLevel (callers pass gWaterLevel), and unk5C
- * to randomNext() % 360 as a float. Returns the particle or NULL.
+ * to random_next() % 360 as a float. Returns the particle or NULL.
  */
 void *spawn_ambient_particle(s32 position, s32 velocity, f32 waterLevel) {
     AmbientParticle *particle;
@@ -26,7 +26,7 @@ void *spawn_ambient_particle(s32 position, s32 velocity, f32 waterLevel) {
     if (particle != NULL) {
         particle->unk50 = *(f32 *)0x21591C;
         particle->size = *(f32 *)0x215920;
-        randomValue = randomNext();
+        randomValue = random_next();
         particle->floor = waterLevel;
         particle->unk5C = (f32)(randomValue - (randomValue / 360) * 360);
     }

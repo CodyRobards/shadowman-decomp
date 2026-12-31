@@ -10,8 +10,8 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 randomNext();
-M2C_UNK transformVector(f32, f32, f32, s32 *, void *);
+s32 random_next();
+M2C_UNK transform_vector(f32, f32, f32, s32 *, void *);
 M2C_UNK transform_motion_point(s32, s32, s32 *, M2C_UNK *);
 f32 clamp_f32_symmetric(f32);
 M2C_UNK spawn_effect_at(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
@@ -38,7 +38,7 @@ extern void *gActor;
  *
  * Two quirks of the original are kept unchanged because the match
  * depends on them: `motionPoint` is reused to hold the second random
- * roll, and the transformVector call below writes its result into
+ * roll, and the transform_vector call below writes its result into
  * localVector, which is never read afterwards (the spawn position
  * used is spawnPosition from transform_motion_point).
  */
@@ -56,10 +56,10 @@ void spawn_effect_from_motion_point_toward_camera(s32 motionPoint) {
     localVector[2] = 0;
     transform_motion_point(D_8007AF84, motionPoint, localVector, spawnPosition);
     transformInput = *(f32 *)0x2143E0;
-    transformVector(transformInput, transformInput, 6.0f, localVector, gBody + 0x34);
+    transform_vector(transformInput, transformInput, 6.0f, localVector, gBody + 0x34);
     randomModulus = 60;
-    randomXZ = (f32)((s32)(randomNext() % randomModulus) + 1);
-    motionPoint = (s32)(randomNext() % randomModulus);
+    randomXZ = (f32)((s32)(random_next() % randomModulus) + 1);
+    motionPoint = (s32)(random_next() % randomModulus);
     centeringConstant = *(f32 *)0x2143E4;
     randomXZCentered = randomXZ - centeringConstant;
     camera = (f32 *)&gCamera;

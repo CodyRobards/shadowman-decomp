@@ -16,7 +16,7 @@ typedef struct {
     Color262 *colors;
 } Mesh262;
 
-void freeBuffer(s32);
+void free_buffer(s32);
 void update_animated_texture_uv_offsets(u8, Tex262 *);
 extern Tex262 *gLoadedObject;
 extern u16 gTextureUvOffsetS;
@@ -165,6 +165,6 @@ Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
     }
     CMD(gfx++, 0xD8380002, 0x40);
     CMD(gfx++, 0xDF000000, 0);
-    freeBuffer((s32)gfx);
+    free_buffer((s32)gfx);
     return vtx;
 }

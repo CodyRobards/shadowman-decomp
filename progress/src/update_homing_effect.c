@@ -1,4 +1,4 @@
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 s32 vec3_normalize(f32 *);
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32);
 s32 spawn_glow_particle(void *, f32, f32, s32, s32, s32);
@@ -205,7 +205,7 @@ void update_homing_effect(void *effect)
     }
     while (0);
   }
-  if ((*((f32 *) 0x2166F4)) < randomScaled(*((f32 *) 0x2166F0)))
+  if ((*((f32 *) 0x2166F4)) < random_scaled(*((f32 *) 0x2166F0)))
   {
     scatterVel[0] = -((EffectEnt *) effect)->velocity.x;
     scatterVel[1] = -((EffectEnt *) effect)->velocity.y;

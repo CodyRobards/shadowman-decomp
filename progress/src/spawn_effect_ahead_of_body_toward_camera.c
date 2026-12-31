@@ -6,7 +6,7 @@ extern CameraForEffect gCamera;
 extern ActorForEffect *gActor;
 extern u8 gTargetEffectSpawnDef[];
 extern u8 D_217C4C[];
-void transformVector(f32, f32, f32, EffectVec *, void *);
+void transform_vector(f32, f32, f32, EffectVec *, void *);
 void spawn_effect_at(EffectVec *, EffectVec *, void *, s32, s32, s32);
 
 /**
@@ -35,7 +35,7 @@ void spawn_effect_ahead_of_body_toward_camera(void) {
     localOffset.y = gBody->yaw - heightOffset;
     localOffset.z = 0.0f;
     zeroX = localOffset.x;
-    transformVector(zeroX, zeroX, 250.0f, &spawnPosition, gBody->matrix);
+    transform_vector(zeroX, zeroX, 250.0f, &spawnPosition, gBody->matrix);
     spawnPosition.x += gBody->position.x;
     spawnPosition.y += gBody->position.y;
     spawnPosition.z += gBody->position.z;

@@ -16,12 +16,12 @@ typedef struct {
     } image;
 } ImageEntry;
 
-s32 allocZeroedBlock(s32, s32, s32);
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 alloc_zeroed_block(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 s32 stream_seek_to(s32 *, s32, s32);
 s32 read_stream_bytes(void *, s32, s32, s32 *);
 s32 stream_read_byte(s32 *);
-s8 *setMem(s8 *, s8, s32);
+s8 *set_mem(s8 *, s8, s32);
 s32 texture_size_to_log2(s32);
 u16 decode_texture(s32 *, ImageEntry *);
 void rotate_indexed_texture_pixels_ccw(u8 *);
@@ -128,9 +128,9 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
 
     if (destination == NULL) {
         if (arena == 1) {
-            entries = (ImageEntry *)allocZeroedBlock(count * 16 + allocSize, 3, 0);
+            entries = (ImageEntry *)alloc_zeroed_block(count * 16 + allocSize, 3, 0);
         } else {
-            entries = (ImageEntry *)memBlockAllocZeroed(count * 16 + allocSize, 3, 0);
+            entries = (ImageEntry *)mem_block_alloc_zeroed(count * 16 + allocSize, 3, 0);
         }
     } else {
         entries = destination;
@@ -149,8 +149,8 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     gTexPalBuf = scratchBase + 0x3D00;
     flags = (s8 *)(scratchBase + 0x4400);
     transformArgs = (u8 *)(scratchBase + 0x4800);
-    setMem((s8 *)paletteOffsets, 0, clearBytes);
-    setMem(flags, 0, clearBytes);
+    set_mem((s8 *)paletteOffsets, 0, clearBytes);
+    set_mem(flags, 0, clearBytes);
     gTextureBanksLoaded++;
     gTextureBankBytesTotal += tableBytes + allocSize;
 
@@ -278,7 +278,7 @@ solidColor:
         case 30:
             col = (u8)stream_read_byte(stream);
             fileCursor += 2;
-            setMem((s8 *)&entries[i], 0, col * 16);
+            set_mem((s8 *)&entries[i], 0, col * 16);
             
             i += col - 1;
             break;

@@ -23,7 +23,7 @@ typedef struct {
     f32 lifeRemaining;
 } CappedEffectExpiry;
 
-void memBlockFree(void *);
+void mem_block_free(void *);
 void finish_expired_effect(CappedEffectExpiry *);
 extern s32 gCappedEffectCount;
 
@@ -41,7 +41,7 @@ void finish_expired_capped_effect(CappedEffectExpiry *effect) {
     if ((effect->lifeRemaining <= 0.0f) && (effect->lifeTotal >= 0.0f)) {
         memBlock = effect->memBlock;
         if (memBlock != NULL) {
-            memBlockFree(memBlock);
+            mem_block_free(memBlock);
         }
         gCappedEffectCount -= 1;
         finish_expired_effect(effect);

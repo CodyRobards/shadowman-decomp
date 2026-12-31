@@ -6,7 +6,7 @@ extern char gAcquiredObjectTable[];
  * When the entry has an asset id, it calls load_asset_if_needed with the entry as the output pointer,
  * stores the returned frame count at +4 and sets the loaded flag. The no-asset-id (id -1) case loads
  * the same way only while the object word is still zero; if it is non-zero, both words are cleared
- * instead. Called by acquireObject/get_particle_frame_count when an entry's object word is zero.
+ * instead. Called by acquire_object/get_particle_frame_count when an entry's object word is zero.
  */
 void load_entry_asset_if_needed(s32 entryIndex)
 {

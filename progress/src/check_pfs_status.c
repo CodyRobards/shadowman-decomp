@@ -2,7 +2,7 @@ extern u8 gPifReadBuffer[];
 s32 __osSiRawStartDma(s32, void *);
 s32 build_pif_pak_command_packet(s32);
 s32 parse_pif_pak_response(s32, void *);
-s32 receiveMessage(s32, void *, s32);
+s32 receive_message(s32, void *, s32);
 
 /**
  * Checks the controller Pak on a channel: builds the PIF pak command packet, DMAs it to the PIF and
@@ -18,9 +18,9 @@ s32 check_pfs_status(s32 queue, s32 channel) {
 
     build_pif_pak_command_packet(channel);
     __osSiRawStartDma(1, gPifReadBuffer);
-    receiveMessage(queue, message, 1);
+    receive_message(queue, message, 1);
     dmaStatus = __osSiRawStartDma(0, gPifReadBuffer);
-    receiveMessage(queue, message, 1);
+    receive_message(queue, message, 1);
     parse_pif_pak_response(channel, response);
     if ((response[2] & 1) && (response[2] & 2)) {
         return 2;

@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } V3;
-void transformVector(f32, f32, f32, V3 *, void *);
+void transform_vector(f32, f32, f32, V3 *, void *);
 s32 transform_motion_point();
 s32 spawn_effect_at();
 extern s32 D_217BCC;
@@ -11,7 +11,7 @@ extern char *gActor;
  * Spawns an effect at fixed motion point 15 of D_8007AF84, aimed from the actor body toward the
  * camera. The spawn position comes from transforming a zero point through that motion point; the
  * direction is camera position minus body position, lowered by the height-offset constant. The
- * transformVector result into transformedOffset is computed but never used, a quirk preserved from the
+ * transform_vector result into transformedOffset is computed but never used, a quirk preserved from the
  * original.
  */
 void spawn_effect_from_fixed_motion_point_toward_camera(void)
@@ -32,7 +32,7 @@ void spawn_effect_from_fixed_motion_point_toward_camera(void)
     motionPointInput.x = motionPointInput.y = motionPointInput.z = z;
     transform_motion_point(D_8007AF84, 0xF, &motionPointInput, &spawnPosition);
     heightOffset = *(f32 *)0x215428;
-    transformVector(z, z, heightOffset, &transformedOffset, gBody + 0x34);
+    transform_vector(z, z, heightOffset, &transformedOffset, gBody + 0x34);
   }
   cameraBase = gCamera;
   effectDirection.x = *(f32 *)(cameraBase + 0x24) - *(f32 *)(gBody + 0x24);

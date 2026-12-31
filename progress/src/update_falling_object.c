@@ -14,13 +14,13 @@ typedef struct {
 typedef struct { u8 pad0[8]; FallingObject *object; } FallingObjectNode;
 typedef struct { s32 unused0; s32 ticks; } FrameTicks;
 extern FrameTicks gFrameCounters;
-s32 randomNext(void);
+s32 random_next(void);
 f32 math_sin(f32);
 f32 math_cos(f32);
 s32 flag_is_set(s32);
-void spawnEffect(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawn_effect_particle_full(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void start_camera_shake(f32);
-s32 playSound(s32, Vec3 *, s32);
+s32 play_sound(s32, Vec3 *, s32);
 
 /**
  * Per-frame update for an object that drops from the sky and bursts on
@@ -70,14 +70,14 @@ void update_falling_object(FallingObjectNode *node) {
                     object->pos.y = 2700.0f;
                     for (effectsLeft = 10; effectsLeft != 0;) {
                         effectsLeft--;
-                        spawnAngle = (randomNext() % 360) * 0.017453294f;
+                        spawnAngle = (random_next() % 360) * 0.017453294f;
                         impactOffset.x = math_sin(spawnAngle) * 32.0f;
                         impactOffset.z = math_cos(spawnAngle) * 32.0f;
-                        spawnEffect(&object->pos, &impactOffset, 0.9f, 48.0f, 60.0f, 0x1C, randomNext() % 3, 0xC4, 0x9E, 0x80, 0);
+                        spawn_effect_particle_full(&object->pos, &impactOffset, 0.9f, 48.0f, 60.0f, 0x1C, random_next() % 3, 0xC4, 0x9E, 0x80, 0);
                     }
                     fallState->state = 3;
                     start_camera_shake(25.0f);
-                    playSound(0xD4, &object->pos, 0);
+                    play_sound(0xD4, &object->pos, 0);
                 }
             }
         }

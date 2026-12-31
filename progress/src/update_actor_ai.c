@@ -41,7 +41,7 @@ extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
 void update_actor_airborne_flag(void); void accumulate_actor_velocity_and_move(void); void apply_actor_damage(void);
 u8 refresh_actor_line_of_sight_if_due(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
-void play_actor_action_sound_if_still(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
+void play_actor_action_sound_if_still(s32, f32); void transform_vector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
 void advance_actor_to_target_node(s32); void update_actor_attack_or_move_to_goal_node(s32); void actor_attack_nearest_visible_node(s32); void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32); void commit_actor_attack(s32); void decide_actor_attack_or_idle_anim(void *, s32); void try_play_actor_attack_anim(s32, s32, s32);
@@ -84,7 +84,7 @@ void update_actor_ai(void) {
     switch (gActor->state) {
     case 0:
         if (set_state_if_anim_done(gActor->state) == 1) {
-            transformVector(0.0f, 0.0f, 200.0f, dir, &gBody->rot);
+            transform_vector(0.0f, 0.0f, 200.0f, dir, &gBody->rot);
             gBody->x += dir[0];
             gBody->y -= 100.0f;
             gBody->z += dir[2];

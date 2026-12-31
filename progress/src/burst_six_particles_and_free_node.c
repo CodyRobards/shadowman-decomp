@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
 s32 spawn_particle_type_2d_with_lifetime();
 s32 free_sound_node();
@@ -32,15 +32,15 @@ void burst_six_particles_and_free_node(s32 node, void *actor, void *source)
     velocity[0] = 0.0f;
     velocity[2] = 0.0f;
     velocity[1] = *((f32 *) 0x217EF0);
-    spawnPosition[0] = ((Rec_arg2 *) source)->m24 + randomOffset(positionSpread);
-    spawnPosition[1] = ((Rec_arg2 *) source)->m28 + randomOffset(positionSpread);
-    spawnPosition[2] = ((Rec_arg2 *) source)->m2C + randomOffset(positionSpread);
-    particleScale = randomScaled(*((f32 *) 0x217EF4)) + (*((f32 *) 0x217EF8));
-    spawn_effect(0x2D, (s32) spawnPosition, (s32) velocity, particleScale, randomScaled(*((f32 *) 0x217EFC)) + (*((f32 *) 0x217F00)), 1);
-    velocity[0] = randomOffset(velocitySpread);
+    spawnPosition[0] = ((Rec_arg2 *) source)->m24 + random_offset(positionSpread);
+    spawnPosition[1] = ((Rec_arg2 *) source)->m28 + random_offset(positionSpread);
+    spawnPosition[2] = ((Rec_arg2 *) source)->m2C + random_offset(positionSpread);
+    particleScale = random_scaled(*((f32 *) 0x217EF4)) + (*((f32 *) 0x217EF8));
+    spawn_effect(0x2D, (s32) spawnPosition, (s32) velocity, particleScale, random_scaled(*((f32 *) 0x217EFC)) + (*((f32 *) 0x217F00)), 1);
+    velocity[0] = random_offset(velocitySpread);
     iteration += 1;
-    velocity[1] = randomScaled(*((f32 *) 0x217F04)) + (*((f32 *) 0x217F08));
-    velocity[2] = randomOffset(velocitySpread);
+    velocity[1] = random_scaled(*((f32 *) 0x217F04)) + (*((f32 *) 0x217F08));
+    velocity[2] = random_offset(velocitySpread);
     spawn_particle_type_2d_with_lifetime(source + 0x24, velocity, D_2B9FBC);
   }
   while (iteration < 6U);

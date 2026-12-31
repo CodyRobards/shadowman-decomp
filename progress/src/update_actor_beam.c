@@ -25,12 +25,12 @@ extern s32 gLevelId;
 extern s32 gUpdateFlags;
 extern u8 gFreezeUpdates;
 void *play_sound_at(void *, s32, u16);
-u32 randomNext(void);
+u32 random_next(void);
 void draw_line(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void update_actor(void);
-void spawnEffect(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawn_effect_particle_full(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /**
  * Per-frame behavior for the beam actor: runs the generic actor update, then mode 1 draws a
@@ -129,11 +129,11 @@ void update_actor_beam(ObjectA550 *obj)
           gBeamSounds[i] = play_sound_at(&gBeamSoundPos[i], 0x7F, 0xE8);
         }
         gLoadedObject = D_80036B9C;
-        draw_line(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
-        velocity.x = randomOffset(1.0f);
-        velocity.y = randomScaled(0.2f);
-        velocity.z = randomOffset(1.0f);
-        spawnEffect(&point, &velocity, 0.96f, randomScaled(2.0f) + 4.0f, randomScaled(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomNext()) % 3), 200, 0, 255, 0);
+        draw_line(&actor->pos, &point, random_offset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
+        velocity.x = random_offset(1.0f);
+        velocity.y = random_scaled(0.2f);
+        velocity.z = random_offset(1.0f);
+        spawn_effect_particle_full(&point, &velocity, 0.96f, random_scaled(2.0f) + 4.0f, random_scaled(10.0f) + 30.0f, 0x1C, (f32) (((s32) random_next()) % 3), 200, 0, 255, 0);
       }
       break;
     }

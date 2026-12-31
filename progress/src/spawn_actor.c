@@ -80,8 +80,8 @@ typedef struct {
     u8 pad6A[2];
 } Type2830;
 
-void *memBlockAllocZeroed(s32, s32, s32);
-s32 randomNext(void);
+void *mem_block_alloc_zeroed(s32, s32, s32);
+s32 random_next(void);
 s32 lookup_texture_entry(s32, s16);
 void *create_task(s32, void *, s32, void *, s32);
 void *load_shape(s32, s32);
@@ -97,7 +97,7 @@ void compute_model_bounding_center(void *, void *);
 s32 *get_team_list_heads(void);
 u32 get_state_value(s32);
 void load_stream_entry_tables(void *, s16, void *, s16, void *);
-s32 testFlag(s32);
+s32 test_flag(s32);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
 void *read_streamed_entry_table(void *, s16);
@@ -155,7 +155,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     case 44:
     case 61:
         D_8007B0A8 = arg5;
-        if (testFlag(arg5) != 0) {
+        if (test_flag(arg5) != 0) {
             return NULL;
         }
         arg5 = 0;
@@ -195,7 +195,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     if (gWeaponInfo[type].unk54 != NULL) {
         obj->unk68 = create_model_instance(gWeaponInfo[type].unk54);
     }
-    ai = gSavedActor = memBlockAllocZeroed(sizeof(Ai2830), 2, 0);
+    ai = gSavedActor = mem_block_alloc_zeroed(sizeof(Ai2830), 2, 0);
     gSavedActor->pos = obj->unk24;
     gSavedActor->unk40 = type;
     gSavedActor->unk3F = D_8007B0A8;
@@ -216,7 +216,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
             load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, gActorObjectLookupTable[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         register_object_records_in_texture_table(model);
-        anim = gSavedActor->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
+        anim = gSavedActor->unk10C = mem_block_alloc_zeroed(sizeof(Anim2830), 2, 0);
         anim->unk30 = gActorObjectLookupTable[gWeaponInfo[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
@@ -225,7 +225,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         anim->unk48 = lookup_remap_index_source(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk64);
         remap_shape_indices(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
-        anim->unk40 = memBlockAllocZeroed(anim->unk3E * 0x40, 2, 0);
+        anim->unk40 = mem_block_alloc_zeroed(anim->unk3E * 0x40, 2, 0);
         start_motion(obj, anim, 0, 0x14, 0, 2);
         update_object_rotation_matrix(obj);
         evaluate_animation_set(obj, anim);
@@ -248,7 +248,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         gSavedActor->unk3C = 3;
     }
     gSavedActor->unk51 = 3;
-    gSavedActor->unk53 = randomNext() % 10;
+    gSavedActor->unk53 = random_next() % 10;
     gSavedActor->unk40 = type;
     gSavedActor->unk44 |= 0x8000102;
     gSavedActor->unk48 |= 0x40;

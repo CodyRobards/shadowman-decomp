@@ -1,5 +1,5 @@
 typedef struct { u16 ownerId; u16 blockCount; u8 *block; } HeapBlockEntry;
-void setMem(u8 *, s32, s32);
+void set_mem(u8 *, s32, s32);
 extern HeapBlockEntry *gHeapBlockTable;
 extern s32 D_80059898;
 extern u32 gHeapBlockCount;
@@ -37,7 +37,7 @@ u8 *heap_allocate_blocks(u32 size, s16 ownerId)
                     gHeapBlockTable[blockIndex + runIndex].ownerId = ownerId;
                     gHeapBlockTable[blockIndex + runIndex].blockCount = blockCount;
                 }
-                setMem(gHeapBlockTable[blockIndex].block, 0, size);
+                set_mem(gHeapBlockTable[blockIndex].block, 0, size);
                 return gHeapBlockTable[blockIndex].block;
             }
         }

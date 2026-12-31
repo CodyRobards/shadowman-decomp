@@ -20,9 +20,9 @@ extern T_BA98 gEffectState;
 extern u8 gEffectColor[];
 extern E_BA98 *gLoadedObject;
 s32 get_particle_frame_count(s32);
-E_BA98 *acquireObject(s32);
+E_BA98 *acquire_object(s32);
 void apply_drag(void *, s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 /**
  * Typed-particle step (invoked through the particle update table):
@@ -47,7 +47,7 @@ void update_and_draw_typed_particle(P_BA98 *particle) {
     if (particle->life <= 0.0f) {
         particle->life = 0.0f;
     }
-    gLoadedObject = acquireObject(particle->type);
+    gLoadedObject = acquire_object(particle->type);
     if (gLoadedObject != NULL) {
         (void)&frameIndex;
         frameIndex = particle->frame;
@@ -56,7 +56,7 @@ void update_and_draw_typed_particle(P_BA98 *particle) {
             return;
         }
         if (gLoadedObject != NULL) {
-            spawnSprite(particle->x, particle->y, particle->z, particle->size, particle->size, *(f32 *)0x215BBC,
+            spawn_sprite(particle->x, particle->y, particle->z, particle->size, particle->size, *(f32 *)0x215BBC,
                           gEffectColor[0], gEffectColor[1], gEffectColor[2], gEffectColor[3],
                           &gLoadedObject[frameIndex]);
         }

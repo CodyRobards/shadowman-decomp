@@ -6,7 +6,7 @@ typedef struct {
     f32 mtx[3][3];
 } Body;
 
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void update_object_rotation_matrix(void *);
 void move_actor(f32, f32, f32, s32);
 extern s32 gFrameTicks;
@@ -32,7 +32,7 @@ void integrate_body_force(f32 forceX, f32 forceY, f32 forceZ, f32 damping) {
     vy = gBody->vy;
     vz = gBody->vz;
     update_object_rotation_matrix(gBody);
-    transformVector(forceX, forceY, forceZ, &rotatedForce, gBody->mtx);
+    transform_vector(forceX, forceY, forceZ, &rotatedForce, gBody->mtx);
     totalMoveZ = totalMoveX = totalMoveY = 0.0f;
     frameCount = gFrameTicks;
     for (frame = 0.0f; frame < frameCount; frame += 1.0f) {

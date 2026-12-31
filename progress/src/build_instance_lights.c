@@ -14,7 +14,7 @@ extern Color gAmbientColor, gDirectionalLightColor;
 extern f32 gLightDirX, gLightDirY, gLightDirZ;
 extern PointLight *gEntityPool;
 extern u32 gEntityPoolCount;
-void *allocBuffer(s32);
+void *alloc_buffer(s32);
 
 /**
  * Rebuilds the frame's dynamic light list for one instance.
@@ -35,7 +35,7 @@ void build_instance_lights(Instance *obj)
     u32 i;
 
     gLightCount = 0;
-    buf = gLightBuffer = allocBuffer(0x68);
+    buf = gLightBuffer = alloc_buffer(0x68);
     if (buf == NULL) return;
     gLightBuffer->ambient.r = gLightBuffer->ambient.r2 = gAmbientColor.r;
     gLightBuffer->ambient.g = gLightBuffer->ambient.g2 = gAmbientColor.g;

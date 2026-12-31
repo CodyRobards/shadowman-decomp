@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
+s32 random_next();                                /* extern */
 
 /**
- * Chance gate: draws randomNext() and returns candidateValue when its low 5 bits are zero (a 1-in-32
+ * Chance gate: draws random_next() and returns candidateValue when its low 5 bits are zero (a 1-in-32
  * chance, mask 31), otherwise returns -1 (none). Called through a table, like its sibling chance gates
  * maybe_return_one_in_six/five that return -1 on a miss.
  */
 s16 maybe_return_one_in_32(s16 candidateValue) {
 
-    if ((randomNext() & 31) == 0) return candidateValue;
+    if ((random_next() & 31) == 0) return candidateValue;
     return -1;
 }
 

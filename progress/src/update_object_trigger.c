@@ -21,7 +21,7 @@ typedef struct {
 
 s32 queue_sound();
 s32 sound_effect_suppression_active();
-s32 playSound();
+s32 play_sound();
 s32 update_object_rotation_matrix();
 s32 evaluate_animation_set();
 s32 start_motion();
@@ -135,7 +135,7 @@ void update_object_trigger(Arg *ctx)
                 spawn_activation_burst_particle(&obj->unk24);
                 clear_slot_actors(1);
                 queue_sound(0x54, 0x3F, 0x7FFF);
-                playSound(0x17A, &camera->unk24, 0);
+                play_sound(0x17A, &camera->unk24, 0);
                 gCameraSnapFrames = 1;
                 gSavedCameraSlotCounter = gCameraSlotCounter;
                 gCameraSlotCounter = 5;

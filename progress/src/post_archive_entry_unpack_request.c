@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK send_message(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK gEntryUnpackRequestQueue;
 extern M2C_UNK gEntryUnpackRequest;
 
@@ -27,6 +27,6 @@ void post_archive_entry_unpack_request(s32 archive, s16 entryId, s32 destBuffer,
     M2C_FIELD(&gEntryUnpackRequest, s32 *, 0xC) = (s32) entryId;
     M2C_FIELD(&gEntryUnpackRequest, s32 *, 4) = destBuffer;
     M2C_FIELD(&gEntryUnpackRequest, s32 *, 0x14) = replyQueue;
-    sendMessage(&gEntryUnpackRequestQueue, &gEntryUnpackRequest, 1);
+    send_message(&gEntryUnpackRequestQueue, &gEntryUnpackRequest, 1);
 }
 

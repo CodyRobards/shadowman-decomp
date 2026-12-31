@@ -5,7 +5,7 @@ s32 pop_view_matrix();
 s32 multiply_3x4_matrices();
 s32 update_object_rotation_matrix();
 s32 stamp_per_vertex_byte();
-s32 acquireObject();
+s32 acquire_object();
 void *get_model(s32, f32);
 s32 acquire_and_spawn_offset_sprite();
 extern s32 gLoadedObject;
@@ -51,7 +51,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
     float temp;
 
     if (arg0[0x51] == 3) {
-        st.sp90 = acquireObject(0x28);
+        st.sp90 = acquire_object(0x28);
         if (st.sp90 == 0) {
             return;
         }
@@ -104,7 +104,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         st.spA0[5] = st.spA0[6] = st.spA0[7] = 0.0f;
         st.spA0[9] = st.spA0[10] = st.spA0[11] = 0.0f;
         st.spA0[0] = st.spA0[4] = st.spA0[8] = *(f32 *)(arg0 + 0x20);
-        st.sp90 = acquireObject(0x28);
+        st.sp90 = acquire_object(0x28);
         if (st.sp90 == 0) {
             return;
         }

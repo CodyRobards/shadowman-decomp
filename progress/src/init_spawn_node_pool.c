@@ -7,7 +7,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void **memBlockAllocZeroed(M2C_UNK,M2C_UNK,M2C_UNK); extern void **gSpawnNodePoolBase; extern s32 gCappedEffectCount; extern void **gFreeSpawnNodes; extern s32 gActiveSpawnNodes;
+void **mem_block_alloc_zeroed(M2C_UNK,M2C_UNK,M2C_UNK); extern void **gSpawnNodePoolBase; extern s32 gCappedEffectCount; extern void **gFreeSpawnNodes; extern s32 gActiveSpawnNodes;
 
 /**
  * Initialises the spawn-node pool used by the effect spawners (called from
@@ -22,7 +22,7 @@ void init_spawn_node_pool(void) {
     void **poolBase, *node, *pool;
     gActiveSpawnNodes = 0;
     gCappedEffectCount = 0;
-    pool = memBlockAllocZeroed(0x1E78, 2, 0);
+    pool = mem_block_alloc_zeroed(0x1E78, 2, 0);
     index = 0;
     node = pool;
     poolBase = node;

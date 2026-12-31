@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();
+s32 random_next();
 s32 commit_actor_attack(u8, void *);
 /* The actor node as seen here: attackType at +0x3B is passed to
  * commit_actor_attack, position at +0x70 receives the savedPosition
@@ -46,7 +46,7 @@ extern TeleportHomeActorNode *gActor;
  * Counts down the actor's teleport timer by the high halfword of
  * gFrameTicks (D_80052776). When it crosses zero, the actor returns
  * home: its savedPosition is copied into position, its attack is
- * committed (attackType), the timer is re-armed to 15 + randomNext() % 31,
+ * committed (attackType), the timer is re-armed to 15 + random_next() % 31,
  * and the body float at +0x10 is set from a ROM constant. That body
  * float is then overridden with a second ROM constant whenever the
  * body Y minus a ROM constant falls below savedPosition.y. Called
@@ -63,7 +63,7 @@ void teleport_actor_home_when_timer_expires(void) {
         gActor->position[2] = gActor->savedPosition[2];
         commit_actor_attack(gActor->attackType, gActor);
         gActor->teleportTimer = 0xF;
-        gActor->teleportTimer = (u16) (gActor->teleportTimer + (randomNext() % 31));
+        gActor->teleportTimer = (u16) (gActor->teleportTimer + (random_next() % 31));
         gBody->field10 = *(f32 *)0x214614;
     }
     if ((gBody->position[1] - *(f32 *)0x214618) < gActor->savedPosition[1]) {

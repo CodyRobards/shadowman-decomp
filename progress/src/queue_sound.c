@@ -11,7 +11,7 @@ typedef struct {
 } AudioMessage;
 
 AudioMessage *allocate_audio_message_buffer(void);
-void sendMessage(void *, void *, s32);
+void send_message(void *, void *, s32);
 extern s32 gAudioMesgQueue;
 
 /**
@@ -33,7 +33,7 @@ void queue_sound(s16 soundId, s32 byteParam, s32 volume) {
             msg->unkA = byteParam;
             msg->soundId = soundId;
             msg->volume = volume;
-            sendMessage(&gAudioMesgQueue, msg, 1);
+            send_message(&gAudioMesgQueue, msg, 1);
         }
     }
 }

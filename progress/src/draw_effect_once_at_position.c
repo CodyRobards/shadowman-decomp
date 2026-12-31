@@ -29,7 +29,7 @@ typedef struct {
 } EffectDrawFrameOnce;
 
 extern s32 D_8002C7B4;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -47,7 +47,7 @@ void draw_object(void *, s32, s32, s32);
 void draw_effect_once_at_position(EffectSourceOnce *source) {
     EffectDrawFrameOnce frame;
 
-    frame.object = acquireObject(D_8002C7B4);
+    frame.object = acquire_object(D_8002C7B4);
     if (frame.object != 0) {
         frame.position = source->position;
         frame.model = get_model(0x17, 0.0f);

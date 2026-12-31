@@ -1,5 +1,5 @@
-extern s32 receiveMessage(s32, s32, s32);
-extern s32 sendMessage(void *, s32 *, s32, s32);
+extern s32 receive_message(s32, s32, s32);
+extern s32 send_message(void *, s32 *, s32, s32);
 extern s32 gEntryUnpackRequestQueue;
 
 /**
@@ -13,8 +13,8 @@ void queue_archive_entry_unpack_request(s32 archive, s16 entryId, s32 destBuffer
     request[1] = destBuffer;
     request[3] = (s32) entryId;
     request[5] = replyQueue;
-    sendMessage(&gEntryUnpackRequestQueue, request, 1, replyQueue);
+    send_message(&gEntryUnpackRequestQueue, request, 1, replyQueue);
     if (waitForReply) {
-        receiveMessage(replyQueue, 0, 1);
+        receive_message(replyQueue, 0, 1);
     }
 }

@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
-s32 randomNext(void); s32 flag_is_set(M2C_UNK);
+s32 random_next(void); s32 flag_is_set(M2C_UNK);
 typedef struct { unsigned char pad_0[28]; float field_1C; unsigned char pad_20[72]; void * field_68; unsigned char pad_6C[14]; short field_7A; } __repair_record_obj;
 /**
  * Per-frame rotation update for a spinning object, gated on behaviour id 1 (object+0x7A) or global
@@ -23,11 +23,11 @@ void update_rotating_object(void *arg0) {
  spinValue=((__repair_record_obj*)obj)->field_1C;
  { f32 wrapPeriod=*(f32 *)0x202EA0; while(wrapPeriod<spinValue){spinValue-=wrapPeriod;((__repair_record_obj*)obj)->field_1C=spinValue;} }
  if(((__repair_record_obj*)obj)->field_1C>0.0f){
-  {f32 drivenYaw=M2C_FIELD(actor,f32 *,0x1C); f32 yawStep=*(f32 *)0x202EA4; M2C_FIELD(actor,f32 *,0x18)=*(f32 *)0x202EA8; M2C_FIELD(actor,f32 *,0x1C)=drivenYaw+yawStep; if(randomNext()&1)M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)+yawStep;}
+  {f32 drivenYaw=M2C_FIELD(actor,f32 *,0x1C); f32 yawStep=*(f32 *)0x202EA4; M2C_FIELD(actor,f32 *,0x18)=*(f32 *)0x202EA8; M2C_FIELD(actor,f32 *,0x1C)=drivenYaw+yawStep; if(random_next()&1)M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)+yawStep;}
   {f32 drivenYawNow=M2C_FIELD(actor,f32 *,0x1C); f32 yawLimit=*(f32 *)0x202EAC;if(yawLimit<drivenYawNow)M2C_FIELD(actor,f32 *,0x1C)=yawLimit;}
  }else{
   M2C_FIELD(actor,f32 *,0x18)=0.0f;((__repair_record_obj*)obj)->field_1C=0.0f;M2C_FIELD(actor,f32 *,0x1C)=*(f32 *)0x202EB0;
-  if(randomNext()&1)M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)+*(f32 *)0x202EB4;else M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)-*(f32 *)0x202EB8;
+  if(random_next()&1)M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)+*(f32 *)0x202EB4;else M2C_FIELD(actor,f32 *,0x1C)=M2C_FIELD(actor,f32 *,0x1C)-*(f32 *)0x202EB8;
  }
 }
 

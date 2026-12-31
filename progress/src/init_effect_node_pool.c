@@ -17,7 +17,7 @@ typedef struct Node802B7270 {
     u8 pad2C[4];
 } Node802B7270;
 
-Node802B7270 *memBlockAllocZeroed(s32, s32, s32);
+Node802B7270 *mem_block_alloc_zeroed(s32, s32, s32);
 void noop_effect_node_pool_init_hook(void);
 extern Node802B7270 *gEffectNodeFreeList;
 extern Node802B7270 *gEffectNodePoolBase;
@@ -33,7 +33,7 @@ void init_effect_node_pool(void) {
     u32 nodeIndex;
 
     gEffectNodeList = 0;
-    gEffectNodeFreeList = gEffectNodePoolBase = memBlockAllocZeroed(0x960, 2, 0);
+    gEffectNodeFreeList = gEffectNodePoolBase = mem_block_alloc_zeroed(0x960, 2, 0);
     for (nodeIndex = 0; nodeIndex < 0x31; nodeIndex++) {
         gEffectNodePoolBase[nodeIndex].next = &gEffectNodePoolBase[nodeIndex + 1];
         gEffectNodePoolBase[nodeIndex].unk0 = 0;

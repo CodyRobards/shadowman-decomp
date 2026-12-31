@@ -19,7 +19,7 @@ typedef struct PlacedObject {
 } PlacedObject;
 void set_level_spawn_arg_at(void *, s32);
 void set_object_spawn_arg(void *, s32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 
 /**
  * Advances a triggered linked object's state. When the linked state (reached
@@ -48,10 +48,10 @@ void advance_linked_object_state(PlacedObject *placedObj) {
         }
         switch (placedObj->objectId14) {
         case 0xF7:
-            playSound(0x18A, (u8 *)linkedObj + 0x24, 0);
+            play_sound(0x18A, (u8 *)linkedObj + 0x24, 0);
             break;
         case 0x175:
-            playSound(0x15E, (u8 *)linkedObj + 0x24, 0);
+            play_sound(0x15E, (u8 *)linkedObj + 0x24, 0);
             break;
         }
     }

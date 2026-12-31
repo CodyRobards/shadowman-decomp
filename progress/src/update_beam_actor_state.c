@@ -1,4 +1,4 @@
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 get_level_flag_id(s32);
 s32 decrement_actor_instance_count(s32);
 s32 set_flag(s32);
@@ -56,7 +56,7 @@ void update_beam_actor_state(void *entry) {
                     gBeamVoicePlayer2 = -1;
                 }
                 set_flag(get_level_flag_id(gLevelId));
-                playSound(0xEA, beamObj->pos, 0);
+                play_sound(0xEA, beamObj->pos, 0);
             }
         }
         break;

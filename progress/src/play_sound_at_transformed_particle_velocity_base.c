@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void playSound(s32 soundId, void *position, s32 voiceMode);
+void play_sound(s32 soundId, void *position, s32 voiceMode);
 void transform_motion_point(s32 motionObject, s32 transformIndex, void *inputPoint, void *outputPoint);
 extern f32 gParticleVelBase[];
 extern s32 gSavedMotionObject;
@@ -29,5 +29,5 @@ void play_sound_at_transformed_particle_velocity_base(void) {
     char soundPosition[0x10];
 
     transform_motion_point(gSavedMotionObject, 0, gParticleVelBase, soundPosition);
-    playSound(-1, soundPosition, 0);
+    play_sound(-1, soundPosition, 0);
 }

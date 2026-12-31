@@ -1,4 +1,4 @@
-extern void playSound(s32, void *, s32);
+extern void play_sound(s32, void *, s32);
 extern f32 math_sin(f32);
 /* Shared sway config: element [1] is the sway amplitude used when the
  * object's phase offset is 0. */
@@ -14,7 +14,7 @@ typedef struct {
 } SwayState;
 
 /* Object driven by update_object_sway: the vector at +0x18 whose y
- * component sways, its position bytes at +0x24 (handed to playSound),
+ * component sways, its position bytes at +0x24 (handed to play_sound),
  * behaviour state at +0x6C and the phase offset at +0x7A. */
 typedef struct {
     u8 pad0[0x18];
@@ -49,10 +49,10 @@ void update_object_sway(u8 *entry) {
         drivenY = state->baseY + math_sin((f32)((gSwayClock + obj->phaseOffset) % period) / (f32)period * *(f32 *)0x202E14) * (f32)obj->phaseOffset;
     }
     if (obj->y < drivenY) {
-        if (state->direction == -1) playSound(0x18E, obj->position, 0);
+        if (state->direction == -1) play_sound(0x18E, obj->position, 0);
         state->direction = 1;
     } else {
-        if (state->direction == 1) playSound(0x18E, obj->position, 0);
+        if (state->direction == 1) play_sound(0x18E, obj->position, 0);
         state->direction = -1;
     }
     obj->y = drivenY;

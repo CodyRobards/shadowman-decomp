@@ -1,5 +1,5 @@
-s32 randomNext(void);
-f32 randomOffset(f32);
+s32 random_next(void);
+f32 random_offset(f32);
 void spawn_scatter_particle(void *, f32 *, f32, f32, s32);
 void run_contact_callback(void *, void *);
 void record_contact_hit(s32, void *, void *);
@@ -26,10 +26,10 @@ void dispatch_contact_event(void *owner, s32 eventKind, void *contact) {
         scatterRange = *(f32 *)0x216670;
         record_contact_hit(*(s32 *)((char *)otherObject + 0x6C), otherObject, owner);
         for (i = 0; i < 32; i++) {
-            direction[0] = randomOffset(scatterRange);
-            direction[1] = randomOffset(scatterRange);
-            direction[2] = randomOffset(scatterRange);
-            spawn_scatter_particle((char *)owner + 0x54, direction, 0.95f, 15.0f, (randomNext() % 2) + 3);
+            direction[0] = random_offset(scatterRange);
+            direction[1] = random_offset(scatterRange);
+            direction[2] = random_offset(scatterRange);
+            spawn_scatter_particle((char *)owner + 0x54, direction, 0.95f, 15.0f, (random_next() % 2) + 3);
         }
     } else if (eventKind == 2) {
         run_contact_callback(owner, contact);

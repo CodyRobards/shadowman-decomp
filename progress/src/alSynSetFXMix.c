@@ -1,4 +1,4 @@
-void *__allocParam(void);
+void *__alloc_param(void);
 
 /**
  * Nintendo AL audio-library call: sets a voice's FX mix. If the voice's internal struct (at voice+8)
@@ -13,7 +13,7 @@ void alSynSetFXMix(char *driver, char *voice, s32 fxMix) {
     s32 fxMixValue = fxMix;
 
     if (*(char **)(voice + 8) != NULL) {
-        param = __allocParam();
+        param = __alloc_param();
         if (param != NULL) {
             *(s32 *)(param + 4) = *(s32 *)(driver + 0x1C) + *(s32 *)(*(char **)(voice + 8) + 0xD8);
             *(s16 *)(param + 8) = 0x10;

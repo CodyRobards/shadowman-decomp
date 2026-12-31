@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gActorObjectLookupTable;
 
 /**
  * Zeroes the actor object lookup table at gActorObjectLookupTable (0x84 bytes, 33 s32 entries) via
- * setMem. Called when resetting state to start a level; the per-type actor object init helpers
+ * set_mem. Called when resetting state to start a level; the per-type actor object init helpers
  * (init_actor_object3/4/5, spawn_actor) read individual entries from this table.
  */
 void clear_actor_object_lookup_table(void) {
-    setMem(&gActorObjectLookupTable, 0, 0x84);
+    set_mem(&gActorObjectLookupTable, 0, 0x84);
 }
 

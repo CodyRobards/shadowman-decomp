@@ -4,8 +4,8 @@ typedef struct { u8 pad00[8]; s32 frameCount; } AnimInfo;
 typedef struct { s32 unused00; s32 restartTimer; } AnimDelayState;
 typedef struct { u8 pad00[0x24]; Vec3f pos; u8 pad30[0x38]; AnimRuntimeState *state; AnimDelayState *delayState; u8 pad70[0xc]; s16 restartDelay; } AnimatedShakeObject;
 typedef struct { u8 pad00[8]; AnimatedShakeObject *object; u8 pad0C[0xa]; s16 started; } AnimatedShakeEntry;
-s32 playSound(s16, s32, s32);
-u32 randomNext(void);
+s32 play_sound(s16, s32, s32);
+u32 random_next(void);
 f32 distance_between_points(Vec3f *, Vec3f *);
 void add_camera_shake(f32, void *, s32, s32);
 extern u8 gCameraPos[];
@@ -32,13 +32,13 @@ void update_animated_object_camera_shake(AnimatedShakeEntry *entry) {
         state->active = 1;
         if (entry->started == 0) {
             entry->started = 1;
-            state->frame = (s32)randomNext() % (s32)animInfo->frameCount;
+            state->frame = (s32)random_next() % (s32)animInfo->frameCount;
         }
         if (distance_between_points((Vec3f *)gCameraPos, (Vec3f *)object) < *(f32 *)0x202EBC && (u32)(state->frame - 4) < 8) {
             state->frame = 12;
             add_camera_shake(*(f32 *)0x202EC0, object, 1, 0x16);
         }
-        if (state->frame == 2) playSound(0x17E, (s32)&object->pos, 0);
+        if (state->frame == 2) play_sound(0x17E, (s32)&object->pos, 0);
         if (state->frame == 0x15) delayState->restartTimer = object->restartDelay;
     }
 }

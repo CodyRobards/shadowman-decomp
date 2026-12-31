@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void playSound(s32, void *, s32);
-void transformVector(f32, f32, f32, f32 *, void *);
+void play_sound(s32, void *, s32);
+void transform_vector(f32, f32, f32, f32 *, void *);
 void send_nearby_actors_to_node(void *, f32);
 void register_actor_spawn(void *, s32);
 extern s32 gFrameTicks;
@@ -30,7 +30,7 @@ void update_actor_move_task(void *task) {
         M2C_FIELD(partnerState, s32 *, 0) = 1;
         if (M2C_FIELD(partner, s16 *, 0x7A) == 0x7F) {
             M2C_FIELD(partner, s16 *, 0x7A) = 1;
-            transformVector(0.0f, 0.0f, (f32) M2C_FIELD(partner, s16 *, 0x7C), &moveVec[0], (u8 *)partner + 0x34);
+            transform_vector(0.0f, 0.0f, (f32) M2C_FIELD(partner, s16 *, 0x7C), &moveVec[0], (u8 *)partner + 0x34);
             M2C_FIELD(partner, f32 *, 0x24) = M2C_FIELD(partner, f32 *, 0x24) + moveVec[0];
             M2C_FIELD(partner, f32 *, 0x28) = M2C_FIELD(partner, f32 *, 0x28) + moveVec[1];
             M2C_FIELD(partner, f32 *, 0x2C) = M2C_FIELD(partner, f32 *, 0x2C) + moveVec[2];
@@ -42,7 +42,7 @@ void update_actor_move_task(void *task) {
         if (M2C_FIELD(partner, s16 *, 0x7A) == 1) {
             M2C_FIELD(partnerState, s32 *, 0) = 2;
             M2C_FIELD(partnerState, s32 *, 4) = M2C_FIELD(partner, s16 *, 0x7C);
-            playSound(0x170, (u8 *)partner + 0x24, 0);
+            play_sound(0x170, (u8 *)partner + 0x24, 0);
             register_actor_spawn(partner, 0x7F);
             return;
         }
@@ -56,7 +56,7 @@ void update_actor_move_task(void *task) {
             M2C_FIELD(partner, s16 *, 0x7A) = 1;
             M2C_FIELD(partnerState, s32 *, 0) = 3;
         }
-        transformVector(0.0f, 0.0f, (f32) step, &moveVec[0], (u8 *)partner + 0x34);
+        transform_vector(0.0f, 0.0f, (f32) step, &moveVec[0], (u8 *)partner + 0x34);
         M2C_FIELD(partner, f32 *, 0x24) = M2C_FIELD(partner, f32 *, 0x24) + moveVec[0];
         M2C_FIELD(partner, f32 *, 0x28) = M2C_FIELD(partner, f32 *, 0x28) + moveVec[1];
         M2C_FIELD(partner, f32 *, 0x2C) = M2C_FIELD(partner, f32 *, 0x2C) + moveVec[2];

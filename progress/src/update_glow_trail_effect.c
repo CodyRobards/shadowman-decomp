@@ -16,7 +16,7 @@ struct E802AE960 {
 };
 typedef struct { f32 unk0; f32 delta; } G802AE960;
 extern G802AE960 gEffectFrameTimes;
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 void update_effect(E802AE960 *);
 void spawn_glow_particle(V802AE960 *, f32, f32, s32, s32, s32);
 void spawn_scatter_particle(V802AE960 *, V802AE960 *, f32, f32, s32);
@@ -39,7 +39,7 @@ void update_glow_trail_effect(E802AE960 *effect) {
     }
     update_effect(effect);
     spawn_glow_particle(&effect->pos, 2.0f, 500.0f, 0xFF, 0xF7, 0);
-    if (*(f32 *)0x216750 < randomScaled(*(f32 *)0x21674C)) {
+    if (*(f32 *)0x216750 < random_scaled(*(f32 *)0x21674C)) {
         scatterVel = effect->vel;
         scatterVel.x *= *(f32 *)0x216754;
         scatterVel.y *= *(f32 *)0x216754;

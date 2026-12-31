@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK update_input_state();                            /* extern */
 M2C_UNK update_menu_cursor_and_selection();                            /* extern */
-M2C_UNK drawMenuScreen();                            /* extern */
+M2C_UNK draw_menu_screen();                            /* extern */
 extern M2C_UNK gMainView;
 extern M2C_UNK D_25FB40;
 extern s8 gCurrentViewChanged;
@@ -30,7 +30,7 @@ extern M2C_UNK *gPendingView;
 void run_menu_screen_tick(void) {
     update_input_state();
     update_menu_cursor_and_selection();
-    drawMenuScreen();
+    draw_menu_screen();
     if (gInputPressed & 0x2000) {
         gPendingView = &gMainView;
         gCurrentViewChanged = 1;

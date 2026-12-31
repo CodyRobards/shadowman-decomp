@@ -151,7 +151,7 @@ extern u8 gAimYawLimits;
 extern char D_00214C30[];
 extern char D_00214C4C[];
 
-void setMem(void *, s32, s32);
+void set_mem(void *, s32, s32);
 void update_actor_ground_contact(void);
 void trace_and_record_floor_height(void);
 void refresh_body_variant(Obj *);
@@ -171,7 +171,7 @@ void compute_actor_object_body_axes(Ent *);
 void update_script_actor_line_of_sight_yaw(Ent *);
 void update_weapon_model_sequence(Ent *);
 s16 find_entry_at_body_by_kind(u16);
-u32 randomNext(void);
+u32 random_next(void);
 void dereference_pointer_field_104(Ent *);
 void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32);
@@ -201,7 +201,7 @@ void update_type3_actor_state(void) {
     u8 actorState;
     Ctl *ctl;
 
-    setMem(&scratchVec, 0, 0xC);
+    set_mem(&scratchVec, 0, 0xC);
     if (gCurrentLevel->m14->m3E != 2) {
         return;
     }
@@ -263,7 +263,7 @@ void update_type3_actor_state(void) {
             gType3Object->m13E += D_80052776;
             if (gType3Object->m13E >= 0x3D) {
                 set_actor_state(0x15);
-                if ((randomNext() & 1) && gActor->m80 > *(f32 *) 0x214C6C) {
+                if ((random_next() & 1) && gActor->m80 > *(f32 *) 0x214C6C) {
                     set_actor_state(0x16);
                 }
                 gType3Object->m13C = 0;
@@ -322,7 +322,7 @@ void update_type3_actor_state(void) {
                 s32 x = D_00209890[gLevelId].m8;
                 gActor->mA0 = 0;
                 if (x == 0) {
-                    if (randomNext() & 0x10) {
+                    if (random_next() & 0x10) {
                         load_sound_by_name(0x14, D_00214C30, 1, 0x7F);
                     } else {
                         load_sound_by_name(0x14, D_00214C4C, 1, 0x7F);

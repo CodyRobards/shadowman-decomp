@@ -16,7 +16,7 @@ extern u8 gSineToggleQueue[];
 extern u8 gSineOnMessage[];
 extern u8 gSineOffMessage[];
 f32 math_sin(f32);
-s32 sendMessage();
+s32 send_message();
 
 /**
  * Steps a sine-timed on/off toggle (called via a table each frame): when its countdown timer expires
@@ -32,14 +32,14 @@ s32 update_sine_on_off_state(void) {
         if (s->timer-- <= 0) {
             s->state = 0;
             s->timer = s->offTime - math_sin(s->phase) * s->offTime;
-            sendMessage(gSineToggleQueue, gSineOffMessage, 1);
+            send_message(gSineToggleQueue, gSineOffMessage, 1);
             s->phase += s->step;
         }
     } else {
         if (s->timer-- <= 0) {
             s->state = 1;
             s->timer = math_sin(s->phase) * s->onTime;
-            sendMessage(gSineToggleQueue, gSineOnMessage, 1);
+            send_message(gSineToggleQueue, gSineOnMessage, 1);
             s->phase += s->step;
         }
     }
@@ -49,11 +49,11 @@ s32 update_sine_on_off_state(void) {
         s->step = -s->step;
         if (!s->state) {
             s->state = 1;
-            sendMessage(gSineToggleQueue, gSineOnMessage, 1);
+            send_message(gSineToggleQueue, gSineOnMessage, 1);
             s->timer = math_sin(s->phase) * s->onTime;
         } else {
             s->state = 0;
-            sendMessage(gSineToggleQueue, gSineOffMessage, 1);
+            send_message(gSineToggleQueue, gSineOffMessage, 1);
             s->timer = s->offTime - math_sin(s->phase) * s->offTime;
         }
     }

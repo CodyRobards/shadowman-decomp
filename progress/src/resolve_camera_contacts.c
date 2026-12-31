@@ -24,7 +24,7 @@ typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } Surface;
 typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; Surface *surfaces; } World;
 
 void transform_vec3(Vec3f *, Vec3f *, f32 *);
-void transformVector(f32, f32, f32, Vec3f *, f32 *);
+void transform_vector(f32, f32, f32, Vec3f *, f32 *);
 s32 point_in_face_polygon(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere gContacts[];
@@ -66,7 +66,7 @@ void resolve_camera_contacts(s32 arg0, s32 arg1) {
 
     for (sphere = 0; sphere < 15; sphere++) {
         if (gCameraSweep.entries[sphere].active != NULL) {
-            transformVector(gContacts[sphere].pos.x, gContacts[sphere].pos.y, gContacts[sphere].pos.z, &pos[sphere], gCamera.rot);
+            transform_vector(gContacts[sphere].pos.x, gContacts[sphere].pos.y, gContacts[sphere].pos.z, &pos[sphere], gCamera.rot);
             pos[sphere].x += gCamera.pos.x;
             pos[sphere].y += gCamera.pos.y;
             pos[sphere].z += gCamera.pos.z;

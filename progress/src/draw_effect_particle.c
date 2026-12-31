@@ -3,7 +3,7 @@ extern s32 gView;
 f32 yaw_between_points(void *, s32);
 s32 set_model_color();
 s32 draw_object();
-s32 acquireObject();
+s32 acquire_object();
 s32 get_model(s32, f32);
 /* Stack frame handed to draw_object for one effect particle (0x90 bytes):
  * rotation at +0x18 (yaw toward the view set below), position at +0x24,
@@ -57,7 +57,7 @@ f32 __repair_phase_v;
   zero = 0.0f;
   if (!(__repair_phase_v <= zero))
   {
-    frame.object = acquireObject(0x25);
+    frame.object = acquire_object(0x25);
     if (frame.object != 0)
     {
       { { { frame.position = *((EffectVec *) particle); } } }

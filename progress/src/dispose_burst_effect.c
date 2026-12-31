@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(void *);                      /* extern */
+M2C_UNK mem_block_free(void *);                      /* extern */
 M2C_UNK stop_sound(s32);                         /* extern */
 extern ParticleEffectState *gBurstEffect;
 
@@ -24,7 +24,7 @@ extern ParticleEffectState *gBurstEffect;
 void dispose_burst_effect(void) {
     if (gBurstEffect != NULL) {
         stop_sound((s32)(uintptr_t)gBurstEffect->sound);
-        memBlockFree(gBurstEffect);
+        mem_block_free(gBurstEffect);
         gBurstEffect = NULL;
     }
 }

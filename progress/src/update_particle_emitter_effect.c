@@ -1,15 +1,15 @@
 extern char gEffectDelta[];
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 transform_motion_point(void *, s32, void *, void *);
-s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawn_effect_particle_full(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char gParticleVelBase[];
 extern char gCameraMotion[];
 extern char gEffectFrameTimes[];
 
 /* Particle that can spawn child effects. Offsets match the fields
- * spawnEffect initializes on the particles it creates. */
+ * spawn_effect_particle_full initializes on the particles it creates. */
 typedef struct {
     f32 position[3];
     u8 pad0C[0x48];
@@ -73,17 +73,17 @@ void update_particle_emitter_effect(EmitterParticle *particle)
     particle->base60 = base;
     particle->state73 = cnt;
   }
-  randomValue = randomNext();
+  randomValue = random_next();
   effectDeltaPtr = (f32 *) (((char *)&gEffectDelta));
   if ((randomValue % 5) >= 3)
   {
     spawnSpread = *((f32 *) 0x216260);
-    spawnOffset[0] = randomOffset(spawnSpread);
-    spawnOffset[2] = randomOffset(spawnSpread);
-    spawnOffset[1] = randomScaled(*((f32 *) 0x216264)) + (*((f32 *) 0x216268));
+    spawnOffset[0] = random_offset(spawnSpread);
+    spawnOffset[2] = random_offset(spawnSpread);
+    spawnOffset[1] = random_scaled(*((f32 *) 0x216264)) + (*((f32 *) 0x216268));
     c1.u = 0x3F733333;
     c2.u = 0x40C00000;
-    spawnEffect(particle, spawnOffset, c1.f, c2.f, *((f32 *) 0x21626C), 0x1C, (f32) (randomNext() % 3), 0xFF, 0, 0, 2);
+    spawn_effect_particle_full(particle, spawnOffset, c1.f, c2.f, *((f32 *) 0x21626C), 0x1C, (f32) (random_next() % 3), 0xFF, 0, 0, 2);
   }
   remainingTime = particle->timer54 - (*effectDeltaPtr);
   particle->timer54 = remainingTime;

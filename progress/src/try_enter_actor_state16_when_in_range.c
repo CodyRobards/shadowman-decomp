@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x3B]; u8 state; u8 subState; u8 pad3D[3]; u8 tuningInde
 extern Actor *gActor;
 extern ActorAttackTuning D_00212078[];
 u8 reenter_actor_state_if_range_sq_below_actor_field80(f32, u8);
-u32 randomNext(void);
+u32 random_next(void);
 void set_actor_state(s32);
 
 /**
@@ -17,7 +17,7 @@ s32 try_enter_actor_state16_when_in_range(s32 unusedRange, u32 cooldownRandomRan
     if (gActor->subState != 3) {
         if (reenter_actor_state_if_range_sq_below_actor_field80(D_00212078[gActor->tuningIndex].range, gActor->state) == 1) {
             if (gActor->retryCooldown-- <= 0) {
-                gActor->retryCooldown = randomNext() % cooldownRandomRange;
+                gActor->retryCooldown = random_next() % cooldownRandomRange;
                 gActor->retryCooldown += 0x1F;
                 gActor->field54 = 10;
                 set_actor_state(0x10);

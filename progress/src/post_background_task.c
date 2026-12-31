@@ -1,4 +1,4 @@
-void sendMessage(void *, void *, s32);
+void send_message(void *, void *, s32);
 extern u8 gBackgroundTaskPending;
 extern u8 gBackgroundTaskSlot;
 
@@ -12,7 +12,7 @@ typedef struct BackgroundTaskMessage {
     s32 arg3;
 } BackgroundTaskMessage;
 
-/* Message queue of the background thread (layout as in sendMessage):
+/* Message queue of the background thread (layout as in send_message):
  * validCount messages queued, msgCount slots in its buffer. */
 typedef struct BackgroundTaskQueue {
     void *mtqueue;
@@ -47,7 +47,7 @@ void post_background_task(s32 taskFunction, s32 taskArg1, s32 taskArg2, s32 task
         task->taskFunction = taskFunction;
         task->arg1 = taskArg1;
         task->arg3 = taskArg3;
-        sendMessage(queue, task, 0); } while (0);
+        send_message(queue, task, 0); } while (0);
         gBackgroundTaskSlot = (gBackgroundTaskSlot + 1) & 7;
     }
 }

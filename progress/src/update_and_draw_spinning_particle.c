@@ -10,7 +10,7 @@ f32 math_cos(f32);
 f32 math_sin(f32);
 Vert *alloc_vertices(s32);
 void transform_and_queue_sprite(Vert *, s32, s32, Particle *);
-Frame *acquireObject(s32);
+Frame *acquire_object(s32);
 extern Frame *gLoadedObject;
 extern Timer gEffectState;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
@@ -45,7 +45,7 @@ void update_and_draw_spinning_particle(Particle *particle) {
         particle->frame = (s32) (particle->maxLife - 1.0f);
         particle->life = 0.0f;
     }
-    gLoadedObject = acquireObject(0x2D);
+    gLoadedObject = acquire_object(0x2D);
     if (gLoadedObject != NULL) {
         quadVertices = alloc_vertices(4);
         if (quadVertices != NULL) {

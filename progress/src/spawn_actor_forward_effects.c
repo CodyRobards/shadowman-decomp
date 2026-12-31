@@ -1,5 +1,5 @@
-u32 randomNext(void);
-void transformVector(f32, f32, f32, f32 *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, f32 *, void *);
 void spawn_spin_particle(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
@@ -29,7 +29,7 @@ void spawn_actor_forward_effects(void)
     forwardDist = *(f32 *)0x215064;
     spinAngles.y = *(f32 *)(gBody + 0x1C) - *(f32 *)0x215068;
     *(s32 *)&spinAngles.z = 0;
-    transformVector(zeroVal, zeroVal, forwardDist, &spawnPos.x, gBody + 0x34);
+    transform_vector(zeroVal, zeroVal, forwardDist, &spawnPos.x, gBody + 0x34);
     spawnPos.x += *(f32 *)(gBody + 0x24);
     spawnPos.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x21506C;
     spawnPos.z += *(f32 *)(gBody + 0x2C);
@@ -37,9 +37,9 @@ void spawn_actor_forward_effects(void)
     zeroVel.y = zeroVal;
     zeroVel.z = zeroVal;
     spawn_spin_particle(&spawnPos.x, &zeroVel.x, &spinAngles.x, 0x14, *(f32 *)0x215070, *(f32 *)0x215070, 0);
-    randomNext();
-    randomNext();
-    transformVector(zeroVal, zeroVal, forwardDist, &forwardDir.x, gBody + 0x34);
+    random_next();
+    random_next();
+    transform_vector(zeroVal, zeroVal, forwardDist, &forwardDir.x, gBody + 0x34);
     spawn_effect_at(&spawnPos.x, &forwardDir.x, D_217AAC, 0, 1, gActor[0x40]);
 }
 

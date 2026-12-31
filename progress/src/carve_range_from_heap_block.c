@@ -5,7 +5,7 @@ typedef struct HeapPool { u32 usedHeadWord; HeapBlock *freeHead; } HeapPool;
 s32 func_80103A48(void);
 void coalesce_heap_blocks(void);
 HeapBlock *take_free_block(void);
-void memBlockAppend(HeapBlock *, HeapBlock *);
+void mem_block_append(HeapBlock *, HeapBlock *);
 extern HeapPool gHeapBlockHead;
 extern s32 gCarvedFromBlock, gLastCarvedBlock;
 
@@ -40,8 +40,8 @@ s32 carve_range_from_heap_block(u32 address, s32 size) {
      remainderBlock->stateAndSize = (remainderBlock->stateAndSize & 0xFF000000) | ((block->start + (block->stateAndSize & 0xFFFFFF) - (address + size)) & 0xFFFFFF);
      block->stateAndSize = (block->stateAndSize & 0xFF000000) | ((address - block->start) & 0xFFFFFF);
      do { if (gHeapBlockHead.freeHead == 0) gHeapBlockHead.freeHead = carvedBlock;
-     else memBlockAppend(carvedBlock, gHeapBlockHead.freeHead); } while (0);
-     if (gHeapBlockHead.freeHead != 0) memBlockAppend(remainderBlock, *(HeapBlock **)&gHeapBlockHead);
+     else mem_block_append(carvedBlock, gHeapBlockHead.freeHead); } while (0);
+     if (gHeapBlockHead.freeHead != 0) mem_block_append(remainderBlock, *(HeapBlock **)&gHeapBlockHead);
      gLastCarvedBlock = 0;
      gCarvedFromBlock = 0;
      coalesce_heap_blocks();

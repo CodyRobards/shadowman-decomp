@@ -1,6 +1,6 @@
 s32 flag_is_set(s32);
 void build_matrix(f32 *,f32 *,f32 *);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 typedef struct { s32 state; unsigned char pad_4[8]; f32 vel; } BouncePivotState;
 typedef struct { u8 pad0[0x18]; f32 angle; u8 pad1C[8]; f32 position[4]; f32 matrix[4]; u8 pad44[0x28]; BouncePivotState *data; u8 pad70[0xA]; s16 triggered; } BouncePivotObject;
 typedef struct { u8 pad0[8]; BouncePivotObject *obj; } BouncePivotHolder;
@@ -40,7 +40,7 @@ void update_bouncing_pivot_object(BouncePivotHolder *holder) {
         break;
     case 1:
         if (obj->triggered == 1) {
-            playSound(0x1CF, obj->position, 0);
+            play_sound(0x1CF, obj->position, 0);
             data->state = 2;
             data->vel = *(f32 *)0x20383C;
         }
@@ -62,7 +62,7 @@ void update_bouncing_pivot_object(BouncePivotHolder *holder) {
                 obj->angle = prevAngle + data->vel;
                 if (thresholdAngle < prevAngle && obj->angle <= thresholdAngle) {
                     do { if (data->state == releaseState) {
-                        playSound(0x1D0, obj->position, 0);
+                        play_sound(0x1D0, obj->position, 0);
                         data->state = bounceState;
                     } } while (0);
                     obj->angle = -obj->angle - bounceLift + thresholdAngle;

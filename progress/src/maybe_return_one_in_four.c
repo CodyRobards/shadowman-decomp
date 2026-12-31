@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
+s32 random_next();                                /* extern */
 
 /**
  * Chance gate called through a table, like its siblings maybe_return_one_in_two/five/six: draws
- * randomNext() and returns candidateValue when (randomNext() & 3) == 0 (a 1-in-4 chance), otherwise
+ * random_next() and returns candidateValue when (random_next() & 3) == 0 (a 1-in-4 chance), otherwise
  * returns -1 for none.
  */
 s16 maybe_return_one_in_four(s16 candidateValue) {
 
-    if ((randomNext() & 3) == 0) return candidateValue;
+    if ((random_next() & 3) == 0) return candidateValue;
     return -1;
 }
 

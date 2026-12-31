@@ -1,7 +1,7 @@
 void build_euler_matrix(f32 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 s32 build_direction_matrix(void *, f32 (*)[3]);
 f32 compute_life_scale(void *, f32, f32);
@@ -35,7 +35,7 @@ void draw_fading_effect_copies(void *arg0)
         frame.unused6C = 0;
         frame.unused68 = 0;
         frame.alpha = 0xFF;
-        frame.object = acquireObject(gEffectChainObjectId);
+        frame.object = acquire_object(gEffectChainObjectId);
         frame.scale = compute_life_scale(src, 1.0f, 0.95f);
         build_direction_matrix(&src->direction, frame.matrix);
         if (frame.object != 0) {
@@ -83,7 +83,7 @@ void draw_fading_effect_copies(void *arg0)
             frame.unused6C = 0;
             frame.unused68 = 0;
             frame.alpha = 0xFF;
-            frame.object = acquireObject(gEffectFlashObjectId);
+            frame.object = acquire_object(gEffectFlashObjectId);
             scaleConstant = *(f32 *)0x216A8C;
             frame.scale = scaleConstant - ((src->lifeRemaining / src->lifeTotal) * scaleConstant);
             build_euler_matrix(&frame.rotation.x, frame.matrix);

@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound();
+s32 play_sound();
 extern s32 gSlotSoundHandles[];
 extern char gCameraPos[];
 
@@ -24,6 +24,6 @@ extern char gCameraPos[];
  */
 void start_slot_sound(s32 slotIndex) {
     if (gSlotSoundHandles[slotIndex] == -1) {
-        gSlotSoundHandles[slotIndex] = playSound(0x1DF, gCameraPos, 0);
+        gSlotSoundHandles[slotIndex] = play_sound(0x1DF, gCameraPos, 0);
     }
 }

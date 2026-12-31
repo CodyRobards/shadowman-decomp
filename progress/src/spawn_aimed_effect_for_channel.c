@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec65B68;
 typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent65B68;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65B68 *table; } Hdr65B68;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65B68;
-void setMem(void *, s32, s32);
+void set_mem(void *, s32, s32);
 s32 sound_effect_suppression_active(void);
 s32 noop_hook(s32);
 s32 queue_camera_command(s32, f32, f32, s32);
@@ -55,8 +55,8 @@ void spawn_aimed_effect_for_channel(s32 channel) {
     Vec65B68 zeroOffset1;
     f32 speed;
 
-    setMem(&zeroOffset0, 0, 0xC);
-    setMem(&zeroOffset1, 0, 0xC);
+    set_mem(&zeroOffset0, 0, 0xC);
+    set_mem(&zeroOffset1, 0, 0xC);
     switch (channel) {
     case 0:
         forwardDir = zeroOffset0;

@@ -1,6 +1,6 @@
-extern u32 randomNext(void);
+extern u32 random_next(void);
 extern void set_actor_state(u8);
-extern void playSound(s32, s32, s32);
+extern void play_sound(s32, s32, s32);
 extern void play_actor_anim(s32);
 extern u8 set_state_if_anim_done(u8);
 extern void reset_actor_attack_state(void);
@@ -64,7 +64,7 @@ s32 try_play_actor_attack_anim(s32 animId, s32 unusedArg1, s32 nextState) {
     gActor->field54 = 0xA;
     if (!(gActor->flags & 0x1000)) {
         gActor->flags |= 0x1000;
-        roll = (s32) randomNext() % 100;
+        roll = (s32) random_next() % 100;
         if (gWeaponInfo[gActor->weaponIndex].rollThreshold < roll) {
             set_actor_state(nextState);
             anim = gActor->model->animEntries[animId].anim;
@@ -74,7 +74,7 @@ s32 try_play_actor_attack_anim(s32 animId, s32 unusedArg1, s32 nextState) {
                     if (sound->soundId == -1) {
                         goto fail;
                     }
-                    playSound(sound->soundId, gBody + 0x24, 0);
+                    play_sound(sound->soundId, gBody + 0x24, 0);
                 }
             }
         }

@@ -17,11 +17,11 @@ typedef struct {
     u8 pad_90[8];
     f32 signedRate;
 } EffectNode;
-s32 randomNext();
+s32 random_next();
 void init_effect_lifetime(EffectNode *);
-f32 randomOffset(f32);
+f32 random_offset(f32);
 s32 play_sound_at(void *, s32, s16);
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 void play_sound_by_index(EffectNode *, s32);
 extern const s16 D_216C1A;
 
@@ -43,14 +43,14 @@ void init_effect_node_with_buffer_pair(EffectNode *node) {
     node->colorBlue = 0xFF;
     node->flags |= 1;
     node->duration = 200.0f;
-    node->angleDegrees = randomNext() % 360;
-    node->signedRate = randomOffset(2.0f);
+    node->angleDegrees = random_next() % 360;
+    node->signedRate = random_offset(2.0f);
     if (node->signedRate < 0.0f) {
         node->signedRate -= 2.0f;
     } else {
         node->signedRate += 2.0f;
     }
-    bufferCursor = allocZeroedBlock(0x330, 2, 0);
+    bufferCursor = alloc_zeroed_block(0x330, 2, 0);
     if (bufferCursor != NULL) {
         bufferBlock = (EffectBufferBlock *)bufferCursor;
         node->bufferBlock = bufferBlock;

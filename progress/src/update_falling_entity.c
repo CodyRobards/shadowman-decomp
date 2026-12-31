@@ -1,9 +1,9 @@
 f32 math_cos(f32);
-s32 randomNext(void);
+s32 random_next(void);
 f32 math_sin(f32);
-s32 setMem(f32 *, s32, s32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 set_mem(f32 *, s32, s32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 flag_is_set(s32);
 void *spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 /* Per-variant start delay, one s32 per variant, copied from ROM at D_2039A8. */
@@ -132,9 +132,9 @@ void update_falling_entity(void *instance)
       *((f32 *) (((char *) entity) + 0x24)) = (f32) ((*((f32 *) (((char *) entity) + 0x24))) + (math_cos((*((f32 *) (((char *) fall) + 0x18))) + (*((f32 *) (((char *) fall) + 0x18)))) * (*((f32 *) 0x2039C8))));
       if ((((u32) (((u16) (*((s16 *) (((char *) instance) + 0x14)))) - 0xC4)) < 4U) && ((*inline_fn(((char *) entity) + 0x71)) == 0))
     {
-      setMem(vel, 0, 0xC);
+      set_mem(vel, 0, 0xC);
       *((F32x3 *) (&pos[0])) = *((F32x3 *) (((char *) entity) + 0x24));
-      roll = randomNext();
+      roll = random_next();
       pos[0] += (f32) ((roll % 6000) - 0xBB8);
       minTop = *((f32 *) 0x2039CC);
       spawnTop = (f32) (0x251C - (((*((s16 *) (((char *) instance) + 0x14))) - 0xC4) * 0x708));
@@ -142,26 +142,26 @@ void update_falling_entity(void *instance)
       {
         spawnTop = minTop;
       }
-      pos[1] = (f32) ((randomNext() % ((s32) (spawnTop - (*((f32 *) 0x2039D0))))) + 0xBB8);
-      pick = randomNext() % 16;
+      pos[1] = (f32) ((random_next() % ((s32) (spawnTop - (*((f32 *) 0x2039D0))))) + 0xBB8);
+      pick = random_next() % 16;
       if (pick >= 6)
       {
         if (pick < 0xA)
         {
-          pos[0] += randomOffset(sway);
+          pos[0] += random_offset(sway);
           vyScale = *((f32 *) 0x2039D4);
-          zOff = pos[2] + randomOffset(sway);
+          zOff = pos[2] + random_offset(sway);
           sizeScale = *((f32 *) 0x2039D8);
           temp = 0.0f;
           vel[2] = temp;
           vel[0] = temp;
           pos[2] = zOff;
-          vel[1] = randomScaled(vyScale);
-          size1 = randomScaled(sizeScale) + (*((f32 *) 0x2039DC));
-          *((s16 *) (((char *) spawn_effect(0x2C, pos, vel, size1, randomScaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
-          vel[1] = randomScaled(vyScale);
-          size2 = randomScaled(sizeScale) + (*((f32 *) 0x2039E8));
-          *((s16 *) (((char *) spawn_effect(0xF, pos, vel, size2, randomScaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
+          vel[1] = random_scaled(vyScale);
+          size1 = random_scaled(sizeScale) + (*((f32 *) 0x2039DC));
+          *((s16 *) (((char *) spawn_effect(0x2C, pos, vel, size1, random_scaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
+          vel[1] = random_scaled(vyScale);
+          size2 = random_scaled(sizeScale) + (*((f32 *) 0x2039E8));
+          *((s16 *) (((char *) spawn_effect(0xF, pos, vel, size2, random_scaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
           return;
         }
         if (pick < 0xE)
@@ -170,8 +170,8 @@ void update_falling_entity(void *instance)
           vel[2] = zero;
           vel[1] = zero;
           vel[0] = zero;
-          size3 = randomScaled(*((f32 *) 0x2039F4)) + (*((f32 *) 0x2039F8));
-          *((s16 *) (((char *) spawn_effect(0x2D, pos, vel, size3, randomScaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
+          size3 = random_scaled(*((f32 *) 0x2039F4)) + (*((f32 *) 0x2039F8));
+          *((s16 *) (((char *) spawn_effect(0x2D, pos, vel, size3, random_scaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
         }
       }
     }

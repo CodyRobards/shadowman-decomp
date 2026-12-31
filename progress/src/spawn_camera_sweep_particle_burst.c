@@ -1,4 +1,4 @@
-extern s32 transformVector(f32, f32, s32, f32 *, void *);
+extern s32 transform_vector(f32, f32, s32, f32 *, void *);
 extern void spawn_particle_burst_at_position(f32 *);
 extern f32 gCameraSweepPosition[3];
 extern f32 gCameraSweepRotation[3];
@@ -22,7 +22,7 @@ void spawn_camera_sweep_particle_burst(void *task) {
     *(f32 *)(obj + 0x18) = gCameraSweepRotation[0];
     *(f32 *)(obj + 0x1C) = gCameraSweepRotation[1];
     *(f32 *)(obj + 0x20) = gCameraSweepRotation[2];
-    transformVector(offsetX, offsetY, 0, burstPosition, obj + 0x34);
+    transform_vector(offsetX, offsetY, 0, burstPosition, obj + 0x34);
     burstPosition[0] += gCameraSweepPosition[0];
     burstPosition[1] += gCameraSweepPosition[1];
     burstPosition[2] += gCameraSweepPosition[2];

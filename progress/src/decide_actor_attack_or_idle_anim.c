@@ -1,4 +1,4 @@
-unsigned int randomNext();
+unsigned int random_next();
 s32 try_actor_attack();
 s32 set_actor_state();
 s32 force_play_actor_anim();
@@ -64,7 +64,7 @@ void decide_actor_attack_or_idle_anim(s32 animTable, s32 animCount)
     {
       u8 count = animCount & 0xFF;
       u32 div = count * 100;
-      choiceIndex = ((u32)(u16)((s32) randomNext() % (s32) (div - 1))) / 100U;
+      choiceIndex = ((u32)(u16)((s32) random_next() % (s32) (div - 1))) / 100U;
     }
     choice = ((choiceIndex & 0xFFFF) * 4) + animTable;
     force_play_actor_anim(((AnimChoice *)choice)->anim, ((AnimChoice *)choice)->variant);

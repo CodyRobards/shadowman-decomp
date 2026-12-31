@@ -46,11 +46,11 @@ typedef struct {
 
 s32 __osCheckId(Pfs *);
 s32 __osGetId(Pfs *);
-s32 pfsBuildInodeCache(Pfs *, Cache *);
+s32 pfs_build_inode_cache(Pfs *, Cache *);
 s32 osPfsRawRead(s32, s32, s32, u8 *);
 s32 osPfsRawWrite(s32, s32, s32, u8 *, s32);
 s32 __osPfsRWInode(Pfs *, u8 *, u8, u8);
-s32 pfsCountInodePageHits(Pfs *, InodeUnit, Cache *);
+s32 pfs_count_inode_page_hits(Pfs *, InodeUnit, Cache *);
 s32 __osPfsSelectBank(Pfs *);
 
 #define PFS_EOF 1
@@ -87,7 +87,7 @@ s32 osPfsChecker(Pfs *pfs)
     if (ret != 0) {
         return ret;
     }
-    ret = pfsBuildInodeCache(pfs, &cache);
+    ret = pfs_build_inode_cache(pfs, &cache);
     if (ret != 0) {
         return ret;
     }
@@ -111,7 +111,7 @@ s32 osPfsChecker(Pfs *pfs)
                         return ret;
                     }
                 }
-                ref_error = pfsCountInodePageHits(pfs, next_page, &cache) - expected_refs;
+                ref_error = pfs_count_inode_page_hits(pfs, next_page, &cache) - expected_refs;
                 if (ref_error != 0) {
                     break;
                 }

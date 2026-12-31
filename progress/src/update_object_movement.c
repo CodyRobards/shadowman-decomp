@@ -30,7 +30,7 @@ typedef struct {
     s16 groupId;
 } D8FC_Arg;
 
-s32 playSound(s32, void *, s32);
+s32 play_sound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
@@ -94,7 +94,7 @@ void update_object_movement(D8FC_Arg *arg0) {
         sound:
             if (arg0->groupId == 0x168) {
                 if (gSwayClock >= 0x1F) {
-                    playSound(0x1CB, &obj->soundAnchor, 0);
+                    play_sound(0x1CB, &obj->soundAnchor, 0);
                 }
                 play_sound_at(&obj->soundAnchor, 0x7F, 0x1CA);
                 play_sound_at(&obj->soundAnchor, 0x7F, -1);

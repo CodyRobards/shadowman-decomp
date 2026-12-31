@@ -25,7 +25,7 @@ typedef struct { s32 w0, w1; } Cmd;
 extern Synth *gSynthDriver;
 s32 synth_find_next_client(Synth *, Player **);
 s32 synth_scale_samples(Synth *, s32);
-void _collectPVoices(Synth *);
+void _collect_p_voices(Synth *);
 
 /**
  * Runs one audio synth frame on the global synth driver, polling due client handlers then rendering
@@ -70,7 +70,7 @@ Cmd *run_synth_frame(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
             synth->curSamples += chunkSamples;
         }
         *cmdLen = cmdEnd - cmdList;
-        _collectPVoices(synth);
+        _collect_p_voices(synth);
     }
     return cmdEnd;
 }

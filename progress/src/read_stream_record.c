@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 setMem();
+s32 set_mem();
 s32 sort_float_pairs();
 s16 stream_read_s16();
 s32 stream_read_u32();
@@ -26,7 +26,7 @@ f32 stream_read_f32();
  * record type and +0x34..+0x4C as seven values.
  */
 void read_stream_record(void *record, s32 stream) {
-    setMem(record, 0, 0x50);
+    set_mem(record, 0, 0x50);
     M2C_FIELD(record, s32 *, 0) = stream_read_u32(stream);
     M2C_FIELD(record, s32 *, 0x4C) = stream_read_u32(stream);
     M2C_FIELD(record, s32 *, 0x2C) = (s32) stream_read_s16(stream);

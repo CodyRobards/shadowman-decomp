@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound(M2C_UNK, void *, M2C_UNK);        /* extern */
+s32 play_sound(M2C_UNK, void *, M2C_UNK);        /* extern */
 M2C_UNK stop_sound_voice(s32);                         /* extern */
 extern f32 gFrameDelta;
 
@@ -72,7 +72,7 @@ void update_fading_sound(void *owner) {
                     return;
                 }
             } else if (((__repair_record_temp_s0*)voiceRecord)->field_18 == -1) {
-                ((__repair_record_temp_s0*)voiceRecord)->field_18 = playSound(0x1C9, soundState + 0x24, 1);
+                ((__repair_record_temp_s0*)voiceRecord)->field_18 = play_sound(0x1C9, soundState + 0x24, 1);
                 return;
             }
         } else {
@@ -93,7 +93,7 @@ void update_fading_sound(void *owner) {
                     ((__repair_record_temp_s0*)voiceRecord)->field_18 = -1;
                 }
             } else if (((__repair_record_temp_s0*)voiceRecord)->field_18 == -1) {
-                ((__repair_record_temp_s0*)voiceRecord)->field_18 = playSound(0x1C9, soundState + 0x24, 1);
+                ((__repair_record_temp_s0*)voiceRecord)->field_18 = play_sound(0x1C9, soundState + 0x24, 1);
             }
         }
         M2C_FIELD(soundState, s16 *, 0x7A) = 1;

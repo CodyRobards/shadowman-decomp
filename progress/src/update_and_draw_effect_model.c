@@ -1,8 +1,8 @@
 extern float gEffectFrameTimes[2];
 #define gEffectDelta gEffectFrameTimes[1]
-s32 buildRotationMatrix();
+s32 build_euler_rotation_matrix();
 s32 draw_object();
-s32 acquireObject();
+s32 acquire_object();
 s32 get_model();
 typedef struct { s32 a, b, c; } Words3;
 typedef struct { s8 p[8]; s32 field; s8 q[4]; } Rec16;
@@ -36,7 +36,7 @@ void update_and_draw_effect_model(void *effectState) {
     if (remainingTime <= 0.0f) {
         *(f32 *)((s8 *)effectState + 0x54) = 0.0f;
     }
-    acquiredObject = acquireObject(gModelTable[*(s32 *)((s8 *)effectState + 0x6C)].field);
+    acquiredObject = acquire_object(gModelTable[*(s32 *)((s8 *)effectState + 0x6C)].field);
     frame.x80 = acquiredObject;
     if (acquiredObject != 0) {
         frame.w24 = *(Words3 *)effectState;
@@ -48,7 +48,7 @@ void update_and_draw_effect_model(void *effectState) {
         frame.x64 = get_model(*(s32 *)((s8 *)effectState + 0x6C), *(s32 *)((s8 *)effectState + 0x58));
         frame.x6C = 0;
         frame.x68 = 0;
-        buildRotationMatrix((s8 *)effectState + 0x24, &frame.x34);
+        build_euler_rotation_matrix((s8 *)effectState + 0x24, &frame.x34);
         draw_object(&frame, 2, 6, 0);
     }
 }

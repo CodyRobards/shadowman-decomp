@@ -1,6 +1,6 @@
-void *allocZeroedBlock(s32, s32, s32);
-void *memBlockAllocZeroed(s32, s32, s32);
-void memBlockFree(void *);
+void *alloc_zeroed_block(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
+void mem_block_free(void *);
 void *init_stream_reader(s32, s16);
 void close_stream(void *);
 void read_stream_bytes(void *, s32, s32, void *);
@@ -43,8 +43,8 @@ typedef struct {
  * vertices and the parts; the index array and triangles are separate.
  * After reading, the pooled triangles are expanded through the index
  * array into model->tris. When altAllocator is set the model and main
- * block come from allocZeroedBlock instead of memBlockAllocZeroed (the
- * index/triangle allocations always use allocZeroedBlock).
+ * block come from alloc_zeroed_block instead of mem_block_alloc_zeroed (the
+ * index/triangle allocations always use alloc_zeroed_block).
  */
 void load_model_from_stream(ModelOwner *owner, u8 altAllocator) {
     ModelData *model;
@@ -56,9 +56,9 @@ void load_model_from_stream(ModelOwner *owner, u8 altAllocator) {
     ModelTri *triPool;
 
     if (altAllocator) {
-        model = allocZeroedBlock(sizeof(ModelData), 2, 0);
+        model = alloc_zeroed_block(sizeof(ModelData), 2, 0);
     } else {
-        model = memBlockAllocZeroed(sizeof(ModelData), 2, 0);
+        model = mem_block_alloc_zeroed(sizeof(ModelData), 2, 0);
     }
     file = init_stream_reader(owner->streamId, owner->streamArg);
     stream_read_u32(file);
@@ -69,17 +69,17 @@ void load_model_from_stream(ModelOwner *owner, u8 altAllocator) {
     blockSize = model->numVerts * 0x10;
     blockSize += model->numParts * sizeof(ModelPart);
     if (altAllocator) {
-        blockCursor = allocZeroedBlock(blockSize, 2, 0);
+        blockCursor = alloc_zeroed_block(blockSize, 2, 0);
     } else {
-        blockCursor = memBlockAllocZeroed(blockSize, 2, 0);
+        blockCursor = mem_block_alloc_zeroed(blockSize, 2, 0);
     }
     model->vertsWords = (s32 *)blockCursor;
     blockCursor += model->numVerts * sizeof(s32);
     model->verts = (ModelVertex *)blockCursor;
     blockCursor += model->numVerts * sizeof(ModelVertex);
     model->parts = (ModelPart *)blockCursor;
-    model->triIndices = allocZeroedBlock(model->numTriIndices * sizeof(u16), 2, 0);
-    model->tris = allocZeroedBlock(gModelTriPoolCount * sizeof(ModelTri), 2, 0);
+    model->triIndices = alloc_zeroed_block(model->numTriIndices * sizeof(u16), 2, 0);
+    model->tris = alloc_zeroed_block(gModelTriPoolCount * sizeof(ModelTri), 2, 0);
     read_stream_bytes(model->vertsWords, 4, model->numVerts, file);
     read_stream_bytes(model->verts, 0xC, model->numVerts, file);
     part = model->parts;
@@ -91,12 +91,12 @@ void load_model_from_stream(ModelOwner *owner, u8 altAllocator) {
         read_stream_bytes(part->wordsC, 4, 0xC, file);
     }
     read_stream_bytes(model->triIndices, 2, model->numTriIndices, file);
-    triPool = allocZeroedBlock(gModelTriPoolCount * sizeof(ModelTri), 2, 0);
+    triPool = alloc_zeroed_block(gModelTriPoolCount * sizeof(ModelTri), 2, 0);
     read_stream_bytes(triPool, 6, gModelTriPoolCount, file);
     for (i = 0; i < gModelTriPoolCount; i++) {
         model->tris[i] = triPool[model->triIndices[i]];
     }
-    memBlockFree(triPool);
+    mem_block_free(triPool);
     close_stream(file);
     owner->model = model;
 }

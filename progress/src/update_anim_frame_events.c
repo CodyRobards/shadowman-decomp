@@ -1,5 +1,5 @@
 extern void *gBody;
-extern void playSound(s16, void *, s32, s32);
+extern void play_sound(s16, void *, s32, s32);
 
 typedef struct { u8 pad[0x14]; s16 idx; } S80246834_A;
 typedef struct { u8 pad[4]; void *arr; } S80246834_B;
@@ -30,7 +30,7 @@ void update_anim_frame_events(void *entity, void *body) {
         if (frameIndex < *(s16 *)eventTable) {
             if (currentValue >= *(s16 *)event) {
                 if (*(s16 *)(event + 2) != -1) {
-                    playSound(*(s16 *)(event + 2), (char *)body + 0x24, 0, currentValue);
+                    play_sound(*(s16 *)(event + 2), (char *)body + 0x24, 0, currentValue);
                 }
                 if (*(void **)(event + 4) != 0) {
                     ((void (*)(void))*(void **)(event + 4))();

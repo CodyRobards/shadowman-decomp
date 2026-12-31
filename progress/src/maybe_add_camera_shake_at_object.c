@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x1C]; void *typeTag; } ObjectTypeInfoE094;
 typedef struct { s32 counter; } ObjectStateBlockE094;
 typedef struct { u8 pad0[0x24]; f32 position[3]; u8 pad30[0x3C]; ObjectStateBlockE094 *stateBlock; } ShakeObjectE094;
 typedef struct { u8 pad0[8]; ShakeObjectE094 *object; ObjectTypeInfoE094 *typeInfo; } ShakeEntryE094;
-u32 randomNext(void);
+u32 random_next(void);
 void add_camera_shake(f32, void *, s32, s32);
 extern u8 D_24D44C[];
 extern s32 gSwayClock;
@@ -22,7 +22,7 @@ extern s32 D_8007BE5C;
  */
 void maybe_add_camera_shake_at_object(ShakeEntryE094 *entry) {
     ShakeObjectE094 *object = entry->object;
-    s32 shakeStep = (s32)randomNext() % 8;
+    s32 shakeStep = (s32)random_next() % 8;
 
     if ((gCameraMotion.entries[gCameraMotion.currentIndex].flags & 0x40) && D_8007BE5C != 0 && D_8007BE5C != 5) {
         return;

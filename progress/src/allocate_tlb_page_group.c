@@ -1,5 +1,5 @@
-s32 sendMessage(s32, s32, s32);
-s32 setMem(void *, s32, s32);
+s32 send_message(s32, s32, s32);
+s32 set_mem(void *, s32, s32);
 extern s32 gPageNodeListHead[];
 
 /**
@@ -51,7 +51,7 @@ void allocate_tlb_page_group(void *message) {
     *(s16 *)(group + 6) = (s16)pageCount;
     *(s32 *)group = 0;
     *tail = (s32)group;
-    setMem(*(void **)(group + 0x10), 0xFF, slotClearCount);
-    sendMessage(*(s32 *)((s8 *)message + 0xC), basePage << 12, 1);
+    set_mem(*(void **)(group + 0x10), 0xFF, slotClearCount);
+    send_message(*(s32 *)((s8 *)message + 0xC), basePage << 12, 1);
 }
 

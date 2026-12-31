@@ -14,10 +14,10 @@ extern u32 gPifReadBuffer[];
 void init_si_queue_and_wait(void);
 void build_pfs_read_request(s32, u16);
 s32 __osSiRawStartDma(s32, void *);
-s32 receiveMessage(void *, void *, s32);
+s32 receive_message(void *, void *, s32);
 u8 pfs_data_crc(u8 *);
 s32 check_pfs_status(void *, s32);
-void releasePadReadLock(void);
+void release_pad_read_lock(void);
 
 /**
  * Reads one 32-byte block from a Controller Pak on the given channel into buffer, via a PIF DMA
@@ -37,10 +37,10 @@ s32 osPfsRawRead(void *msgQueue, s32 channel, u16 address, u8 *buffer) {
     gPifCommandType = 2;
     build_pfs_read_request(channel, address);
     __osSiRawStartDma(1, responseBytes);
-    receiveMessage(msgQueue, NULL, 1);
+    receive_message(msgQueue, NULL, 1);
     do {
         __osSiRawStartDma(0, gPifReadBuffer);
-        receiveMessage(msgQueue, NULL, 1);
+        receive_message(msgQueue, NULL, 1);
         responseBytes = (u8 *)gPifReadBuffer;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
@@ -65,6 +65,6 @@ s32 osPfsRawRead(void *msgQueue, s32 channel, u16 address, u8 *buffer) {
             result = 1;
         }
     } while (result == 4 && retriesLeft-- >= 0);
-    releasePadReadLock();
+    release_pad_read_lock();
     return result;
 }

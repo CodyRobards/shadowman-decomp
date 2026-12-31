@@ -49,7 +49,7 @@ extern void update_active_camera(void);
 extern void snapshot_transition_actors(Entity50 *, State50 *);
 extern void restore_snapshot_actor_positions(Entity50 *, State50 *);
 extern void start_level_entry(s32);
-extern s32 playSound(s16, Vec50 *, s32);
+extern s32 play_sound(s16, Vec50 *, s32);
 extern void *play_sound_at(Vec50 *, s32, u16);
 extern void stop_sound(void *);
 extern void reload_current_scene(void);
@@ -124,7 +124,7 @@ f32 __repair_phase_min;
                     update_active_camera();
                 }
                 *selection = index;
-                playSound(0x188, &entity->position, 0);
+                play_sound(0x188, &entity->position, 0);
             }
         }
         return;
@@ -136,7 +136,7 @@ f32 __repair_phase_min;
             state->saved = D_8002DCC8[index];
             start_level_entry(0);
             entity->selected = 0;
-            playSound(0x186, &entity->position, 0);
+            play_sound(0x186, &entity->position, 0);
             D_80072C48 = play_sound_at(&entity->position, 0x7F, 0x185);
         }
         return;
@@ -217,7 +217,7 @@ f32 __repair_phase_min;
         afterDistSq = x * x + z * z;
         arrivalRadiusSq = *(f32 *)0x20326C;
         if (arrivalRadiusSq < min && afterDistSq <= arrivalRadiusSq)
-            playSound(0x187, &entity->position, 0);
+            play_sound(0x187, &entity->position, 0);
         velocityEpsilon = *(f64 *)0x203270;
         if (__builtin_fabs((f64)entity->velocity.z) < velocityEpsilon &&
             __builtin_fabs((f64)entity->velocity.x) < velocityEpsilon) {

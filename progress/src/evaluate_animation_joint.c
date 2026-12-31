@@ -76,7 +76,7 @@ typedef struct { s32 indices[3]; } ChannelOrder;
 
 void load_texture_entry_with_eviction_retries(TrackRef *);
 void multiply_3x4_matrices(f32 *, f32 *, f32 *);
-void buildRotationMatrix(f32 *, f32 *);
+void build_euler_rotation_matrix(f32 *, f32 *);
 void euler_triple_to_quaternion(Quat *, f32 *);
 void quaternion_to_rotation_matrix(Quat *, f32 *);
 void rotation_matrix_to_quaternion(f32 *, Quat *);
@@ -323,7 +323,7 @@ void evaluate_animation_joint(s32 jointIndex, AnimSet *animSet, Joint *joint, Bl
             blend->time = 80;
         }
         if (blend->euler[0] != 0.0f || blend->euler[1] != 0.0f || blend->euler[2] != 0.0f) {
-            buildRotationMatrix(blend->euler, blendMatrix);
+            build_euler_rotation_matrix(blend->euler, blendMatrix);
             multiply_3x4_matrices(blendMatrix, jointMatrix, blendMatrix);
             blendMatrix[0] = jointMatrix[0];
         }

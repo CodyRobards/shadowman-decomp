@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 normalizeVec();
+s32 normalize_vec();
 extern char gAimTargets[];
 
 /**
@@ -32,7 +32,7 @@ void get_aim_direction(s32 targetIndex, void *outDir, void *fromPos) {
         M2C_FIELD(outDir, f32 *, 0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0) - M2C_FIELD(fromPos, f32 *, 0));
         M2C_FIELD(outDir, f32 *, 4) = (f32) (M2C_FIELD(*temp_a0, f32 *, 4) - M2C_FIELD(fromPos, f32 *, 4));
         M2C_FIELD(outDir, f32 *, 8) = (f32) (M2C_FIELD(*temp_a0, f32 *, 8) - M2C_FIELD(fromPos, f32 *, 8));
-        normalizeVec(outDir);
+        normalize_vec(outDir);
     }
 }
 

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
+void *mem_block_alloc_zeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 M2C_UNK load_stream_entries(s32, s16, void *);            /* extern */
 
 /**
@@ -24,9 +24,9 @@ void allocate_and_load_stream_entries(s32 reader, s16 entryCount, void **entryTa
     void *entries;
     void *header;
 
-    header = memBlockAllocZeroed(8, 2, 0);
+    header = mem_block_alloc_zeroed(8, 2, 0);
     *entryTableSlot = header;
-    entries = memBlockAllocZeroed(entryCount * 0xC, 2, 0);
+    entries = mem_block_alloc_zeroed(entryCount * 0xC, 2, 0);
     M2C_FIELD(header, s16 *, 0) = entryCount;
     M2C_FIELD(header, void **, 4) = entries;
     load_stream_entries(reader, entryCount, entries);

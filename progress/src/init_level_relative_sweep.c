@@ -21,7 +21,7 @@ extern s32 gTraceAnyHitOnly;
  * Initialises a Sweep for a level-relative capsule trace: converts the world-space from/to endpoints
  * by subtracting gLevelOrigin, builds the ±radius boxes at both ends, and precomputes delta, length,
  * midpoint, diameter and reach. Clears hit/count and gTraceAnyHitOnly (closest-hit recording mode);
- * called by trace_sweep and traceLineOfSight before walking level triangles.
+ * called by trace_sweep and trace_line_of_sight before walking level triangles.
  */
 void init_level_relative_sweep(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->from.x = from->x - gLevelOrigin.x;

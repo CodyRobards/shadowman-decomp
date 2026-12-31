@@ -19,8 +19,8 @@ typedef struct {
     u8 radius;
     u8 pad3D[0x2F];
 } WeaponInfoEntry;
-void transformVector(f32, f32, f32, Vec3f *, f32 *);
-s32 traceLineOfSight(Vec3f *, Vec3f *, f32, s32);
+void transform_vector(f32, f32, f32, Vec3f *, f32 *);
+s32 trace_line_of_sight(Vec3f *, Vec3f *, f32, s32);
 extern WeaponInfoEntry gWeaponInfo[];
 extern s32 gTraceActive;
 extern BodyObject *gBody;
@@ -44,12 +44,12 @@ void revert_body_pos_if_blocked_ahead(void) {
         start.z = gBody->pos.z;
         start.y = gBody->pos.y + gWeaponInfo[gActor->type].height;
         radius = gWeaponInfo[gActor->type].radius;
-        transformVector(0.0f, 0.0f, radius, &end, gBody->mtx);
+        transform_vector(0.0f, 0.0f, radius, &end, gBody->mtx);
         end.x += start.x;
         end.y += start.y;
         end.z += start.z;
         gTraceActive = 1;
-        traceLineOfSight(&start, &end, radius, 3);
+        trace_line_of_sight(&start, &end, radius, 3);
         gTraceActive = 0;
         if (gTraceResult == 1 || (gActor->flags & 8)) {
             gBody->pos = gSavedBodyPos;

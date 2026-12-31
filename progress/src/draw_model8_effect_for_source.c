@@ -31,7 +31,7 @@ typedef struct {
 } DrawFrame802B0140;
 
 extern s32 D_8002C6C4;
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
@@ -51,7 +51,7 @@ void draw_object(void *, s32, s32, s32);
 void draw_model8_effect_for_source(EffectSource802B0140 *source) {
     DrawFrame802B0140 drawFrame;
 
-    drawFrame.object = acquireObject(D_8002C6C4);
+    drawFrame.object = acquire_object(D_8002C6C4);
     if (drawFrame.object != 0) {
         drawFrame.position = source->position;
         drawFrame.model = get_model(8, 1.0f);

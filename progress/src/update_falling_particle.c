@@ -50,7 +50,7 @@ typedef struct
 extern EffectTimerState gEffectState;
 extern ModelInfo gModelTable[];
 void move_object_with_collision(ParticleObj *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 void build_euler_matrix(ParticleVec3 *, f32 (*)[3]);
 void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
@@ -87,7 +87,7 @@ void update_falling_particle(ParticleObj *obj)
       obj->state++;
     }
   }
-  drawObj.tex = acquireObject(gModelTable[obj->type].textureIndex);
+  drawObj.tex = acquire_object(gModelTable[obj->type].textureIndex);
   if (drawObj.tex != 0)
   {
     do { drawObj.pos = obj->pos;

@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
-f32 randomOffset(f32);                             /* extern */
-f32 randomScaled(f32);                        /* extern */
+s32 random_next();                                /* extern */
+f32 random_offset(f32);                             /* extern */
+f32 random_scaled(f32);                        /* extern */
 M2C_UNK spawn_effect(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK spawn_scatter_particle(f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
@@ -61,24 +61,24 @@ void update_burst_effect_emitter(void *owner) {
     loop_goto_1:
     {
         do {
-            emit_position[0] = M2C_FIELD(owner, f32 *, 0x54) + randomOffset(position_jitter);
-            emit_position[1] = M2C_FIELD(owner, f32 *, 0x58) + randomOffset(position_jitter);
-            emit_position[2] = M2C_FIELD(owner, f32 *, 0x5C) + randomOffset(position_jitter);
+            emit_position[0] = M2C_FIELD(owner, f32 *, 0x54) + random_offset(position_jitter);
+            emit_position[1] = M2C_FIELD(owner, f32 *, 0x58) + random_offset(position_jitter);
+            emit_position[2] = M2C_FIELD(owner, f32 *, 0x5C) + random_offset(position_jitter);
         } while (0);
-        random_roll = randomNext();
+        random_roll = random_next();
         roll_divided_by_10 = random_roll / 10;
         if ((random_roll % 10) >= 4) {
             do {
-                direction[1] = randomScaled(scatter_direction_scale) + scatter_direction_scale;
+                direction[1] = random_scaled(scatter_direction_scale) + scatter_direction_scale;
                 spawn_scatter_particle(emit_position, direction, 0.9f, 10.0f, 2);
             } while (0);
             particles_spawned += 1;
         } else {
             particles_spawned += 1;
             do {
-                direction[1] = randomScaled(*(f32 *)0x216848);
-                spawned_effect_size = randomScaled(*(f32 *)0x21684C) + spawned_effect_base;
-                spawn_effect(0x2C, emit_position, direction, spawned_effect_size, randomScaled(*(f32 *)0x216850) + spawned_effect_base, 1);
+                direction[1] = random_scaled(*(f32 *)0x216848);
+                spawned_effect_size = random_scaled(*(f32 *)0x21684C) + spawned_effect_base;
+                spawn_effect(0x2C, emit_position, direction, spawned_effect_size, random_scaled(*(f32 *)0x216850) + spawned_effect_base, 1);
             } while (0);
         }
     }

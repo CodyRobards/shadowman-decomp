@@ -1,4 +1,4 @@
-s32 memBlockAllocZeroed(s32, s32, s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
 s32 lookup_texture_entry(s32, s16);
 s32 get_anim_track(s32, s32);
 s32 load_shape(s32, s16);
@@ -60,7 +60,7 @@ ModelInstance *create_model_instance(ModelSource *modelSource)
     AnimRow *animEntries;
     s32 i;
 
-    instance = (ModelInstance *)memBlockAllocZeroed(0x18, 2, 0);
+    instance = (ModelInstance *)mem_block_alloc_zeroed(0x18, 2, 0);
     if (modelSource->flags & 2) {
         instance->unkC = modelSource->unkC;
         modelParts = modelSource->modelParts;

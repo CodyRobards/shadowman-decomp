@@ -1,8 +1,8 @@
-s32 randomNext();
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next();
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 transform_motion_point(s32 *, s32, s32 *, void *);
-s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawn_effect_particle_full(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 gParticleVelBase;
 extern s32 gCameraMotion;
 extern s32 gEffectFrameTimes;
@@ -31,7 +31,7 @@ typedef struct {
  * paints it red (0xFF, 0, 0), sets flag bit 4, loads the float at +0x60
  * from the ROM constant at 0x216248 and advances the state byte. It then
  * spawns a red child effect every step at a randomized offset -- x/z from
- * randomOffset around the ROM constant at 0x21624C, y from randomScaled
+ * random_offset around the ROM constant at 0x21624C, y from random_scaled
  * around 0x216250 plus 0x216254 -- with fixed lifetime from the ROM
  * constant at 0x216258 and size 6.0, and ticks its own life down by this
  * frame's delta (gEffectFrameTimes + 4), clamped at zero. The
@@ -58,10 +58,10 @@ void update_red_emitter_particle(EmitterParticle *particle)
     particle->state = newState;
   }
   randomRange = *((f32 *) 0x21624C);
-  spawnOffset[0] = randomOffset(randomRange);
-  spawnOffset[2] = randomOffset(randomRange);
-  spawnOffset[1] = randomScaled(*((f32 *) 0x216250)) + (*((f32 *) 0x216254));
-  spawnEffect(particle, spawnOffset, 0.95f, 6.0f, *((f32 *) 0x216258), 0x1C, (f32) (randomNext() % 3), 0xFF, 0, 0, 2);
+  spawnOffset[0] = random_offset(randomRange);
+  spawnOffset[2] = random_offset(randomRange);
+  spawnOffset[1] = random_scaled(*((f32 *) 0x216250)) + (*((f32 *) 0x216254));
+  spawn_effect_particle_full(particle, spawnOffset, 0.95f, 6.0f, *((f32 *) 0x216258), 0x1C, (f32) (random_next() % 3), 0xFF, 0, 0, 2);
   remainingLife = particle->life - (*((f32 *) (((char *) (&gEffectFrameTimes)) + 4)));
   particle->life = remainingLife;
   if (remainingLife <= 0.0f)

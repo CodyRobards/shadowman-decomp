@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(s16, void *, M2C_UNK);        /* extern */
+M2C_UNK play_sound(s16, void *, M2C_UNK);        /* extern */
 
 /**
  * Plays the effect owner's sound for the given slot (callers pass 0, 2 or 3, e.g. 2 for a
@@ -26,6 +26,6 @@ void play_effect_sound(void *effectOwner, s32 soundSlot) {
 
     stateRecord = (void *)(uintptr_t)((M2C_FIELD(effectOwner, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(effectOwner, void **, 8), s32 *, 8) + (soundSlot * 4));
     if (M2C_FIELD(stateRecord, s32 *, 0x34) != -1) {
-        playSound(M2C_FIELD(stateRecord, s16 *, 0x36), effectOwner + 0x54, 0);
+        play_sound(M2C_FIELD(stateRecord, s16 *, 0x36), effectOwner + 0x54, 0);
     }
 }

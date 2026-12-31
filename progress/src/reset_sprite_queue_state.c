@@ -14,7 +14,7 @@ extern s16 gScreenWidthTimes4;
  * (list head, current block and next-record cursor), zeroes the word after
  * gSpriteDlWords (gSpriteQueueWordD0, no reader found) and restores
  * gSpriteDlWords to its 4-word starting value. It also refreshes the
- * screen width/height scaled by 4 (spawnSprite compares its x4-scaled
+ * screen width/height scaled by 4 (spawn_sprite compares its x4-scaled
  * sprite position against them) and reloads the bytes-per-texel table
  * indexed by texel size (gBytesPerTexel[siz], used by queue_sprite and
  * the strip drawers) from the ROM floats at 0x200118/0x200124/0x20011C/

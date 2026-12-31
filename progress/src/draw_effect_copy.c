@@ -31,7 +31,7 @@ typedef struct {
 extern s32 gLoadedObject;
 extern s32 gEffectModelObjectId;
 extern u8 gEffectColor[];
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void draw_line(void *, void *, f32, s32, s32, s32, s32, void *);
 void build_euler_matrix(f32 *, f32 (*)[3]);
@@ -57,7 +57,7 @@ void draw_effect_copy(Obj_AE290 *effectCopy)
   u8 fadeByte;
 
   path = effectCopy->path;
-  gLoadedObject = acquireObject(0x26);
+  gLoadedObject = acquire_object(0x26);
   if (gLoadedObject == 0) {
     return;
   }
@@ -77,7 +77,7 @@ void draw_effect_copy(Obj_AE290 *effectCopy)
       draw_line(&path->pts[segmentIndex], &path->pts[segmentIndex + 1], 0x20 - ((segmentIndex << 5) / path->count), segmentType, 0xFF, 0x46, 0, gEffectColor);
     }
   } else {
-    draw.acquiredObject = acquireObject(gEffectModelObjectId);
+    draw.acquiredObject = acquire_object(gEffectModelObjectId);
     if (draw.acquiredObject == 0) {
       return;
     }

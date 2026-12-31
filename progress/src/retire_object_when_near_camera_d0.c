@@ -1,4 +1,4 @@
-extern s32 playSound(s32, void *, s32);
+extern s32 play_sound(s32, void *, s32);
 extern f32 distance_sq_between_points(void *, void *);
 extern void retire_actor(void *);
 extern void call_effect_channel_handler(s32, s32);
@@ -26,7 +26,7 @@ typedef struct RetireObjectBody {
 void retire_object_when_near_camera_d0(RetireObjectEntry *arg0) {
     RetireObjectBody *object = arg0->object;
     if (!(gCameraMotionMode & 4) && arg0->state != 0x10 && distance_sq_between_points(gCameraPos, object->position) < *(f32 *)0x20B408) {
-        playSound(0xD0, gCameraPos, 0);
+        play_sound(0xD0, gCameraPos, 0);
         retire_actor(arg0);
         call_effect_channel_handler(9, 0x28);
     }

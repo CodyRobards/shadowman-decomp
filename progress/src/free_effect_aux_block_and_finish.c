@@ -11,12 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK memBlockFree(void *);                         /* extern */
+M2C_UNK mem_block_free(void *);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
 /**
  * Frees an effect's owned auxiliary heap block (pointer at effect+0xC, if
- * present) via memBlockFree, then calls finish_expired_effect, which stops
+ * present) via mem_block_free, then calls finish_expired_effect, which stops
  * its looped sound and moves it to the free list once its life has run out.
  * One of several identical per-subtype expiry helpers (free_effect,
  * free_effect_trail_and_finish, ...); this copy has no direct caller in the
@@ -27,7 +27,7 @@ void free_effect_aux_block_and_finish(EffectTickOwner *effect) {
 
     ownedBlock = effect->ownedBlock;
     if (ownedBlock != NULL) {
-        memBlockFree(ownedBlock);
+        mem_block_free(ownedBlock);
     }
     finish_expired_effect(effect);
 }

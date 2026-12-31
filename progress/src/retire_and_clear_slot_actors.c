@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 /* One 16-byte actor-slot record in gActorSlots (same layout
- * executeScriptCommand and set_slot_actor use): the spawned actor
+ * execute_script_command and set_slot_actor use): the spawned actor
  * object, its actor id (-1 = slot empty), and its status/active flag
  * (set_slot_actor sets it to 1 when spawning into the slot). */
 typedef struct {
@@ -27,7 +27,7 @@ void retire_actor(void *);                         /* extern */
 extern ScriptActorSlot gActorSlots[];
 
 /**
- * Script command 3 (executeScriptCommand): retire the actor occupying
+ * Script command 3 (execute_script_command): retire the actor occupying
  * each of the two actor slots, if any, and empty both slot records:
  * actor pointer cleared, status cleared, and id set to -1 (empty).
  */

@@ -1,4 +1,4 @@
-extern s32 sendMessage(void *, void *, s32);
+extern s32 send_message(void *, void *, s32);
 extern u8 gSineOnMessage[];
 extern u8 gSineToggleQueue[];
 
@@ -49,6 +49,6 @@ void start_sine_on_with_timer(SineOnParams *params) {
     if (!(gCameraMotionMode & 4)) {
         gSineOnOffState.state = 1;
         gSineOnOffState.timer = (s32)params->initialTimer;
-        sendMessage(gSineToggleQueue, gSineOnMessage, 1);
+        send_message(gSineToggleQueue, gSineOnMessage, 1);
     }
 }

@@ -1,4 +1,4 @@
-s32 randomNext(void);
+s32 random_next(void);
 void set_actor_state(s32);
 void force_play_actor_anim(s16, s16);
 void set_state_if_anim_done(s32);
@@ -26,7 +26,7 @@ void play_random_actor_anim_until_done(s32 nextState, s32 animTable, s32 animCou
         if ((u32)(animCount & 0xFF) >= 2U) {
             u8 count = animCount & 0xFF;
             u32 div = count * 100;
-            choice = ((u32)(u16)((s32)randomNext() % (s32)(div - 1))) / 100U;
+            choice = ((u32)(u16)((s32)random_next() % (s32)(div - 1))) / 100U;
         }
         entry = (void *)(((choice & 0xFFFF) * 4) + animTable);
         force_play_actor_anim(*(s16 *)((s8 *)entry), *(s16 *)((s8 *)entry + 2));

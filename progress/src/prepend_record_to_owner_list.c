@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 setMem(void *, s32, s32);    /* extern */
+s32 set_mem(void *, s32, s32);    /* extern */
 
 /**
  * Pushes an embedded 0x48-byte record onto the owner's singly linked list (head pointer at
@@ -10,7 +10,7 @@ s32 setMem(void *, s32, s32);    /* extern */
 void prepend_record_to_owner_list(void *owner, void *record, s32 *data) {
     s32 dataValue;
 
-    setMem(record, 0, 0x48);
+    set_mem(record, 0, 0x48);
     (*(void **)((char *)(record) + 0)) = (void *) (*(void **)((char *)(owner) + 0x104));
     (*(s32 **)((char *)(record) + 0xC)) = data;
     dataValue = *data;

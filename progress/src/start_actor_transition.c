@@ -5,7 +5,7 @@ extern P gCamera;
 extern char gCameraMotion;
 extern f32 gTransitionRadiusSq;
 extern P gTransitionCenter;
-extern void playSound(s32, void *, s32);
+extern void play_sound(s32, void *, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 
 /**
@@ -28,6 +28,6 @@ void start_actor_transition(A *entry) {
         gTransitionRadiusSq = minRadiusSq;
     }
     *(V *)&gTransitionCenter = *(V *)&actorBody->x;
-    playSound(-1, &gCamera.x, 0);
+    play_sound(-1, &gCamera.x, 0);
     start_motion(&gCamera, &gCameraMotion, 0x3A, 10, 0x32, 2);
 }

@@ -17,7 +17,7 @@ typedef struct {
     s8 stickY;
 } CtlState;
 
-void calcAnglesToTarget(f32 *, f32 *, f32 *);
+void calc_angles_to_target(f32 *, f32 *, f32 *);
 void set_matrix_rot_x(f32);
 void transform_vec3(void *, void *, void *);
 extern f32 gCamEaseTable[];
@@ -81,7 +81,7 @@ void update_camera_mode0(void *obj)
         cam->pos[0] = gCamera.pos.x + scratch[0];
         cam->pos[1] = gCamera.pos.y + scratch[1];
         cam->pos[2] = gCamera.pos.z + scratch[2];
-        calcAnglesToTarget(cam->pos, &gCamera.pos.x, scratch);
+        calc_angles_to_target(cam->pos, &gCamera.pos.x, scratch);
         ang = scratch[0];
         wrap = *(f32 *)0x202304;
         scratch[0] = wrap - ang;

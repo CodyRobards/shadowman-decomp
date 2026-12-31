@@ -58,7 +58,7 @@ extern Instance5724C gCamera;
 extern Positions5724C gMode1Camera;
 extern Vec5724C gMode2Camera, gCameraPos;
 
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
 void stop_sound(s32);
 void move_node_to_object_list(Node5724C *, s32);
@@ -188,7 +188,7 @@ set_destination:
             break;
         }
         if (state->phase == 3) {
-            playSound(0x1BB, (s32)&obj->pos, 0);
+            play_sound(0x1BB, (s32)&obj->pos, 0);
             state->sound = play_sound_at(&obj->pos, 0x7F, -1);
         }
         obj->command = 0;
@@ -293,7 +293,7 @@ set_destination:
                         D_80075510->status = 2;
                     }
                     stop_sound(state->sound);
-                    playSound(0x1BB, (s32)&obj->pos, 0);
+                    play_sound(0x1BB, (s32)&obj->pos, 0);
                 }
                 state->partnerInstance->pos.z = obj->pos.z + state->partnerOffset;
                 obj->renderZ = obj->pos.z;

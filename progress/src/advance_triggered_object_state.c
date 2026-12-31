@@ -17,7 +17,7 @@ typedef struct TriggeredPlacedObject {
 } TriggeredPlacedObject;
 void set_level_spawn_arg_at(void *, s32);
 void set_object_spawn_arg(void *, s32);
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 
 /**
  * Advances a triggered object's linked state (placed object -> +8 object ->
@@ -44,7 +44,7 @@ void advance_triggered_object_state(TriggeredPlacedObject *placedObj) {
             set_object_spawn_arg(linkedObj, 2);
         }
         if (placedObj->objectId14 == 0xF7) {
-            playSound(0x18A, (u8 *)linkedObj + 0x24, 0);
+            play_sound(0x18A, (u8 *)linkedObj + 0x24, 0);
         }
     }
 }

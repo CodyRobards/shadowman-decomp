@@ -5,8 +5,8 @@ typedef struct { u8 pad0[0x1C]; f32 (*normals)[4]; } BurstNormalTableOwner;
 typedef struct { u8 pad0[8]; u16 normalIndex; } BurstNormalIndexOwner;
 typedef struct { BurstNormalTableOwner *normalTableOwner; BurstNormalIndexOwner *normalIndexOwner; BurstHitTarget *hitTarget; } BurstContact;
 f32 func_8011B7E0(f32, f32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void build_euler_matrix(f32 *, void *);
 void spawn_effect(s32, EffectVec3 *, void *, f32, f32, s32);
 void spawn_oriented_particle(EffectVec3 *, void *, f32 *, void *, void *, void *, f32);
@@ -62,15 +62,15 @@ void spawn_burst_on_effect_contact(BurstEffect *effect, s32 contactType, BurstCo
     jitter = 75.0f;
     size = 0.15f;
     sizeBase = 2.0f;
-    spawn_effect(0x29, &effect->position, gParticleVelBase, 8.0f, randomScaled(size) + size, 1);
+    spawn_effect(0x29, &effect->position, gParticleVelBase, 8.0f, random_scaled(size) + size, 1);
     baseLife = size;
     do {
         burstPos = effect->position;
-        burstPos.x += randomOffset(jitter);
-        burstPos.y += randomOffset(jitter);
-        burstPos.z += randomOffset(jitter);
-        size = randomScaled(4.0f) + sizeBase;
-        spawn_effect(0x29, &burstPos, gParticleVelBase, size, randomScaled(0.45f) + baseLife, 1);
+        burstPos.x += random_offset(jitter);
+        burstPos.y += random_offset(jitter);
+        burstPos.z += random_offset(jitter);
+        size = random_scaled(4.0f) + sizeBase;
+        spawn_effect(0x29, &burstPos, gParticleVelBase, size, random_scaled(0.45f) + baseLife, 1);
         burstIndex++;
     } while (burstIndex < 6);
 }

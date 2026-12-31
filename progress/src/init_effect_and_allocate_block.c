@@ -1,5 +1,5 @@
 typedef struct { unsigned char pad_0[12]; void * field_C; unsigned char pad_10[16]; float field_20; unsigned char pad_24[8]; float field_2C; float field_30; int field_34; unsigned char pad_38[25]; signed char field_51; } __repair_record_arg0;
-void *allocZeroedBlock(int, int, int);
+void *alloc_zeroed_block(int, int, int);
 void init_effect_lifetime(void);
 /**
  * Initialises an effect record: calls init_effect_lifetime, zeroes the fields at +0x34 and +0x51, sets
@@ -16,7 +16,7 @@ void init_effect_and_allocate_block(void *effect) {
     ((__repair_record_arg0*)effect)->field_2C = *(f32 *)0x2166C0;
     ((__repair_record_arg0*)effect)->field_30 = *(f32 *)0x2166C0;
     ((__repair_record_arg0*)effect)->field_51 = 0;
-    allocatedBlock = allocZeroedBlock(0x9C, 2, 0);
+    allocatedBlock = alloc_zeroed_block(0x9C, 2, 0);
     ((__repair_record_arg0*)effect)->field_C = allocatedBlock;
     if (allocatedBlock != NULL) {
         *(s32 *)((s8 *)allocatedBlock + 0) = 0;

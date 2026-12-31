@@ -1,4 +1,4 @@
-s32 randomNext();
+s32 random_next();
 s32 init_effect_lifetime();
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { unsigned char pad_0[56]; float duration; unsigned char pad_3C[12]; signed char colorRed; unsigned char colorGreen; unsigned char colorBlue; unsigned char pad_4B[5]; unsigned char flags; signed char unk51; unsigned char pad_52[38]; float field_78; int field_7C; unsigned char pad_80[12]; float angleDegrees; } __repair_record_arg0;
@@ -21,7 +21,7 @@ void init_effect_node_with_random_angle(void *effectNode) {
     (((__repair_record_arg0*)effectNode)->unk51) = 0;
     ((__repair_record_arg0*)effectNode)->flags = flags | 1;
     (((__repair_record_arg0*)effectNode)->duration) = constantFloat;
-    (((__repair_record_arg0*)effectNode)->angleDegrees) = (f32)(randomNext() % 360);
+    (((__repair_record_arg0*)effectNode)->angleDegrees) = (f32)(random_next() % 360);
     (*(__repair_words3 *)((char *)(effectNode) + 0x60)) = *(__repair_words3 *)((s8 *)effectNode + 0x54);
     (((__repair_record_arg0*)effectNode)->field_78) = *(f32 *)0x216AFC;
     (((__repair_record_arg0*)effectNode)->field_7C) = 0;

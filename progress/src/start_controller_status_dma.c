@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK build_pif_status_request(M2C_UNK);                     /* extern */
 M2C_UNK init_si_queue_and_wait();                            /* extern */
-M2C_UNK releasePadReadLock();                            /* extern */
+M2C_UNK release_pad_read_lock();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
-M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK receive_message(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK gPifRam;
 extern u8 gPifCommandType;
 
@@ -36,10 +36,10 @@ s32 start_controller_status_dma(s32 messageQueue) {
     if ((*commandTypeFlag) != 0) {
         build_pif_status_request(0);
         __osSiRawStartDma(1, &gPifRam);
-        receiveMessage(messageQueue, 0, 1);
+        receive_message(messageQueue, 0, 1);
     }
     messageQueue = __osSiRawStartDma(0, &gPifRam);
     (*commandTypeFlag) = 0;
-    releasePadReadLock();
+    release_pad_read_lock();
     return messageQueue;
 }

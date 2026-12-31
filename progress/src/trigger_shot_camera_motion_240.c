@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 sound_effect_suppression_active();                                /* extern */
 M2C_UNK noop_hook(M2C_UNK);                     /* extern */
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 get_state_value(M2C_UNK);                         /* extern */
 M2C_UNK spawn_camera_motion_particle(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -39,7 +39,7 @@ void trigger_shot_camera_motion_240(void) {
     char zeroOffset[0x10];
 
     if (!(gInputHeld & 0x100) || ((get_state_value(9) == 0) && (gCameraMotionSlot0Counter >= 0x29) && (gEffectForceActiveFlag == 0))) {
-        setMem(zeroOffset, 0, 0xC);
+        set_mem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
             spawn_camera_motion_particle(zeroOffset, &gChannel0EffectOffset, 9);

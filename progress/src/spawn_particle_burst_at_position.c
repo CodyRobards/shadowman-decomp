@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void *spawn_particle(f32 *, f32 *, void *);
 extern u32 D_80036D78;
 
@@ -24,17 +24,17 @@ s32 spawn_particle_burst_at_position(void *centerPos) {
     posJitter = *(f32 *)0x215C1C;
     spawned = 0;
     do {
-        velocity[0] = randomOffset(velJitter);
-        velocity[1] = randomOffset(*(f32 *)0x215C20) + velJitter;
-        velocity[2] = randomOffset(velJitter);
+        velocity[0] = random_offset(velJitter);
+        velocity[1] = random_offset(*(f32 *)0x215C20) + velJitter;
+        velocity[2] = random_offset(velJitter);
         position = *(vec3w *)centerPos;
-        ((f32 *)position.w)[0] += randomOffset(posJitter);
-        ((f32 *)position.w)[1] += randomOffset(posJitter);
-        ((f32 *)position.w)[2] += randomOffset(posJitter);
+        ((f32 *)position.w)[0] += random_offset(posJitter);
+        ((f32 *)position.w)[1] += random_offset(posJitter);
+        ((f32 *)position.w)[2] += random_offset(posJitter);
         rec = spawn_particle((f32 *)position.w, velocity, &D_80036D78);
         if (rec != NULL) {
-            rec->field_4C = randomScaled(velJitter) + *(f32 *)0x215C24;
-            lifetime = randomScaled(*(f32 *)0x215C28) + *(f32 *)0x215C2C;
+            rec->field_4C = random_scaled(velJitter) + *(f32 *)0x215C24;
+            lifetime = random_scaled(*(f32 *)0x215C28) + *(f32 *)0x215C2C;
             rec->field_58 = *(f32 *)0x215C30;
             rec->field_54 = lifetime;
             rec->field_50 = lifetime;

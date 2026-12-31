@@ -14,8 +14,8 @@ typedef struct {
   u8 pad0[0x40];
   u8 effectEntryId;
 } EffectSpawnActor;
-u32 randomNext(void);
-void transformVector(f32, f32, f32, EffectVec *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, EffectVec *, void *);
 f32 clamp_f32_symmetric(f32);
 unsigned int spawn_effect_at(EffectVec *, EffectVec *, u8 *, s32, s32, s32);
 extern EffectSpawnBody *gBody;
@@ -24,7 +24,7 @@ extern EffectSpawnActor *gActor;
 extern u8 D_00217C0C[];
 inline static s32 randomBelowPlusOne(s32 n)
 {
-  return ((s32) randomNext()) % n + 1;
+  return ((s32) random_next()) % n + 1;
 }
 
 inline static f32 clampVelocityY(f32 value)
@@ -57,7 +57,7 @@ void spawn_camera_effect_with_clamped_y(void)
   localOffset.x = 0.0f;
   localOffset.y = gBody->height - (*((f32 *) 0x214F88));
   localOffset.z = 0.0f;
-  transformVector(*((f32 *) 0x214F84), (short) ((unsigned int) localOffset.x), 90.0f, &spawnPos, (*gBody).mtx);
+  transform_vector(*((f32 *) 0x214F84), (short) ((unsigned int) localOffset.x), 90.0f, &spawnPos, (*gBody).mtx);
   spawnPos.x += gBody->pos.x;
   spawnPos.y += gBody->pos.y;
   spawnPos.z += gBody->pos.z;

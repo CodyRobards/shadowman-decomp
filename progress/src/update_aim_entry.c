@@ -11,7 +11,7 @@ typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; AimEntry *entries; } 
 extern s32 gFrameTicks;
 extern s32 gUnderwater;
 f32 fabsf(f32);
-void setMem(Vec3 *, s32, s32);
+void set_mem(Vec3 *, s32, s32);
 /* The ROM symbol sqrtf is this game's two-float atan2-style helper, not a scalar
  * sqrt; on PC the port supplies it under the standard atan2f name. */
 #ifdef PORT
@@ -36,7 +36,7 @@ void update_aim_entry(s32 index, s32 mode, AimState *state, Vec3 *target, Vec3 *
     s32 i;
     f32 yawAdj;
     yawAdj = yawOffset;
-    setMem(&angles, 0, 0xC);
+    set_mem(&angles, 0, 0xC);
     if (mode == 0) {
         if (state->entries[index].weight != 0.0f) {
             for (i = 0; i < gFrameTicks; i++) {

@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void playSound(s32, void *, s32);       /* extern */
+void play_sound(s32, void *, s32);       /* extern */
 extern s32 gFallingObjectState;
 
 /* Falling object whose position (+0x24) the sound is played at; same
@@ -29,12 +29,12 @@ typedef struct {
 
 /**
  * Starts a falling object: plays a positional sound at the actor's
- * position (playSound's -1 first argument selects the default sound),
+ * position (play_sound's -1 first argument selects the default sound),
  * then sets gFallingObjectState to 1, the active/falling state that
  * update_falling_object_yaw and the looping falling-object update
  * advance from.
  */
 void activate_falling_object_with_sound(FallingObjectSoundTask *task) {
-    playSound(-1, &task->actor->position, 0);
+    play_sound(-1, &task->actor->position, 0);
     gFallingObjectState = 1;
 }

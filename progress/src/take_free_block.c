@@ -15,8 +15,8 @@ typedef struct HeapBlockDescriptor {
 } HeapBlockDescriptor;
 extern HeapBlockDescriptor *gBlockDescriptorPoolHead;
 extern HeapBlockDescriptor *gCachedFreeDescriptor;
-void *allocZeroedBlock(s32, s32, s32);
-s8 *setMem(s8 *, s8, s32);
+void *alloc_zeroed_block(s32, s32, s32);
+s8 *set_mem(s8 *, s8, s32);
 
 static inline HeapBlockDescriptor *take(HeapBlockDescriptor *descriptor) {
     if (descriptor->poolNext != NULL) {
@@ -62,8 +62,8 @@ retry:
     for (descriptor = gBlockDescriptorPoolHead; descriptor != NULL; descriptor = descriptor->poolNext) {
         if (descriptor->state == 2) {
             descriptor->state = 0;
-            newChunk = (HeapBlockDescriptor *)allocZeroedBlock(2000, 4, 0);
-            setMem((s8 *)newChunk, 0, 2000);
+            newChunk = (HeapBlockDescriptor *)alloc_zeroed_block(2000, 4, 0);
+            set_mem((s8 *)newChunk, 0, 2000);
             for (i = 0; i < 100; i++) {
                 if (i < 99) {
                     newChunk[i].poolNext = &newChunk[i + 1];

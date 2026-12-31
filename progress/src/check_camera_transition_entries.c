@@ -1,4 +1,4 @@
-s32 playSound();
+s32 play_sound();
 s32 set_flag();
 s32 flag_is_set();
 s32 spawn_center_flash_particle();
@@ -62,7 +62,7 @@ void check_camera_transition_entries(void)
   entry = ((u8 *) gTransitionRadiusSq) + 4;
   __repair_rows:
   {
- do { if ((*((s32 *) (((char *) entry) + 0xC))) == levelIndex) { dy = (*((f32 *) (((char *) camera) + 0x28))) - (*((f32 *) (((char *) entry) + 4))); dx = (*((f32 *) (((char *) camera) + 0x24))) - (*((f32 *) (((char *) entry) + 0))); dz = (*((f32 *) (((char *) camera) + 0x2C))) - (*((f32 *) (((char *) entry) + 8))); if (levelIndex == 0xB) { dy *= 2.0f; } if (levelIndex == 2) { dy *= *((f32 *) 0x218164); } if ((((dx * dx) + (dy * dy)) + (dz * dz)) < (*((f32 *) (((char *) entry) + 0x14)))) { if (flag_is_set(*((s32 *) (((char *) entry) + 0x10))) == 0) { set_flag(*((s32 *) (((char *) entry) + 0x10))); spawn_center_flash_particle(); playSound(0xF1, ((s8 *) camera) + 0x24, 0); *((u8 *) (((char *) entryTotals) + 1)) = (u8) (*((u8 *) (((char *) entry) + 0x1F))); } D_80030BCC = entryIndex; } } do { entryIndex += 1; entry += 0x20; } while (0); } while (0);
+ do { if ((*((s32 *) (((char *) entry) + 0xC))) == levelIndex) { dy = (*((f32 *) (((char *) camera) + 0x28))) - (*((f32 *) (((char *) entry) + 4))); dx = (*((f32 *) (((char *) camera) + 0x24))) - (*((f32 *) (((char *) entry) + 0))); dz = (*((f32 *) (((char *) camera) + 0x2C))) - (*((f32 *) (((char *) entry) + 8))); if (levelIndex == 0xB) { dy *= 2.0f; } if (levelIndex == 2) { dy *= *((f32 *) 0x218164); } if ((((dx * dx) + (dy * dy)) + (dz * dz)) < (*((f32 *) (((char *) entry) + 0x14)))) { if (flag_is_set(*((s32 *) (((char *) entry) + 0x10))) == 0) { set_flag(*((s32 *) (((char *) entry) + 0x10))); spawn_center_flash_particle(); play_sound(0xF1, ((s8 *) camera) + 0x24, 0); *((u8 *) (((char *) entryTotals) + 1)) = (u8) (*((u8 *) (((char *) entry) + 0x1F))); } D_80030BCC = entryIndex; } } do { entryIndex += 1; entry += 0x20; } while (0); } while (0);
   }
 
   if (entryIndex < 0xFU)

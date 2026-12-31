@@ -1,6 +1,6 @@
-u32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+u32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void finish_expired_effect(void *);
 void update_effect(void *);
@@ -49,17 +49,17 @@ void update_particle_burst_effect(Obj_ACB44 *effect)
     velSpread = *(f32 *)0x216630;
     for (; i < 3; i++) {
       *(Vec3_ACB44 *)spawnPos = effect->pos;
-      spawnPos[0] += randomOffset(posSpreadXZ);
-      spawnPos[2] += randomOffset(posSpreadXZ);
-      spawnPos[1] += randomScaled(burstSpread);
-      spawnVel[0] = randomOffset(velSpread);
-      spawnVel[1] = randomOffset(velSpread);
-      spawnVel[2] = randomOffset(velSpread);
-      particleSize = randomScaled(burstSpread) + burstSpread;
-      spawn_typed_particle(spawnPos, spawnVel, 0.98f, particleSize, *(f32 *)0x216634, 4, (f32)(((s32)randomNext() % 7) + 1), 2);
+      spawnPos[0] += random_offset(posSpreadXZ);
+      spawnPos[2] += random_offset(posSpreadXZ);
+      spawnPos[1] += random_scaled(burstSpread);
+      spawnVel[0] = random_offset(velSpread);
+      spawnVel[1] = random_offset(velSpread);
+      spawnVel[2] = random_offset(velSpread);
+      particleSize = random_scaled(burstSpread) + burstSpread;
+      spawn_typed_particle(spawnPos, spawnVel, 0.98f, particleSize, *(f32 *)0x216634, 4, (f32)(((s32)random_next() % 7) + 1), 2);
     }
     if (effect->lifeRemaining <= 0.0f && (effect->flags & 4)) {
-      f32 newLife = (f32)(((s32)randomNext() % 128) + 0x80);
+      f32 newLife = (f32)(((s32)random_next() % 128) + 0x80);
       effect->lifeTotal = newLife;
       effect->lifeRemaining = newLife;
       effect->state++;

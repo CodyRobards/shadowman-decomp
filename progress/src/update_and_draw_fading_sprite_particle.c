@@ -19,9 +19,9 @@ typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 gEffectState;
 extern E_BCE4 *gLoadedObject;
-E_BCE4 *acquireObject(s32);
+E_BCE4 *acquire_object(s32);
 void apply_drag(void *, s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 static inline u32 ftou_a(f32 f)
 {
@@ -67,7 +67,7 @@ void update_and_draw_fading_sprite_particle(P_BCE4 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    gLoadedObject = acquireObject(p->type);
+    gLoadedObject = acquire_object(p->type);
     if (gLoadedObject != NULL) {
         a = ftou_a(p->life / p->maxLife * p->unk10);
         for (i = 0; i < 4; i++) {
@@ -75,7 +75,7 @@ void update_and_draw_fading_sprite_particle(P_BCE4 *p) {
         }
         frame = ftou_b(p->frame);
         if (gLoadedObject != NULL) {
-            spawnSprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BD4,
+            spawn_sprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BD4,
                           color[0][0], color[0][1], color[0][2], color[0][3],
                           &gLoadedObject[frame]);
         }

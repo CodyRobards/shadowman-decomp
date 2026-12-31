@@ -1,4 +1,4 @@
-s32 memBlockAllocZeroed(s32 arg0, s32 arg1, s32 arg2);
+s32 mem_block_alloc_zeroed(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *gCurrentLevel;
 
 /**
@@ -20,7 +20,7 @@ void allocate_level_entry_masks(void)
         }
     }
     if (totalBytes != 0) {
-        maskCursor = (u8 *)memBlockAllocZeroed(totalBytes, 2, 0);
+        maskCursor = (u8 *)mem_block_alloc_zeroed(totalBytes, 2, 0);
         for (entryIndex = 0; entryIndex < *(s16 *)(gCurrentLevel + 0x20); entryIndex++) {
             if (*(s32 *)(*(u8 **)(gCurrentLevel + 8) + entryIndex * 0x28 + 0x20) == 0) {
                 *(u8 **)(*(u8 **)(gCurrentLevel + 8) + entryIndex * 0x28 + 0x20) = maskCursor;

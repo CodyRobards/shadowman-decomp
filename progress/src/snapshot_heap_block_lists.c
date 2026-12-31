@@ -15,7 +15,7 @@ extern HeapBlockSnapshot gHeapBlockSnapshot;
 extern void **gHeapBlockHead[];
 extern s32 D_100540;
 extern s32 gBlockDescriptorTable;
-void *allocZeroedBlock(s32, s32, s32 *);
+void *alloc_zeroed_block(s32, s32, s32 *);
 s32 count_list_nodes(void **);
 void *memcpy(void *, const void *, unsigned long);
 
@@ -31,7 +31,7 @@ void snapshot_heap_block_lists(void) {
     s16 index;
 
     gHeapBlockSnapshot.entryCount = 0x64;
-    gHeapBlockSnapshot.copiedTable = allocZeroedBlock(0x7D0, 3, &D_100540);
+    gHeapBlockSnapshot.copiedTable = alloc_zeroed_block(0x7D0, 3, &D_100540);
     gHeapBlockSnapshot.list0Count = count_list_nodes(gHeapBlockHead[0]);
     gHeapBlockSnapshot.list1Count = count_list_nodes(gHeapBlockHead[1]);
     node = gHeapBlockHead[0];

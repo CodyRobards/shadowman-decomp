@@ -21,8 +21,8 @@ extern u8 gCollisionQueryWorkspace[];
 extern ActorBody *gBody;
 extern ScatterActorState *gActor;
 extern s32 gActorTriggerCooldown;
-extern s32 randomNext(void);
-extern void transformVector(f32, f32, f32, void *, void *);
+extern s32 random_next(void);
+extern void transform_vector(f32, f32, f32, void *, void *);
 extern void build_rotation_matrix(void *, void *, void *);
 extern void set_current_actor(void);
 extern void restore_current_actor(void);
@@ -58,14 +58,14 @@ void init_scatter_actor(void) {
     gActor->flags2 &= ~0x40;
     gBody->rot.x = 0.0f;
     {
-        s32 randomYaw = randomNext();
+        s32 randomYaw = random_next();
         gBody->rot.z = 0.0f;
         gBody->rot.y = randomYaw % 360;
     }
     build_rotation_matrix(&gBody->rot, rotationMatrix, &gBody->pos);
-    transformVector(0.0f, 0.0f, randomNext() % gActor->scatterRange, scatterOffset, rotationMatrix);
-    gActor->teleportTimer = (randomNext() & 0x3F) + 0x3F;
-    gBody->rot.y = randomNext() % 360;
+    transform_vector(0.0f, 0.0f, random_next() % gActor->scatterRange, scatterOffset, rotationMatrix);
+    gActor->teleportTimer = (random_next() & 0x3F) + 0x3F;
+    gBody->rot.y = random_next() % 360;
     gActor->phase = 0;
     force_play_actor_anim(0, 0);
     gActor->flags = (gActor->flags & ~2) | 0x100000;

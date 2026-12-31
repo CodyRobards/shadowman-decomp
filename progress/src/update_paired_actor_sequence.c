@@ -55,7 +55,7 @@ extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
 extern u8 gCameraMotion[], gCamera[], gCameraPos[];
 
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 void stop_sound_voice(s32);
 void sample_anim_track(void *, f32, Vec48D18 *);
 void compute_shape_bounds(void *, void *);
@@ -128,7 +128,7 @@ u8 *__repair_phase_position;
                 reload_current_scene();
                 D_8002DC50 = 0;
             }
-            playSound(0x163, (s32)ACTOR_POS(actor), 0);
+            play_sound(0x163, (s32)ACTOR_POS(actor), 0);
             stop_sound_voice(D_80072C20);
         }
         return;
@@ -190,7 +190,7 @@ modeOne:
         }
         if (flag_is_set(0xA7) == 0) {
             if (D_8002D4B0 - 1 < 2U) {
-                playSound(0x156, (s32)gCameraPos, 0);
+                play_sound(0x156, (s32)gCameraPos, 0);
             }
             queue_random_sound();
             actor->trigger = 0;
@@ -198,12 +198,12 @@ modeOne:
         }
         switch (D_8002D4B0) {
         case 1:
-            playSound(0x156, (s32)gCameraPos, 0);
+            play_sound(0x156, (s32)gCameraPos, 0);
             if (state->active == trigger) {
                 startTrack48D18(state, player, 0, D_80030030, object);
                 actorPosCase1 = ACTOR_POS(actor);
-                playSound(0x162, (s32)actorPosCase1, 0);
-            soundHandle = playSound(0x160, (s32)actorPosCase1, 1);
+                play_sound(0x162, (s32)actorPosCase1, 0);
+            soundHandle = play_sound(0x160, (s32)actorPosCase1, 1);
             selection = 0; 
             D_80072C20 = soundHandle;
             set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
@@ -211,17 +211,17 @@ modeOne:
             }
             if (state->actors[0]->player->mode == 0) {
                 state->actors[0]->player->mode = trigger;
-                playSound(0x15E, (s32)ACTOR_POS(state->actors[0]), 0);
+                play_sound(0x15E, (s32)ACTOR_POS(state->actors[0]), 0);
             }
             break;
 
         case 2:
-            playSound(0x156, (s32)gCameraPos, 0);
+            play_sound(0x156, (s32)gCameraPos, 0);
             if (state->active == 0) {
                 startTrack48D18(state, player, trigger, D_8003001C, object);
                 actorPosCase2 = ACTOR_POS(actor);
-                playSound(0x162, (s32)actorPosCase2, 0);
-                soundHandle = playSound(0x160, (s32)actorPosCase2, 1);
+                play_sound(0x162, (s32)actorPosCase2, 0);
+                soundHandle = play_sound(0x160, (s32)actorPosCase2, 1);
                 selection = 1;
                 D_80072C20 = soundHandle;
             set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
@@ -229,7 +229,7 @@ modeOne:
             }
             if (state->actors[1]->player->mode == 0) {
                 state->actors[1]->player->mode = trigger;
-                playSound(0x15E, (s32)ACTOR_POS(state->actors[1]), 0);
+                play_sound(0x15E, (s32)ACTOR_POS(state->actors[1]), 0);
             }
             break;
 
@@ -238,8 +238,8 @@ modeOne:
             start_level_entry(5);
             actorPosCase3 = ACTOR_POS(actor);
             D_8002DC50 = trigger;
-            playSound(0x162, (s32)actorPosCase3, 0);
-            soundHandle = playSound(0x160, (s32)actorPosCase3, 1);
+            play_sound(0x162, (s32)actorPosCase3, 0);
+            soundHandle = play_sound(0x160, (s32)actorPosCase3, 1);
             selection = 1;
             D_80072C20 = soundHandle;
             set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
@@ -250,8 +250,8 @@ modeOne:
             start_level_entry(6);
             __repair_phase_position = ACTOR_POS(actor);
             D_8002DC50 = trigger; 
-            playSound(0x162, (s32)__repair_phase_position, 0);
-            soundHandle = playSound(0x160, (s32)__repair_phase_position, 1);
+            play_sound(0x162, (s32)__repair_phase_position, 0);
+            soundHandle = play_sound(0x160, (s32)__repair_phase_position, 1);
             selection = 0; 
             D_80072C20 = soundHandle;
             set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
@@ -265,7 +265,7 @@ modeTwo:
             pairActor = *((state->actors) + i);
             if ((u32)(pairActor->player->mode - 1) < 2U) {
                 pairActor->player->mode = 3;
-                playSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
+                play_sound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
                 start_motion(gCamera, gCameraMotion, 0, 10, 40, 2);
             }
         }
@@ -278,7 +278,7 @@ finish:
                 reload_current_scene();
                 D_8002DC50 = 0;
             }
-            playSound(0x163, (s32)ACTOR_POS(actor), 0);
+            play_sound(0x163, (s32)ACTOR_POS(actor), 0);
             stop_sound_voice(D_80072C20);
         }
 }

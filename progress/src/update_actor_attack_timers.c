@@ -1,4 +1,4 @@
-s32 randomNext();
+s32 random_next();
 void set_actor_state();
 extern void *gBody;
 extern void *gActor;
@@ -18,7 +18,7 @@ typedef struct { unsigned char pad_0[0x92]; unsigned short attackPhase; unsigned
  * running it ticks down, and when it reaches 0 the actor moves to state
  * nextState. When the countdown has expired (<= 0) it is reloaded from
  * attackFloatC4 and the +0xBC/+0xC8/+0xCC durations are randomised between
- * two constants each (randomNext & 0x3F >= 0x20 picks the second), with
+ * two constants each (random_next & 0x3F >= 0x20 picks the second), with
  * +0xCC getting a third constant when rangeFloatB4 is below the body's
  * +0x28 range or the attack phase is 1/2.
  */
@@ -29,7 +29,7 @@ void update_actor_attack_timers(s32 nextState) {
     if (P->stateCountdown <= 0) {
         P->stateCountdown = (s16)P->attackFloatC4;
         P->randomTimerBC = *(f32 *)0x2154FC;
-        if ((randomNext() & 0x3F) >= 0x20) {
+        if ((random_next() & 0x3F) >= 0x20) {
             P->randomTimerBC = *(f32 *)0x215500;
         }
         P->randomTimerCC = *(f32 *)0x215504;
@@ -40,7 +40,7 @@ void update_actor_attack_timers(s32 nextState) {
         }
         if (P->attackPhase != 0) {
             P->randomTimerC8 = *(f32 *)0x215510;
-            if ((randomNext() & 0x3F) >= 0x20) {
+            if ((random_next() & 0x3F) >= 0x20) {
                 P->randomTimerC8 = *(f32 *)0x215514;
             }
         }

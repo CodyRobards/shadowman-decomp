@@ -1,4 +1,4 @@
-s32 randomNext();
+s32 random_next();
 f32 cast_downward_ray_from_body(f32, u8);
 
 /* The actor/body fields touched here, at their offsets in the structs the
@@ -30,7 +30,7 @@ extern ActorPitchState *gActor;
  * 0x2146C0, using the actor state byte). A valid hit closer than the max
  * (not the sentinel at 0x2146C4) selects the pitch constant at 0x2146C8;
  * otherwise the pitch constant depends on whether the body is above the
- * camera (0x2146CC vs 0x2146D0). The timer is reset to 20 + randomNext()%20
+ * camera (0x2146CC vs 0x2146D0). The timer is reset to 20 + random_next()%20
  * either way. The chosen pitch is always copied to the body's pitch. */
 void update_actor_body_pitch(void)
 {
@@ -46,11 +46,11 @@ void update_actor_body_pitch(void)
     if (((groundDistance != (*((f32 *) 0x2146c4))) && (groundDistance < maxDistance)))
     {
       gActor->pitch = *((f32 *) 0x2146c8);
-      gActor->raycastTimer = (randomNext() % 20) + 0x14;
+      gActor->raycastTimer = (random_next() % 20) + 0x14;
     }
     else
     {
-      gActor->raycastTimer = (randomNext() % 20) + 0x14;
+      gActor->raycastTimer = (random_next() % 20) + 0x14;
       if (gBody->posY > gCameraPosY)
       {
         gActor->pitch = *((f32 *) 0x2146cc);

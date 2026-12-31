@@ -1,6 +1,6 @@
 EffectVertex *alloc_vertices(s32);
 void transform_and_queue_sprite(EffectVertex *, s32, s32, EffectParticle *);
-EffectFrame *acquireObject(s32);
+EffectFrame *acquire_object(s32);
 void apply_drag(EffectParticle *, f32);
 f32 math_cos(f32);
 f32 math_sin(f32);
@@ -47,7 +47,7 @@ void update_effect_particle(EffectParticle *particle)
     particle->spinX *= 0.98f;
     apply_drag(particle, particle->drag);
     particle->scale = particle->size - particle->life / particle->duration * particle->size;
-    gLoadedObject = acquireObject(particle->texture);
+    gLoadedObject = acquire_object(particle->texture);
     if (gLoadedObject != NULL) {
         u32 fadeAlpha = particle->life / particle->duration * 130.0f;
 

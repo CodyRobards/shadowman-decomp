@@ -40,10 +40,10 @@ typedef struct {
     s32 pad_0;
     f32 delta;
 } EffectClockShort;
-void buildRotationMatrix(f32 *, f32 *);
+void build_euler_rotation_matrix(f32 *, f32 *);
 void set_model_color(u8, u8, u8, u8);
 void draw_object(ParticleDrawFrame *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 extern ModelTableEntry gModelTable[];
 extern EffectClockShort gEffectFrameTimes;
@@ -74,7 +74,7 @@ void draw_particle_model(EffectParticleObj *particle)
     if (particle->life <= 0.0f) {
         particle->life = 0.0f;
     }
-    frame.object = acquireObject(gModelTable[particle->texture].object);
+    frame.object = acquire_object(gModelTable[particle->texture].object);
     if (frame.object != 0) {
         frame.pos = particle->pos;
         frame.rotationX = frame.rotationY = frame.rotationZ = 0.0f;
@@ -93,7 +93,7 @@ void draw_particle_model(EffectParticleObj *particle)
             }
             frame.alpha = first;
         }
-        buildRotationMatrix(&particle->rotation, frame.mtx);
+        build_euler_rotation_matrix(&particle->rotation, frame.mtx);
         if (!(particle->flags & 2)) {
             u32 alpha;
             alphaFloat2 = particle->alphaFloat;

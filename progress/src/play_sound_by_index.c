@@ -1,4 +1,4 @@
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 extern const s16 gIndexedSoundIdTable[];
 
 /**
@@ -11,6 +11,6 @@ extern const s16 gIndexedSoundIdTable[];
 void play_sound_by_index(void *effect, s32 soundIndex) {
     s16 soundId = gIndexedSoundIdTable[soundIndex];
     if (soundId != -1) {
-        playSound(soundId, (s32)effect + 0x54, 0);
+        play_sound(soundId, (s32)effect + 0x54, 0);
     }
 }

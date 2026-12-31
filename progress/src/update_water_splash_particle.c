@@ -18,8 +18,8 @@ extern Globals802981B4 gEffectState;
 extern u8 D_80036D80[];
 extern f32 gWaterLevel;
 extern ParticleVec3 gParticleVelBase;
-s32 randomNext(void);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_scaled(f32);
 SplashParticle *spawn_particle(SplashParticle *, s32, void *);
 
 /**
@@ -45,11 +45,11 @@ void update_water_splash_particle(SplashParticle *particle) {
     if (particle->pos.y < gWaterLevel) {
         splash = spawn_particle(particle, 0, D_80036D80);
         if (splash != NULL) {
-            splash->life = splash->duration = randomNext() % 40 + 70;
-            splash->size = randomScaled(*(f32 *)0x215988) + *(f32 *)0x21598C;
+            splash->life = splash->duration = random_next() % 40 + 70;
+            splash->size = random_scaled(*(f32 *)0x215988) + *(f32 *)0x21598C;
             *(ParticleVec3 *)&splash->rotationX = gParticleVelBase;
             scaleRange = *(f32 *)0x215990;
-            splash->scale = randomScaled(scaleRange) + scaleRange;
+            splash->scale = random_scaled(scaleRange) + scaleRange;
         }
         particle->life = particle->duration = 0.0f;
     }

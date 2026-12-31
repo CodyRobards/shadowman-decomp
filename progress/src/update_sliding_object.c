@@ -3,9 +3,9 @@ typedef struct { u8 pad0[0x12]; u16 h12; } Info;
 typedef struct { s32 state; s32 step; s32 count; } Data;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; u8 rot[0x24]; V3 old; Info *info; u8 pad68[4]; Data *data; u8 pad70[8]; s16 f78; s16 f7A; u8 pad7C[2]; u16 f7E; } Obj;
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
-s32 playSound(s32, V3 *, s32);
+s32 play_sound(s32, V3 *, s32);
 s16 object_visibility_test(Obj *);
-void transformVector(f32, f32, f32, V3 *, void *);
+void transform_vector(f32, f32, f32, V3 *, void *);
 void set_flag(s32);
 s32 flag_is_set(s32);
 void register_actor_spawn(Obj *, s32);
@@ -34,7 +34,7 @@ void update_sliding_object(Actor *actor) {
     if (moveData->state == 0 && gLevelId == 4 && flag_is_set(0x44) != 0) {
         register_actor_spawn(obj, obj->f7A);
         t = obj->info->h12 * 2;
-        transformVector(0.0f, 0.0f, t, &delta, obj->rot);
+        transform_vector(0.0f, 0.0f, t, &delta, obj->rot);
         obj->pos.x += delta.x;
         obj->pos.y += delta.y;
         obj->pos.z += delta.z;
@@ -54,15 +54,15 @@ void update_sliding_object(Actor *actor) {
                 moveData->count = 0;
                 moveData->state = objKind;
                 soundPos = obj->pos;
-                transformVector(0.0f, 0.0f, travel * *(f32 *)0x2030B8, &delta, obj->rot);
+                transform_vector(0.0f, 0.0f, travel * *(f32 *)0x2030B8, &delta, obj->rot);
                 soundPos.x += delta.x;
                 soundPos.y += delta.y;
                 soundPos.z += delta.z;
-                playSound(0x132, &soundPos, 0);
+                play_sound(0x132, &soundPos, 0);
                 break;
             }
         } else {
-            transformVector(0.0f, 0.0f, moveData->step, &delta, obj->rot);
+            transform_vector(0.0f, 0.0f, moveData->step, &delta, obj->rot);
             obj->pos.x += delta.x;
             obj->pos.y += delta.y;
             obj->pos.z += delta.z;

@@ -16,10 +16,10 @@ typedef struct {
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *alloc_vertices(s32);
-void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
+void spawn_sprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 extern Texture *gLoadedObject;
 extern Vec3f gParticleVelBase;
 extern Texture D_80036B9C;
@@ -65,10 +65,10 @@ void update_spark_particle_trail(Spark *spark) {
     spark->vel.x *= 0.85f / gEffectState.dt;
     spark->vel.y *= 0.85f / gEffectState.dt;
     spark->vel.z *= 0.85f / gEffectState.dt;
-    headTexture = (Texture *)acquireObject(0x17);
+    headTexture = (Texture *)acquire_object(0x17);
     gLoadedObject = headTexture;
     if (headTexture != NULL) {
-        spawnSprite(spark->pos.x, spark->pos.y, spark->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, headTexture);
+        spawn_sprite(spark->pos.x, spark->pos.y, spark->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, headTexture);
     }
     gLoadedObject = &D_80036B9C;
     trail = spark->trail;
@@ -82,7 +82,7 @@ void update_spark_particle_trail(Spark *spark) {
             trail->count = 15;
         }
         if (trail->count >= 2) {
-            gLoadedObject = (Texture *)acquireObject(0x18);
+            gLoadedObject = (Texture *)acquire_object(0x18);
             if (gLoadedObject != NULL) {
                 trailVerts = alloc_vertices(trail->count * 4);
                 if (trailVerts != NULL) {

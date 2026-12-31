@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK *);     /* extern */
+s32 alloc_zeroed_block(M2C_UNK, M2C_UNK, M2C_UNK *);     /* extern */
 M2C_UNK init_asset_archives();                            /* extern */
 M2C_UNK create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_100560;
@@ -34,9 +34,9 @@ extern s32 gUnpackStateBuffer;
 void start_unpack_thread_and_alloc_buffers(void) {
     init_asset_archives();
     create_thread(&D_104500, 0x200, 0x75, 2);
-    gCompressedChunkBuffer = allocZeroedBlock(0x4200, 5, &D_100560);
-    gDecompressedChunkBuffer = allocZeroedBlock(0x4200, 5, &D_100560);
-    gUnpackStateBuffer = allocZeroedBlock(0x314, 4, &D_100560);
-    gSharedChunkTable = allocZeroedBlock(0x800, 4, &D_100560);
+    gCompressedChunkBuffer = alloc_zeroed_block(0x4200, 5, &D_100560);
+    gDecompressedChunkBuffer = alloc_zeroed_block(0x4200, 5, &D_100560);
+    gUnpackStateBuffer = alloc_zeroed_block(0x314, 4, &D_100560);
+    gSharedChunkTable = alloc_zeroed_block(0x800, 4, &D_100560);
 }
 

@@ -26,7 +26,7 @@ extern M2C_UNK gCamera;
  * Spawns an oriented particle and a second particle at the camera (both with the zero base velocity
  * vector), then, if the second spawn succeeded, starts a white screen fade (mode 1, duration 0x46) and
  * sets that particle's state to 0 and its duration/life to a constant. Called by script command 7 in
- * executeScriptCommand. The Euler matrix built at the start is not passed on (as in
+ * execute_script_command. The Euler matrix built at the start is not passed on (as in
  * spawn_burst_on_effect_contact).
  */
 void spawn_camera_particles_and_screen_fade(void) {

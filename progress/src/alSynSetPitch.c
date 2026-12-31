@@ -1,4 +1,4 @@
-void *__allocParam(void);
+void *__alloc_param(void);
 
 /**
  * Nintendo AL audio-library call: sets a voice's pitch. If the voice's
@@ -12,7 +12,7 @@ void alSynSetPitch(char *driver, char *voice, f32 pitch) {
     char *param;
     char *handler;
     if (*(char **)(voice + 8) != NULL) {
-        param = __allocParam();
+        param = __alloc_param();
         if (param != NULL) {
             *(s32 *)(param + 4) = *(s32 *)(driver + 0x1C) + *(s32 *)(*(char **)(voice + 8) + 0xD8);
             *(s16 *)(param + 8) = 7;

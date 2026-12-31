@@ -4,7 +4,7 @@ extern s32 gSaveMenuMode;
 extern u8 gSaveMenuItemIndex;
 extern s32 gSaveMenuList;
 void *get_menu_item();
-s32 setMem();
+s32 set_mem();
 s32 begin_save_pak_scan();
 s32 str_len();
 
@@ -25,7 +25,7 @@ char *__repair_addr;
 __repair_addr = (char *)((u8 *)item + gEffectState[0x8E] * 4);
 
         nameLength = str_len(*(s32 *)(__repair_addr));
-        setMem(*(s32 *)((u8 *)item + (gEffectState[0x8E] << 2)), 0, nameLength);
+        set_mem(*(s32 *)((u8 *)item + (gEffectState[0x8E] << 2)), 0, nameLength);
         item = (s32 *)item[0x34 / 4];
     }
     begin_save_pak_scan(0);

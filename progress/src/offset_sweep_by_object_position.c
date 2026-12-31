@@ -18,7 +18,7 @@ typedef struct { float field_0; float field_4; float field_8; float field_C; flo
 /**
  * Converts a sweep state from the active object's local space back to world space: adds the position
  * of gActiveObject (floats at +0x24/+0x28/+0x2C) to each of the state's three float triples - start
- * (+0x00), end (+0x0C) and hit position (+0x80). Called by trace_sweep and traceLineOfSight right
+ * (+0x00), end (+0x0C) and hit position (+0x80). Called by trace_sweep and trace_line_of_sight right
  * after sweep_level_bsp, before they copy the state out / read the hit flag.
  */
 void offset_sweep_by_object_position(void *sweepState) {

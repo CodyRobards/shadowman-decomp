@@ -1,7 +1,7 @@
 void append_candidate_entry(void *, s32 *, u16 *);
 s32 *pick_random_candidate_entry(void *, s32 *, u16);
 s32 is_actor_beyond_weapon_range();
-s32 randomNext();
+s32 random_next();
 extern s32 D_80033208;
 extern s32 D_80033270;
 extern s32 D_800332F0;
@@ -55,7 +55,7 @@ s32 *pick_weighted_candidate_entry(void *actor) {
     totalWeight = *(u8 *)((s8 *)weights + 0);
     runningTotal1 = totalWeight + (*(u8 *)((s8 *)weights + 1)); totalWeight = runningTotal1;
     runningTotal2 = totalWeight + (*(u8 *)((s8 *)weights + 2)); totalWeight = runningTotal2;
-    roll = randomNext() % (s32)totalWeight;
+    roll = random_next() % (s32)totalWeight;
     cameraYChecked = gCameraPosY;
     if (480.00003f <= cameraYChecked) {
         switch (beyondRange & 0xFF) {

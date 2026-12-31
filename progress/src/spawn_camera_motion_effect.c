@@ -3,7 +3,7 @@ typedef struct CameraEffectDef CameraEffectDef;
 /* Camera-motion object holding the 0x40-byte motion transform table. */
 typedef struct CameraMotionObject CameraMotionObject;
 
-s8 *setMem(s8 *, s8, s32);
+s8 *set_mem(s8 *, s8, s32);
 void transform_motion_point(void *, s32, void *, void *);
 void *spawn_effect_at(void *, void *, CameraEffectDef *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
@@ -26,7 +26,7 @@ void spawn_camera_motion_effect(void) {
     f32 inputPoint[4];
     f32 worldPoint[4];
 
-    setMem((s8 *) inputPoint, 0, 0xC);
+    set_mem((s8 *) inputPoint, 0, 0xC);
     transform_motion_point(&gCameraMotion, D_80072BC8, inputPoint, worldPoint);
     if (spawn_effect_at(worldPoint, inputPoint, &D_21792C, 0, 0, 0) == NULL) {
         play_indexed_sound(worldPoint, 0x48);

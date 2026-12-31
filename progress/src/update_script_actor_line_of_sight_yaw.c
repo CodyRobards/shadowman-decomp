@@ -1,6 +1,6 @@
 typedef struct { s32 x; f32 y; s32 z; } Vec3I;
 typedef s32 M2C_UNK;
-M2C_UNK traceLineOfSight(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
+M2C_UNK trace_line_of_sight(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
 extern u8 gFrameCounters[];
 extern void *gBody;
 extern s32 gTraceResult;
@@ -19,7 +19,7 @@ void update_script_actor_line_of_sight_yaw(u8 *scriptActor) {
     cameraPoint.y += *(f32 *)0x101f68;
     *(Vec3I *)&bodyPoint = *(Vec3I *)((u8 *)gBody + 0x24);
     bodyPoint.y += *(f32 *)0x101f6c;
-    traceLineOfSight(&cameraPoint, &bodyPoint, 0x41200000, 3);
+    trace_line_of_sight(&cameraPoint, &bodyPoint, 0x41200000, 3);
     cooldown = 2;
     if (gTraceResult == 1) {
         if (scriptActor[1] != 0) {

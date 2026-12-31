@@ -8,7 +8,7 @@ typedef struct {
   s16 next[3];
 } Obj;
 extern Ent *D_80072BA0;
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 
 /**
  * For each of a node's three motion slots with a running animation, checks the slot's current motion
@@ -29,7 +29,7 @@ void tick_motion_events(Obj *obj, u8 *node) {
         if (hasEvent && elapsedTime >= event->time) {
           D_80072BA0 = event;
           if (event->sound != -1) {
-            playSound(event->sound, node + 0x24, 0);
+            play_sound(event->sound, node + 0x24, 0);
           }
           if (event->fn != 0) {
             event->fn();

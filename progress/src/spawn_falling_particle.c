@@ -1,4 +1,4 @@
-f32 randomScaled ( f32 ) ;
+f32 random_scaled ( f32 ) ;
 void * spawn_particle ( s32 , s32 , char * ) ;
 extern char gFallingParticleTag [ ] ;
 /* Falling-particle object (same layout update_falling_particle steps):
@@ -44,7 +44,7 @@ scaleRandomRange = * ( ( f32 * ) 0x215C68 ) ;
 ( ( FallingParticle * ) particle ) -> state = 0 ;
 ( ( FallingParticle * ) particle ) -> life = initialLife ;
 ( ( FallingParticle * ) particle ) -> timer = initialLife ;
-randomScale = randomScaled ( scaleRandomRange ) ;
+randomScale = random_scaled ( scaleRandomRange ) ;
 particleScale = randomScale + ( * ( ( f32 * ) 0x215C6C ) ) ;
 zeroRotation = 0.0f ;
 ( ( FallingParticle * ) particle ) -> type = 0 ;

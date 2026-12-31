@@ -1,8 +1,8 @@
 extern s32 gFrameTicks;
 extern s32 tick_countdown_timer(TimedState44924 *);
 extern void complete_state_transition(TimedState44924 *);
-extern void playSound(s32, void *, s32);
-extern void transformVector(f32, f32, f32, f32 *, void *);
+extern void play_sound(s32, void *, s32);
+extern void transform_vector(f32, f32, f32, f32 *, void *);
 
 /**
  * One step of a timed state machine for an object and its partner (the
@@ -24,7 +24,7 @@ s32 update_timed_partner_state_reverse(TimedState44924 *obj)
     case 1:
         if (partner->flag == 1) {
             if (tick_countdown_timer(obj)) {
-                playSound(0x170, &partner->x, 0);
+                play_sound(0x170, &partner->x, 0);
                 obj->accumulator = 0;
                 obj->state = 2;
             }
@@ -40,7 +40,7 @@ s32 update_timed_partner_state_reverse(TimedState44924 *obj)
             obj->state = 3;
         {
             f32 out[3];
-            transformVector(0.0f, 0.0f, gFrameTicks * 4, out, partner->rotation);
+            transform_vector(0.0f, 0.0f, gFrameTicks * 4, out, partner->rotation);
             partner->x -= out[0];
             partner->y -= out[1];
             partner->z -= out[2];

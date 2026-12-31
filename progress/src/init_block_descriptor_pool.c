@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK; typedef s16 M2C_UNK16;
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK);
+M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gBlockDescriptorTable; extern M2C_UNK *gBlockDescriptorPoolHead; extern s32 gCachedFreeDescriptor;
 
 /**
@@ -14,7 +14,7 @@ extern M2C_UNK gBlockDescriptorTable; extern M2C_UNK *gBlockDescriptorPoolHead; 
 void init_block_descriptor_pool(void) {
  s32 index; s16 nextIndex, i; s32 poolNextOffset;
   s32 nextFieldOffset;
- gBlockDescriptorPoolHead=&gBlockDescriptorTable; setMem(&gBlockDescriptorTable,0,0x7D0); i=0;
+ gBlockDescriptorPoolHead=&gBlockDescriptorTable; set_mem(&gBlockDescriptorTable,0,0x7D0); i=0;
  do {
   index=i;
   if(index<0x63) {

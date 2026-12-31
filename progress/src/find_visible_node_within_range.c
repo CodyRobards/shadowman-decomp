@@ -4,7 +4,7 @@ typedef struct { f32 key; s16 val; } Item761;
 typedef struct { char pad[0x78]; s32 unk78; } State761;
 extern Rec761 *gNodes;
 extern State761 gSweepState;
-s32 traceLineOfSight(Vec761 *, Vec761 *, f32, s32);
+s32 trace_line_of_sight(Vec761 *, Vec761 *, f32, s32);
 void heap_sort_by_key_2(u32, Item761 *);
 s32 get_node_count(void);
 
@@ -72,7 +72,7 @@ s32 find_visible_node_within_range(Vec761 *position, f32 radius) {
                     targetPos.x = node->pos.x;
                     targetPos.y = node->pos.y + 100.0f;
                     targetPos.z = node->pos.z;
-                    traceLineOfSight(position, &targetPos, 10.0f, 3);
+                    trace_line_of_sight(position, &targetPos, 10.0f, 3);
                     candidateCount--;
                     if (gSweepState.unk78 == 0) {
                         if (p->val > nodeCount) return -1;

@@ -1,4 +1,4 @@
-s32 playSound();
+s32 play_sound();
 extern char gObjectTypeTable[];
 extern void *gView;
 extern s32 gLevelId;
@@ -52,19 +52,19 @@ void *play_sound_event_record(SoundEventRecord *event)
         event->payload.position[1] += *((f32 *)gView + 1);
         event->payload.position[2] += *((f32 *)gView + 2);
     case 1:
-        playSound(*(s16 *)((char *)event + 6), (s32)event->payload.position, 0);
+        play_sound(*(s16 *)((char *)event + 6), (s32)event->payload.position, 0);
         break;
     case 2:
         if (event->voiceFlagWord == 0xBA)
-            playSound(*(s16 *)((char *)event + 6), 0, 1);
+            play_sound(*(s16 *)((char *)event + 6), 0, 1);
         else
-            playSound(*(s16 *)((char *)event + 6), 0, 0);
+            play_sound(*(s16 *)((char *)event + 6), 0, 0);
         break;
     case 3:
         if ((u32)(gLevelId - 0x10) < 4)
         {
             s32 index = event->payload.objectIndex;
-            playSound(*(s16 *)((char *)event + 6), ((ObjectTypeRow *)gObjectTypeTable)[index].position, 0);
+            play_sound(*(s16 *)((char *)event + 6), ((ObjectTypeRow *)gObjectTypeTable)[index].position, 0);
         }
         break;
     }

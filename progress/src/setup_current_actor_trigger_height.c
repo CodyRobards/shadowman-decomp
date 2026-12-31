@@ -1,6 +1,6 @@
 void set_current_actor(void);
 void restore_current_actor(void);
-s32 randomNext(s32);
+s32 random_next(s32);
 s32 point_in_trigger_volume(f32, f32, s32);
 void force_play_actor_anim(s32, s32);
 extern f32 gTriggerVolumeBound;
@@ -41,9 +41,9 @@ void setup_current_actor_trigger_height(void)
   *((s32 *) (gActor + 0x44)) |= 0x20000;
   do
   {
-    firstRandom = randomNext(0x20000);
+    firstRandom = random_next(0x20000);
     *((s16 *) (gActor + 0xAA)) = (s16) ((firstRandom % 100) + 0x64);
-    secondRandom = randomNext(firstRandom / 100);
+    secondRandom = random_next(firstRandom / 100);
     *((s16 *) (gActor + 0xAA)) = 0x64;
     *((s16 *) (gActor + 0x9C)) = (s16) (secondRandom % 10);
     force_play_actor_anim(6, 0);

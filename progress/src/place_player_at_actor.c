@@ -16,7 +16,7 @@ extern Camera gCamera;
 extern f32 gApproachYaw;
 extern View gCameraSweep;
 extern s32 gApproachYDrop;
-void buildRotationMatrix(Vec3 *, Mat33 *);
+void build_euler_rotation_matrix(Vec3 *, Mat33 *);
 static inline void mulVec(Vec3 *o, Mat33 *m, Vec3 *v) {
     o->x = v->x * m->m[0][0] + v->y * m->m[0][1] + v->z * m->m[0][2];
     o->y = v->x * m->m[1][0] + v->y * m->m[1][1] + v->z * m->m[1][2];
@@ -49,7 +49,7 @@ void place_player_at_actor(void) {
         animatedRot.x += actorAnim->rotRate.x * gFrameDelta;
         animatedRot.y += actorAnim->rotRate.y * gFrameDelta;
         animatedRot.z += actorAnim->rotRate.z * gFrameDelta;
-        buildRotationMatrix(&animatedRot, &rotMtx.r);
+        build_euler_rotation_matrix(&animatedRot, &rotMtx.r);
         localOffset.z = gApproachDist;
         mulVec(&offset, &rotMtx.r, &localOffset);
     } else {

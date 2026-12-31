@@ -76,7 +76,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
   }
   fixedMatrix = alloc_fixed_matrix();
   if (fixedMatrix == 0) {
-    freeBuffer(vertexBuffer);
+    free_buffer(vertexBuffer);
     return;
   }
   convert_float_matrix_to_fixed(mf, fixedMatrix);

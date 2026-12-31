@@ -22,7 +22,7 @@ typedef struct {
 extern ActorPairState4938C *gActorPairStatePtr;
 extern s32 flag_is_set(s32);
 extern void queue_random_sound(void);
-extern void playSound(s32, void *, s32);
+extern void play_sound(s32, void *, s32);
 
 /**
  * Companion to update_paired_actor_sequence's paired-actor handling. If flag 0xA7 is
@@ -47,12 +47,12 @@ void start_selected_actor_track_player(Object4938C *object) {
     if (actor == state->actors[0]) {
         if (state->mode == 1 && state->active == 0 && player->mode == 0) {
             player->mode = state->mode;
-            playSound(0x15E, (char *)actor + 0x24, 0);
+            play_sound(0x15E, (char *)actor + 0x24, 0);
         }
     } else if (actor == state->actors[1]) {
         if (state->mode == 1 && state->active == state->mode && player->mode == 0) {
             player->mode = state->active;
-            playSound(0x15E, (char *)actor + 0x24, 0);
+            play_sound(0x15E, (char *)actor + 0x24, 0);
         }
     }
 }

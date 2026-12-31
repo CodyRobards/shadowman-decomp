@@ -42,10 +42,10 @@ extern PReq gSaveRequest;
 extern u8 D_80046380[];
 extern u8 gSineToggleQueue[];
 extern s32 D_2D70A8[];
-s32 receiveMessage(void *, void *, s32);
-s32 sendMessage(void *, void *, s32);
-void setMem(void *, s32, s32);
-s32 mapSaveReply(s32);
+s32 receive_message(void *, void *, s32);
+s32 send_message(void *, void *, s32);
+void set_mem(void *, s32, s32);
+s32 map_save_reply(s32);
 void build_save_entry_name(void *, void *);
 u8 find_unused_save_name_char(void);
 
@@ -66,8 +66,8 @@ s32 step_save_pak_scan(void)
   PEntry *emptyEntry;
   PEntry *entry;
 
-  receiveMessage(&gSaveMenuState, &replyMessage, 1);
-  mappedReply = mapSaveReply(replyMessage);
+  receive_message(&gSaveMenuState, &replyMessage, 1);
+  mappedReply = map_save_reply(replyMessage);
   switch ((u32) gSaveMenuState.mode)
   {
     case 0:
@@ -77,7 +77,7 @@ s32 step_save_pak_scan(void)
       gSaveRequest.type = 1;
       gSaveRequest.slotIndex = gSaveMenuState.index;
       gSaveRequest.headerBuffer = &gSaveMenuState.entries[gSaveMenuState.index].state;
-      sendMessage(gSineToggleQueue, D_80046380, 1);
+      send_message(gSineToggleQueue, D_80046380, 1);
       return 1;
     case 1:
       if (mappedReply == 6)
@@ -85,7 +85,7 @@ s32 step_save_pak_scan(void)
         entryOffset = (PEntry *) (gSaveMenuState.index << 4);
         entryOffsetTimes15 = (PEntry *) ((u32) entryOffset - gSaveMenuState.index);
         emptyEntry = (PEntry *) ((u32) gSaveMenuState.entries + ((u32) entryOffsetTimes15 << 2));
-        setMem(emptyEntry, 0, sizeof(PEntry));
+        set_mem(emptyEntry, 0, sizeof(PEntry));
         __builtin_memcpy(emptyEntry->name, D_2D70A8, 6);
         emptyEntry->isShadowmanSave = 0;
         emptyEntry->pages = 0;
@@ -118,7 +118,7 @@ s32 step_save_pak_scan(void)
         gSaveRequest.type = 2;
         gSaveRequest.resultBuffer = &gSaveMenuState.pakSizeResult;
       }
-      sendMessage(gSineToggleQueue, D_80046380, 1);
+      send_message(gSineToggleQueue, D_80046380, 1);
       return 1;
     case 2:
       if (mappedReply != 0)

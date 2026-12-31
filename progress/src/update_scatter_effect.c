@@ -1,8 +1,8 @@
 extern f32 gEffectDelta;
 s32 stop_sound(s32);
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 void finish_expired_effect(EffectActor *);
 s32 play_sound_by_index(EffectActor *, s32);
@@ -44,7 +44,7 @@ void update_scatter_effect(EffectActor *effect)
         for (; i < 3U; i++) {
             spawn_scatter_particle((f32 *) &effect->position, (f32 *) &effect->velocity, 0.2f, 15.0f, 2);
         }
-        if ((*((f32 *) 0x2163A8)) < randomScaled(*((f32 *) 0x2163A4))) {
+        if ((*((f32 *) 0x2163A8)) < random_scaled(*((f32 *) 0x2163A4))) {
             for (i = 0; i < 3U; i++) {
                 spawn_scatter_particle((f32 *) &effect->position, (f32 *) &effect->velocity, 0.2f, 60.0f, 2);
             }
@@ -52,22 +52,22 @@ void update_scatter_effect(EffectActor *effect)
     } else {
         randRange = *((f32 *) 0x2163AC);
         for (; i < 3U; i++) {
-            scatterDir[0] = randomOffset(randRange);
-            scatterDir[1] = randomOffset(randRange);
-            scatterDir[2] = randomOffset(randRange);
+            scatterDir[0] = random_offset(randRange);
+            scatterDir[1] = random_offset(randRange);
+            scatterDir[2] = random_offset(randRange);
             spawn_scatter_particle((f32 *) &effect->position, scatterDir, 0.9f, 15.0f, 2);
         }
-        if ((randomNext() % 10) >= 8) {
+        if ((random_next() % 10) >= 8) {
             {
                 f32 zero = 0.0f;
                 scatterDir[2] = zero;
                 scatterDir[0] = zero;
             }
-            scatterDir[1] = randomScaled(*((f32 *) 0x2163B0)) + (*((f32 *) 0x2163B4));
+            scatterDir[1] = random_scaled(*((f32 *) 0x2163B0)) + (*((f32 *) 0x2163B4));
             spawnPos = effect->position;
             randRange2 = *((f32 *) 0x2163B8);
-            spawnPos.x += randomOffset(randRange2);
-            spawnPos.z += randomOffset(randRange2);
+            spawnPos.x += random_offset(randRange2);
+            spawnPos.z += random_offset(randRange2);
             spawn_scatter_particle((f32 *) &spawnPos, scatterDir, 0.9f, 15.0f, 2);
         }
     }
@@ -75,9 +75,9 @@ void update_scatter_effect(EffectActor *effect)
     if (effect->lifetime <= 0.0f) {
         randRange3 = *((f32 *) 0x2163BC);
         for (; i < 16U; i++) {
-            scatterDir[0] = randomOffset(randRange3);
-            scatterDir[1] = randomOffset(randRange3);
-            scatterDir[2] = randomOffset(randRange3);
+            scatterDir[0] = random_offset(randRange3);
+            scatterDir[1] = random_offset(randRange3);
+            scatterDir[2] = random_offset(randRange3);
             spawn_scatter_particle((f32 *) &effect->position, scatterDir, 0.94f, 35.0f, 2);
         }
         soundHandle = effect->soundHandle;

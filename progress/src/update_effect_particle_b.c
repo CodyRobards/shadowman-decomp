@@ -1,7 +1,7 @@
-f32 randomScaled(f32);
+f32 random_scaled(f32);
 s32 build_euler_matrix(void *, void *);
 s32 draw_object(void *, s32, s32, s32);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 s32 get_model(s32, s32);
 s32 sweep_effect_particle(void *, f32);
 s32 play_indexed_sound(void *, s32);
@@ -87,9 +87,9 @@ void update_effect_particle_b(S8029AD6C *arg0) {
         loc.vecA0[2] = dz;
         if (((dx * dx) + (dy * dy) + (dz * dz)) < *(f32 *)0x215B2C) {
             c30 = *(f32 *)0x215B30;
-            arg0->unk18[0] = arg0->unk18[0] + (gCamera.unk0C * (randomScaled(c30) + c30));
-            arg0->unk18[1] = arg0->unk18[1] + (randomScaled(*(f32 *)0x215B34) + *(f32 *)0x215B38);
-            arg0->unk18[2] = arg0->unk18[2] + (gCamera.unk14 * (randomScaled(c30) + c30));
+            arg0->unk18[0] = arg0->unk18[0] + (gCamera.unk0C * (random_scaled(c30) + c30));
+            arg0->unk18[1] = arg0->unk18[1] + (random_scaled(*(f32 *)0x215B34) + *(f32 *)0x215B38);
+            arg0->unk18[2] = arg0->unk18[2] + (gCamera.unk14 * (random_scaled(c30) + c30));
             play_indexed_sound(arg0, 0x28);
         }
     } else if (sweep_effect_particle(arg0, 0.4f) & 0xFF) {
@@ -103,7 +103,7 @@ void update_effect_particle_b(S8029AD6C *arg0) {
     }
     modelId = get_model(arg0->unk6C, arg0->unk58);
     if (modelId != 0) {
-        temp_v0_2 = acquireObject(((S8002C63C *)((u8 *)&gModelTable + (arg0->unk6C * 0x10)))->unk08);
+        temp_v0_2 = acquire_object(((S8002C63C *)((u8 *)&gModelTable + (arg0->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
         if (temp_v0_2 != 0) {
             *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)arg0->pos;

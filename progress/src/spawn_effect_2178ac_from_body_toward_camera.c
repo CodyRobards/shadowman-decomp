@@ -10,7 +10,7 @@ typedef struct {
     u8 effectEntryId;
 } EffectSpawnActor;
 
-u32 randomNext(void);
+u32 random_next(void);
 f32 clamp_f32_symmetric(f32);
 void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_2178AC[];
@@ -19,7 +19,7 @@ extern BodyCameraPoint gCamera;
 extern EffectSpawnActor *gActor;
 
 static inline s32 random_in_range(u16 lowest, s32 highest) {
-    s32 r = randomNext();
+    s32 r = random_next();
     return r % (highest - lowest + 1) + lowest;
 }
 

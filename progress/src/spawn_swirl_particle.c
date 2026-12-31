@@ -41,9 +41,9 @@ extern char gSwirlParticleType[];
 extern f32 gEffectFrameTimes[];
 
 SwirlParticle *spawn_particle(void *, s32, void *);
-SwirlAuxData *allocZeroedBlock(s32, s32, s32);
+SwirlAuxData *alloc_zeroed_block(s32, s32, s32);
 f32 math_cos(f32);
-s32 randomNext(void);
+s32 random_next(void);
 f32 math_sin(f32);
 
 /**
@@ -71,7 +71,7 @@ SwirlParticle *spawn_swirl_particle(void *position)
         particle->rotationZ = zero;
         particle->rotationX = zero;
         particle->velocity = gParticleVelBase;
-        auxData = allocZeroedBlock(0x9C, 2, 0);
+        auxData = alloc_zeroed_block(0x9C, 2, 0);
         particle->auxData = auxData;
         if (auxData != NULL) {
             auxData->firstWord = 0;
@@ -90,8 +90,8 @@ SwirlParticle *spawn_swirl_particle(void *position)
         particle->position.y += particle->velocity.y;
         particle->position.z += particle->velocity.z;
         particle->scale = swirlSpeed;
-        particle->flags = randomNext() % 2;
-        particle->rotationY = randomNext() % 360;
+        particle->flags = random_next() % 2;
+        particle->rotationY = random_next() % 360;
         if (particle->flags == 1) {
             particle->rotationY -= gEffectFrameTimes[1] * *(f32 *)0x21610C;
         } else {

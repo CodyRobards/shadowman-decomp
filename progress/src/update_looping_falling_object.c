@@ -15,7 +15,7 @@ extern f32 gFallingSpinX;
 extern f32 gFallingSpinY;
 extern f32 gFallingSpinZ;
 extern void *jtbl_203168[];
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 void register_actor_spawn(LoopFallObject *, s32);
 
 /**
@@ -48,7 +48,7 @@ case_a:
         object->velocity.y = startVelY;
         object->velocity.z = startVelZ;
         if (object->resetRequest == 0) {
-            playSound(-1, &object->position, 0);
+            play_sound(-1, &object->position, 0);
             register_actor_spawn(object, 1);
         }
         object->resetRequest = 0;

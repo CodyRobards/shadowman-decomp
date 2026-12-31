@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void send_audio_sound_request(s32, s32, s32, s32);
-void waitPiDmaDone(void);
+void wait_pi_dma_done(void);
 void reset_active_entities(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void clear_actor_slot(s32);
@@ -32,7 +32,7 @@ void setup_level_camera_and_actors(void) {
     u8 *levelTable;
     u8 *levelEntry;
 
-    waitPiDmaDone();
+    wait_pi_dma_done();
     send_audio_sound_request(0x28, -1, 1, 0x7F);
     entityPool = M2C_FIELD(gCurrentLevel, s32 *, 0x10);
     gOverlayEffectAngle = 1;

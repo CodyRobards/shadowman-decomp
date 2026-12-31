@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *memBlockAllocZeroed(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
 void create_task(s32 *, s32, s32, s32, s32);
 extern s32 D_8002D494;
 typedef struct { s32 w[3]; } __repair_words3;
@@ -23,7 +23,7 @@ typedef struct { unsigned char pad_0[12]; f32 field_C; s16 field_10; s16 field_1
  */
 s32 spawn_queued_object_task(void *position, s16 value10, s16 value14, s16 modelId, f32 floatValue) {
     void *taskRecord;
-    taskRecord = memBlockAllocZeroed(0x1C, 2, 0);
+    taskRecord = mem_block_alloc_zeroed(0x1C, 2, 0);
     *(__repair_words3 *)taskRecord = *(__repair_words3 *)position;
     ((__repair_record_temp_v0*)taskRecord)->field_12 = modelId;
     ((__repair_record_temp_v0*)taskRecord)->field_10 = value10;

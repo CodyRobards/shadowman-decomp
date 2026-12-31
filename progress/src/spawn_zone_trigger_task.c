@@ -1,4 +1,4 @@
-void *memBlockAllocZeroed(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
 void create_task(s32 *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 s32 get_object_list_heads(void);
 extern char D_1006F0[];
@@ -20,7 +20,7 @@ void spawn_zone_trigger_task(void *trigger) {
     void *triggerRecord;
 
     triggerRecord = trigger;
-    taskArg = memBlockAllocZeroed(0x24, 2, 0);
+    taskArg = mem_block_alloc_zeroed(0x24, 2, 0);
     (*(s8 *)((char *)(taskArg) + 0)) = 0;
     (*(s16 *)((char *)(taskArg) + 2)) = (s16) (s8) *((*(s32 *)((char *)(triggerRecord) + 0x58)) + D_1006F0);
     (*(u8 *)((char *)(taskArg) + 4)) = (u8) (*(u8 *)((char *)(triggerRecord) + 0x57));

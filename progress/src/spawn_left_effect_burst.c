@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnEffectBurst(M2C_UNK);                     /* extern */
+M2C_UNK spawn_effect_burst(M2C_UNK);                     /* extern */
 
 /**
- * Spawns the effect burst for the left side (side 0) of the actor by forwarding to spawnEffectBurst,
+ * Spawns the effect burst for the left side (side 0) of the actor by forwarding to spawn_effect_burst,
  * which sprays particles around the spawned effect and queues its sound.
  */
 void spawn_left_effect_burst(void) {
-    spawnEffectBurst(0);
+    spawn_effect_burst(0);
 }
 

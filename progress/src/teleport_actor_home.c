@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();
+s32 random_next();
 void commit_actor_attack();
 /* Actor body transform: rotation angles (pitch, yaw, roll) at +0x18 and
  * world position at +0x24, as in teleport_actor_to_random_spot. */
@@ -40,7 +40,7 @@ void teleport_actor_home(void) {
     gActor->position[0] = gActor->homePosition[0];
     gActor->position[1] = gActor->homePosition[1];
     gActor->position[2] = gActor->homePosition[2];
-    gActor->teleportTimer = (s16) ((randomNext() & 0x3F) + 0xF);
+    gActor->teleportTimer = (s16) ((random_next() & 0x3F) + 0xF);
     commit_actor_attack(gActor->attackType);
     gBody->rotation[1] = (f32) gActor->savedYaw;
 }

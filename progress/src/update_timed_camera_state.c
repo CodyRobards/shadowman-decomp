@@ -19,7 +19,7 @@ extern s32 D_8002D48C;
 s32 receive_reply_is_zero(s32);
 void send_channel_stop_message(void);
 s32 tick_countdown_timer(A43B08 *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void set_active_model(s32, s32, s32);
 void set_mode2_camera_position_and_target(void *, void *, void *);
 void complete_state_transition(A43B08 *);
@@ -50,7 +50,7 @@ s32 update_timed_camera_state(A43B08 *step) {
                 D_80075510->unk16 = 1;
             }
             step->holdTimer = step->duration;
-            transformVector(0.0f, 0.0f, 1000.0f, &D_80070798, model->matrix);
+            transform_vector(0.0f, 0.0f, 1000.0f, &D_80070798, model->matrix);
             D_80070798.x += model->position.x;
             D_80070798.y += model->position.y;
             D_80070798.z += model->position.z;

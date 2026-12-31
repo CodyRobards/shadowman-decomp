@@ -27,13 +27,13 @@ typedef struct
   s32 savedObject;
   u8 pad6C[0xC];
 } Work;
-s8 *setMem(s8 *, s8, s32);
-s32 acquireObject(s32);
+s8 *set_mem(s8 *, s8, s32);
+s32 acquire_object(s32);
 s32 get_model(s32, f32);
 void update_model_ripple(Handle *, u8, s32, s32, f32);
 void stamp_per_vertex_byte(Handle *, u16);
 void push_view_matrix(void *);
-void anglesToMatrix(Work *, Mtx34 *);
+void angles_to_matrix(Work *, Mtx34 *);
 void multiply_3x4_matrices(void *, void *, void *);
 void build_instance_vertex_lights(Handle *);
 void project_and_draw_model(Handle *, s32);
@@ -60,7 +60,7 @@ void draw_model_instance(s32 modelId, u32 frame, s32 objectId, s32 vertexByte, s
   Mtx34 combined;
   Mtx34 scaleMatrix;
   u8 *viewMatrix;
-  setMem((s8 *)&scaleMatrix, 0, 0x30);
+  set_mem((s8 *)&scaleMatrix, 0, 0x30);
   work.pos = *position;
   work.rot.x = 0;
   work.rot.y = 0;
@@ -69,7 +69,7 @@ void draw_model_instance(s32 modelId, u32 frame, s32 objectId, s32 vertexByte, s
   work.zero54 = 0;
   work.scale = *((f32 *) 0x20E490);
   work.alpha = alpha;
-  work.savedObject = acquireObject(objectId);
+  work.savedObject = acquire_object(objectId);
   {
     f64 d = (s32) frame;
     loop_goto_1:
@@ -91,7 +91,7 @@ void draw_model_instance(s32 modelId, u32 frame, s32 objectId, s32 vertexByte, s
   scaleMatrix.m[1][1] = scaleFactors[1];
   scaleMatrix.m[2][2] = scaleFactors[2];
   push_view_matrix(gView + 0x3C);
-  anglesToMatrix(&work, &work.mtx);
+  angles_to_matrix(&work, &work.mtx);
   work.mtx.t.x = work.rot.x;
   work.mtx.t.y = work.rot.y;
   work.mtx.t.z = work.rot.z;

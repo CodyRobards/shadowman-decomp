@@ -1,6 +1,6 @@
 void set_flag(s32);
 s32 flag_is_set(s32);
-s32 playSound(s16, s32, s32);
+s32 play_sound(s16, s32, s32);
 typedef struct { f32 v[4]; } Quad57DCC;
 extern Quad57DCC gSlideStartValues;
 extern s32 gFrameTicks;
@@ -45,8 +45,8 @@ void update_spring_slide_object(void *obj) {
         if (*(f32 *)(state + 8) < 0.0f) {
             *(s32 *)(state + 0) = 3;
             *(f32 *)(state + 8) = 0.0f;
-            playSound(0x1C6, (s32)(actor + 0x24), 0);
-            playSound(*(u16 *)(state + 6) + 0x1C5, (s32)(actor + 0x24), 0);
+            play_sound(0x1C6, (s32)(actor + 0x24), 0);
+            play_sound(*(u16 *)(state + 6) + 0x1C5, (s32)(actor + 0x24), 0);
         }
         return;
     case 3:
@@ -70,7 +70,7 @@ void update_spring_slide_object(void *obj) {
         if (*(f32 *)(state + 0xC) > *(f32 *)0x2037EC) {
             *(f32 *)(state + 0xC) = *(f32 *)0x2037EC;
             *(s32 *)(state + 0) = 4;
-            playSound(0x1C7, (s32)(actor + 0x24), 0);
+            play_sound(0x1C7, (s32)(actor + 0x24), 0);
         }
         *(f32 *)(actor + 0x28) = *(f32 *)(state + 0x10) + *(f32 *)(state + 0xC);
         break;

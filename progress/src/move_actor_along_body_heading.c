@@ -1,4 +1,4 @@
-void transformVector(f32, f32, f32, f32 *, void *);
+void transform_vector(f32, f32, f32, f32 *, void *);
 void turn_body_yaw(f32);
 void move_actor(f32, f32, f32, s32);
 extern void *gBody;
@@ -20,7 +20,7 @@ void move_actor_along_body_heading(f32 distance)
     f32 headingOffset[3];
     BodyHeadingOffsets *bodyOffsets;
 
-    transformVector(0.0f, 0.0f, distance, headingOffset, (char *)gBody + 0x34);
+    transform_vector(0.0f, 0.0f, distance, headingOffset, (char *)gBody + 0x34);
     bodyOffsets = gBody;
     bodyOffsets->x = headingOffset[0];
     move_actor(bodyOffsets->x, bodyOffsets->y, bodyOffsets->z = headingOffset[2], 0x10);

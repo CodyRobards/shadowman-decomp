@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 extern s32 gMenuWaveHeights[];
 extern s32 gMenuWavePhases[];
 extern f32 gMenuWaveSpeeds[];
@@ -25,8 +25,8 @@ void init_menu_wave_tables(void) {
   for(waveCol=0;waveCol<32;waveCol++) {
    byteOffset = (waveCol<<2); byteOffset += (waveRow<<7);
    (((Field_s32 *) ((u8*)gMenuWaveHeights+byteOffset))->v)=0;
-   (((Field_f32 *) ((u8*)gMenuWavePhases+byteOffset))->v)=randomScaled(*(f32*)0x2D7D74);
-   speed=randomOffset(*(f32*)0x2D7D78);
+   (((Field_f32 *) ((u8*)gMenuWavePhases+byteOffset))->v)=random_scaled(*(f32*)0x2D7D74);
+   speed=random_offset(*(f32*)0x2D7D78);
    speedPtr = (f32 *)((u8*)gMenuWaveSpeeds+byteOffset);
    *speedPtr = speed;
    if(speed<0) {

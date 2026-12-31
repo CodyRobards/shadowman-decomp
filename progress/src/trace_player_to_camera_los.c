@@ -7,7 +7,7 @@ extern WeaponTraceInfo gWeaponInfo[];
 #define CAMERA_TRACE_Y_OFFSET (*(f32 *)0x21526C)
 #define BODY_TRACE_Y_OFFSET (*(f32 *)0x215270)
 extern u8 gTraceResultByte;
-void traceLineOfSight(f32 *, f32 *, f32, s32);
+void trace_line_of_sight(f32 *, f32 *, f32, s32);
 
 /**
  * Checks the line of sight between the player and the camera: traces a
@@ -29,6 +29,6 @@ u8 trace_player_to_camera_los(void)
     bodyPoint[0] = gBody->position[0];
     bodyPoint[1] = gBody->position[1] + gWeaponInfo[gActor->weaponIndex].traceHeightOffset + BODY_TRACE_Y_OFFSET;
     bodyPoint[2] = gBody->position[2];
-    traceLineOfSight(bodyPoint, cameraPoint, 1.0f, 3);
+    trace_line_of_sight(bodyPoint, cameraPoint, 1.0f, 3);
     return gTraceResultByte;
 }

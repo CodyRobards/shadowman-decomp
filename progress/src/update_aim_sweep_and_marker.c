@@ -19,7 +19,7 @@ void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *);
 void transform_vec3(void *, void *, void *);
 void trace_sweep(void *, void *, f32);
 void dispatch_flagged_object_callbacks(s32, void *);
-s32 acquireObject(s32);
+s32 acquire_object(s32);
 extern u8 D_2A290C[];
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
@@ -60,7 +60,7 @@ void update_aim_sweep_and_marker(void)
   gAimTargetPoint.y = gSweepState.hitPoint.y;
   gAimTargetPoint.z = gSweepState.hitPoint.z;
   dispatch_flagged_object_callbacks(1, D_2A290C);
-  gLoadedObject = acquireObject(0x35);
+  gLoadedObject = acquire_object(0x35);
   if (gLoadedObject != 0)
   {
     u16 width = gScreenWidth;

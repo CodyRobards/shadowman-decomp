@@ -1,4 +1,4 @@
-void *__allocParam();
+void *__alloc_param();
 s32 samples_for_duration(void *, s32);
 
 typedef struct Filter { char pad[8]; void (*setParam)(void *, s32, void *); } Filter;
@@ -15,7 +15,7 @@ void alSynSetVolume(Synth *synth, Voice *voice, s16 volume, s32 duration)
     s32 voiceOffset;
 
     if (voice->pvoice) {
-        param = __allocParam();
+        param = __alloc_param();
         if (param != 0) {
             s32 currentTime = synth->paramSamples;
             voiceOffset = voice->pvoice->offset;

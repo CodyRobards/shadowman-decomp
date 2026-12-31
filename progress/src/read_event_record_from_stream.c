@@ -27,7 +27,7 @@ typedef struct {
     s32 checkArgs[6];
 } StreamEventRecord;
 
-s32 setMem();
+s32 set_mem();
 void sort_float_pairs(f32 *);
 s16 stream_read_s16(s32);
 s32 stream_read_u32(s32);
@@ -45,7 +45,7 @@ void compute_box_center_and_radius(f32 *, f32 *);
 void read_event_record_from_stream(StreamEventRecord *record, s32 stream) {
     f32 *box;
 
-    setMem(record, 0, 0x54);
+    set_mem(record, 0, 0x54);
     record->zoneId = (s32)stream_read_s16(stream);
     record->flags = stream_read_u32(stream);
     record->checkIndex = (s32)stream_read_s16(stream);

@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { u8 pad0[0x1C]; s32 soundHandle; u8 pad20[0x34]; Vec3f pos; u8 pad60[0xC]; Vec3f direction; } BurstActor;
 s32 play_sound_at(Vec3f *, s32, s16);
-void buildZRotationMatrix(f32);
+void build_z_rotation_matrix(f32);
 void build_direction_matrix(void *, f32 *);
 void spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern const s16 D_216C26;
@@ -38,7 +38,7 @@ void spawn_three_way_effect_burst(BurstActor *obj)
   step = 120.0f;
   for (i = 0, angle = 0.0f; i < 3; i++)
   {
-    buildZRotationMatrix(angle);
+    build_z_rotation_matrix(angle);
     src = &gBurstBaseDirection;
     mulVecByMatrix(&rotated, src, gZRotationMatrix);
     angle += step;

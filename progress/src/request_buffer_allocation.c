@@ -1,6 +1,6 @@
-void *allocZeroedBlock(s32, s32, s32);
-s32 receiveMessage(s32 *, s32 *, s32);
-s32 sendMessage(s32 *, void *, s32);
+void *alloc_zeroed_block(s32, s32, s32);
+s32 receive_message(s32 *, s32 *, s32);
+s32 send_message(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 gTlbPageManagerQueue;
 inline static int inline_fn(u32 pageCount, int entrySize, s32 slotListSize, int headerSize)
@@ -40,10 +40,10 @@ s32 request_buffer_allocation(s32 requestedSize, s32 allocationFlags)
   request.type = 3;
   request.requestedBytes = requestedSize;
   request.replyQueue = replyQueue;
-  pageGroup = allocZeroedBlock(inline_fn(pageCount, 4, slotListSize, 0x18), 3, 0);
+  pageGroup = alloc_zeroed_block(inline_fn(pageCount, 4, slotListSize, 0x18), 3, 0);
   request.pageGroup = pageGroup;
   *((s32 *) (((char *) pageGroup) + 8)) = allocationFlags;
-  sendMessage(&gTlbPageManagerQueue, &request, 1);
-  receiveMessage(replyQueue, &replyBuffer[1], 1);
+  send_message(&gTlbPageManagerQueue, &request, 1);
+  receive_message(replyQueue, &replyBuffer[1], 1);
   return replyBuffer[1];
 }

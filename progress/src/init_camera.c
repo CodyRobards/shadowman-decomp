@@ -77,7 +77,7 @@ extern struct { s32 x, y; } D_8007BE98;
 extern Save gEffectState;
 extern u8 D_8007DB79, gGameMode, D_8007DC05;
 
-void *memBlockAllocZeroed(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
 s32 lookup_texture_entry(void *, s16);
 void update_object_rotation_matrix(Instance *);
 void evaluate_animation_set(Instance *, Anim *);
@@ -152,14 +152,14 @@ void init_camera(void)
             gCameraLevelKind = 0;
         }
     }
-    gCamera.model = memBlockAllocZeroed(0x8D40, 2, 0);
-    gCameraAuxBuffer = memBlockAllocZeroed(0xA28, 2, 0);
+    gCamera.model = mem_block_alloc_zeroed(0x8D40, 2, 0);
+    gCameraAuxBuffer = mem_block_alloc_zeroed(0xA28, 2, 0);
     gCamera.m80 = lookup_texture_entry(gTextureArchive, index);
     load_camera_model();
     if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) update_camera_texture(0);
     gCameraMotion.count = *gCameraMotion.m48;
-    gCameraMotion.m40 = memBlockAllocZeroed(gCameraMotion.count * 0x40, 2, 0);
-    gCameraMotion.m44 = memBlockAllocZeroed(gCameraMotion.count * 0x30, 2, 0);
+    gCameraMotion.m40 = mem_block_alloc_zeroed(gCameraMotion.count * 0x40, 2, 0);
+    gCameraMotion.m44 = mem_block_alloc_zeroed(gCameraMotion.count * 0x30, 2, 0);
     D_80072BE4 = 3;
     D_80072BE0 = 2;
     D_80072BDC = 1;

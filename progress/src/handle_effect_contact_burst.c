@@ -10,8 +10,8 @@ typedef struct {
 } Effect;
 typedef struct { u8 pad[0x6C]; void *target; } HitTarget;
 typedef struct { u8 pad[8]; HitTarget *hitTarget; } ContactMsg;
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 void *spawn_effect(s32, Vec3 *, void *, f32, f32, s32);
 void play_sound_by_index(Effect *, s32);
 void run_contact_callback(Effect *, ContactMsg *);
@@ -55,24 +55,24 @@ void handle_effect_contact_burst(Effect *effect, s32 contactType, ContactMsg *co
         }
     }
     if (gEffectBounced == 1) {
-        f32 duration = randomScaled(3.0f);
+        f32 duration = random_scaled(3.0f);
         f32 sizeBase = 0.25f;
         duration += 2.0f;
-        spawn_effect(0x40, &effect->pos, gParticleVelBase, duration, randomScaled(sizeBase) + sizeBase, 1);
+        spawn_effect(0x40, &effect->pos, gParticleVelBase, duration, random_scaled(sizeBase) + sizeBase, 1);
     } else {
         f32 jitterRange = 75.0f;
         f32 sizeBase = 0.15f;
         f32 durationBase = 2.0f;
         f32 baseSize;
-        spawn_effect(0x40, &effect->pos, gParticleVelBase, 8.0f, randomScaled(sizeBase) + sizeBase, 1);
+        spawn_effect(0x40, &effect->pos, gParticleVelBase, 8.0f, random_scaled(sizeBase) + sizeBase, 1);
         baseSize = sizeBase;
         for (burstIndex = 0; burstIndex < 6; burstIndex++) {
             burstPos = effect->pos;
-            burstPos.x += randomOffset(jitterRange);
-            burstPos.y += randomOffset(jitterRange);
-            burstPos.z += randomOffset(jitterRange);
-            sizeBase = randomScaled(4.0f) + durationBase;
-            spawn_effect(0x40, &burstPos, gParticleVelBase, sizeBase, randomScaled(0.45f) + baseSize, 1);
+            burstPos.x += random_offset(jitterRange);
+            burstPos.y += random_offset(jitterRange);
+            burstPos.z += random_offset(jitterRange);
+            sizeBase = random_scaled(4.0f) + durationBase;
+            spawn_effect(0x40, &burstPos, gParticleVelBase, sizeBase, random_scaled(0.45f) + baseSize, 1);
         }
     }
     if (!(effect->flags & 4)) {

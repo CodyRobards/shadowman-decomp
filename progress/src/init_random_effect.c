@@ -1,6 +1,6 @@
 s32 play_sound_at(void *, s32, s32);
-s32 randomNext();
-f32 randomScaled(f32 a);
+s32 random_next();
+f32 random_scaled(f32 a);
 s32 init_effect_lifetime();
 typedef struct
 {
@@ -53,16 +53,16 @@ void init_random_effect(Obj *effect)
   effect->state = 0;
   effect->flags = flags | 1;
   effect->baseValue = temp_fv0;
-  angleXSeed = randomNext();
+  angleXSeed = random_next();
   effect->rotationX = (f32) (angleXSeed % 360);
-  angleYSeed = randomNext((angleXSeed / 360) * 3);
+  angleYSeed = random_next((angleXSeed / 360) * 3);
   effect->rotationY = (f32) (angleYSeed % 360);
-  angleZSeed = randomNext((angleYSeed / 360) * 3);
+  angleZSeed = random_next((angleYSeed / 360) * 3);
   value = *((f32 *) 0x216A68);
   effect->rotationZ = (f32) (angleZSeed % 360);
-  effect->scaleX = (f32) (randomScaled(value) + value);
-  effect->scaleY = (f32) (randomScaled(value) + value);
-  temp_fv0 = randomScaled(value) + value;
+  effect->scaleX = (f32) (random_scaled(value) + value);
+  effect->scaleY = (f32) (random_scaled(value) + value);
+  temp_fv0 = random_scaled(value) + value;
   effect->flags |= 2;
   { extern s16 D_00216C1C; pitch = D_00216C1C; }
   effect->f51 = 0;

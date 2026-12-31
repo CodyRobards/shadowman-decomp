@@ -16,7 +16,7 @@ typedef struct {
     f32 invAspect;
 } Camera;
 void build_view_frustum_planes(void);
-void anglesToMatrix(f32 *, f32 *);
+void angles_to_matrix(f32 *, f32 *);
 void build_view_matrix_from_angles(f32 *, f32 *);
 extern Camera *gView;
 
@@ -39,7 +39,7 @@ static inline void scale(Vec3f *out, Vec3f *in, f32 s)
 /**
  * Refreshes all derived data of the view Camera from its pos, angles, width and height: half extents,
  * aspect and its reciprocal, the view matrix (build_view_matrix_from_angles) and inverse matrix
- * (anglesToMatrix), the negated transformed positions, and the scaled frustum axes. Sets gView to this
+ * (angles_to_matrix), the negated transformed positions, and the scaled frustum axes. Sets gView to this
  * camera and rebuilds the frustum side planes. Called on level load and by the per-frame camera
  * dispatch.
  */
@@ -55,7 +55,7 @@ void refresh_view_camera_matrices(Camera *cam)
     cam->invAspect = 1.0f / cam->aspect;
     gView = cam;
     build_view_matrix_from_angles(cam->angles, cam->view);
-    anglesToMatrix(cam->angles, cam->inverse);
+    angles_to_matrix(cam->angles, cam->inverse);
     xform((f32 *)&transformedPos, (f32 *)&cam->pos, cam->view);
     cam->viewPos.x = -transformedPos.x;
     cam->viewPos.y = -transformedPos.y;

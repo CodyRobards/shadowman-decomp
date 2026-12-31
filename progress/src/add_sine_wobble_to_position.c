@@ -1,18 +1,18 @@
 extern f64 math_sin_double(f64);
-extern f32 randomScaled(f32);
+extern f32 random_scaled(f32);
 extern s32 gOverlayEffectAngle;
 extern f32 gEffectState[];
 
 /**
  * Adds a sine wobble to the x and z components of pos. The phase combines phaseArg and the global
  * overlay effect angle (each scaled by ROM float constants at 0x215908/0x21590C), and the amplitude is
- * (randomScaled(ROM float 0x215904) + ROM float 0x215910) * gEffectState[5]. Called by the gravity
+ * (random_scaled(ROM float 0x215904) + ROM float 0x215910) * gEffectState[5]. Called by the gravity
  * particle update.
  */
 void add_sine_wobble_to_position(f32 *pos, f32 phaseArg)
 {
     f32 angleOffset = (f32)gOverlayEffectAngle;
-    f32 randomAmount = randomScaled(*(f32 *)0x215904);
+    f32 randomAmount = random_scaled(*(f32 *)0x215904);
     f32 scale;
     f64 phase;
     f64 origX;

@@ -1,4 +1,4 @@
-s32 memBlockAllocZeroed();
+s32 mem_block_alloc_zeroed();
 s32 init_stream_reader();
 s32 close_stream();
 s32 stream_read_u8();
@@ -41,7 +41,7 @@ StreamedEntry *read_streamed_entry_table(void *streamData, s16 sectionId) {
     if (streamData != 0 && sectionId != -1) {
         reader = init_stream_reader(streamData, sectionId);
         entryCount = stream_read_u8(reader) & 0xFF;
-        entries = (StreamedEntry *) memBlockAllocZeroed(entryCount * sizeof(StreamedEntry), 2, 0);
+        entries = (StreamedEntry *) mem_block_alloc_zeroed(entryCount * sizeof(StreamedEntry), 2, 0);
         entry = entries;
         while (entryCount--) {
             streamId = stream_read_u8(reader) & 0xFF;

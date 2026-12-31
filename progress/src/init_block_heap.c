@@ -3,8 +3,8 @@ extern void *gHeapBlockTable;
 extern void *gHeapBlockData;
 extern u32 gHeapBlockCount;
 extern u32 gModelCacheEntries;
-void *memBlockAllocZeroed(s32, s32, s32);
-void setMem(void *, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
+void set_mem(void *, s32, s32);
 void clear_block_heap_state(void);
 
 /**
@@ -19,14 +19,14 @@ void init_block_heap(void) {
     u16 *entry;
 
     clear_block_heap_state();
-    setMem(&gModelCacheEntries, 0, 0x4E20);
+    set_mem(&gModelCacheEntries, 0, 0x4E20);
     if (gRamSize > 0x400000) {
         gHeapBlockCount = 0x400;
     } else {
         gHeapBlockCount = 0x200;
     }
-    gHeapBlockTable = memBlockAllocZeroed(gHeapBlockCount * 8, 3, 0);
-    blockData = memBlockAllocZeroed(gHeapBlockCount << 8, 3, 0);
+    gHeapBlockTable = mem_block_alloc_zeroed(gHeapBlockCount * 8, 3, 0);
+    blockData = mem_block_alloc_zeroed(gHeapBlockCount << 8, 3, 0);
     blockIndex = 0;
     gHeapBlockData = blockData;
     if (gHeapBlockCount != 0) {

@@ -14,7 +14,7 @@ typedef struct
 } Words3;
 extern s32 gGlobalStage;
 extern f32 gFrameDelta;
-void playSound(s32, void *, s32);
+void play_sound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
 void stop_sound(s32);
 void send_audio_sound_request(s32, s32, s32, s32);
@@ -69,7 +69,7 @@ void update_sound_position_transition(void *owner)
       transition->state = 3;
       stop_sound(transition->soundHandle);
       transition->soundHandle = 0;
-      playSound(0x1B4, node + 0x24, 0);
+      play_sound(0x1B4, node + 0x24, 0);
       return;
     }
       break;

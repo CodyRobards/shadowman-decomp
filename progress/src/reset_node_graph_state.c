@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gNodesHeader;
 extern s32 gNodeBucketEntries;
 extern s32 gNodeBucketCounts;
@@ -22,7 +22,7 @@ extern s32 gNodeGoalDistances;
 /**
  * Resets the level node graph used for pathfinding/distances: clears the four state words
  * gNodeBucketEntries (0x80036934), gNodeBucketCounts (0x80036940), gNodes (0x80036944) and
- * gNodeGoalDistances (0x8003694C) if set, zeroes 0x14 bytes of gNodesHeader (0x80036920) via setMem,
+ * gNodeGoalDistances (0x8003694C) if set, zeroes 0x14 bytes of gNodesHeader (0x80036920) via set_mem,
  * and returns 1. Callers run it before loading level nodes and again to clean up if loading or bucket
  * allocation fails.
  */
@@ -45,7 +45,7 @@ s32 reset_node_graph_state(void) {
     if ((*goalDistances) != 0) {
         (*goalDistances) = 0;
     }
-    setMem(&gNodesHeader, 0, 0x14);
+    set_mem(&gNodesHeader, 0, 0x14);
     return 1;
 }
 

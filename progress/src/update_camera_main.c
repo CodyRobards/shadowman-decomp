@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 playSound(s16, s32, s32);    /* extern */
+s32 play_sound(s16, s32, s32);    /* extern */
 void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *); /* extern */
 M2C_UNK sweep_with_collision_response(M2C_UNK *, f32);          /* extern */
 M2C_UNK push_view_matrix(f32 *);                       /* extern */
 M2C_UNK pop_view_matrix(void *);                      /* extern */
 M2C_UNK multiply_3x4_matrices(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK buildYawMatrix(f32);                         /* extern */
+M2C_UNK build_yaw_matrix(f32);                         /* extern */
 M2C_UNK advance_object_animation(M2C_UNK *);                   /* extern */
 M2C_UNK update_object_rotation_matrix(M2C_UNK *);                   /* extern */
 M2C_UNK evaluate_animation_set(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -38,7 +38,7 @@ M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK update_camera_motion_rotated(M2C_UNK *);                   /* extern */
 M2C_UNK update_water_effects();                            /* extern */
 M2C_UNK update_camera_motion_slots();                            /* extern */
-s32 acquireObject(M2C_UNK);                         /* extern */
+s32 acquire_object(M2C_UNK);                         /* extern */
 void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK update_aim_sweep_and_marker();                            /* extern */
 M2C_UNK apply_camera_sweep_transform();                            /* extern */
@@ -369,7 +369,7 @@ typedef struct {
                     temp_f17 = M2C_FIELD(&gTransitionCenter, f32 *, 0) - gCamera.position.x;
                     temp_f0 = M2C_FIELD(&gTransitionCenter, f32 *, 8) - gCamera.position.z;
                     gTransitionRadiusSq = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
-                    playSound(-1, (s32)((u8 *)&gCamera + 0x24), 0);
+                    play_sound(-1, (s32)((u8 *)&gCamera + 0x24), 0);
                 }
                 M2C_FIELD(&D_80045438, f32 *, 4) = temp_f20;
                 D_80044E8C = 0;
@@ -423,7 +423,7 @@ block_19:
             }
             update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (gUnderwaterYawAngle != 0.0f)) {
-                buildYawMatrix(gUnderwaterYawAngle);
+                build_yaw_matrix(gUnderwaterYawAngle);
                 temp_a0 = (u8 *)&gCamera + 0x34;
                 multiply_3x4_matrices(temp_a0, &gYawMatrix, temp_a0);
 
@@ -572,7 +572,7 @@ block_19:
             advance_object_animation((M2C_UNK *)&gCamera);
             update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (gUnderwaterYawAngle != 0.0f)) {
-                buildYawMatrix(gUnderwaterYawAngle);
+                build_yaw_matrix(gUnderwaterYawAngle);
                 temp_a0_2 = (u8 *)&gCamera + 0x34;
                 multiply_3x4_matrices(temp_a0_2, &gYawMatrix, temp_a0_2);
             } else {
@@ -580,7 +580,7 @@ block_19:
             }
             if (gInputHeld & 0x01800020) {
                 if (!(gInputHeld & 0x8000)) {
-                    gLoadedObject = acquireObject(0x35);
+                    gLoadedObject = acquire_object(0x35);
                     if (gAimTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {
@@ -639,7 +639,7 @@ block_19:
             }
             update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (gUnderwaterYawAngle != 0.0f)) {
-                buildYawMatrix(gUnderwaterYawAngle);
+                build_yaw_matrix(gUnderwaterYawAngle);
                 temp_a0_3 = (u8 *)&gCamera + 0x34;
                 multiply_3x4_matrices(temp_a0_3, &gYawMatrix, temp_a0_3);
             } else {

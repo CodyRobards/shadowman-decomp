@@ -25,7 +25,7 @@ typedef struct SndNode {
     struct SndNode *prev;
 } SndNode;
 
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 SndNode *pop_sound_node_free_list();
 void free_sound_node(SndNode *, s32);
 s32 lookup_actor_table_value(u8, s32);
@@ -136,7 +136,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
             } else {
                 selectedNode->unk10 = 3;
             }
-            volumePair = allocZeroedBlock(8, 2, 0);
+            volumePair = alloc_zeroed_block(8, 2, 0);
             selectedNode->unk24 = volumePair;
             if (volumePair != NULL) {
                 defaultVolume = *(f32 *)0x217CA8;

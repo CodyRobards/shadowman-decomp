@@ -13,8 +13,8 @@ typedef struct {
 } Actor_80290098;
 extern Body_80290098 *gBody;
 extern Actor_80290098 *gActor;
-u32 randomNext(void);
-void transformVector(f32, f32, f32, Vec3_80290098 *, f32 *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, Vec3_80290098 *, f32 *);
 void update_object_rotation_matrix(void *);
 void turn_body_yaw(f32);
 void retire_current_actor(void);
@@ -32,7 +32,7 @@ void step_wandering_actor_forward(f32 forwardDistance) {
     f32 zero = 0.0f;
 
     update_object_rotation_matrix(gBody);
-    transformVector(zero, zero, forwardDistance, &forwardStep, gBody->matrix);
+    transform_vector(zero, zero, forwardDistance, &forwardStep, gBody->matrix);
     move_actor(forwardStep.x, gBody->velocity.y, forwardStep.z, 0x60);
     if (gActor->blocked != 0) {
         gBody->velocity.x = zero;
@@ -41,7 +41,7 @@ void step_wandering_actor_forward(f32 forwardDistance) {
         if (gActor->field9A == 1) {
             retire_current_actor();
         } else {
-            turn_body_yaw((f32)((s8)((s32)randomNext() % 63) + 0x3F));
+            turn_body_yaw((f32)((s8)((s32)random_next() % 63) + 0x3F));
         }
     }
 }

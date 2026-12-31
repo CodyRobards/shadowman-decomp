@@ -6,7 +6,7 @@ f32 func_8011B7E0(f32, f32);
 QuadVertex *alloc_vertices(s32);
 void queue_primitive(QuadVertex *, s32, s32, u8, u8, QuadTexture *);
 void build_euler_matrix(Vec3F *, f32 (*)[3]);
-QuadTexture *acquireObject(s32);
+QuadTexture *acquire_object(s32);
 extern QuadTexture *gLoadedObject;
 extern Vec3F *gView;
 extern Vec3F *gBody;
@@ -39,7 +39,7 @@ void draw_oriented_actor_quad(ActorStateQuad *state) {
             v = alloc_vertices(4);
             if (v != NULL) {
                 pos.y = state->y;
-                gLoadedObject = acquireObject(0x1A);
+                gLoadedObject = acquire_object(0x1A);
                 if (gLoadedObject != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);

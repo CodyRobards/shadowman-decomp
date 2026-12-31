@@ -1,4 +1,4 @@
-s32 randomNext(void);
+s32 random_next(void);
 extern u16 D_80052776;
 
 /* Light-sphere flicker state (only the fields this step touches). */
@@ -34,5 +34,5 @@ void update_light_sphere_flicker(LightSphereFlickerState *light) {
     } else {
         light->intensity = light->intensityB;
     }
-    light->timer = light->timer + (randomNext() & 7);
+    light->timer = light->timer + (random_next() & 7);
 }

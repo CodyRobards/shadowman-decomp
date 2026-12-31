@@ -12,7 +12,7 @@ s32 lookup_texture_entry(s32 *, s32);
  * gAcquiredObjectTable) by clearing every entry's loaded-flag byte at +8.
  * The special default slot 0x2F is then marked loaded and its
  * effect-archive entry 0xA5 is cached in gDefaultEffectArchiveEntry, so the
- * slot acquireObject() hands out without loading. Called by init_game_mode
+ * slot acquire_object() hands out without loading. Called by init_game_mode
  * and after flagged model-cache entries are evicted.
  */
 void init_acquired_object_table(void) {

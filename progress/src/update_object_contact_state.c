@@ -1,4 +1,4 @@
-extern void playSound(int, void *, int);
+extern void play_sound(int, void *, int);
 
 /**
  * Updates an object's contact state words, called through a function pointer. It takes the object
@@ -20,7 +20,7 @@ void update_object_contact_state(void *effect) {
         subState[3] = 1;
         if (stateId == 0x14) {
             if (stateInts[2] != 0) {
-                playSound(0x191, object + 0x24, 0);
+                play_sound(0x191, object + 0x24, 0);
                 stateInts[2] = 0;
             }
         } else if (stateId == 0xE) {

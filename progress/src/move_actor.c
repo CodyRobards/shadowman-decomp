@@ -5,8 +5,8 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
-void transformVector(f32, f32, f32, void *, void *);
-M2C_UNK traceLineOfSight(f32 *, f32 *, f32, M2C_UNK);
+void transform_vector(f32, f32, f32, void *, void *);
+M2C_UNK trace_line_of_sight(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK copy_body_position_to_actor();
 M2C_UNK copy_actor_position_to_body();
 f32 find_ground_height(CameraVec, f32, f32);
@@ -105,12 +105,12 @@ block_28: {
         zero = 0.0f;
         reach = (f32) gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].distance;
         matrix = gBody + 0x34;
-        transformVector(zero, zero, reach, traceEnd, matrix);
+        transform_vector(zero, zero, reach, traceEnd, matrix);
         gTraceActive = 1;
         traceEnd[0] += traceStart[0];
         traceEnd[1] += traceStart[1];
         traceEnd[2] += traceStart[2];
-        traceLineOfSight(traceStart, traceEnd, reach, 1);
+        trace_line_of_sight(traceStart, traceEnd, reach, 1);
         gTraceActive = 0;
         hit = gTraceResult;
         if ((hit == 1) && (M2C_FIELD(gActor, u8 *, 0x40) != 0x24)) {

@@ -10,7 +10,7 @@ typedef struct {
 void reset_contact_entry_count(void);
 void begin_contact_query(Vec3f *, f32);
 void sweep_with_collision_response(Sweep *, f32);
-void buildYawMatrix(f32);
+void build_yaw_matrix(f32);
 void gather_camera_contacts(void);
 extern f32 gYawMatrix[9];
 extern CameraMotionInfo gCameraMotionTable[];
@@ -49,7 +49,7 @@ s32 try_move_camera(f32 rise, f32 reach)
     if (gCameraMotionTable[gCameraMotionId].speed < 0.0f) {
         localStep.z = -reach;
     }
-    buildYawMatrix(gCamera.yaw);
+    build_yaw_matrix(gCamera.yaw);
     xform((f32 *)&worldStep, (f32 *)&localStep, gYawMatrix);
     worldStep.y = rise;
     gCameraSweep.start.x = gCamera.pos.x;

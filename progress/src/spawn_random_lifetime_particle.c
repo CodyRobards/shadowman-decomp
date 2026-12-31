@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext(void);
+s32 random_next(void);
 void *spawn_particle();
 extern char gRandomLifetimeParticleTag[];
 
@@ -24,7 +24,7 @@ typedef struct { unsigned char pad_0[12]; float size; unsigned char pad_10[64]; 
  * spawn_particle at the given position with no velocity and the
  * gRandomLifetimeParticleTag template, then (when the pool is not empty)
  * clear the particle word at +0x6C, set its size from the ROM constant at
- * 0x215E9C, set its life to randomNext() % 4 (0-3, computed with the manual
+ * 0x215E9C, set its life to random_next() % 4 (0-3, computed with the manual
  * negative-remainder fixup below), and set its duration from the ROM
  * constant at 0x215EA0. Returns the particle, or NULL when the pool is empty.
  */
@@ -37,7 +37,7 @@ void *spawn_random_lifetime_particle(s32 position) {
     if (particle != NULL) {
         ((RandomLifetimeParticle *)particle)->unk6C = 0;
         ((RandomLifetimeParticle *)particle)->size = *(f32 *)0x215E9C;
-        adjustedRandom = randomNext();
+        adjustedRandom = random_next();
         randomValue = adjustedRandom;
         if (randomValue < 0) {
             adjustedRandom = randomValue + 3;

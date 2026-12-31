@@ -2,9 +2,9 @@ f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);
 void *play_sound_at(void *, s32, s16);
 void stop_sound(void *);
-s32 randomNext(void);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+s32 random_next(void);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 get_particle_frame_count(s32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
 void spawn_particle_with_rotation(s32, f32 *, f32 *, f32);
@@ -77,21 +77,21 @@ void handle_effect_object_contact(Obj *effectObj, s32 contactPhase, void **conta
             record_contact_hit(s4, s5, effectObj);
             if (!(level8_current_actor_fx_suppressed() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
-                    burstPos.x = gEffectContactPos.x + randomOffset(30.0f);
-                    burstPos.y = gEffectContactPos.y + randomOffset(30.0f);
-                    burstPos.z = gEffectContactPos.z + randomOffset(30.0f);
-                    spawn_effect(0x24, &gEffectContactPos, &gParticleVelBase, 4.0f, randomScaled(0.1f) + 0.15f, 3);
+                    burstPos.x = gEffectContactPos.x + random_offset(30.0f);
+                    burstPos.y = gEffectContactPos.y + random_offset(30.0f);
+                    burstPos.z = gEffectContactPos.z + random_offset(30.0f);
+                    spawn_effect(0x24, &gEffectContactPos, &gParticleVelBase, 4.0f, random_scaled(0.1f) + 0.15f, 3);
                 }
                 burstPos = gEffectContactPos;
                 for (i = 0; i < 0x10; i++) {
-                    particleDir[0] = randomOffset(10.0f);
-                    particleDir[1] = randomOffset(10.0f);
-                    particleDir[2] = randomOffset(10.0f);
-                    r = randomScaled(20.0f) + 30.0f;
-                    spawn_typed_particle(&burstPos.x, particleDir, 1.0f, r, 32.0f, 0x23, randomScaled(get_particle_frame_count(0x23) - 1), 3);
+                    particleDir[0] = random_offset(10.0f);
+                    particleDir[1] = random_offset(10.0f);
+                    particleDir[2] = random_offset(10.0f);
+                    r = random_scaled(20.0f) + 30.0f;
+                    spawn_typed_particle(&burstPos.x, particleDir, 1.0f, r, 32.0f, 0x23, random_scaled(get_particle_frame_count(0x23) - 1), 3);
                 }
             }
-            if ((randomNext() % 10) >= 7) {
+            if ((random_next() % 10) >= 7) {
                 forceLink = 1;
             }
             if ((*((u8 *)s4 + 0x3B) == 0xE && *(s16 *)((u8 *)s4 + 0x5A) == 1) || *((u8 *)s4 + 0x40) == 0x19 || forceLink) {
@@ -122,21 +122,21 @@ void handle_effect_object_contact(Obj *effectObj, s32 contactPhase, void **conta
                     }
                     break;
                 default:
-                    d = randomOffset(150.0f);
+                    d = random_offset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
                     effectObj->pos.x = gView->x + d;
-                    d = randomOffset(150.0f);
+                    d = random_offset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
                     effectObj->pos.y = gView->y + d;
-                    d = randomOffset(150.0f);
+                    d = random_offset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
@@ -147,21 +147,21 @@ void handle_effect_object_contact(Obj *effectObj, s32 contactPhase, void **conta
                     break;
                 }
             } else {
-                d = randomOffset(150.0f);
+                d = random_offset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
                 effectObj->pos.x = gView->x + d;
-                d = randomOffset(150.0f);
+                d = random_offset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
                 effectObj->pos.y = gView->y + d;
-                d = randomOffset(150.0f);
+                d = random_offset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {

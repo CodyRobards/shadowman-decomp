@@ -5,7 +5,7 @@ extern BodyAim71C9C *gBody;
 extern AimVec71C9C gAimOrigin;
 extern AimVec71C9C gAttackAimTarget;
 extern ActorAim71C9C *gActor;
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void record_actor_aim_points(AimVec71C9C, AimVec71C9C, f32);
 void set_actor_state(u8);
 
@@ -24,7 +24,7 @@ f32 record_actor_aim_from_body_offset(f32 bodyOffsetX, f32 aimHeight, f32 bodyOf
         gAimOrigin.x = gBody->pos.x;
         gAimOrigin.y = gBody->pos.y + aimHeight;
         gAimOrigin.z = gBody->pos.z;
-        transformVector(bodyOffsetX, 0.0f, bodyOffsetZ, &gAttackAimTarget, gBody->rotationMatrix);
+        transform_vector(bodyOffsetX, 0.0f, bodyOffsetZ, &gAttackAimTarget, gBody->rotationMatrix);
         gAttackAimTarget.x = gAimOrigin.x + gAttackAimTarget.x;
         gAttackAimTarget.y = gAimOrigin.y + gAttackAimTarget.y;
         gAttackAimTarget.z = gAimOrigin.z + gAttackAimTarget.z;

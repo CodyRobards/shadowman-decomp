@@ -12,7 +12,7 @@ extern void for_each_flagged_object(char *);
  * into each object's space, tests that object's model, and writes any
  * hit back into the saved world state - then restores gSweepState from
  * the saved copy so the caller's sweep result stands. Called by
- * trace_sweep (trace mode bit 2) and traceLineOfSight. The 40-word
+ * trace_sweep (trace mode bit 2) and trace_line_of_sight. The 40-word
  * (0xA0-byte) state is copied word by word; D_24136C and the char *
  * callback type are kept as the shared header declares them.
  */

@@ -1,5 +1,5 @@
-f32 randomOffset(f32);
-f32 randomScaled(f32);
+f32 random_offset(f32);
+f32 random_scaled(f32);
 s32 quat_rotate_vec(void *, void *, void *);
 s32 quat_limit_w(void *, f32);
 s32 quat_from_vectors(void *, void *, void *);
@@ -72,13 +72,13 @@ void update_fading_effect(S_update_fading_effect_rec *r) {
         burstPos.x -= r->direction.x * 2.0f;
         burstPos.y -= r->direction.y * 2.0f;
         burstPos.z -= r->direction.z * 2.0f;
-        spawn_effect(0x46, (s32)&burstPos, (s32)&gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+        spawn_effect(0x46, (s32)&burstPos, (s32)&gParticleVelBase, 8.0f, random_scaled(0.15f) + 0.15f, 1);
         for (i = 0; i < 3; i++) {
             jitteredPos = burstPos;
-            jitteredPos.x += randomOffset(75.0f);
-            jitteredPos.y += randomOffset(75.0f);
-            jitteredPos.z += randomOffset(75.0f);
-            spawn_effect(0x46, (s32)&jitteredPos, (s32)&gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+            jitteredPos.x += random_offset(75.0f);
+            jitteredPos.y += random_offset(75.0f);
+            jitteredPos.z += random_offset(75.0f);
+            spawn_effect(0x46, (s32)&jitteredPos, (s32)&gParticleVelBase, random_scaled(4.0f) + 2.0f, random_scaled(0.45f) + 0.15f, 1);
         }
         r->state++;
     }

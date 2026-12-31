@@ -19,8 +19,8 @@ s32 init_stream_reader(s32 *, s32);
 u32 read_stream_bytes(void *, s32, u32, s32);
 s32 bounded_byte_compare(void *, void *, s32);
 s32 close_stream(s32);
-s32 memBlockAllocZeroed(s32, s32, s32);
-s32 memBlockFree(s32);
+s32 mem_block_alloc_zeroed(s32, s32, s32);
+s32 mem_block_free(s32);
 void level_node_links_to_index(s32, u32);
 
 /**
@@ -55,7 +55,7 @@ s32 load_level_nodes(s32 *arg0, s16 arg1)
       return 0;
     }
     gNodesHeader.countCopy = gNodesHeader.count;
-    gNodes = (NodeEntry *) memBlockAllocZeroed(gNodesHeader.count * 0x34, 2, 0);
+    gNodes = (NodeEntry *) mem_block_alloc_zeroed(gNodesHeader.count * 0x34, 2, 0);
     if (read_stream_bytes(gNodes, 0x34, gNodesHeader.count, stream) != gNodesHeader.count)
     {
       do
@@ -63,7 +63,7 @@ s32 load_level_nodes(s32 *arg0, s16 arg1)
         close_stream(stream);
       }
       while (0);
-      memBlockFree((s32) gNodes);
+      mem_block_free((s32) gNodes);
       gNodes = NULL;
       return 0;
     }

@@ -29,11 +29,11 @@ typedef struct {
 
 Object *alloc_object(void);
 s32 find_object_spawn_arg(Object *);
-void memBlockFree(Object *);
+void mem_block_free(Object *);
 u8 task_is_active(s32);
 s32 lookup_texture_entry(s32, s32);
 Shape *load_shape(s32, s32);
-void *memBlockAllocZeroed(s32, s32, s32);
+void *mem_block_alloc_zeroed(s32, s32, s32);
 void *create_model_instance(Model *);
 void compute_shape_bounds(Shape *, SVec *);
 void build_matrix(Vec *, Matrix *, Vec *);
@@ -108,7 +108,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
             if (id == 0) {
                 owner = 0;
                 if (gMaxVertexRangeLocked != 0) {
-                    memBlockFree(obj);
+                    mem_block_free(obj);
                     return NULL;
                 }
                 local = 1;
@@ -143,7 +143,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     obj->m68 = NULL;
     obj->m6C = NULL;
     if (def->m1A != 0) {
-        obj->m6C = memBlockAllocZeroed(def->m1A, 2, 0);
+        obj->m6C = mem_block_alloc_zeroed(def->m1A, 2, 0);
     }
     obj->m30 = 1.0f;
     obj->m71 = gSoundGroupIndex;
@@ -154,7 +154,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
         obj->m68 = create_model_instance(def->model);
         if (def->model->flags & 4) {
             Extra *extra = def->model->extra;
-            Timer *timer = memBlockAllocZeroed(0x34, 2, 0);
+            Timer *timer = mem_block_alloc_zeroed(0x34, 2, 0);
             obj->m6C = timer;
             timer->m0 = extra->m8;
             timer->m4 = extra->mC;

@@ -35,8 +35,8 @@ typedef struct {
     Vec3 pos;
 } Obj;
 
-s32 playSound(s16, Vec3 *, s32);
-s32 randomNext(void);
+s32 play_sound(s16, Vec3 *, s32);
+s32 random_next(void);
 void set_actor_state(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void turn_body_yaw(f32);
@@ -70,13 +70,13 @@ void update_wander_ai(void)
     gActor->soundTimer -= 1.0f;
     if (gActor->soundTimer <= 0.0f) {
         if (gActor->field38 == 1) {
-            gActor->soundTimer = randomNext() % 63 + 63;
+            gActor->soundTimer = random_next() % 63 + 63;
         }
         if (gActor->soundTimer > 227.0f || gActor->field38 == 1) {
             if (gActor->soundTimer > 227.0f) {
-                playSound(0xB1, &gBody->pos, 0);
+                play_sound(0xB1, &gBody->pos, 0);
             } else {
-                playSound(randomNext() % 3 + 0x8E, &gBody->pos, 0);
+                play_sound(random_next() % 3 + 0x8E, &gBody->pos, 0);
             }
         }
     }
@@ -113,7 +113,7 @@ void update_wander_ai(void)
         gActor->turnDuration = 0x32;
         gActor->turnInterval = 0xFA;
         gActor->wanderTimer = 0xC8;
-        gActor->soundTimer = randomNext() & 0xF;
+        gActor->soundTimer = random_next() & 0xF;
         set_actor_state(2);
         break;
     case 2:
@@ -135,19 +135,19 @@ void update_wander_ai(void)
             }
         }
         if (gActor->forwardTimer == 0 && gActor->reverseTimer == 0) {
-            gActor->reverseTimer = gActor->forwardTimer = (randomNext() & 0xF) + 0xF;
-            gActor->reverseDelay = randomNext() & 0x1E;
+            gActor->reverseTimer = gActor->forwardTimer = (random_next() & 0xF) + 0xF;
+            gActor->reverseDelay = random_next() & 0x1E;
         }
         gActor->wanderTimer--;
         if (gActor->turnInterval != 0) {
             gActor->turnInterval--;
             if (gActor->turnInterval <= 0) {
-                gActor->turnInterval = randomNext() & 0x16;
-                gActor->turnDuration = randomNext() & 0x16;
-                if (randomNext() % 100 > 50) {
-                    gActor->turnStep = (randomNext() & 7) + 7;
+                gActor->turnInterval = random_next() & 0x16;
+                gActor->turnDuration = random_next() & 0x16;
+                if (random_next() % 100 > 50) {
+                    gActor->turnStep = (random_next() & 7) + 7;
                 } else {
-                    gActor->turnStep = -((randomNext() & 7) + 7);
+                    gActor->turnStep = -((random_next() & 7) + 7);
                 }
             }
         }

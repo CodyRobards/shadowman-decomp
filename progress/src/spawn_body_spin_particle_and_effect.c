@@ -1,5 +1,5 @@
-u32 randomNext(void);
-void transformVector(f32, f32, f32, f32 *, void *);
+u32 random_next(void);
+void transform_vector(f32, f32, f32, f32 *, void *);
 f32 clamp_f32_symmetric(f32);
 void spawn_spin_particle(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
@@ -19,7 +19,7 @@ extern BodyPosHolder gCamera;
 
 static inline s32 random1ToN(u16 n)
 {
-    return (s32)randomNext() % n + 1;
+    return (s32)random_next() % n + 1;
 }
 
 /**
@@ -44,7 +44,7 @@ void spawn_body_spin_particle_and_effect(void)
     zeroValue = spawnOffset.x;
     spawnOffset.y = *(f32 *)(gBody + 0x1C) - BODY_TILT_BASE;
     *(s32 *)&spawnOffset.z = 0;
-    transformVector(zeroValue, zeroValue, 110.0f, &spawnPos.x, gBody + 0x34);
+    transform_vector(zeroValue, zeroValue, 110.0f, &spawnPos.x, gBody + 0x34);
     spawnPos.x += *(f32 *)(gBody + 0x24);
     spawnPos.y += *(f32 *)(gBody + 0x28) + SPAWN_Y_BONUS;
     spawnPos.z += *(f32 *)(gBody + 0x2C);

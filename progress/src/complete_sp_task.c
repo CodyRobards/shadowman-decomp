@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK send_message(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
 
 /**
@@ -38,7 +38,7 @@ void complete_sp_task(void *taskNode) {
 block_5:
             messageQueue = M2C_FIELD(taskNode, s32 *, 8);
             if (messageQueue != 0) {
-                sendMessage(messageQueue, 0, 1);
+                send_message(messageQueue, 0, 1);
             }
         }
     }

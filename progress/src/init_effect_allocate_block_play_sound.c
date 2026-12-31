@@ -1,4 +1,4 @@
-void *allocZeroedBlock(s32, s32, s32);
+void *alloc_zeroed_block(s32, s32, s32);
 s32 play_sound_by_index(void *, s32);
 void init_effect_lifetime(void *);
 
@@ -30,7 +30,7 @@ void init_effect_allocate_block_play_sound(EffectInitRecord *effect) {
     effect->field_34 = 0;
     effect->field_20 = (f32) *(f32 *)0x216748;
     effect->field_51 = 0;
-    subBlock = allocZeroedBlock(0x9C, 2, 0);
+    subBlock = alloc_zeroed_block(0x9C, 2, 0);
     effect->subBlock = subBlock;
     if (subBlock != (unsigned)NULL) {
         (*(s32 *)((char *)(subBlock) + 0)) = 0;

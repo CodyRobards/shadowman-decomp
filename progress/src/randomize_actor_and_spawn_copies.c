@@ -3,12 +3,12 @@ typedef struct { u8 pad0[0x18]; Vec802847D0 rot; Vec802847D0 pos; } Actor802847D
 typedef struct { u8 pad0[0x38]; u8 spawnCount; u8 pad39[0xB]; s32 flags; u8 pad48[0x54]; s16 scatterRange; s16 teleportRange; u8 padA0[2]; s16 teleportTimer; u8 padA4[4]; s16 unkA8; u8 padAA[6]; Vec802847D0 savedPos; Vec802847D0 homePos; } State802847D0;
 extern Actor802847D0 *gBody;
 extern State802847D0 *gActor;
-u32 randomNext(void);
+u32 random_next(void);
 void set_current_actor(void);
 void restore_current_actor(void);
 void teleport_actor_to_random_spot(void);
 void build_rotation_matrix(void *, void *, void *);
-void transformVector(f32, f32, f32, void *, void *);
+void transform_vector(f32, f32, f32, void *, void *);
 void spawn_actor(void *, void *, s32, s32, s32, s32);
 
 /**
@@ -37,15 +37,15 @@ void randomize_actor_and_spawn_copies(void) {
     gActor->homePos.z = gBody->pos.z;
     gActor->teleportRange = 800;
     gBody->rot.x = 0.0f;
-    gBody->rot.y = (s32)randomNext() % 360;
+    gBody->rot.y = (s32)random_next() % 360;
     gBody->rot.z = 0.0f;
     build_rotation_matrix(&gBody->rot, matrix, &gBody->pos);
-    transformVector(0.0f, 0.0f, (s32)randomNext() % gActor->scatterRange, &scatterOffset, matrix);
+    transform_vector(0.0f, 0.0f, (s32)random_next() % gActor->scatterRange, &scatterOffset, matrix);
     gActor->teleportTimer = 1;
     gActor->unkA8 = 1;
-    gBody->rot.y = (s32)randomNext() % 360;
+    gBody->rot.y = (s32)random_next() % 360;
     gActor->flags &= ~2;
-    gActor->teleportTimer = (randomNext() & 0x1F) + 0x1F;
+    gActor->teleportTimer = (random_next() & 0x1F) + 0x1F;
     teleport_actor_to_random_spot();
     if (gActor->spawnCount != 0) {
         savedActor = gActor;

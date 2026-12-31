@@ -1,4 +1,4 @@
-void setMem(void *, s32, s32);
+void set_mem(void *, s32, s32);
 void vi_swap_context(void);
 extern s32 gOsTvType;
 typedef struct {
@@ -27,7 +27,7 @@ void init_vi_display_registers(void) {
     Rec_80027720 *currentContext;
     s32 tvType;
 
-    setMem(D_80027720, 0, 0x60);
+    set_mem(D_80027720, 0, 0x60);
     tvType = gOsTvType;
     gOsViContext = &D_80027720[1];
     D_80027720[1].unk2 = 1;

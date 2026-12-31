@@ -1,6 +1,6 @@
 extern u8 gWeaponInfo[];
 extern u8 *gActor;
-u32 randomNext(void);
+u32 random_next(void);
 s32 attempt_actor_attack(s32);
 void set_actor_state(s32);
 void force_play_actor_anim(s16, s16);
@@ -48,7 +48,7 @@ void try_start_actor_attack_anim(s32 arg0, short arg1)
         {
           u16 m;
           divisor = inline_fn(arg1, 0xFF);
-          m = (u16) (((s32) randomNext()) % (divisor - 1));
+          m = (u16) (((s32) random_next()) % (divisor - 1));
           var_a1 = m / 100;
         }
         temp_v0 = (void *) (((var_a1 & 0xFFFF) * 4) + arg0);

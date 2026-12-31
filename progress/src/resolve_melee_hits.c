@@ -9,9 +9,9 @@ typedef struct {
   u8 pad0[0xC]; Vec3f vel; Vec3f rot; Vec3f pos; u8 pad30[0x3C]; ActorState *state; u8 pad70; s8 team;
 } ActorObject;
 typedef struct ActorNode { struct ActorNode *next; s32 unk4; ActorObject *obj; } ActorNode;
-void calcAnglesToTarget(Vec3f *, Vec3f *, f32 *);
-void buildYawMatrix(f32);
-void transformVector(f32, f32, f32, f32 *, void *);
+void calc_angles_to_target(Vec3f *, Vec3f *, f32 *);
+void build_yaw_matrix(f32);
+void transform_vector(f32, f32, f32, f32 *, void *);
 extern EntityType gWeaponInfo[];
 extern u8 gYawMatrix[];
 extern ActorNode ***gTeamListHeads;
@@ -84,7 +84,7 @@ f32 __repair_phase_t;
       if (distSq < reach * reach) {
         victim->hitCount++;
         victim->flags |= 0x20;
-        calcAnglesToTarget(&gBody->pos, &actor->pos, angles);
+        calc_angles_to_target(&gBody->pos, &actor->pos, angles);
         relYaw = gBody->rot.y - angles[1];
         relYaw += 180.0f;
         if (relYaw < 0.0f) relYaw += 360.0f;
@@ -93,8 +93,8 @@ f32 __repair_phase_t;
           if (relYaw > 180.0f) angles[1] -= 90.0f;
           else angles[1] += 90.0f;
         }
-        buildYawMatrix(angles[1]);
-        transformVector(0.0f, 0.0f, -4.0f, velocity, gYawMatrix);
+        build_yaw_matrix(angles[1]);
+        transform_vector(0.0f, 0.0f, -4.0f, velocity, gYawMatrix);
         gBody->vel.x = velocity[0];
         gBody->vel.y = velocity[1];
         gBody->vel.z = velocity[2];

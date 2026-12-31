@@ -20,13 +20,13 @@ extern EffectVector947 gParticleVelBase ;
 extern u8 effectColor [ ] ;
 extern EffectTexture947 * gLoadedObject [ ] ;
 extern EffectVector947 * gView ;
-s32 randomNext ( void ) ;
+s32 random_next ( void ) ;
 EffectVertex947 * alloc_vertices ( s32 ) ;
 void queue_primitive ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
-void spawnSprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
-void anglesToMatrix ( f32 * , f32 * ) ;
+void spawn_sprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
+void angles_to_matrix ( f32 * , f32 * ) ;
 void transform_motion_point ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
-EffectTexture947 * acquireObject ( s32 ) ;
+EffectTexture947 * acquire_object ( s32 ) ;
 static inline void rotate_effect_point ( EffectVector947 * out , const EffectVector947 * point , f32 matrix [ 3 ] [ 3 ] , f32 m00, f32 px ) {
 out -> x = px * m00 + point -> y * matrix [ 0 ] [ 1 ] + point -> z * matrix [ 0 ] [ 2 ] ;
 out -> y = px * matrix [ 1 ] [ 0 ] + point -> y * matrix [ 1 ] [ 1 ] + point -> z * matrix [ 1 ] [ 2 ] ;
@@ -62,23 +62,23 @@ volatile f32 framePad ;
 s32 count ;
 float temp ;
 do {
-gLoadedObject [ 0 ] = acquireObject ( 0x1C ) ;
+gLoadedObject [ 0 ] = acquire_object ( 0x1C ) ;
 if ( gLoadedObject [ 0 ] != NULL ) {
 transform_motion_point ( gCameraMotion , * D_80036AA8 [ emitter ] , & gParticleVelBase , & origin ) ;
 count = 2 ;
 do {
 point = origin ;
-point . x += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-point . y += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-point . z += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
+point . x += ( f32 ) ( random_next ( ) % 32 - 16 ) ;
+point . y += ( f32 ) ( random_next ( ) % 32 - 16 ) ;
+point . z += ( f32 ) ( random_next ( ) % 32 - 16 ) ;
 spriteTex = gLoadedObject [ 0 ] ;
 if ( spriteTex != NULL ) {
-spawnSprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , spriteTex ) ;
+spawn_sprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , spriteTex ) ;
 }
 }
 while ( -- count > 0 ) ;
 }
-gLoadedObject [ 0 ] = acquireObject ( 2 ) ;
+gLoadedObject [ 0 ] = acquire_object ( 2 ) ;
 if ( gLoadedObject [ 0 ] == NULL ) return ;
 vertex = alloc_vertices ( 12 ) ;
 count = 3 ;
@@ -87,15 +87,15 @@ temp = 0.0f ;
 angles . x = temp ;
 angles . y = temp ;
 do {
-s32 angle = randomNext ( ) ;
+s32 angle = random_next ( ) ;
 const EffectVector947 * camera ;
 EffectVertex947 * end = vertex + 3 ;
 f32 m00, px ;
 angles . z = ( f32 ) ( angle % 360 ) ;
-anglesToMatrix ( & angles . x , & matrix [ 0 ] [ 0 ] ) ;
-point . x = ( f32 ) ( randomNext ( ) % 32 - 24 ) ;
-point . y = ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-point . z = ( f32 ) ( randomNext ( ) % 32 - 24 ) ;
+angles_to_matrix ( & angles . x , & matrix [ 0 ] [ 0 ] ) ;
+point . x = ( f32 ) ( random_next ( ) % 32 - 24 ) ;
+point . y = ( f32 ) ( random_next ( ) % 32 - 16 ) ;
+point . z = ( f32 ) ( random_next ( ) % 32 - 24 ) ;
 px = *(volatile f32 *)&point . x ;
 m00 = *(volatile f32 *)&matrix [ 0 ] [ 0 ] ;
 rotate_effect_point ( & rotated , & point , matrix , m00 , px ) ;

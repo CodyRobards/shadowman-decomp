@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK play_sound(M2C_UNK, void *, M2C_UNK);    /* extern */
 s32 try_spawn_actor_object(void *);                          /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
@@ -28,7 +28,7 @@ void try_spawn_actor_object_play_sound_once(void *entry) {
 
     actor = M2C_FIELD(entry, void **, 8);
     if ((*M2C_FIELD(actor, s32 **, 0x6C) == 1) && (flag_is_set(0xA2) == 0) && (try_spawn_actor_object(actor) & 0xFF)) {
-        playSound(0x195, actor + 0x24, 0);
+        play_sound(0x195, actor + 0x24, 0);
         set_flag(0xA2);
     }
 }

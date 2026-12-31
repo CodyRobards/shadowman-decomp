@@ -1,6 +1,6 @@
 s32 sound_effect_suppression_active();
 s32 noop_hook();
-s32 setMem();
+s32 set_mem();
 s32 start_motion();
 s32 get_state_value();
 s32 spawn_camera_motion_particle();
@@ -28,7 +28,7 @@ void trigger_shot_camera_motion_243(void) {
     char zeroOffset[0x10];
 
     if (!(gInputHeld & 0x200) || ((get_state_value(9) == 0) && (D_8007552C >= 0x29) && (gEffectForceActiveFlag == 0))) {
-        setMem(zeroOffset, 0, 0xC);
+        set_mem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
             spawn_camera_motion_particle(zeroOffset, gChannel1EffectOffset, 0xD);

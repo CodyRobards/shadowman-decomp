@@ -40,7 +40,7 @@ extern void pop_view_matrix(void *);
 extern void multiply_3x4_matrices(void *, f32 (*)[3], void *);
 extern void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void build_euler_matrix(V3C8AC *, f32 (*)[3]);
-extern s32 acquireObject(s32);
+extern s32 acquire_object(s32);
 extern ModelC8AC *get_model(s32, s32);
 extern s32 gLoadedObject;
 extern TexEntC8AC gModelTable[];
@@ -80,7 +80,7 @@ void update_and_draw_effect_particle(ObjC8AC *particle) {
     part->pos.z += part->vel.z * gEffectState[5];
     model = get_model(particle->index, particle->unk58);
     if (model != NULL) {
-        s.tex = acquireObject(gModelTable[particle->index].tex);
+        s.tex = acquire_object(gModelTable[particle->index].tex);
         if (s.tex != 0) {
             f32 a;
             f32 lim;

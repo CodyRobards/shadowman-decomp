@@ -1,5 +1,5 @@
 typedef struct { s32 type; s32 reply; s32 channel; f32 paramX, paramY, paramZ; } ChannelCommandMessage;
-extern s32 sendMessage(void *, void *, s32);
+extern s32 send_message(void *, void *, s32);
 extern s32 gChannelCommandIndex;
 extern ChannelCommandMessage gChannelCommandMessages[];
 extern u8 gSineOnOffState[];
@@ -28,7 +28,7 @@ void queue_camera_command(s32 channel, f32 paramX, f32 paramY, f32 paramZ) {
         message->paramX = paramX;
         message->paramY = paramY;
         message->paramZ = paramZ;
-        sendMessage(gSineOnOffState, message, 1);
+        send_message(gSineOnOffState, message, 1);
         *messageIndexPtr = (*messageIndexPtr + 1) % 3;
     }
 }
