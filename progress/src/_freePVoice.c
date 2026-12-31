@@ -16,8 +16,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK alLink(M2C_UNK, s32);                /* extern */
 M2C_UNK alUnlink(M2C_UNK);                     /* extern */
 
-void _freePVoice(s32 arg0, M2C_UNK arg1) {
-    alUnlink(arg1);
-    alLink(arg1, arg0 + 0x14);
+/**
+ * Returns a voice to the synth driver: unlinks it from whatever list
+ * it is currently on, then links it at the head of the list whose
+ * head pointer is at synth+0x14 (the pending-voice list that
+ * _collectPVoices drains after rendering). Called by alSynFreeVoice
+ * when a voice is freed without an allocated parameter block, and by
+ * func_80111470 when cleaning up a voice.
+ */
+void _freePVoice(SynthVoiceLists *synth, void *voice) {
+    alUnlink(voice);
+    alLink(voice, (s32) &synth->pendingVoice);
 }
-

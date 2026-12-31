@@ -19,7 +19,7 @@ M2C_UNK reset_zone_and_object_counts_and_stage_from_flags();                    
 M2C_UNK wait_for_pending_model_loads();                            /* extern */
 extern M2C_UNK gSaveMenuState;
 
-void func_8022EC80(void) {
+void teardown_active_game_session(void) {
     receive_reply_is_zero(&gSaveMenuState);
     send_channel_stop_message();
     wait_for_pending_model_loads();

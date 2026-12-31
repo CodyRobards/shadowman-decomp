@@ -12,24 +12,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gHeapBlockHead;
+/* One block in the heap-block list headed by gHeapBlockHead: the next
+ * block at +0 and the size word at +0xC, whose top byte holds flags
+ * (the size is the low 24 bits, hence the 0xFFFFFF mask below). */
+typedef struct HeapBlockNode HeapBlockNode;
+struct HeapBlockNode {
+    HeapBlockNode *next;
+    u8 pad04[8];
+    u32 sizeAndFlags;
+};
 
+extern HeapBlockNode *gHeapBlockHead;
+
+/**
+ * Return the largest block size in the heap-block list headed by
+ * gHeapBlockHead: walk every block via its next pointer and keep the
+ * biggest size word at +0xC (masked to its low 24 bits). Returns 0
+ * when the list is empty.
+ */
 u32 largest_heap_block_size(void) {
-    u32 temp_v1;
-    u32 var_a1;
-    void *var_a0;
+    u32 blockSize;
+    u32 largestSize;
+    HeapBlockNode *block;
 
-    var_a0 = gHeapBlockHead;
-    var_a1 = 0;
-    if (var_a0 != NULL) {
+    block = gHeapBlockHead;
+    largestSize = 0;
+    if (block != NULL) {
         do {
-            temp_v1 = M2C_FIELD(var_a0, s32 *, 0xC) & 0xFFFFFF;
-            if (var_a1 < temp_v1) {
-                var_a1 = temp_v1;
+            blockSize = block->sizeAndFlags & 0xFFFFFF;
+            if (largestSize < blockSize) {
+                largestSize = blockSize;
             }
-            var_a0 = M2C_FIELD(var_a0, void **, 0);
-        } while (var_a0 != NULL);
+            block = block->next;
+        } while (block != NULL);
     }
-    return var_a1;
+    return largestSize;
 }
-

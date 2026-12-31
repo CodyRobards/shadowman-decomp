@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK set_pending_other_mode_l_bit_0x40();                            /* extern */
-M2C_UNK func_8022EC80();                            /* extern */
-extern M2C_UNK D_2D810C;
+M2C_UNK teardown_active_game_session();                            /* extern */
+extern M2C_UNK gInitialView;
 extern s8 gCurrentViewChanged;
 extern M2C_UNK *gCurrentView;
 
-void func_802286E8(void) {
-    func_8022EC80();
+void reset_and_return_to_initial_view(void) {
+    teardown_active_game_session();
     set_pending_other_mode_l_bit_0x40();
     gCurrentViewChanged = 1;
-    gCurrentView = &D_2D810C;
+    gCurrentView = &gInitialView;
 }
 

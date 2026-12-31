@@ -19,7 +19,7 @@ M2C_UNK start_background_task_thread();                            /* extern */
 M2C_UNK start_channel_control_thread();                            /* extern */
 M2C_UNK reset_button_code_sequences();                            /* extern */
 M2C_UNK register_text_sources_from_asset(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_2D810C;
+extern M2C_UNK gInitialView;
 extern M2C_UNK gLevelArchive;
 extern M2C_UNK *gCurrentView;
 
@@ -30,7 +30,7 @@ extern M2C_UNK *gCurrentView;
  * queue and frame buffers, and resets both button-code sequences.
  */
 void init_game_systems(void) {
-    gCurrentView = &D_2D810C;
+    gCurrentView = &gInitialView;
     register_text_sources_from_asset(&gLevelArchive, 0xB4);
     init_pad_thread();
     start_channel_control_thread();

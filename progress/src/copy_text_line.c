@@ -12,25 +12,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *copy_text_line(u8 *arg0, u8 *arg1) {
-    u8 temp_v1;
-    u8 *var_a0;
-    u8 *var_v0;
-    u8 var_a2;
+/**
+ * Copies one line of text from source to dest, stopping at the first newline (0xA), carriage return
+ * (0x0D) or NUL, and NUL-terminates dest. Returns the source pointer advanced past the copied line
+ * (past a newline/CR terminator), which draw_scrolling_text uses as its next-line cursor.
+ */
+u8 *copy_text_line(u8 *dest, u8 *source) {
+    u8 currentByte;
+    u8 *destPos;
+    u8 *sourcePos;
+    u8 currentChar;
 
-    var_a0 = arg0;
-    var_v0 = arg1;
-    do { var_a2 = *var_v0; } while (0);
-    if (var_a2 != 0) {
+    destPos = dest;
+    sourcePos = source;
+    do { currentChar = *sourcePos; } while (0);
+    if (currentChar != 0) {
         for (;;) {
-            do { temp_v1 = var_a2 & 0xFF; } while (0);
-            var_v0 += 1;
-            if ((temp_v1 != 0xA)) {
-                if ((temp_v1 != 0xD)) {
-                    *var_a0 = var_a2;
-                    do { do { do { var_a2 = *var_v0; } while (0); } while (0); } while (0);
-                    var_a0 += 1;
-                    if (var_a2 != 0) {
+            do { currentByte = currentChar & 0xFF; } while (0);
+            sourcePos += 1;
+            if ((currentByte != 0xA)) {
+                if ((currentByte != 0xD)) {
+                    *destPos = currentChar;
+                    do { do { do { currentChar = *sourcePos; } while (0); } while (0); } while (0);
+                    destPos += 1;
+                    if (currentChar != 0) {
                         continue;
                     }
                 }
@@ -38,8 +43,8 @@ u8 *copy_text_line(u8 *arg0, u8 *arg1) {
             break;
         }
     }
-    *var_a0 = 0;
-    return var_v0;
+    *destPos = 0;
+    return sourcePos;
 }
 
 

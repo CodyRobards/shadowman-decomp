@@ -12,13 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK alloc_display_list(s32);                         /* extern */
+s32 alloc_display_list(s32 units);
 extern s32 gDisplayListCursor;
 
-void alloc_vertices(s32 arg0) {
+/**
+ * Allocate space for vertexCount vertices in the display-list buffer.
+ * Each vertex takes two 8-byte display-list units. If the buffer cursor
+ * is not 16-byte aligned, one unit is skipped first so the vertices start
+ * aligned. Returns the address of the vertex buffer, or 0 when the
+ * display-list allocation fails (callers test for that).
+ */
+s32 alloc_vertices(s32 vertexCount) {
     if (gDisplayListCursor & 0xF) {
         alloc_display_list(1);
     }
-    alloc_display_list(arg0 * 2);
+    return alloc_display_list(vertexCount * 2);
 }
-

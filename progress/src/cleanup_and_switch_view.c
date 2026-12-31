@@ -2,7 +2,7 @@ extern s32 D_8007DB68[];
 extern s32 gFonts[];
 extern char D_8004635C[];
 extern char D_25C440[];
-extern char D_2D810C[];
+extern char gInitialView[];
 extern s8 gCurrentViewChanged;
 extern char *gCurrentView;
 extern s32 gPendingOtherModeLMask;
@@ -19,7 +19,7 @@ void set_pending_other_mode_l_bit_0x40(void);
  * View teardown and switch: unloads the owner textures (D_8007DB68[0] and its block at [2]), frees and
  * clears font slot gFonts[3], frees the single texture entry at D_8004635C, then restores the heap
  * block lists, rebuilds the gamma LUT and clears pending-mode bit 0x80. Finally it marks the view
- * changed and selects D_2D810C when flag 0x8000 in D_8007DB68[3] is set (D_25C440 otherwise), clears
+ * changed and selects gInitialView when flag 0x8000 in D_8007DB68[3] is set (D_25C440 otherwise), clears
  * gEffectState[4] unless effect state 2 is active or mode 5 is set, and clears the low halfword of
  * that flag word (the separately declared D_8007DB74 at the same address).
  */
@@ -35,7 +35,7 @@ void cleanup_and_switch_view(void) {
     gPendingOtherModeLMask &= ~0x80;
     if (D_8007DB68[3] & 0x8000) {
         gCurrentViewChanged = 1;
-        gCurrentView = D_2D810C;
+        gCurrentView = gInitialView;
     } else {
         gCurrentViewChanged = 1;
         gCurrentView = D_25C440;
