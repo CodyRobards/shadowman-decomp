@@ -1,5 +1,5 @@
 s32 queue_sound(s32, s32, s32);
-s32 func_80108B30();
+s32 sound_effect_suppression_active();
 s32 randomNext();
 s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 flag_is_set(s32);
@@ -67,7 +67,7 @@ void update_actor_body_timers(void)
     actor = gActor;
     if ((*((s16 *) (((char *) actor) + 0x9C))) > 0)
     {
-      if (func_80108B30() == 0)
+      if (sound_effect_suppression_active() == 0)
       {
         timerValue = ((u16) (*((s16 *) (((char *) gActor) + 0x9C)))) - 1;
         *((s16 *) (((char *) gActor) + 0x9C)) = timerValue;
@@ -115,7 +115,7 @@ void update_actor_body_timers(void)
   if ((*((u16 *) (((char *) gActor) + 0x1C))) != 0)
   {
     *((u16 *) (((char *) gActor) + 0x1C)) = 0U;
-    if (func_80108B30() == 0)
+    if (sound_effect_suppression_active() == 0)
     {
       queue_sound(8, 0x3F, 0x7FFF);
     }

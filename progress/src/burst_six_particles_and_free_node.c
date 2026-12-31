@@ -1,7 +1,7 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
-s32 func_8029CBA4();
+s32 spawn_particle_type_2d_with_lifetime();
 s32 free_sound_node();
 extern char D_217EB8[];
 extern char D_2B9FBC[];
@@ -41,7 +41,7 @@ void burst_six_particles_and_free_node(s32 node, void *actor, void *source)
     iteration += 1;
     velocity[1] = randomScaled(*((f32 *) 0x217F04)) + (*((f32 *) 0x217F08));
     velocity[2] = randomOffset(velocitySpread);
-    func_8029CBA4(source + 0x24, velocity, D_2B9FBC);
+    spawn_particle_type_2d_with_lifetime(source + 0x24, velocity, D_2B9FBC);
   }
   while (iteration < 6U);
   gActor = actor;

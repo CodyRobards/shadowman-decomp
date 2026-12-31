@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK free_effect_emitter_if_expired();                            /* extern */
+extern char gLevels[];
+extern s32 gLevelId;
 
-void func_8029B0F8(void *arg0) {
-    if ((M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x50) >= 0.0f) && (M2C_FIELD(arg0, s8 *, 0x73) == 1)) {
-        free_effect_emitter_if_expired();
+s16 maybe_increment_id_for_current_level(s16 arg0) {
+    char *__base_D_209890;
+    __base_D_209890 = gLevels;
+    if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
+        return arg0;
     }
+    return (s16) (arg0 + 1);
 }
 

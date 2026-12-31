@@ -39,7 +39,7 @@ extern u8 gCamera[];
 extern u8 gCameraPos[];
 extern u8 D_21780C[];
 extern f32 gCameraMatrix[3][3];
-extern s32 func_80108B30(void);
+extern s32 sound_effect_suppression_active(void);
 extern void func_80109DB4(s32);
 extern s32 randomNext(void);
 extern s8 *setMem(s8 *, s8, s32);
@@ -151,7 +151,7 @@ void spawnEffectBurst(s32 mode)
   }
   if (spawn_effect_at(&position, &direction, D_21780C, 0, 0, 0) == 0)
   {
-    if (func_80108B30() == 0)
+    if (sound_effect_suppression_active() == 0)
     {
       func_80109DB4(1);
     }

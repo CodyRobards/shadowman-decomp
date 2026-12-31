@@ -3,7 +3,7 @@ typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent65F64;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65F64 *table; } Hdr65F64;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65F64;
 void setMem(void *, s32, s32);
-s32 func_80108B30(void);
+s32 sound_effect_suppression_active(void);
 s32 func_80109DB4(s32);
 s32 queue_camera_command(s32, f32, f32, s32);
 void transform_motion_point(void *, s32, void *, void *);
@@ -106,7 +106,7 @@ void fire_weapon_shot(s32 weaponIndex) {
         queue_camera_command(3, temp, temp, 0);
         return;
     }
-    if (func_80108B30() == 0) {
+    if (sound_effect_suppression_active() == 0) {
         func_80109DB4(1);
     }
     play_indexed_sound(gCameraPos, 0x47);

@@ -23,7 +23,7 @@ typedef struct {
 } ActorBody;
 
 s32 queue_sound(s32, s32, s32);
-s32 func_80108B30(void);
+s32 sound_effect_suppression_active(void);
 s32 randomNext(void);
 s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 has_new_effect_change_trigger(void);
@@ -43,7 +43,7 @@ extern ActorReaction *gActor;
  * trigger is pending, motion 1 is started and a random voice sound
  * (0x36-0x3A) may play. A set reactionRequested instead starts motion 3
  * with a random sound 0x3B-0x3E. Sounds and motions are skipped while
- * func_80108B30 reports the audio side busy.
+ * sound_effect_suppression_active reports the audio side busy.
  */
 void update_actor_reaction_timers(void) {
     f32 dx, dy, dz, dist;
@@ -62,11 +62,11 @@ void update_actor_reaction_timers(void) {
             gBody->aux->unk10 = 0;
         }
         if (gActor->reactionTimer > 0) {
-            if (func_80108B30() == 0) {
+            if (sound_effect_suppression_active() == 0) {
                 gActor->reactionTimer -= D_80052776;
             }
         } else if (dist < 2250000.0f && (gActor->flags & 2)) {
-            if (has_new_effect_change_trigger() == 1 && func_80108B30() == 0) {
+            if (has_new_effect_change_trigger() == 1 && sound_effect_suppression_active() == 0) {
                 gActor->reactionTimer = 500;
                 start_motion(gBody, gActor->baseMotion, 1, 0, 0, 2);
                 switch (randomNext() % 6) {
@@ -95,7 +95,7 @@ void update_actor_reaction_timers(void) {
 
         if (gActor->reactionRequested != 0) {
             gActor->reactionRequested = 0;
-            if (func_80108B30() == 0) {
+            if (sound_effect_suppression_active() == 0) {
                 start_motion(gBody, gActor->baseMotion, 3, 0, 0, 2);
                 switch (randomNext() % 4) {
                 case 0:

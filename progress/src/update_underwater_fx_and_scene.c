@@ -9,7 +9,7 @@ extern short D_80075546;
 void start_motion(void *, void *, int, int, int, int);
 void setup_level_scene(void);
 void update_ambient_particles(void);
-void func_802A28B8(void);
+void reset_ambient_effect_after_level_setup(void);
 void func_802C2F20(void);
 
 /**
@@ -31,7 +31,7 @@ void update_underwater_fx_and_scene(void) {
     }
     if (D_80075546 >= 0x12D) {
         setup_level_scene();
-        func_802A28B8();
+        reset_ambient_effect_after_level_setup();
     } else {
         update_ambient_particles();
     }

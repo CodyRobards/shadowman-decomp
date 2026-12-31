@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80108B30(void);
+s32 sound_effect_suppression_active(void);
 s32 func_80109DB4(s32);
 void setMem(void *dst, s32 value, s32 size);
 void start_motion(void *camera, void *cameraMotion, s32 motionId, s32 startFrame, s32 arg4, s32 slot);
@@ -35,7 +35,7 @@ extern u8 gEffectForceActiveFlag;
  * not in alt view and a shot effect is pending, clears the pending
  * flag and spawns the type-9 shot particle using that zero vector and
  * the camera-motion point-9 offset; then starts camera motion 0xF6
- * and, when state 9 is inactive and func_80108B30() is false, calls
+ * and, when state 9 is inactive and sound_effect_suppression_active() is false, calls
  * func_80109DB4(1) (an empty stub in the ROM).
  */
 void trigger_shot_camera_motion_246(void) {
@@ -48,7 +48,7 @@ void trigger_shot_camera_motion_246(void) {
             spawn_camera_motion_particle(zeroOffset, gCameraMotionPoint9Offset, 9);
         }
         start_motion(gCamera, gCameraMotion, 0xF6, 0xA, 0x46, 0);
-        if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
+        if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
             func_80109DB4(1);
         }
     }

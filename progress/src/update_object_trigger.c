@@ -20,7 +20,7 @@ typedef struct {
 } Arg;
 
 s32 queue_sound();
-s32 func_80108B30();
+s32 sound_effect_suppression_active();
 s32 playSound();
 s32 update_object_rotation_matrix();
 s32 evaluate_animation_set();
@@ -110,7 +110,7 @@ void update_object_trigger(Arg *ctx)
     dy = obj->unk28 - camera->unk28;
     dz = obj->unk2C - camera->unk2C;
     distSq = (dx * dx + dy * dy) + dz * dz;
-    if (func_80108B30() != 0) {
+    if (sound_effect_suppression_active() != 0) {
         return;
     }
     if ((gInputPressed & 0x400) && (D_8007DB9B == 0)) {

@@ -14,28 +14,33 @@ typedef s32 M2C_UNK32;
 
 extern s32 gNodes;
 
-s32 level_node_links_to_index(s32 arg0, s32 arg1) {
+/**
+ * Scans the four link ids (at +0x24 in the 52-byte gNodes entry for nodeIndex) and returns 1 if any
+ * equals soughtNodeIndex, otherwise 0. load_level_nodes calls it for every link to check that the
+ * linked node links back.
+ */
+s32 level_node_links_to_index(s32 nodeIndex, s32 soughtNodeIndex) {
 s32 __repair_operand;
 
-    s32 var_a2;
-    s32 var_a3;
-    void *var_v1;
+    s32 slotIndex;
+    s32 found;
+    void *idSlot;
 
-    var_a3 = 0;
-    var_a2 = 0;
+    found = 0;
+    slotIndex = 0;
     __repair_operand = gNodes;
-    var_v1 = (arg0 * 0x34) + __repair_operand;
+    idSlot = (nodeIndex * 0x34) + __repair_operand;
 loop_1:
-    if (M2C_FIELD(var_v1, s32 *, 0x24) == arg1) {
-        var_a3 = 1;
+    if (M2C_FIELD(idSlot, s32 *, 0x24) == soughtNodeIndex) {
+        found = 1;
     }
-    var_a2 += 1;
-    var_v1 += 4;
-    if ((var_a2 < 4)) {
-        if ((var_a3 == 0)) {
+    slotIndex += 1;
+    idSlot += 4;
+    if ((slotIndex < 4)) {
+        if ((found == 0)) {
             goto loop_1;
         }
     }
-    return var_a3;
+    return found;
 }
 

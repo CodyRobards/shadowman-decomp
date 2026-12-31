@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_80280F60 in Shadowman (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in try_enter_state_16_if_target_in_weapon_range in Shadowman (matched), with its names changed by decompdecomp */
 /* adapted from matched code */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

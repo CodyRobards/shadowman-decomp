@@ -12,23 +12,29 @@ typedef s32 M2C_UNK32;
 #endif
 extern void *gFreeParticles;
 extern void *gActiveParticles;
-void return_particle_to_free_list(void *arg0) {
-    void *next;
-    void *prev;
-    next = M2C_FIELD(arg0, void **, 0x40);
-    M2C_FIELD(arg0, u8 *, 0x72) &= 0xFB;
-    if (next == 0) {
-        gActiveParticles = M2C_FIELD(arg0, void **, 0x3C);
+/**
+ * Unlinks a pooled particle from the active particle list and pushes it onto the free list. The word
+ * at +0x3C is the next link in both lists (active next, then free-list next after the push) and +0x40
+ * is the back-pointer to the previous active particle (0 at the active head, whose removal updates
+ * gActiveParticles); bit 2 of the flags byte at +0x72 is cleared as the particle is retired.
+ */
+void return_particle_to_free_list(void *particle) {
+    void *prevParticle;
+    void *nextParticle;
+    prevParticle = M2C_FIELD(particle, void **, 0x40);
+    M2C_FIELD(particle, u8 *, 0x72) &= 0xFB;
+    if (prevParticle == 0) {
+        gActiveParticles = M2C_FIELD(particle, void **, 0x3C);
         goto shared_tail;
     } else {
-        M2C_FIELD(next, void **, 0x3C) = M2C_FIELD(arg0, void **, 0x3C);
+        M2C_FIELD(prevParticle, void **, 0x3C) = M2C_FIELD(particle, void **, 0x3C);
     }
 shared_tail:
-    prev = M2C_FIELD(arg0, void **, 0x3C);
-    if (prev != 0) {
-        M2C_FIELD(prev, void **, 0x40) = M2C_FIELD(arg0, void **, 0x40);
+    nextParticle = M2C_FIELD(particle, void **, 0x3C);
+    if (nextParticle != 0) {
+        M2C_FIELD(nextParticle, void **, 0x40) = M2C_FIELD(particle, void **, 0x40);
     }
-    prev = gFreeParticles;
-    gFreeParticles = arg0;
-    M2C_FIELD(arg0, void **, 0x3C) = prev;
+    nextParticle = gFreeParticles;
+    gFreeParticles = particle;
+    M2C_FIELD(particle, void **, 0x3C) = nextParticle;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80108B30();                                /* extern */
+s32 sound_effect_suppression_active();                                /* extern */
 M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
@@ -45,7 +45,7 @@ void trigger_shot_camera_motion_240(void) {
             spawn_camera_motion_particle(zeroOffset, &gChannel0EffectOffset, 9);
         }
         start_motion(&gCamera, &gCameraMotion, 0xF0, 0xA, 0x46, 0);
-        if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
+        if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
             func_80109DB4(1);
         }
     }

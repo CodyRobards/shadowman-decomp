@@ -14,7 +14,7 @@ void sweep_texture_slots(s32);
 void evict_model_cache_entry();
 void request_actor_scene(s32, s32, s32);
 void set_active_model(s32, s8, s32);
-void func_802D1F00(void);
+void clear_object_type_subobject_fields(void);
 extern s8 gCurrentViewChanged;
 extern SC2A0 gAcquiredObjectTable;
 extern SDBD0 gActorSlots;
@@ -47,7 +47,7 @@ extern u8 gGameMode;
  * gMode1Camera, then re-requests both actor scenes and waits for the
  * PI DMA. Pending camera requests that match the re-requested actors
  * are cleared, the camera pointers and the 20-entry table cleared by
- * restore_default_camera_pointers/func_802D1F00 are reset, and any queued script state
+ * restore_default_camera_pointers/clear_object_type_subobject_fields are reset, and any queued script state
  * is stopped (free_texture_heap_slots_for_owner) before sweep_texture_slots(1) runs.
  *
  * If no music is queued or playing (func_80108B80() == 0) the saved
@@ -91,7 +91,7 @@ s32 reload_current_scene(void) {
         gSlotActorSaveRecord.activeRequestFirst = -1;
     }
     restore_default_camera_pointers();
-    func_802D1F00();
+    clear_object_type_subobject_fields();
     if (gScriptQueueState != 0) {
         free_texture_heap_slots_for_owner(gScriptQueueState);
         gScriptQueueState = 0;

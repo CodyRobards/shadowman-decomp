@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80108B30();                                /* extern */
+s32 sound_effect_suppression_active();                                /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
 void func_80250BF0(void) {
-    if ((func_80108B30() == 0) && (flag_is_set(0x2B) == 0)) {
+    if ((sound_effect_suppression_active() == 0) && (flag_is_set(0x2B) == 0)) {
         set_flag(0x2B);
     }
 }

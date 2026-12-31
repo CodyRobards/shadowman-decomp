@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 queue_sound();
-s32 func_80108B30();
+s32 sound_effect_suppression_active();
 s32 randomNext();
 s32 play_camera_impact();
 s32 get_state_value();
@@ -47,7 +47,7 @@ void update_underwater_effect_channel(void) {
             levelBase = gLevels;
             if (M2C_FIELD(((gLevelId * 0x34) + levelBase), s16 *, 8) == 0) {
                 channelResult = call_effect_channel_handler(2, (s32) -(gFrameDelta * *(f32 *)0x2186F0));
-                if ((func_80108B30() == 0) && (get_state_value(2) < 0x1388) && (get_state_value(2) >= 0xFA1)) {
+                if ((sound_effect_suppression_active() == 0) && (get_state_value(2) < 0x1388) && (get_state_value(2) >= 0xFA1)) {
                     randomValue = randomNext();
                     randomPick = randomValue % 3;
                     if (randomPick != 1) {

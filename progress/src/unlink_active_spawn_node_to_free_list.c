@@ -15,24 +15,31 @@ typedef s32 M2C_UNK32;
 extern void *gFreeSpawnNodes;
 extern void *gActiveSpawnNodes;
 
-void unlink_active_spawn_node_to_free_list(void *arg0) {
-    void **temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
+/**
+ * Unlinks a spawn/effect node from the active spawn list and pushes it onto the free spawn list. The
+ * node links are next at +0 and prev at +4 (NULL prev at the active head, which updates
+ * gActiveSpawnNodes; otherwise prev's next is spliced to this node's next, and the next node's prev is
+ * spliced back). Bit 0 of the flags byte at +0x50 is cleared, and the +0 word is then reused as the
+ * free-list next link.
+ */
+void unlink_active_spawn_node_to_free_list(void *node) {
+    void **prevNode;
+    void *nextNode;
+    void *oldFreeHead;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 4);
-    M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) & 0xFE);
-    if (temp_v1 == NULL) {
-        gActiveSpawnNodes = M2C_FIELD(arg0, void **, 0);
+    prevNode = M2C_FIELD(node, void ***, 4);
+    M2C_FIELD(node, u8 *, 0x50) = (u8) (M2C_FIELD(node, u8 *, 0x50) & 0xFE);
+    if (prevNode == NULL) {
+        gActiveSpawnNodes = M2C_FIELD(node, void **, 0);
     } else {
-        *temp_v1 = M2C_FIELD(arg0, void **, 0);
+        *prevNode = M2C_FIELD(node, void **, 0);
     }
-    temp_v1_2 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1_2 != NULL) {
-        M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    nextNode = M2C_FIELD(node, void **, 0);
+    if (nextNode != NULL) {
+        M2C_FIELD(nextNode, void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
     }
-    temp_v1_3 = gFreeSpawnNodes;
-    gFreeSpawnNodes = arg0;
-    M2C_FIELD(arg0, void **, 0) = temp_v1_3;
+    oldFreeHead = gFreeSpawnNodes;
+    gFreeSpawnNodes = node;
+    M2C_FIELD(node, void **, 0) = oldFreeHead;
 }
 

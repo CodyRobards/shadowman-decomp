@@ -30,7 +30,7 @@ void start_random_underwater_motion(void);
 void play_camera_impact(void *, s32, s32);
 void apply_camera_impulse(u32);
 int get_state_value(int);
-s32 func_80108B30(void);
+s32 sound_effect_suppression_active(void);
 u32 randomNext(void);
 void playSound(s32, void *, s32);
 
@@ -114,7 +114,7 @@ void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
                 focusPos.y = gCameraTargets[focusIndex].pos.y;
                 focusPos.z = gCameraTargets[focusIndex].pos.z;
             }
-            if (func_80108B30() == 0) {
+            if (sound_effect_suppression_active() == 0) {
                 if (kind != 3) {
                     s32 soundThreshold = get_state_value(1) * 2;
                     if (get_state_value(0) < soundThreshold) {

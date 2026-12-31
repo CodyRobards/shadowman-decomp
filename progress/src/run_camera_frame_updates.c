@@ -20,7 +20,12 @@ M2C_UNK try_snap_camera_yaw_to_target();                            /* extern */
 M2C_UNK update_camera_contact_motion();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
 
-void func_802CC060(void) {
+/**
+ * One frame of camera updates, in a fixed order: contact motion, action motion, stick panning (with
+ * the pan-speed scale float at ROM 0x2186E8), ground contact, underwater motion, yaw snap-to-target,
+ * then starting the held motion. Invoked through a table each frame.
+ */
+void run_camera_frame_updates(void) {
     update_camera_contact_motion();
     update_camera_action_motion();
     pan_camera_with_stick(*(f32 *)0x2186E8);

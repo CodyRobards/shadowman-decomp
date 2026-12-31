@@ -35,7 +35,7 @@ typedef struct
   u8 pad0[4];
   f32 matrix[3][3];
 } Matrix3;
-extern s32 func_80108B30(void);
+extern s32 sound_effect_suppression_active(void);
 extern s32 play_sound_at(s32, s32, s16);
 extern s16 D_216C08;
 extern void func_80109DB4();
@@ -188,7 +188,7 @@ void update_camera_effect(s32 slot)
     set_effect_channel_flag(slot, -1);
     queue_camera_command(3, 2.0f, 1.0f, 0.0f);
   }
-  if ((get_state_value(7) == 0) && (func_80108B30() == 0))
+  if ((get_state_value(7) == 0) && (sound_effect_suppression_active() == 0))
   {
     func_80109DB4(1);
   }

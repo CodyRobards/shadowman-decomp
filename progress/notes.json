@@ -899,7 +899,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1b8e63be262a22c9ab9d0091ce99605ab9c4cdfeb6ea3af00a1000c5306f4aa7"
  },
  {
-  "function": "func_802D1F00",
+  "function": "clear_object_type_subobject_fields",
   "text": "Best 210: do-while with typed structs (Ent 0x14 stride, obj at +8, obj->in at +0x64). Only diff: target has 'bnez v0; nop' (slti not hoisted into delay slot), ours hoists slti. Tried for-loop (225), && merge (same). Next step: try making the loop counter volatile-ish/different form, e.g. pointer-end compare, or reorder i++ after the if.",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795236324.379905,
@@ -1285,7 +1285,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_802D1F00",
+  "function": "clear_object_type_subobject_fields",
   "text": "Saved best is historical score 210; my two submitted rewrites failed compilation due duplicate shared typedefs/omitting shared declarations. Existing handoff says do-while typed struct score 210 differs only in target bnez v0; nop vs compiled slti delay-slot hoist; for-loop and && merge were worse/same. Next step: use shared C declarations and try pointer-end loop on saved best, measuring with a valid compile.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795488471.6276736,
@@ -2323,15 +2323,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
  },
  {
-  "function": "func_80108B30",
-  "text": "Best 220 (89%, saved C in the claim draft). Remaining diff is control flow: target uses `beql $v0,$zero` (branch-likely) for the first test and loads the halfword into $v1 for the final beqz, returning 1 via $v0 on fallthrough. Tried: local s16 variable (1035, worse); nested-if form with var_v0=0 default (830, worse, sltiu/move $a0 pattern). Next step: try a form where the first test is a separate `if (x == 0) goto` style early return of 0 with the halfword test after, so the compiler emits beql with the delay slot filled by the lui.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795491783.7262113,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
- },
- {
   "function": "pfs_address_crc",
   "text": "Best saved candidate is the machine-draft loop, score 15/18 instructions. Target and candidate differ only in register allocation at loop update: target sll $a1,$a1,1; srl $v1,$a0,10; sll $a0,$a0,1; andi $v0,$a1,0xff. Candidate uses $a0 for first shift and $v0 for accumulator/mask. Tested changing declaration order, register hint, loop expression order, shift syntax, parameter signedness; no improvement. Loop-backedge and init-order repairs regressed; u16 input/ u8 accumulator regressed.",
   "by": "codex-gpt-6-luna-low-4",
@@ -2823,16 +2814,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
-  "function": "func_80280F60",
-  "text": "Best 870 (58.5%). Working shape: func_80272144(*(f32*)(D_212078 + D_8007AFF8[0x40]*28 + 0x10), 0x16). Remaining diffs: the target's return value is post-processed (andi v0,0xff; sltu v0,zero,v0), so func_80272144 probably returns a non-void value used as a boolean, and the second arg 0x16 may be in the wrong position. The 0x16 arg looks like a constant placed in $a1 but the target has a nop-free schedule after the call. Also D_8007AFF8 is treated as u8* here; the target loads the pointer as a struct pointer. Not yet tried: s32 return with (x != 0) wrapper; a struct type for D_8007AFF8.\nDeclared func_80272144(f32, s32) and passed 0x16 as second arg with the 0x40*28 index expression.\nScore 1070 -> 870; the call arguments now match, but the target post-processes the return value (andi 0xff, sltu zero) which is missing.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795494387.1059036,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d4a20020eccf3bb9f421618eb1096e758fe057c3fa742767523e8d4c26f0b32c"
- },
- {
-  "function": "func_802965E4",
+  "function": "fill_zero_ramp_plateau_table",
   "text": "Best 360 (82.8%) is the saved-best recorded attempt; restore it with get_candidate(base=\"saved_best\") before trying again. Target hoists t0 = arg1-arg2+2 before the loop and tests `slt v0,arg1,v1` then `bnel v0,0,...` with the t0 store in its delay slot, so the store of t0 is the then-branch of (arg1 < v1). Tried: hoisting t0 into a loop-invariant local with pointer-index stores (480, worse); nesting the v1>=arg2 check first (955, worse). Next step: restore saved_best (360) and try moving the `arg1 < var_v1` test before the `var_v1 < arg2` test in an else-if chain, keeping t0 as an invariant local.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494410.149,
@@ -2857,15 +2839,6 @@
   "score_before": 1210,
   "score_after": 1210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:55d4cd84f98b83a7a575e1788c630a5c56ea894032ec2c6d4341a5811d1d041c"
- },
- {
-  "function": "func_802B6FA4",
-  "text": "Best score 200 / 19 of 21 insns. Core implementation scales 3 float fields by func_8011BA50(arg1). Target additionally performs initial load from D_8007DB8C into $f14 (lui/lwc1) before argument setup. Forcing volatile read of D_8007DB8C yielded score 306 due extra store/frame and wrong FP register. Best source restored and rechecked at 200; target's initial global read remains unexplained.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795494475.0841172,
-  "score_before": 820,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
  },
  {
   "function": "return_particle_to_free_list",
@@ -6473,15 +6446,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3411dbf9b551d7348c272a0b617c548360ae1a82b14852ee67c1e336b3a967f7"
  },
  {
-  "function": "func_80108B30",
-  "text": "This claim: tried 2 fresh forms, both worse than saved 220. (a) flat if/return form (D_800458F0 check, then D_8004DA90==0 return 0, then halfword==0): 565, compiler folds the last test into sltiu, target uses beql/beqz with v0=1 default. (b) ret=0 + nested if setting ret=1: 745, compiler emits beqz $v0 + move $a0,$zero. Target structure: beql v0==0 -> .L(return 0 path); lh into $v1; beqz $v1 -> return 1 via addiu v0,zero,1 then jr. Next step: keep saved 220 draft and try a form where the last test is `if (h == 0) return 1; return 0;` with the return-1 path reached by a fallthrough, so the compiler emits beqz $v1 rather than sltiu.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795548492.6936693,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
- },
- {
   "function": "float_to_u32_with_mask_1E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior agents report the candidate stuck at 600 with four operand diffs on absolute global refs (target uses 0x200000 + 0x2a90/0x2a98; candidate emits .rdata relocs). Untested next step: check how the project maps this absolute address (small-data or fixed-address global), not C-level rewrites.",
   "by": "claude-haiku-low-4",
@@ -7450,15 +7414,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
-  "function": "func_80108B30",
-  "text": "Not matched. Best remains saved_best 220 (restore it). Tried this session: (1) early-return chain with D_8004DA90==0 -> 0 and halfword==0 -> 1: 565, compiler emits sltiu and jr instead of the target's beqz with addiu in the delay slot. (2) nested if with var default 0: 830, beqz $v0 instead of beql. Target semantics: return (D_8004DA90 != 0 && lh(D_8004DA90+0x14) == 0) ? 1 : 0, with the 1 set in the branch delay slot. Next step (untested): keep the 220 draft and test a variant where the halfword is read through a separate s16 pointer local, to get lh into $v1 and the branch-likely shape.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795554043.7520158,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
  },
  {
   "function": "find_archive_stream_by_magic",
@@ -8977,15 +8932,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55d4cd84f98b83a7a575e1788c630a5c56ea894032ec2c6d4341a5811d1d041c"
  },
  {
-  "function": "func_802B6FA4",
-  "text": "Saved C yields score 200, 19 instructions vs target 21. Target loads global D_8007DB8C into $f14 before calling func_8011BA50; source draft has no global read. Tried local layout/address/temporary repairs and changed declaration to D_8007DB88[2]; all unchanged score/diff. Next step: model the global read as an actual argument to func_8011BA50 (prototype/call expression) to force the pre-call lwc1; then match registers/order.\nLocal repair families inferred_record_layout, const_read, address_temporary, temporary_hoist; global declaration renamed to D_8007DB88[2]. No instruction change.\nScore stayed 200; missing lui/lwc1 global load persists.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795571052.2221477,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
- },
- {
   "function": "func_8028C494",
   "text": "Target contains movn $zero,$zero,$s0 followed by trap tge $zero,$sp,409 then two jr $ra/nop pairs; ordinary C trap macro lowers to a helper call and does not reproduce these instructions. The remaining local constant and call scope repairs both scored 1200.",
   "by": "codex-gpt-6-luna-low-1",
@@ -9960,15 +9906,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
-  "function": "func_802B6FA4",
-  "text": "Not matched. Best stays at 200 (19 of 21 insns). This session: a plain `f32 k = D_8007DB8C;` local before the call scored 200 again. The compiler drops the unused read, so the lui/lwc1 of D_8007DB8C never appears. Next step: find a way to make the read feed the argument or the multiply (for example a volatile or cast read that keeps the FP load before func_8011BA50), or check whether a different float argument type changes the setup.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795578113.739284,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
  },
  {
   "function": "func_802BAB1C",
@@ -17539,15 +17476,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_802B6FA4",
-  "text": "Saved best score 200 rechecked. Target has pre-call load from D_8007DB8C into f14; draft does not read the global. Feeding D_8007DB8C into the callee arg produced extra mul.s, score 305. Local struct field layout, address temporary, and temp hoist variants neutral (200). Prior handoffs report plain unused local gets optimized away; alter declaration to array also neutral.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795672291.6859784,
-  "score_before": 305,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
- },
- {
   "function": "restore_heap_block_lists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released with the prior notes unchanged. Saved C scores 1493 under its own compiler and 700 under the project compiler sn-n64-281. Next step: run try_compiler(function, sn-n64-281) on the saved C first, then fix the base register: keep the base in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo) and use the $s1-based loads in the loops, with frame 0x20 saving $ra/$s1/$s0.",
   "by": "claude-haiku-low-24",
@@ -18113,15 +18041,6 @@
   "score_before": 725,
   "score_after": 725,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:09cd479a35a18683249b27437bac9143ecbbf07584b4b875258a52493f8db518"
- },
- {
-  "function": "func_802B6FA4",
-  "text": "Saved best improved from 200 to 5 by adding `extern volatile float D_8007DB8C; f32 unused = D_8007DB8C;` before calling func_8011BA50(arg1), which materializes the otherwise optimized-away target global load. Target uses lwc1 $f14; this draft uses $f0. Local repairs (temporary hoist, const, struct field, typed address) retained same score; parameter-copy repairs invalid. Further target instruction appears to be an unused global second float arg/ABI staging detail. Preserve best score 5.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795675163.358027,
-  "score_before": 200,
-  "score_after": 5,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
  },
  {
   "function": "play_sound_at_transformed_zero_point",
@@ -22999,15 +22918,6 @@
   "score_before": 1295,
   "score_after": 1295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:14e84c946a3bc871db1d580769be733d00998a5d461dd527ce271d30c6f07358"
- },
- {
-  "function": "func_802B6FA4",
-  "text": "Best score 5 (one regalloc row). Target loads D_8007DB8C into $f14 before mtc1 $a1,$f12 and the call; candidate loads into $f0. Tried: unused-local hoist (score 5), declaring unused then assigning it (C89 scale-decl error fixed, score 5, same diff). Not tried: extern volatile without the unused local but with a separate float staging variable before the call, or an explicit f14-shaped temp via a struct field (see shared f14/f0 swap note).\nunused local hoist of D_8007DB8C, with scale declared at top\nscore unchanged at 5; diff still lwc1 $f0 vs target $f14",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795721590.7887044,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
  },
  {
   "function": "spawn_slot_actor",
@@ -168201,5 +168111,113 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:997f81ea4f452a84dd4df4299d27474be50246391736cec356f4e78cfdc04123:35830090b82bd3e92e855b7b6474f98c9e1c595cfd04b6ea18dfe6a2a5abc23c"
+ },
+ {
+  "function": "try_enter_state_16_if_target_in_weapon_range",
+  "text": "Best 870 (58.5%). Working shape: func_80272144(*(f32*)(D_212078 + D_8007AFF8[0x40]*28 + 0x10), 0x16). Remaining diffs: the target's return value is post-processed (andi v0,0xff; sltu v0,zero,v0), so func_80272144 probably returns a non-void value used as a boolean, and the second arg 0x16 may be in the wrong position. The 0x16 arg looks like a constant placed in $a1 but the target has a nop-free schedule after the call. Also D_8007AFF8 is treated as u8* here; the target loads the pointer as a struct pointer. Not yet tried: s32 return with (x != 0) wrapper; a struct type for D_8007AFF8.\nDeclared func_80272144(f32, s32) and passed 0x16 as second arg with the 0x40*28 index expression.\nScore 1070 -> 870; the call arguments now match, but the target post-processes the return value (andi 0xff, sltu zero) which is missing.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795494387.1059036,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d4a20020eccf3bb9f421618eb1096e758fe057c3fa742767523e8d4c26f0b32c"
+ },
+ {
+  "function": "level_node_links_to_index",
+  "text": "PC blocker kept for the SN64 match: gNodes is declared s32 and held in __repair_operand (s32) before forming idSlot, giving one 64-bit PC error (int-to-void* conversion at idSlot assignment). A port should type gNodes as the NodeEntry* used in load_level_nodes; retyping here risks changing the matched register allocation, so it was left as-is.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798700125.2137089,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:997f81ea4f452a84dd4df4299d27474be50246391736cec356f4e78cfdc04123:b5aa4acdd1c0b820acc30676c70349f5c3665b6b288080433a4a6e367f1c4209"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Best score 200 / 19 of 21 insns. Core implementation scales 3 float fields by func_8011BA50(arg1). Target additionally performs initial load from D_8007DB8C into $f14 (lui/lwc1) before argument setup. Forcing volatile read of D_8007DB8C yielded score 306 due extra store/frame and wrong FP register. Best source restored and rechecked at 200; target's initial global read remains unexplained.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795494475.0841172,
+  "score_before": 820,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Saved C yields score 200, 19 instructions vs target 21. Target loads global D_8007DB8C into $f14 before calling func_8011BA50; source draft has no global read. Tried local layout/address/temporary repairs and changed declaration to D_8007DB88[2]; all unchanged score/diff. Next step: model the global read as an actual argument to func_8011BA50 (prototype/call expression) to force the pre-call lwc1; then match registers/order.\nLocal repair families inferred_record_layout, const_read, address_temporary, temporary_hoist; global declaration renamed to D_8007DB88[2]. No instruction change.\nScore stayed 200; missing lui/lwc1 global load persists.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795571052.2221477,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Not matched. Best stays at 200 (19 of 21 insns). This session: a plain `f32 k = D_8007DB8C;` local before the call scored 200 again. The compiler drops the unused read, so the lui/lwc1 of D_8007DB8C never appears. Next step: find a way to make the read feed the argument or the multiply (for example a volatile or cast read that keeps the FP load before func_8011BA50), or check whether a different float argument type changes the setup.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795578113.739284,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Saved best score 200 rechecked. Target has pre-call load from D_8007DB8C into f14; draft does not read the global. Feeding D_8007DB8C into the callee arg produced extra mul.s, score 305. Local struct field layout, address temporary, and temp hoist variants neutral (200). Prior handoffs report plain unused local gets optimized away; alter declaration to array also neutral.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795672291.6859784,
+  "score_before": 305,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Saved best improved from 200 to 5 by adding `extern volatile float D_8007DB8C; f32 unused = D_8007DB8C;` before calling func_8011BA50(arg1), which materializes the otherwise optimized-away target global load. Target uses lwc1 $f14; this draft uses $f0. Local repairs (temporary hoist, const, struct field, typed address) retained same score; parameter-copy repairs invalid. Further target instruction appears to be an unused global second float arg/ABI staging detail. Preserve best score 5.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795675163.358027,
+  "score_before": 200,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "scale_vec3_by_delta_pow",
+  "text": "Best score 5 (one regalloc row). Target loads D_8007DB8C into $f14 before mtc1 $a1,$f12 and the call; candidate loads into $f0. Tried: unused-local hoist (score 5), declaring unused then assigning it (C89 scale-decl error fixed, score 5, same diff). Not tried: extern volatile without the unused local but with a separate float staging variable before the call, or an explicit f14-shaped temp via a struct field (see shared f14/f0 swap note).\nunused local hoist of D_8007DB8C, with scale declared at top\nscore unchanged at 5; diff still lwc1 $f0 vs target $f14",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795721590.7887044,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
+ },
+ {
+  "function": "sound_effect_suppression_active",
+  "text": "Best 220 (89%, saved C in the claim draft). Remaining diff is control flow: target uses `beql $v0,$zero` (branch-likely) for the first test and loads the halfword into $v1 for the final beqz, returning 1 via $v0 on fallthrough. Tried: local s16 variable (1035, worse); nested-if form with var_v0=0 default (830, worse, sltiu/move $a0 pattern). Next step: try a form where the first test is a separate `if (x == 0) goto` style early return of 0 with the halfword test after, so the compiler emits beql with the delay slot filled by the lui.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795491783.7262113,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
+ },
+ {
+  "function": "sound_effect_suppression_active",
+  "text": "This claim: tried 2 fresh forms, both worse than saved 220. (a) flat if/return form (D_800458F0 check, then D_8004DA90==0 return 0, then halfword==0): 565, compiler folds the last test into sltiu, target uses beql/beqz with v0=1 default. (b) ret=0 + nested if setting ret=1: 745, compiler emits beqz $v0 + move $a0,$zero. Target structure: beql v0==0 -> .L(return 0 path); lh into $v1; beqz $v1 -> return 1 via addiu v0,zero,1 then jr. Next step: keep saved 220 draft and try a form where the last test is `if (h == 0) return 1; return 0;` with the return-1 path reached by a fallthrough, so the compiler emits beqz $v1 rather than sltiu.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795548492.6936693,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
+ },
+ {
+  "function": "sound_effect_suppression_active",
+  "text": "Not matched. Best remains saved_best 220 (restore it). Tried this session: (1) early-return chain with D_8004DA90==0 -> 0 and halfword==0 -> 1: 565, compiler emits sltiu and jr instead of the target's beqz with addiu in the delay slot. (2) nested if with var default 0: 830, beqz $v0 instead of beql. Target semantics: return (D_8004DA90 != 0 && lh(D_8004DA90+0x14) == 0) ? 1 : 0, with the 1 set in the branch delay slot. Next step (untested): keep the 220 draft and test a variant where the halfword is read through a separate s16 pointer local, to get lh into $v1 and the branch-likely shape.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795554043.7520158,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8800f11862c36950a1a633b54d01cb8db95eee232f24bc0def69707498fb840"
+ },
+ {
+  "function": "tick_effect_decay_when_class_flag_set",
+  "text": "PC port: the (s32) cast of classHolder->entryTable and back to u8* in the entryFlags computation are match-required (score-25 register swap otherwise); entryTable is a genuine 32-bit game pointer in a struct word. Also *(f32 *)0x217C90 is a genuine ROM float address kept absolute. check_for_pc: 0 errors, these 2 pointer-size warnings only.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798700308.5403147,
+  "score_before": 25,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:997f81ea4f452a84dd4df4299d27474be50246391736cec356f4e78cfdc04123:0665f518092c6546c3c45ec780ed91bf75ed7a7b4e27be9ef93ff857ea9dff47"
  }
 ]

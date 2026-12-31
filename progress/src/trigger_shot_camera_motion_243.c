@@ -1,4 +1,4 @@
-s32 func_80108B30();
+s32 sound_effect_suppression_active();
 s32 func_80109DB4();
 s32 setMem();
 s32 start_motion();
@@ -33,7 +33,7 @@ void trigger_shot_camera_motion_243(void) {
             D_80030E58 = 0;
             spawn_camera_motion_particle(zeroOffset, gChannel1EffectOffset, 0xD);
         }
-        if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
+        if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
             func_80109DB4(1);
         }
         start_motion(gCamera, gCameraMotion, 0xF3, 0xA, 0x46, 1);
