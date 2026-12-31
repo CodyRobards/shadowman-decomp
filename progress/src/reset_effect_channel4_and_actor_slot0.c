@@ -12,12 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK update_camera_action_motion();                            /* extern */
-extern s16 gCameraMotionCounter;
+M2C_UNK clear_actor_slot(M2C_UNK);                     /* extern */
+M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_802C7088(void) {
-    if (gCameraMotionCounter >= 0xB) {
-        update_camera_action_motion();
-    }
+void reset_effect_channel4_and_actor_slot0(void) {
+    call_effect_channel_handler(4, -0x2710);
+    clear_actor_slot(0);
 }
 

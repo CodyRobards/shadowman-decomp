@@ -15,6 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK check_camera_ground_contact();                            /* extern */
 extern s16 gCameraMotionCounter;
 
+/**
+ * Once the camera-motion counter (gCameraMotionCounter, the s16 at gCameraMotion+0x2E) reaches 0x15,
+ * delegates to check_camera_ground_contact, which settles the camera on the ground and switches its
+ * motion accordingly. Called through a table (no direct callers found); a sibling wrapper at
+ * 0x802C7088 does the same with threshold 0xB for update_camera_action_motion.
+ */
 void maybe_check_camera_ground_contact(void) {
     if (gCameraMotionCounter >= 0x15) {
         check_camera_ground_contact();

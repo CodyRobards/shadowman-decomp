@@ -12,21 +12,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copy_matrix_3x4(f32 *arg0, f32 *arg1) {
-    char *var_a0;
-    char *var_a1;
-    f32 temp_fv0;
-    s32 var_v1;
+/**
+ * Copies all 12 floats (the 3x3 rotation plus translation, 48 bytes) from src to dst, one float at a
+ * time. Callers use it to snapshot a rotation matrix (e.g. gYawMatrix or the instance rotation matrix)
+ * into an object's matrix slot before transforming it further.
+ */
+void copy_matrix_3x4(f32 *src, f32 *dst) {
+    char *srcPtr;
+    char *dstPtr;
+    f32 value;
+    s32 index;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v1 = 0;
+    srcPtr = src;
+    dstPtr = dst;
+    index = 0;
     do {
-        temp_fv0 = *(f32 *)var_a0;
-        var_a0 += 4;
-        var_v1 += 1;
-        *(f32 *)var_a1 = temp_fv0;
-        var_a1 += 4;
-    } while (var_v1 < 0xC);
+        value = *(f32 *)srcPtr;
+        srcPtr += 4;
+        index += 1;
+        *(f32 *)dstPtr = value;
+        dstPtr += 4;
+    } while (index < 0xC);
 }
 

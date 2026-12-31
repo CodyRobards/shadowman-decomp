@@ -12,12 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK maybe_apply_default_area_and_start_level_entry();                            /* extern */
-M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_20A088;
+M2C_UNK build_gamma_lut();                            /* extern */
 
-void func_8025C8D4(void) {
-    func_802D0850(&D_20A088);
-    maybe_apply_default_area_and_start_level_entry();
+/**
+ * Rebuilds the gamma lookup table via build_gamma_lut() and returns its float argument unchanged. No
+ * direct callers were found, so it is presumably reached through a pointer or table in the
+ * menu/settings code that sits around it.
+ */
+f32 rebuild_gamma_lut_and_return_value(f32 value) {
+    build_gamma_lut();
+    return value;
 }
 

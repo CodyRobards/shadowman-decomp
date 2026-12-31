@@ -22,7 +22,7 @@ extern ActorInitFlags D_8007AFE0;
 extern ActorObject4 *gActorObject4;
 extern s16 D_8004EC28;
 extern u8 D_8004EC84;
-extern s32 D_8007B018[];
+extern s32 gActorObjectLookupTable[];
 extern u8 D_800313F8[], D_8003188C[], D_800318E4[], gType4FirstTable[], gType4SecondTable[], D_278900[];
 extern ActorBodyView *gBody;
 extern ActorVec3f D_8007B0C8;
@@ -61,7 +61,7 @@ void init_actor_object4(s32 body) {
     apply_weapon_model(0x2E);
     do { apply_weapon_model(7); } while (0);
     {
-    s32 *lookupTable = D_8007B018;
+    s32 *lookupTable = gActorObjectLookupTable;
     f32 vecX = *(f32 *)0x21436C;
     f32 vecY = *(f32 *)0x214370;
     f32 vecZ = *(f32 *)0x214374;

@@ -17,6 +17,10 @@ extern s32 gCameraSlotCounter;
 extern s32 gSavedCameraSlotCounter;
 extern void *D_80075510;
 
+/**
+ * Arms a 2-frame camera snap, restores gCameraSlotCounter from gSavedCameraSlotCounter, and sets the
+ * s16 at offset 0x16 of the shared state record pointed to by D_80075510 to 2.
+ */
 void arm_camera_snap_and_restore_slot_counter(void) {
     gCameraSnapFrames = 2;
     gCameraSlotCounter = gSavedCameraSlotCounter;

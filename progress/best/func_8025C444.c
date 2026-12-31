@@ -23,13 +23,13 @@ void evict_flagged_models_and_init_acquired_table(void);
 void reset_model_tables_and_start_fade_in(void);
 void reset_effect_state_by_game_mode(void);
 void activate_current_level(void);
-void func_8025C8D4(void);
+void choose_area_and_start_level_entry(void);
 void reset_actor_lists_and_object_types(void);
 void reset_level_transition_state(void);
 void activate_first_entry_of_type(s32);
 void set_flag(s32);
 void func_8026ED04(void);
-void func_8026ED10(void);
+void clear_actor_object_lookup_table(void);
 void init_effect_pools_and_colors(void);
 
 void func_8025C444(void) {
@@ -42,7 +42,7 @@ void func_8025C444(void) {
         gScreenFadeState.c = 0;
     }
     func_80108D10();
-    func_8026ED10();
+    clear_actor_object_lookup_table();
     gActorSpotLightActive = 0;
     gFallingObjectState = 0;
     D_8004E058 = 0;
@@ -59,7 +59,7 @@ void func_8025C444(void) {
     D_80030C50 = 0;
     reset_model_tables_and_start_fade_in();
     activate_current_level();
-    func_8025C8D4();
+    choose_area_and_start_level_entry();
     func_8025CDE4();
     reset_level_transition_state();
     set_flag(0x2E);

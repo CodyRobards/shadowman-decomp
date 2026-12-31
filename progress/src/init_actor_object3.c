@@ -21,7 +21,7 @@ extern s8 D_8004EC83;
 extern char gType3SecondTable[];
 extern CurrentActor *gActor;
 extern s8 gAimYawLimits;
-extern s32 D_8007B018[];
+extern s32 gActorObjectLookupTable[];
 extern ActorObject3 *gType3Object;
 extern char D_28334C[];
 void set_current_actor(void);
@@ -77,7 +77,7 @@ void init_actor_object3(s32 body) {
     obj->unk78 = obj->unk7C;
     gActor->unk9E = gActor->unk5A;
     obj->unk68 = D_80033140;
-    obj->unk6C = D_8007B018[gWeaponInfo[0].unk68];
+    obj->unk6C = gActorObjectLookupTable[gWeaponInfo[0].unk68];
     obj->unk70 = D_800337F4;
     obj->unk130 = -1;
     obj->unk3C = gType3FirstTable;

@@ -15,6 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 gEffectChannel1Index;
 
+/**
+ * Camera effect channel 1 handler (next to step_camera_effect_channel1_held, reached through a table):
+ * when channel 1 has no active effect (gEffectChannel1Index == 0), it starts effect 1 on channel 1 via
+ * init_effect_channel(1, 1).
+ */
 void init_camera_effect_channel1_when_idle(void) {
     if (gEffectChannel1Index == 0) {
         init_effect_channel(1, 1);

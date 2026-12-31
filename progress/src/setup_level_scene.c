@@ -27,7 +27,7 @@ void send_audio_sound_request(s32, s32, s32, s32);
 void set_active_model(s32, s32, s32);
 void start_level_entry(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_802600D8(s32);
+void clear_actor_slot(s32);
 void place_level_camera_and_set_active_model(void);
 void swap_spawned_object_values_by_area(void);
 void clear_level_transition_state(void);
@@ -70,8 +70,8 @@ void setup_level_scene(void) {
         }
         start_level_entry(gEntryTotals[1]);
         start_motion(&gCamera, gCameraMotion, 0, 0xA, 0, 2);
-        func_802600D8(0);
-        func_802600D8(1);
+        clear_actor_slot(0);
+        clear_actor_slot(1);
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 0);
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 1);
         call_effect_channel_handler(1, 0x1388);

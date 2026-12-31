@@ -26,7 +26,7 @@ extern S287258G gObjectTypeTable;
 extern s16 D_8004EC2A;
 extern s8 D_8004EC85;
 extern S287258P *gActor;
-extern s32 D_8007B018[];
+extern s32 gActorObjectLookupTable[];
 extern S287258O *gCurrentScriptActor;
 extern s32 D_8007B1E4;
 
@@ -66,12 +66,12 @@ void init_actor_object5(s32 body)
     obj->unk65 = 5;
     obj->unk68 = &D_80034758;
     obj->unk78 = obj->unk7C;
-    obj->unk6C = D_8007B018[D_212D88[0]];
+    obj->unk6C = gActorObjectLookupTable[D_212D88[0]];
     obj->unk70 = &D_80034B4C;
     obj->unk130 = -1;
     obj->unk134 = 0;
     obj->unk3C = 0;
-    normalizeVec(&D_80034B84, D_8007B018);
+    normalizeVec(&D_80034B84, gActorObjectLookupTable);
     obj->unk120 = &D_80034BB0;
     obj->unk124 = &D_28702C;
     obj->unk4A = 8;

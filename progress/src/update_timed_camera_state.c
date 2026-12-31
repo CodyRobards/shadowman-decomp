@@ -11,7 +11,7 @@ extern s32 gCameraModeIndex;
 extern s32 gObjectList;
 extern s32 gActiveModelId;
 extern u8 gMode2Camera[];
-extern s32 D_8002D488;
+extern s32 gTimedCameraOverrideState;
 extern s32 gFrameTicks;
 extern s8 gSceneObjectId;
 extern s32 D_80075B20;
@@ -29,7 +29,7 @@ void complete_state_transition(A43B08 *);
  * State 1 waits for the countdown timer to expire, then switches to
  * camera mode 3 aimed at a point 1000 units ahead of the model and
  * makes that model active. State 2 holds that camera for `duration`
- * ticks (paused while D_8002D488 == 1, ended early if it becomes 2),
+ * ticks (paused while gTimedCameraOverrideState == 1, ended early if it becomes 2),
  * then restores camera mode 0 and the scene object as active model.
  * State 3 runs the shared transition-completion helper and finishes
  * in state 4 unless flag bit 1 requests a restart.
@@ -64,13 +64,13 @@ s32 update_timed_camera_state(A43B08 *step) {
         }
         break;
     case 2:
-        if (D_8002D488 != 1) {
+        if (gTimedCameraOverrideState != 1) {
             step->holdTimer -= gFrameTicks;
         }
-        if (step->holdTimer < 0 || D_8002D488 == 2) {
+        if (step->holdTimer < 0 || gTimedCameraOverrideState == 2) {
             gCameraModeIndex = 0;
             D_80075510->unk16 = 2;
-            D_8002D488 = 0;
+            gTimedCameraOverrideState = 0;
             {
                 s32 sceneObjectId;
                 do {
@@ -89,7 +89,7 @@ s32 update_timed_camera_state(A43B08 *step) {
         }
         complete_state_transition(step);
         D_80075510->unk16 = 2;
-        D_8002D488 = 0;
+        gTimedCameraOverrideState = 0;
         if (!(step->flags & 1)) {
             step->state = 4;
         }

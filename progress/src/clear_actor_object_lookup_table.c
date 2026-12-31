@@ -13,9 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8007B018;
+extern M2C_UNK gActorObjectLookupTable;
 
-void func_8026ED10(void) {
-    setMem(&D_8007B018, 0, 0x84);
+/**
+ * Zeroes the actor object lookup table at gActorObjectLookupTable (0x84 bytes, 33 s32 entries) via
+ * setMem. Called when resetting state to start a level; the per-type actor object init helpers
+ * (init_actor_object3/4/5, spawn_actor) read individual entries from this table.
+ */
+void clear_actor_object_lookup_table(void) {
+    setMem(&gActorObjectLookupTable, 0, 0x84);
 }
 

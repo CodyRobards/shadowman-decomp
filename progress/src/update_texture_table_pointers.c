@@ -12,20 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void update_texture_table_pointers(void *arg0, s32 arg1) {
-    u32 var_v1;
-    void *temp_v0;
-    void *var_a0;
+/**
+ * For each of the four sub-pointers at offsets 8, 12, 16 and 20 in texture entry arg0, stores value
+ * into that sub-object's offset-8 field when the sub-pointer is non-NULL (value is 0 when the entry is
+ * freed).
+ */
+void update_texture_table_pointers(void *texture_entry, s32 value) {
+    u32 index;
+    void *sub_entry;
+    void *cursor;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    cursor = texture_entry;
+    index = 0;
     do {
-        temp_v0 = M2C_FIELD(var_a0, void **, 8);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 8) = arg1;
+        sub_entry = M2C_FIELD(cursor, void **, 8);
+        if (sub_entry != NULL) {
+            M2C_FIELD(sub_entry, s32 *, 8) = value;
         }
-        var_v1 += 1;
-        var_a0 += 4;
-    } while (var_v1 < 4U);
+        index += 1;
+        cursor += 4;
+    } while (index < 4U);
 }
 

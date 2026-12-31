@@ -13,10 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK restore_slot_actors(M2C_UNK);                     /* extern */
-extern s32 D_8002D488;
+extern s32 gTimedCameraOverrideState;
 
-void func_802BA694(void) {
-    D_8002D488 = 2;
+/**
+ * Requests the end of any timed camera override (gTimedCameraOverrideState = 2, which
+ * update_timed_camera_state treats as 'finish now' and then clears to 0) and restores both actor slots
+ * from the saved record with restore mode 1. One of a row of small camera-slot action helpers next to
+ * arm_camera_snap_and_restore_slot_counter.
+ */
+void request_timed_camera_end_and_restore_slot_actors(void) {
+    gTimedCameraOverrideState = 2;
     restore_slot_actors(1);
 }
 

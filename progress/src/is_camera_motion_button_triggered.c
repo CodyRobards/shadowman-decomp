@@ -1,7 +1,7 @@
 s32 is_camera_within_motion_angle_limits(void);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
-extern s32 D_8002D488;
+extern s32 gTimedCameraOverrideState;
 extern s32 D_800458F0;
 extern s32 D_80045C40;
 extern s32 gCameraModeIndex;
@@ -37,7 +37,7 @@ s32 is_camera_motion_button_triggered(void)
         }
         if (gUnderwater == 0 && gCameraModeIndex != 6) {
             motionWords = (u16 *)&gCameraMotion;
-            if (!(motionWords[0xE] & 4) && D_8002D488 == 0 && !(gInputHeld & 0x8000)
+            if (!(motionWords[0xE] & 4) && gTimedCameraOverrideState == 0 && !(gInputHeld & 0x8000)
                 && *(s16 *)((s8 *)D_80075510 + 0x16) != motionCheck
                 && (gInputPressed & 0x400)
                 && (u32)(motionWords[2] - 0x76) >= 3U) {

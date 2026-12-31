@@ -91,7 +91,7 @@ void *get_model();
 void start_screen_fade();
 void spawn_center_flash_particle();
 s32 screen_fade_active();
-void func_802601CC();
+void reset_camera_mode_and_process_pending_transition();
 void start_motion();
 void set_slot_actor();
 void request_actor_scene();
@@ -358,7 +358,7 @@ void update_effect_channel_visuals(s32 arg0) {
         }
         if (gEffectState.e[arg0].f78 == 1.0f) {
             if (!(screen_fade_active() & 0xFF)) {
-                func_802601CC();
+                reset_camera_mode_and_process_pending_transition();
                 if (gNextLevelId == -1) {
                     start_screen_fade(5, 0x32, 0, 0, 0);
                     gEffectState.unk23 = 0;

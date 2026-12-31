@@ -14,7 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK play_sound_at(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_8025B474(void *arg0) {
-    play_sound_at(M2C_FIELD(arg0, s32 *, 8) + 0x24, 0x7F, 0x10D);
+/**
+ * Plays sound 0x10D at the position pointed to by the field at offset 0x24 of the object referenced at
+ * offset 8 of its argument (called through a table, presumably as an object callback).
+ */
+void play_sound_at_object_position(void *object) {
+    play_sound_at(M2C_FIELD(object, s32 *, 8) + 0x24, 0x7F, 0x10D);
 }
 

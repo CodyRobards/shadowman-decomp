@@ -115,7 +115,7 @@ extern s32 gSoundGroupIndex;
 extern u8 gCurrentSoundGroup;
 extern s32 gLevelId;
 extern Ai2830 *gSavedActor;
-extern void *D_8007B018[];
+extern void *gActorObjectLookupTable[];
 extern u8 D_8007B0A8;
 
 void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5)
@@ -204,13 +204,13 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     gSavedActor->unk41 = gWeaponInfo[type].unk48;
     model = gWeaponInfo[type].unk58;
     if (model != NULL) {
-        if (D_8007B018[gWeaponInfo[type].unk68] == NULL) {
-            D_8007B018[gWeaponInfo[type].unk68] = read_streamed_entry_table(gGameArchive, gWeaponInfo[type].unk68 + 0x36);
-            load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
+        if (gActorObjectLookupTable[gWeaponInfo[type].unk68] == NULL) {
+            gActorObjectLookupTable[gWeaponInfo[type].unk68] = read_streamed_entry_table(gGameArchive, gWeaponInfo[type].unk68 + 0x36);
+            load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, gActorObjectLookupTable[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         register_object_records_in_texture_table(model);
         anim = gSavedActor->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
-        anim->unk30 = D_8007B018[gWeaponInfo[type].unk68];
+        anim->unk30 = gActorObjectLookupTable[gWeaponInfo[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
         anim->unk1C = anim->unk1A = anim->unk18 = 0;

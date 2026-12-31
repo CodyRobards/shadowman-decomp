@@ -15,11 +15,15 @@ typedef s32 M2C_UNK32;
 extern s32 gDisplayListRemainingUnits;
 extern s32 gDisplayListCursor;
 
-void freeBuffer(s32 arg0) {
-    s32 temp_v1;
+/**
+ * Rewinds the display-list cursor to new_cursor and returns the freed space to the remaining-units
+ * count, (old_cursor - new_cursor) / 8 units.
+ */
+void freeBuffer(s32 new_cursor) {
+    s32 old_cursor;
 
-    temp_v1 = gDisplayListCursor;
-    gDisplayListCursor = arg0;
-    gDisplayListRemainingUnits += (s32) (temp_v1 - arg0) >> 3;
+    old_cursor = gDisplayListCursor;
+    gDisplayListCursor = new_cursor;
+    gDisplayListRemainingUnits += (s32) (old_cursor - new_cursor) >> 3;
 }
 

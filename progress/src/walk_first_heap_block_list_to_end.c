@@ -14,14 +14,19 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK *gHeapBlockHead;
 
-void func_8010403C(void) {
-    M2C_UNK *var_v0;
+/**
+ * Walks the heap-block list headed by gHeapBlockHead from its head to the end, following each block's
+ * first word (next link) until NULL. The walk has no stores and no result is used, so it touches every
+ * block in the list in the original code; there are no known direct callers.
+ */
+void walk_first_heap_block_list_to_end(void) {
+    M2C_UNK *node;
 
-    var_v0 = gHeapBlockHead;
-    if (var_v0 != NULL) {
+    node = gHeapBlockHead;
+    if (node != NULL) {
         do {
-            var_v0 = *var_v0;
-        } while (var_v0 != NULL);
+            node = *node;
+        } while (node != NULL);
     }
 }
 

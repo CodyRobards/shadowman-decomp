@@ -12,11 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802600D8(M2C_UNK);                     /* extern */
+M2C_UNK clear_actor_slot(M2C_UNK);                     /* extern */
 M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_802CE138(void) {
+/**
+ * Fires effect channel 4's handler with value -10000 (call_effect_channel_handler), then clears actor
+ * slot 1 with clear_actor_slot(1), i.e. set_slot_actor(-1, 1). Its neighbour reset_effect_channel4_and_actor_slot0 is the same
+ * pair of steps with slot 0; neither has direct callers, so both are reached through a table in the
+ * camera unit.
+ */
+void trigger_effect_channel4_and_clear_actor_slot1(void) {
     call_effect_channel_handler(4, -0x2710);
-    func_802600D8(0);
+    clear_actor_slot(1);
 }
 

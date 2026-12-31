@@ -52,7 +52,7 @@ extern s32 gCameraModeIndex;
 extern EventActor gCameraMotion, gCamera;
 extern EventFlag *D_80075510;
 extern s16 gScreenWidth, gScreenHeight;
-extern s32 D_8002D488, D_8002D48C, D_8002D554[];
+extern s32 gTimedCameraOverrideState, D_8002D48C, D_8002D554[];
 extern char D_80036AF8[];
 extern s32 gFrameTicks;
 extern u32 D_8006A9C0;
@@ -90,14 +90,14 @@ s32 func_8024423C(EventState *event)
             return 0;
         }
         if (gCameraMotion.flags & 4) {
-            D_8002D488 = 0;
+            gTimedCameraOverrideState = 0;
             event->state = 0;
             D_80075510->state = 2;
             return 0;
         }
         if (actor->phase != 0) {
             event->state = 4;
-            D_8002D488 = 0;
+            gTimedCameraOverrideState = 0;
             D_80075510->state = 2;
             break;
         }
@@ -105,7 +105,7 @@ s32 func_8024423C(EventState *event)
             D_8006A9C8 = playSound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
             func_80293208(event);
-            D_8002D488 = 1;
+            gTimedCameraOverrideState = 1;
             call_effect_channel_handler(4, -10100);
             clear_slot_actors(1);
             start_motion(&gCamera, &gCameraMotion, 0x76, 10, 70, 2);
@@ -203,7 +203,7 @@ s32 func_8024423C(EventState *event)
                     playSound(0xCE, &gCamera.origin, 0);
                     control->mode = 0;
                     event->state = 0;
-                    D_8002D488 = 0;
+                    gTimedCameraOverrideState = 0;
                     D_80075510->state = 2;
                     flags[1] = 0;
                     stop_sound_voice(D_8006A9C8);
@@ -226,7 +226,7 @@ s32 func_8024423C(EventState *event)
                 event->state = 999;
                 func_80293208(event);
                 event->state = 4;
-                D_8002D488 = 0;
+                gTimedCameraOverrideState = 0;
                 D_80075510->state = 2;
                 break;
             }

@@ -12,10 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK build_gamma_lut();                            /* extern */
+M2C_UNK set_actor_active_flags(s32);                         /* extern */
+extern void *D_80045AB4;
 
-f32 func_802288DC(f32 arg0) {
-    build_gamma_lut();
-    return arg0;
+/**
+ * Table-dispatched handler (no direct callers): reads the actor node pointer at +0x6C of the selected
+ * actor entry stored at D_80045AB4, marks that actor active via set_actor_active_flags, and returns 1.
+ */
+s32 mark_selected_actor_active(void) {
+    set_actor_active_flags(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
+    return 1;
 }
 

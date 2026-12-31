@@ -1,15 +1,18 @@
-u8 *copy_cstring(u8 *arg0, u8 *arg1) {
-    u8 *dst = arg0;
-    u8 *src = arg1;
-    u8 c = *src;
+/**
+ * Copies the NUL-terminated string at src into dst (including the terminator) and returns dst.
+ */
+u8 *copy_cstring(u8 *dst, u8 *src) {
+    u8 *dst_cursor = dst;
+    u8 *src_cursor = src;
+    u8 c = *src_cursor;
     if (c != 0) {
         do {
-            src++;
-            *dst = c;
-            c = *src;
-            dst++;
+            src_cursor++;
+            *dst_cursor = c;
+            c = *src_cursor;
+            dst_cursor++;
         } while (c != 0);
     }
-    *dst = 0;
-    return arg0;
+    *dst_cursor = 0;
+    return dst;
 }

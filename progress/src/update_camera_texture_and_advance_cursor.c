@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_actor_active_flags(s32);                         /* extern */
-extern void *D_80045AB4;
+M2C_UNK update_camera_texture(M2C_UNK);                     /* extern */
 
-s32 func_802D390C(void) {
-    set_actor_active_flags(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
-    return 1;
+/**
+ * Table-dispatched cursor handler (no direct callers; siblings read a word at cursor+4 and return
+ * cursor+8): refreshes the camera texture bank without forcing a reload, then returns cursor+4,
+ * consuming one word.
+ */
+s32 update_camera_texture_and_advance_cursor(s32 cursor) {
+    update_camera_texture(0);
+    return cursor + 4;
 }
 

@@ -15,6 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gSiMesgQueue;
 
+/**
+ * Releases the controller pad-read lock by sending a null message (flags 0) to the SI message queue
+ * gSiMesgQueue. Called after starting a controller/PIF DMA (pad read, status poll, motor on/off) and
+ * by the PFS routines.
+ */
 void releasePadReadLock(void) {
     sendMessage(&gSiMesgQueue, 0, 0);
 }

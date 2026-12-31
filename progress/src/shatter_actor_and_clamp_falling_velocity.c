@@ -16,6 +16,11 @@ M2C_UNK shatter_actor_into_fragments();                            /* extern */
 M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_24F0E4;
 
+/**
+ * Shatters the given actor into fragments, then dispatches clamp_falling_velocity (the entry at
+ * D_24F0E4, 0x8024F0E4) over every object in the current model's object list flagged with 2, clamping
+ * falling objects' vertical velocity. Called through a table.
+ */
 void shatter_actor_and_clamp_falling_velocity(void) {
     shatter_actor_into_fragments();
     dispatch_flagged_callbacks(2, &D_24F0E4);

@@ -3,7 +3,7 @@ void send_audio_sound_request(s32, s32, s32, s32);
 void waitPiDmaDone(void);
 void reset_active_entities(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_802600D8(s32);
+void clear_actor_slot(s32);
 void call_effect_channel_handler(s32, s32);
 void set_active_model(s32, s32, s32);
 extern u8 gLevels[];
@@ -23,7 +23,7 @@ extern u8 gCamera[];
  * setup_level_scene): wait for the level DMA, send the start audio command,
  * adopt the entity pool described by gCurrentLevel and reset the active
  * entities, install this level's model, copy the level start position/yaw
- * into the camera, clear both actor slots (func_802600D8 = set_slot_actor
+ * into the camera, clear both actor slots (clear_actor_slot = set_slot_actor
  * (-1, slot)) and start the three camera motions. gCurrentSoundGroup is the top
  * byte of the gSoundGroupIndex word (cf. gCamera.unk71 in setup_level_scene). */
 void setup_level_camera_and_actors(void) {
@@ -56,8 +56,8 @@ void setup_level_camera_and_actors(void) {
     *(s32 *)(camera + 0x68) = 0;
     call_effect_channel_handler(1, 0x2710);
     D_800305F8 = 0;
-    func_802600D8(0);
-    func_802600D8(1);
+    clear_actor_slot(0);
+    clear_actor_slot(1);
     start_motion(gCamera, gCameraMotion, -1, 0xA, 0, 0);
     start_motion(gCamera, gCameraMotion, -1, 0xA, 0, 1);
     *(s32 *)(camera + 0x18) = 0;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,13 +11,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gScreenFadeState;
+extern ScreenFadeState gScreenFadeState;
 
+/**
+ * Cancels any screen fade in progress: forces the fade state to mode 2
+ * (idle, which update_screen_fade_state skips), sets the frame counter to
+ * -1 and clears the fade colour to black, so no translucent overlay is
+ * drawn from the next frame on.
+ */
 void cancel_screen_fade(void) {
-    M2C_FIELD(&gScreenFadeState, s8 *, 0) = 2;
-    M2C_FIELD(&gScreenFadeState, s16 *, 8) = -1;
-    M2C_FIELD(&gScreenFadeState, s8 *, 2) = 0;
-    M2C_FIELD(&gScreenFadeState, s8 *, 3) = 0;
-    M2C_FIELD(&gScreenFadeState, s8 *, 4) = 0;
+    gScreenFadeState.mode = 2;
+    gScreenFadeState.remaining = -1;
+    gScreenFadeState.red = 0;
+    gScreenFadeState.green = 0;
+    gScreenFadeState.blue = 0;
 }
-

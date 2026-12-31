@@ -5,7 +5,7 @@ extern u8 gAreaId;
 extern u8 gEffectState[];
 
 /**
- * Called once from func_8025C8D4 when entering a level. If the effect/level state byte at
+ * Called once from choose_area_and_start_level_entry when entering a level. If the effect/level state byte at
  * gEffectState+0x8C is 3, it loads that level's default area id (gLevelStartInfo[gLevelId*3+2]) into
  * gAreaId and advances the state byte to 2; then, if the state byte at gEffectState+6 is 0, it calls
  * check_and_start_level_entry to start the chosen entry for the area.

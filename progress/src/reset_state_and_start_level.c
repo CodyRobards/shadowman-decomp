@@ -24,7 +24,7 @@ M2C_UNK evict_flagged_models_and_init_acquired_table();                         
 M2C_UNK reset_model_tables_and_start_fade_in();                            /* extern */
 M2C_UNK reset_effect_state_by_game_mode();                            /* extern */
 M2C_UNK activate_current_level();                            /* extern */
-M2C_UNK func_8025C8D4();                            /* extern */
+M2C_UNK choose_area_and_start_level_entry();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
 M2C_UNK reset_actor_lists_and_object_types();                            /* extern */
 M2C_UNK func_8025CDE4();                            /* extern */
@@ -32,7 +32,7 @@ M2C_UNK reset_level_transition_state();                            /* extern */
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 M2C_UNK func_8026ED04();                            /* extern */
-M2C_UNK func_8026ED10();                            /* extern */
+M2C_UNK clear_actor_object_lookup_table();                            /* extern */
 M2C_UNK init_effect_pools_and_colors();                            /* extern */
 extern s8 D_8001FDF2;
 extern s32 D_8002C0F8;
@@ -71,7 +71,7 @@ void reset_state_and_start_level(void) {
         }
     }
     func_80108D10();
-    func_8026ED10();
+    clear_actor_object_lookup_table();
     gActorSpotLightActive = 0;
     gFallingObjectState = 0;
     D_8004E058 = 0;
@@ -88,7 +88,7 @@ void reset_state_and_start_level(void) {
     D_80030C50 = 0;
     reset_model_tables_and_start_fade_in();
     activate_current_level();
-    func_8025C8D4();
+    choose_area_and_start_level_entry();
     func_8025CDE4();
     reset_level_transition_state();
     set_flag(0x2E);

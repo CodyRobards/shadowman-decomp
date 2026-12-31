@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802600D8(M2C_UNK);                     /* extern */
-M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK queue_sound(s16, M2C_UNK, M2C_UNK);       /* extern */
+extern s16 gQueuedSoundId;
 
-void func_802CE160(void) {
-    call_effect_channel_handler(4, -0x2710);
-    func_802600D8(1);
+/**
+ * Queues the stored sound id (gQueuedSoundId) as a one-shot sound at near-maximum volume 0x7FFF with
+ * byte parameter 0x3F, via queue_sound. Reached through a table, like the neighbouring sound-trigger
+ * wrappers.
+ */
+void queue_stored_sound_id(void) {
+    queue_sound(gQueuedSoundId, 0x3F, 0x7FFF);
 }
 

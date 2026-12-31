@@ -29,7 +29,7 @@ extern s32 D_8002D320;
 extern f32 gYawMatrix[9];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
-extern s32 D_8002D488;
+extern s32 gTimedCameraOverrideState;
 extern s32 D_8002DC40;
 extern f32 gCameraRotRate;
 extern f32 gCameraPosRate;
@@ -82,7 +82,7 @@ void func_802630C8(Camera *arg0) {
         return;
     }
     if ((gInputPressed & 0x8000) && !(gInputHeld & 0x01800020) && !(gCameraMotion.flags & 0x400) && (D_800458F0 == 0) &&
-        (gTransitionRadiusSq == -1.0f) && (D_8002D488 == 0) && (gCameraMotion.id != 0x76) && (gCameraMotion.id != 0x77) &&
+        (gTransitionRadiusSq == -1.0f) && (gTimedCameraOverrideState == 0) && (gCameraMotion.id != 0x76) && (gCameraMotion.id != 0x77) &&
         (gCameraMotion.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
