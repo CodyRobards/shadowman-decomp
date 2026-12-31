@@ -59,7 +59,7 @@ typedef struct {
 } Obj802B;
 
 void *alloc_vertices(s32);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
@@ -257,7 +257,7 @@ void func_802B1F74(Obj802B *arg0)
                 f += step;
             }
             }
-            func_80222D10(verts, nv, 4, gLoadedObject, &arg0->pos);
+            emit_textured_strip(verts, nv, 4, gLoadedObject, &arg0->pos);
         }
     }
 }

@@ -52,7 +52,7 @@ typedef struct
   u8 w;
 } Tex;
 void *alloc_vertices(s32);
-void func_80222D10(void *, s32, s32, void *, void *);
+void emit_textured_strip(void *, s32, s32, void *, void *);
 void buildZRotationMatrix(f32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -278,7 +278,7 @@ void func_802B3758(Arg *arg0)
     }
     if (nverts > 0)
     {
-      func_80222D10(verts, nverts, 4, gLoadedObject, &arg0->unk54);
+      emit_textured_strip(verts, nverts, 4, gLoadedObject, &arg0->unk54);
     }
     outer += step;
   }

@@ -54,7 +54,7 @@ extern void *play_sound_at(Vec50 *, s32, u16);
 extern void stop_sound(void *);
 extern void reload_current_scene(void);
 
-void func_80250E38(Actor50 *arg0) {
+void update_camera_level_transition_slide(Actor50 *arg0) {
     Table50 table = D_20321C;
     Entity50 *entity = arg0->entity;
     State50 *state = entity->state;

@@ -94,18 +94,23 @@ void actor_attack_nearest_visible_node(s32);
 s32 set_state_if_anim_done(s32);
 f32 get_actor_yaw_difference(void);
 
-void func_80288780(void) {
-    ActorTuning *tab1;
+/**
+ * Actor AI brain update: applies pending damage (leaving a state when health runs out), refreshes line
+ * of sight, then dispatches on the actor's brain state to play animations, turn, navigate, or attack,
+ * before accumulating velocity and moving the actor.
+ */
+void update_actor_brain_state(void) {
+    ActorTuning *tuningTable;
     ActorState *actor;
     ActorState *damagedActor;
     ActorTuning *tuning;
     u8 ready;
-    s32 remaining;
+    s32 remainingHealth;
   s32 remaining_web;
     s32 sep_remaining_web;
     u8 updated;
-    f32 speed;
-    u8 state;
+    f32 actorSpeed;
+    u8 brainState;
     static void *const keepAlive[] = { &&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7, &&Lcase8, &&Lcase9, &&Lcase10, &&Lcase11, &&Lcase12, &&Lcase13, &&Lcase14, &&Lcase15, &&Lcase16, &&Lcase17, &&Lcase21 };
 
     (void)keepAlive;
@@ -119,9 +124,9 @@ void func_80288780(void) {
                 actor->unk1C = actor->unkA4;
             }
             damagedActor = gActor;
-            remaining = damagedActor->unkA4 - damagedActor->unk1C;
-            damagedActor->unkA4 = remaining;
-            if ((s16)remaining <= 0) {
+            remainingHealth = damagedActor->unkA4 - damagedActor->unk1C;
+            damagedActor->unkA4 = remainingHealth;
+            if ((s16)remainingHealth <= 0) {
                 set_actor_state(0x14);
             }
         }
@@ -131,15 +136,15 @@ void func_80288780(void) {
         return;
     }
 
-    speed = gActor->unk6C;
+    actorSpeed = gActor->unk6C;
     get_actor_yaw_difference();
-    play_actor_action_sound_if_still(0xF, speed);
+    play_actor_action_sound_if_still(0xF, actorSpeed);
 
-    state = gActor->unk3B;
-    if (state >= 0x16) {
+    brainState = gActor->unk3B;
+    if (brainState >= 0x16) {
         goto Ldone;
     }
-    goto *jtbl_2150D0[state];
+    goto *jtbl_2150D0[brainState];
 
 Lcase0:
     if (gActor->unk108 != 0) {
@@ -157,7 +162,7 @@ Lcase2:
         play_actor_anim(0x10, 0x4B);
         set_actor_state(4);
     }
-    charge_or_commit_actor_attack(0x12, speed);
+    charge_or_commit_actor_attack(0x12, actorSpeed);
     goto Ldone;
 Lcase3:
     try_play_actor_attack_anim(0xF, 0x4B, 2);
@@ -183,14 +188,14 @@ Lcase4:
             } else {
                 play_actor_anim(0x16, 0x4B);
             }
-            try_record_aim_or_commit_attack(4, speed);
+            try_record_aim_or_commit_attack(4, actorSpeed);
         } else {
             if (actor->unk90 == 1) {
                 play_actor_anim(0x10, 0x4B);
             } else {
                 play_actor_anim(0x18, 0x4B);
             }
-            try_record_aim_or_commit_attack(0x12, speed);
+            try_record_aim_or_commit_attack(0x12, actorSpeed);
         }
     } else {
         if (actor->unk90 == 1) {
@@ -198,8 +203,8 @@ Lcase4:
         } else {
             play_actor_anim(0x18, 0x4B);
         }
-        tab1 = D_00212078;
-        tuning = tab1 + (gActor->unk40);
+        tuningTable = D_00212078;
+        tuning = tuningTable + (gActor->unk40);
         if ((u8)commit_attack_if_in_facing_range(tuning->unk1C, tuning->unk20, 6) == 1) {
             goto Ldone;
         }
@@ -252,7 +257,7 @@ Lcase11:
     goto Ldone;
 Lcase12:
     if (gActor->unk3C == 3) {
-        charge_or_commit_actor_attack(4, speed);
+        charge_or_commit_actor_attack(4, actorSpeed);
         set_actor_state(4);
     } else {
         set_actor_state(2);

@@ -30,24 +30,31 @@ f32 get_camera_downward_trace(Vec3 *);
 f32 trace_camera_sweep2_clearance(Vec3 *);
 f32 trace_camera_forward_clearance(void);
 
-void func_802CB1D8(void) {
+/**
+ * Per-frame camera collision response. Probes horizontal and vertical
+ * clearance around the camera; periodically traces a ray along the
+ * camera's side axis and records the longest-edge yaw of any hit object.
+ * Then starts camera motions based on the current camera state and the
+ * held buttons, and sweeps the camera along the floor.
+ */
+void update_camera_collision(void) {
     Vec3 from, to;
     volatile Vec3 axis;
     Vec3 next;
-    Vec3 *pos = &gCameraPos;
-    s32 left, right;
-    s32 *status;
-    s32 flags;
-    Player *player;
+    Vec3 *cameraPos = &gCameraPos;
+    s32 horizClear, vertClear;
+    s32 *actorSlots;
+    s32 inputFlags;
+    Player *cameraMotion;
 
-    left = (s32)trace_horiz_clearance(pos);
-    right = (s32)trace_vert_clearance(pos);
+    horizClear = (s32)trace_horiz_clearance(cameraPos);
+    vertClear = (s32)trace_vert_clearance(cameraPos);
     gCameraYawTraceTimer += gFrameTicks;
     if (gCameraYawTraceTimer >= 0x3D) {
-        Vec3 *fromPtr = &from;
+        Vec3 *fromVec = &from;
         f32 dy = *(f32 *)0x218684;
         f32 dz = *(f32 *)0x218688;
-        f32 (*matrix)[3] = (f32 (*)[3])((u8 *)pos + 0x10);
+        f32 (*matrix)[3] = (f32 (*)[3])((u8 *)cameraPos + 0x10);
         Model *model;
         f32 zero, hit;
         void *object;
@@ -55,15 +62,15 @@ void func_802CB1D8(void) {
         from.x = 0.0f;
         from.y = dy;
         from.z = dz;
-        to.x = fromPtr->y * matrix[0][1] + fromPtr->z * matrix[0][2];
-        to.y = fromPtr->y * matrix[1][1] + fromPtr->z * matrix[1][2];
-        to.z = fromPtr->y * matrix[2][1] + fromPtr->z * matrix[2][2];
-        model = (Model *)((u8 *)pos - 0x24);
+        to.x = fromVec->y * matrix[0][1] + fromVec->z * matrix[0][2];
+        to.y = fromVec->y * matrix[1][1] + fromVec->z * matrix[1][2];
+        to.z = fromVec->y * matrix[2][1] + fromVec->z * matrix[2][2];
+        model = (Model *)((u8 *)cameraPos - 0x24);
         zero = from.x;
         to.x += model->pos.x;
         to.y += model->pos.y;
         to.z += model->pos.z;
-        from = *pos;
+        from = *cameraPos;
         from.y += dy;
         gCameraYawTraceTimer = 0;
         hit = trace_line_mode1(&from, &to, 1.0f);
@@ -74,16 +81,16 @@ void func_802CB1D8(void) {
         }
     }
 
-    status = gActorSlots;
-    if (status[2]) left = 0;
-    if (status[6]) right = 0;
-    player = &gCameraMotion;
-    if (player->state == 0x1A) {
-        if (!left) start_motion(gCamera, player, 0x3F, 0xA, 0x46, 2);
-        if (!right) start_motion(gCamera, player, 0x3E, 0xA, 0x46, 2);
-    } else if (player->state == 0x3E) {
-        if (right && left) start_motion(gCamera, player, 0xA4, 0xA, 0x14, 2);
-        if (!left) {
+    actorSlots = gActorSlots;
+    if (actorSlots[2]) horizClear = 0;
+    if (actorSlots[6]) vertClear = 0;
+    cameraMotion = &gCameraMotion;
+    if (cameraMotion->state == 0x1A) {
+        if (!horizClear) start_motion(gCamera, cameraMotion, 0x3F, 0xA, 0x46, 2);
+        if (!vertClear) start_motion(gCamera, cameraMotion, 0x3E, 0xA, 0x46, 2);
+    } else if (cameraMotion->state == 0x3E) {
+        if (vertClear && horizClear) start_motion(gCamera, cameraMotion, 0xA4, 0xA, 0x14, 2);
+        if (!horizClear) {
             if (trace_camera_forward_clearance() != 0.0f) {
                 gCameraMotion.anim->speed = *(f32 *)0x21868C;
                 start_motion(gCamera, &gCameraMotion, 0x40, 0xA, 0x14, 2);
@@ -92,11 +99,11 @@ void func_802CB1D8(void) {
                 start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
             }
         }
-    } else if (player->state == 0x3F) {
-        if (right) {
-            if (left) {
-                player->anim->speed = *(f32 *)0x218690;
-                start_motion(gCamera, player, 0xA5, 0xA, 0x14, 2);
+    } else if (cameraMotion->state == 0x3F) {
+        if (vertClear) {
+            if (horizClear) {
+                cameraMotion->anim->speed = *(f32 *)0x218690;
+                start_motion(gCamera, cameraMotion, 0xA5, 0xA, 0x14, 2);
             }
         } else {
             gCameraMotion.anim->speed = *(f32 *)0x218694;
@@ -105,26 +112,26 @@ void func_802CB1D8(void) {
     }
 
     sweep_camera_floor();
-    if ((!left && !right) || !update_contact_camera_effects()) {
+    if ((!horizClear && !vertClear) || !update_contact_camera_effects()) {
         gCameraMotion.anim->speed = *(f32 *)0x218698;
         start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
 
     if (gInputHeld & 2) {
-        typeof(player->anim) anim;
+        typeof(cameraMotion->anim) anim;
         f32 speed;
-        player = &gCameraMotion;
-        anim = player->anim;
+        cameraMotion = &gCameraMotion;
+        anim = cameraMotion->anim;
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
         if (trace_camera_forward_clearance() != 0.0f) {
-            if (player->state == 0x3E) start_motion(gCamera, player, 0x40, 0xA, 0, 2);
-            else if (player->state == 0x3F) start_motion(gCamera, player, 0x4A, 0xA, 0, 2);
-            else start_motion(gCamera, player, 0x49, 0xA, 0, 2);
+            if (cameraMotion->state == 0x3E) start_motion(gCamera, cameraMotion, 0x40, 0xA, 0, 2);
+            else if (cameraMotion->state == 0x3F) start_motion(gCamera, cameraMotion, 0x4A, 0xA, 0, 2);
+            else start_motion(gCamera, cameraMotion, 0x49, 0xA, 0, 2);
         } else {
-            player->anim->speed = speed;
-            start_motion(gCamera, player, 0x12, 0xA, 0x28, 2);
-            player->unk22 = 0x40;
+            cameraMotion->anim->speed = speed;
+            start_motion(gCamera, cameraMotion, 0x12, 0xA, 0x28, 2);
+            cameraMotion->unk22 = 0x40;
         }
     }
 
@@ -155,14 +162,14 @@ void func_802CB1D8(void) {
         }
     }
 
-    flags = gInputHeld;
-    if (flags & 4) {
-        if (right && left) {
+    inputFlags = gInputHeld;
+    if (inputFlags & 4) {
+        if (vertClear && horizClear) {
             if (get_camera_downward_trace(&gCameraPos) != 0.0f) {
                 start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1C, 0xA, 0x28, 2);
             }
         }
-    } else if ((flags & 8) && right && left) {
+    } else if ((inputFlags & 8) && vertClear && horizClear) {
         if (trace_camera_sweep2_clearance(&gCameraPos) != 0.0f) {
             start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1D, 0xA, 0x28, 2);
         }

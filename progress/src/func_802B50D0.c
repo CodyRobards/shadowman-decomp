@@ -50,7 +50,7 @@ extern RibbonTexture *gLoadedObject;
 extern RibbonTexture D_80036B9C;
 extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
-void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
+void emit_textured_strip(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void buildZRotationMatrix(f32);
 void draw_object(RibbonDraw *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -233,7 +233,7 @@ color = (red << 24) + (green << 16) + (blue << 8);
             alpha -= alphaStep;
         }
         pass++;
-        func_80222D10(vertices, vertexCount, 4, gLoadedObject, &ribbon->pos);
+        emit_textured_strip(vertices, vertexCount, 4, gLoadedObject, &ribbon->pos);
         phase += phaseStep;
     }
 }

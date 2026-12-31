@@ -32,7 +32,7 @@ extern CameraObject gCamera;
  * probe found nothing. Whenever the path below the camera is clear (or,
  * when the sweep did report something, the pointed-to flags byte lacks
  * bits 0x22), restarts camera motion 0x12 in slot 2. Called by
- * update_camera_clearance and the alternate camera update func_802CB1D8.
+ * update_camera_clearance and the alternate camera update update_camera_collision.
  */
 void sweep_camera_floor(void)
 {

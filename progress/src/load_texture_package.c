@@ -13,7 +13,7 @@ typedef struct {
 #define gSetImage(pkt, fmt, siz, width, i) \
     { Gfx *_g = (Gfx *)(pkt); \
       _g->w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12); \
-      _g->w1 = (u32)(i); }
+      _g->w1 = (uintptr_t)(i); }
 #define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
     { Gfx *_g = (Gfx *)(pkt); \
       _g->w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9); \
@@ -102,104 +102,104 @@ void stream_read_u32(s32);
  * The package is stored in holder->result and the stream closed.
  */
 void load_texture_package(TexturePackageHolder *holder, s32 stream) {
-    GfxPatch patch;
-    s32 base;
-    s32 count;
-    s32 total;
-    s32 size1;
-    s32 size2;
-    s32 size3;
-    s32 size4;
-    s32 x;
-    u32 mask;
+    GfxPatch gfxPatch;
+    s32 dataStreamPos;
+    s32 patchCount;
+    s32 packageSize;
+    s32 block1Size;
+    s32 block2Size;
+    s32 block3Size;
+    s32 block4Size;
+    s32 flagsByte;
+    u32 alignMask;
     u32 mem;
     s32 off;
-    u8 *texels;
-    u8 *ptr;
+    u8 *packageData;
+    u8 *blockPtr;
     Gfx *gfx;
-    LoadedTexture *tex;
-    TexturePackage *pkg;
+    LoadedTexture *texture;
+    TexturePackage *package;
 
     stream_read_u32(stream);
-    size1 = (u16)stream_read_s16(stream);
-    total = size1 + 0x58;
-    size2 = (u16)stream_read_s16(stream);
-    total += size2;
-    size3 = (u16)stream_read_s16(stream);
-    total += size3;
-    total = (total + 0xF) & ~0xF;
-    size4 = (u16)stream_read_s16(stream);
-    mask = ~7;
-    pkg = memBlockAllocZeroed(total + size4, 3, 0);
-    texels = (u8 *)(((u32)pkg + 0x5B) & mask);
-    ptr = texels;
-    if (size1 != 0) {
-        pkg->block1Data = ptr;
-        ptr += size1;
+    block1Size = (u16)stream_read_s16(stream);
+    packageSize = block1Size + 0x58;
+    block2Size = (u16)stream_read_s16(stream);
+    packageSize += block2Size;
+    block3Size = (u16)stream_read_s16(stream);
+    packageSize += block3Size;
+    packageSize = (packageSize + 0xF) & ~0xF;
+    block4Size = (u16)stream_read_s16(stream);
+    alignMask = ~7;
+    package = memBlockAllocZeroed(packageSize + block4Size, 3, 0);
+    packageData = (u8 *)(((uintptr_t)package + 0x5B) & alignMask);
+    blockPtr = packageData;
+    if (block1Size != 0) {
+        package->block1Data = blockPtr;
+        blockPtr += block1Size;
     }
-    if (size2 != 0) {
-        pkg->block2Data = ptr;
-        ptr += size2;
+    if (block2Size != 0) {
+        package->block2Data = blockPtr;
+        blockPtr += block2Size;
     }
-    if (size3 != 0) {
-        pkg->block3Data = ptr;
-        ptr += size3;
+    if (block3Size != 0) {
+        package->block3Data = blockPtr;
+        blockPtr += block3Size;
     }
-    pkg->headerC = stream_read_s16(stream);
-    pkg->headerE = stream_read_s16(stream);
-    pkg->header10 = stream_read_s16(stream);
-    pkg->header12 = stream_read_s16(stream);
-    ptr = (u8 *)(((u32)ptr + 0xF) & ~0xF);
-    pkg->block4Data = ptr;
-    pkg->flags.half = 0xF;
-    x = stream_read_u8(stream);
-    pkg->flags.word = (((pkg->flags.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
-    count = (u8)stream_read_u8(stream);
-    base = stream_get_saved_pos(stream);
-    read_stream_bytes(texels, size1 + size2 + size3, 1, stream);
-    read_stream_bytes(pkg->block4Data, size4, 1, stream);
-    while (count--) {
-        read_stream_bytes(&patch, 4, 1, stream);
-patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
-        tex = &gLoadedObject[patch.index];
-        switch (patch.kind) {
+    package->headerC = stream_read_s16(stream);
+    package->headerE = stream_read_s16(stream);
+    package->header10 = stream_read_s16(stream);
+    package->header12 = stream_read_s16(stream);
+    blockPtr = (u8 *)(((uintptr_t)blockPtr + 0xF) & ~0xF);
+    package->block4Data = blockPtr;
+    package->flags.half = 0xF;
+    flagsByte = stream_read_u8(stream);
+    package->flags.word = (((package->flags.word & ~0x80) | (flagsByte & 0x80)) & ~0x7F) | (flagsByte & 0x7F);
+    patchCount = (u8)stream_read_u8(stream);
+    dataStreamPos = stream_get_saved_pos(stream);
+    read_stream_bytes(packageData, block1Size + block2Size + block3Size, 1, stream);
+    read_stream_bytes(package->block4Data, block4Size, 1, stream);
+    while (patchCount--) {
+        read_stream_bytes(&gfxPatch, 4, 1, stream);
+gfxPatch.offset -= dataStreamPos; gfx = &((Gfx *)packageData)[gfxPatch.offset / 8];
+        texture = &gLoadedObject[gfxPatch.index];
+        switch (gfxPatch.kind) {
         case 10:
-            gDPSetTile(gfx++, 0, 3, 0, 0, 7, 0, 0, tex->maskt, 0, 0, (*(u32 *)&tex->width >> 8), 0);
-            gDPSetTile(gfx++, 0, 3, (tex->width * 2 + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, (*(u32 *)&tex->width >> 8), 0);
-            gDPSetTileSize(gfx++, 0, 0, 0, (tex->width - 1) << 2, (tex->height - 1) << 2);
-            gSetImage(gfx++, 0, 3, 1, tex->image);
+            gDPSetTile(gfx++, 0, 3, 0, 0, 7, 0, 0, texture->maskt, 0, 0, (*(u32 *)&texture->width >> 8), 0);
+            gDPSetTile(gfx++, 0, 3, (texture->width * 2 + 7) >> 3, 0, 0, 0, 0, texture->maskt, 0, 0, (*(u32 *)&texture->width >> 8), 0);
+            gDPSetTileSize(gfx++, 0, 0, 0, (texture->width - 1) << 2, (texture->height - 1) << 2);
+            gSetImage(gfx++, 0, 3, 1, texture->image);
             gDPNoParam(gfx++, 0xE6);
-            gDPLoadBlock(gfx++, 7, 0, 0, tex->width * tex->height - 1, CALC_DXT(tex->width, 4));
+            gDPLoadBlock(gfx++, 7, 0, 0, texture->width * texture->height - 1, CALC_DXT(texture->width, 4));
             break;
         case 14:
-            gSetImage(gfx++, 0, 3, 1, tex->image);
+            gSetImage(gfx++, 0, 3, 1, texture->image);
             gDPNoParam(gfx++, 0xE6);
-            gDPLoadBlock(gfx++, 7, 0, 0, tex->width * tex->height - 1, CALC_DXT(tex->width, 4));
+            gDPLoadBlock(gfx++, 7, 0, 0, texture->width * texture->height - 1, CALC_DXT(texture->width, 4));
             break;
         case 3:
-            gDPSetTile(gfx++, 0, 2, 0, 0, 7, 0, 0, tex->maskt, 0, 0, (*(u32 *)&tex->width >> 8), 0);
-            gDPSetTile(gfx++, 0, 0, ((tex->width >> 1) + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, (*(u32 *)&tex->width >> 8), 0);
-            gDPSetTileSize(gfx++, 0, 0, 0, (tex->width - 1) << 2, (tex->height - 1) << 2);
+            gDPSetTile(gfx++, 0, 2, 0, 0, 7, 0, 0, texture->maskt, 0, 0, (*(u32 *)&texture->width >> 8), 0);
+            gDPSetTile(gfx++, 0, 0, ((texture->width >> 1) + 7) >> 3, 0, 0, 0, 0, texture->maskt, 0, 0, (*(u32 *)&texture->width >> 8), 0);
+            gDPSetTileSize(gfx++, 0, 0, 0, (texture->width - 1) << 2, (texture->height - 1) << 2);
             gDPSetTile(gfx++, 0, 0, 0, 0x100, 6, 0, 0, 0, 0, 0, 0, 0);
-            gSetImage(gfx++, 0, 2, 1, tex->image);
+            gSetImage(gfx++, 0, 2, 1, texture->image);
             gDPNoParam(gfx++, 0xE6);
-            gDPLoadBlock(gfx++, 7, 0, 0, ((tex->width * tex->height + 3) >> 2) - 1, CALC_DXT_4b(tex->width));
+            gDPLoadBlock(gfx++, 7, 0, 0, ((texture->width * texture->height + 3) >> 2) - 1, CALC_DXT_4b(texture->width));
             gDPNoParam(gfx++, 0xE7);
-            gSetImage(gfx++, 0, 2, 1, tex->tlut);
+            gSetImage(gfx++, 0, 2, 1, texture->tlut);
             gDPNoParam(gfx++, 0xE6);
             gDPLoadTLUTCmd(gfx++, 6, 15);
             break;
         case 7:
-            gSetImage(gfx++, 0, 2, 1, tex->image);
+            gSetImage(gfx++, 0, 2, 1, texture->image);
             gDPNoParam(gfx++, 0xE6);
-            gDPLoadBlock(gfx++, 7, 0, 0, ((tex->width * tex->height + 3) >> 2) - 1, CALC_DXT_4b(tex->width));
+            gDPLoadBlock(gfx++, 7, 0, 0, ((texture->width * texture->height + 3) >> 2) - 1, CALC_DXT_4b(texture->width));
             gDPNoParam(gfx++, 0xE7);
-            gSetImage(gfx++, 0, 2, 1, tex->tlut);
+            gSetImage(gfx++, 0, 2, 1, texture->tlut);
             gDPNoParam(gfx++, 0xE6);
             gDPLoadTLUTCmd(gfx++, 6, 15);
             break;
         }
     }
-    holder->result = pkg;
+    holder->result = package;
     close_stream(stream);
 }

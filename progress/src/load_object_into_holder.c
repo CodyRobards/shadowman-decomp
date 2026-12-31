@@ -69,55 +69,60 @@ extern s32 gLevelStream;
 extern s32 gMaxVertexRange;
 extern u8 gMaxVertexRangeLocked;
 
-void load_object_into_holder(Holder *arg0, u8 arg1) {
-    s32 f;
-    s32 e;
-    s32 d;
+/**
+ * Loads a streamed level object into its holder: reads the chunk header counts, allocates one zeroed
+ * block carved into triangle, vertex, colour and point sub-buffers, fills them from the stream
+ * (splitting delta vertices by part for 'EMan' chunks), then computes the shape bounds.
+ */
+void load_object_into_holder(Holder *holder, u8 useTrackedAlloc) {
+    s32 s16PairCount;
+    s32 colorCount;
+    s32 floatPointCount;
     s32 size1;
     s32 size2;
-    s32 flag;
+    s32 hasParts;
     s32 a;
     s32 b;
-    s32 c;
-    s32 n;
+    s32 s16Vec3Count;
+    s32 deltaVertexCount;
     s32 size3;
     s32 size4;
     s32 size5;
-    s32 total;
+    s32 totalSize;
     s32 r;
     s32 tag;
-    s32 saved;
+    s32 savedLevelStream;
     Obj *obj;
     u8 *ptr;
     u8 *mem;
     s32 size0;
     u32 i;
-    s32 cnt;
+    s32 partCount;
     s32 temp;
     u8 *base;
 
-    flag = 0;
-    n = 0;
-    if (arg0->m14 == -1) {
-        arg0->obj = NULL;
+    hasParts = 0;
+    deltaVertexCount = 0;
+    if (holder->m14 == -1) {
+        holder->obj = NULL;
         return;
     }
-    func_80104458(arg0->m10, arg0->m14);
-    r = init_stream_reader(arg0->m10, arg0->m14);
+    func_80104458(holder->m10, holder->m14);
+    r = init_stream_reader(holder->m10, holder->m14);
     tag = stream_read_u32(r);
     if (tag == 0x454D7063) {
-        load_texture_package(arg0, r);
+        load_texture_package(holder, r);
         return;
     }
     switch (tag) {
     case 0x454D616E:
-        flag = 1;
+        hasParts = 1;
         break;
     case 0x454D7063:
     case 0x454D7368:
         break;
     }
-    switch (flag) {
+    switch (hasParts) {
     case 0:
         stream_read_u32(r);
         break;
@@ -127,33 +132,33 @@ void load_object_into_holder(Holder *arg0, u8 arg1) {
     }
     a = stream_read_s16(r);
     b = stream_read_s16(r);
-    c = stream_read_s16(r);
-    d = stream_read_s16(r);
-    e = stream_read_s16(r);
-    f = stream_read_s16(r);
+    s16Vec3Count = stream_read_s16(r);
+    floatPointCount = stream_read_s16(r);
+    colorCount = stream_read_s16(r);
+    s16PairCount = stream_read_s16(r);
     if (gMaxVertexRange < b && gMaxVertexRangeLocked == 0) {
         gMaxVertexRange = b;
     }
-    switch (flag) {
+    switch (hasParts) {
     case 0:
-        n = b;
+        deltaVertexCount = b;
         break;
     case 1:
-        n = 0;
+        deltaVertexCount = 0;
         break;
     }
     size0 = 0;
     temp = ((a * 9 * 2 + 3) & ~3) + 0x54;
     size1 = temp;temp=0;
-    size2 = size1 + ((n * 6 + 3) & ~3);
-    size3 = size2 + ((c * 6 + 3) & ~3);
-    size4 = size3 + ((f * 4 + 3) & ~3);
-    size5 = size4 + ((e * 8 + 3) & ~3);
-    total = size5 + ((d * 16 + 3) & ~3);
-    if (arg1) {
-        mem = allocZeroedBlock(total, 2, 0);
+    size2 = size1 + ((deltaVertexCount * 6 + 3) & ~3);
+    size3 = size2 + ((s16Vec3Count * 6 + 3) & ~3);
+    size4 = size3 + ((s16PairCount * 4 + 3) & ~3);
+    size5 = size4 + ((colorCount * 8 + 3) & ~3);
+    totalSize = size5 + ((floatPointCount * 16 + 3) & ~3);
+    if (useTrackedAlloc) {
+        mem = allocZeroedBlock(totalSize, 2, 0);
     } else {
-        mem = memBlockAllocZeroed(total, 2, 0);
+        mem = memBlockAllocZeroed(totalSize, 2, 0);
     }
     obj = (Obj *)(mem + size0);
     obj->m14 = mem + 0x54;
@@ -164,13 +169,13 @@ void load_object_into_holder(Holder *arg0, u8 arg1) {
     obj->m1C = mem + size5;
     obj->m30 = a;
     obj->m32 = b;
-    obj->m36 = c;
-    obj->m38 = f;
-    obj->m3A = e;
-    obj->m34 = d;
+    obj->m36 = s16Vec3Count;
+    obj->m38 = s16PairCount;
+    obj->m3A = colorCount;
+    obj->m34 = floatPointCount;
     obj->m3C = 15;
     D_8002D400++;
-    D_8002D404 += total;
+    D_8002D404 += totalSize;
     obj->m46 = stream_read_s16(r);
     obj->m48 = stream_read_s16(r);
     obj->m4A = stream_read_s16(r);
@@ -186,29 +191,29 @@ void load_object_into_holder(Holder *arg0, u8 arg1) {
     if (obj->m42 != 0) {
         obj->m42 += 2;
     }
-    saved = gLevelStream;
+    savedLevelStream = gLevelStream;
     gLevelStream = r;
     load_triangle_records(obj->m14, obj->m30);
     load_s16_vec3s(obj->m20, obj->m36);
     load_float_points(obj->m1C, obj->m34);
     load_color_records(obj->m28, obj->m3A);
     load_s16_pairs(obj->m24, obj->m38);
-    if (flag == 0) {
+    if (hasParts == 0) {
         obj->parts = NULL;
         load_delta_vec3s(obj->m18, obj->m32);
     } else {
         stream_read_u32(r);
-        if (arg1) {
-            cnt = stream_read_s16(r);
-            obj->parts = allocZeroedBlock(cnt * 12, 2, 0);
-            obj->parts->count = cnt;
+        if (useTrackedAlloc) {
+            partCount = stream_read_s16(r);
+            obj->parts = allocZeroedBlock(partCount * 12, 2, 0);
+            obj->parts->count = partCount;
             obj->parts->n1 = stream_read_s16(r);
             obj->parts->p4 = allocZeroedBlock(obj->parts->n1, 2, 0);
             ptr = allocZeroedBlock((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
-            cnt = stream_read_s16(r);
-            obj->parts = memBlockAllocZeroed(cnt * 12, 2, 0);
-            obj->parts->count = cnt;
+            partCount = stream_read_s16(r);
+            obj->parts = memBlockAllocZeroed(partCount * 12, 2, 0);
+            obj->parts->count = partCount;
             obj->parts->n1 = stream_read_s16(r);
             obj->parts->p4 = memBlockAllocZeroed(obj->parts->n1, 2, 0);
             ptr = memBlockAllocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
@@ -231,9 +236,9 @@ void load_object_into_holder(Holder *arg0, u8 arg1) {
         obj->m50 = stream_read_s16(r);
         obj->m52 = stream_read_s16(r);
     }
-    gLevelStream = saved;
+    gLevelStream = savedLevelStream;
     close_stream(r);
     compute_shape_bounds(obj, obj->unkC);
-    arg0->obj = obj;
+    holder->obj = obj;
 }
 

@@ -64,7 +64,7 @@ extern ParticleClock gEffectState;
 void *allocZeroedBlock(s32, s32, s32);
 TrailVertex *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
-void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
+void emit_textured_strip(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void buildRotationMatrix(void *, void *);
@@ -291,7 +291,7 @@ void update_effect_child_particle(Particle *p, Particle *parent)
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, gLoadedObject, p);
+        emit_textured_strip(vertices, vertexCount, 4, gLoadedObject, p);
       }
     }
   }

@@ -56,39 +56,44 @@ inline static void transform_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
     out->z = (in->x * matrix[2][0]) + (in->y * matrix[2][1]) + (in->z * matrix[2][2]);
 }
 
-void func_80264698(s32 mode)
+/**
+ * Fires the aimed weapon/effect for channel mode 0 or 1: it builds the muzzle position and direction
+ * from the camera/aim state, traces a sweep, then spawns the channel effect (with a second offset
+ * muzzle-flash effect on the non-special level path).
+ */
+void fire_aimed_effect_channel(s32 mode)
 {
-    Vec3f localDirection;
+    Vec3f baseOffset;
     Vec3f position;
     Vec3f direction;
     Mtx43 matrix;
     Vec3f point;
     EffectParams params;
     Vec3f result;
-    Vec3f scaleVec;
-    f32 scale;
+    Vec3f effectScale;
+    f32 forwardScale;
     u32 i;
-    s32 effect;
+    s32 spawnedEffect;
     f32 (*rot)[3];
 
-    localDirection.x = D_80030E5C[mode].x;
-    localDirection.y = D_80030E5C[mode].y;
-    localDirection.z = D_80030E5C[mode].z;
+    baseOffset.x = D_80030E5C[mode].x;
+    baseOffset.y = D_80030E5C[mode].y;
+    baseOffset.z = D_80030E5C[mode].z;
     switch (mode) {
     case 0:
-        transform_motion_point(&gCameraMotion, 9, &localDirection, &position);
+        transform_motion_point(&gCameraMotion, 9, &baseOffset, &position);
         break;
     case 1:
-        transform_motion_point(&gCameraMotion, 13, &localDirection, &position);
+        transform_motion_point(&gCameraMotion, 13, &baseOffset, &position);
         break;
     }
     if (D_80044FB8 != 0) {
         position.y += 12.0f;
     }
-    scale = 50.0f;
-    localDirection.x = 0.0f;
-    localDirection.y = 0.0f;
-    localDirection.z = scale;
+    forwardScale = 50.0f;
+    baseOffset.x = 0.0f;
+    baseOffset.y = 0.0f;
+    baseOffset.z = forwardScale;
     if (gAltViewActive != 0) {
         position = *gView;
         offset_in_view_space(&position, mode);
@@ -97,18 +102,18 @@ void func_80264698(s32 mode)
         direction.z = gAimTargetPoint.z - position.z;
     } else if (gAimTargets[mode] != 0) {
         get_aim_direction(mode, &direction, &position);
-        direction.x *= scale;
-        direction.y *= scale;
-        direction.z *= scale;
+        direction.x *= forwardScale;
+        direction.y *= forwardScale;
+        direction.z *= forwardScale;
     } else if (gUnderwater == 0) {
         rot = gCameraMatrix;
-        transform_effect_direction(&direction, &localDirection, rot);
+        transform_effect_direction(&direction, &baseOffset, rot);
     } else {
         point = gCamera.angle;
         point.x -= 90.0f;
         build_rotation_matrix(&point, &matrix, &gCamera.eye);
         rot = matrix.rot;
-        transform_direction(&direction, &localDirection, rot);
+        transform_direction(&direction, &baseOffset, rot);
     }
     gSlotRestoreMotionPending = 0;
     if (gLevels[gLevelId].kind == 1) {
@@ -150,10 +155,10 @@ void func_80264698(s32 mode)
                 position.z = gSweepState.position.z;
             }
         }
-        effect = spawn_effect_at(&position, &direction, gWeaponSpawnDefs, 0, 0, 0);
+        spawnedEffect = spawn_effect_at(&position, &direction, gWeaponSpawnDefs, 0, 0, 0);
         init_effect_channel(mode, 1);
         set_effect_channel_flag(mode, 0);
-        if (effect != 0) {
+        if (spawnedEffect != 0) {
             setMem((s8 *) &result, 0, sizeof(result));
             switch (mode) {
             case 0:
@@ -181,8 +186,8 @@ void func_80264698(s32 mode)
                 }
                 break;
             }
-            scaleVec = D_20DE20;
-            spawn_effect(3, &result, &scaleVec, 2.0f, 0.6f, 1);
+            effectScale = D_20DE20;
+            spawn_effect(3, &result, &effectScale, 2.0f, 0.6f, 1);
         }
     }
 }

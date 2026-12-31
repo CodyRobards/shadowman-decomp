@@ -38,7 +38,7 @@ extern Vec *gView;
 extern Texture *gLoadedObject;
 extern Texture *gTextureEntries;
 Vertex *alloc_vertices(s32);
-void func_80222D10(Vertex *, u32, s32, Texture *, s32);
+void emit_textured_strip(Vertex *, u32, s32, Texture *, s32);
 void draw_object(void *, s32, s32, s32);
 Texture *acquireObject(s32);
 s32 get_model(s32, f32);
@@ -193,6 +193,6 @@ void func_802AB484(Effect *effect) {
             intensity -= step;
             alpha1 = (u32)intensity;
         }
-        func_80222D10(verts, n, 4, gLoadedObject, 0);
+        emit_textured_strip(verts, n, 4, gLoadedObject, 0);
     }
 }

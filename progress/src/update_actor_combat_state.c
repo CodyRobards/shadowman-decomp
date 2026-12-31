@@ -78,12 +78,17 @@ s32 try_record_actor_aim(s8, f32);
 void start_attack_turn_if_yaw_off_target(void);
 void accumulate_actor_velocity_and_move(void);
 
-void func_80288F70(void) {
-    ActorTuning *tab1;
-    ActorTuning *tab2;
+/**
+ * Actor brain/combat update (second variant): applies damage, may enter the camera-facing state 0x17,
+ * refreshes line of sight, then dispatches on brain state to record aim, commit attacks, turn, or play
+ * animations, before accumulating velocity and moving the actor.
+ */
+void update_actor_combat_state(void) {
+    ActorTuning *tuningTable;
+    ActorTuning *tuningTable2;
     ActorTuning *tuning;
     ActionState *action;
-    f32 speed;
+    f32 actorSpeed;
     s32 actionId, actionFrames;
 
     update_actor_airborne_flag();
@@ -95,8 +100,8 @@ void func_80288F70(void) {
         return;
     }
     get_actor_yaw_difference();
-    speed = gActor->unk6C;
-    play_actor_action_sound_if_still(0x12, speed);
+    actorSpeed = gActor->unk6C;
+    play_actor_action_sound_if_still(0x12, actorSpeed);
 
     switch (gActor->unk3B) {
     case 0:
@@ -131,8 +136,8 @@ void func_80288F70(void) {
         u32 flags;
         ActorTuning *first;
 
-        tab1 = D_00212078;
-        first = tab1 + actor->unk40;
+        tuningTable = D_00212078;
+        first = tuningTable + actor->unk40;
         flags = actor->unk44;
         arg2 = *(s32 *)&first->unk10;
         actor->unk44 = flags & ~0x8000;
@@ -147,16 +152,16 @@ void func_80288F70(void) {
         if (gActor->unk3C == 3) {
             if (gActor->unk10) {
                 play_actor_anim(4, 0x7D);
-                try_record_aim_or_commit_attack(0x12, speed);
+                try_record_aim_or_commit_attack(0x12, actorSpeed);
                 break;
             }
             play_actor_anim(0x13, 0x7D);
-            try_record_aim_or_commit_attack(4, speed);
+            try_record_aim_or_commit_attack(4, actorSpeed);
             break;
         }
         play_actor_anim(4, 0x7D);
-        tab2 = D_00212078;
-        tuning = tab2 + (gActor->unk40);
+        tuningTable2 = D_00212078;
+        tuning = tuningTable2 + (gActor->unk40);
         commit_attack_if_in_facing_range(tuning->unk1C, tuning->unk20, 0x15);
         break;
     }
@@ -191,7 +196,7 @@ void func_80288F70(void) {
     case 16:
         gActor->unk54 = 0x1E;
         play_actor_anim(9, 0x64);
-        if ((u8)begin_attack_if_in_range(6, speed) == 1) {
+        if ((u8)begin_attack_if_in_range(6, actorSpeed) == 1) {
             force_play_actor_anim(0x13, 0x7D);
             return;
         }
@@ -231,7 +236,7 @@ void func_80288F70(void) {
         break;
     case 10:
         gActor->unk54 = 0xA;
-        try_record_actor_aim(2, speed);
+        try_record_actor_aim(2, actorSpeed);
         play_actor_anim(0xD, 0x64);
         set_state_if_anim_done(2);
         if (gActor->unk3B == 2) {
@@ -240,7 +245,7 @@ void func_80288F70(void) {
         return;
     case 19:
         gActor->unk3C = 4;
-        if ((u8)try_record_actor_aim(2, speed) == 1 ||
+        if ((u8)try_record_actor_aim(2, actorSpeed) == 1 ||
             (u8)try_commit_actor_attack(6) == 1) {
             break;
         }
@@ -250,7 +255,7 @@ void func_80288F70(void) {
         break;
     case 23:
         gActor->unk48 |= 0x4000;
-        if ((u8)try_record_actor_aim(2, speed) == 1) {
+        if ((u8)try_record_actor_aim(2, actorSpeed) == 1) {
             break;
         }
         play_actor_anim(0xA, 0x19);

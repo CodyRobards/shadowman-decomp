@@ -16,7 +16,7 @@ static inline void apply_yaw_matrix(CameraVec3 *out, CameraVec3 *in) {
 
 /**
  * Downward camera clearance probe used by update_camera_sweep_motion2 (in place of
- * get_camera_downward_trace) and by the input-bit-8 branch of func_802CB1D8. Builds the yaw
+ * get_camera_downward_trace) and by the input-bit-8 branch of update_camera_collision. Builds the yaw
  * matrix from the camera heading, rotates a hardcoded offset by it and adds the camera
  * position, then sweeps straight down (trace mode 3, radius 5.0). If that misses
  * (gSweepState.traceResult == 0) it retries from a second offset with radius 15.0. Returns

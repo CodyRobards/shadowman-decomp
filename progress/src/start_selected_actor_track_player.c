@@ -25,7 +25,7 @@ extern void queue_random_sound(void);
 extern void playSound(s32, void *, s32);
 
 /**
- * Companion to func_80248D18's paired-actor handling. If flag 0xA7 is
+ * Companion to update_paired_actor_sequence's paired-actor handling. If flag 0xA7 is
  * clear, just queue a random sound and return. Otherwise, when this
  * actor is the currently active member of the pair (actors[active])
  * and the pair state is in mode 1, start its idle track player

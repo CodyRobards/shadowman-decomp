@@ -21,7 +21,7 @@ typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x80]; } State;
 f32 math_cos(f32);
 f32 math_sin(f32);
 void *alloc_vertices(s32);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void *acquireObject(s32);
 extern u8 *gLoadedObject;
 extern State gEffectState;
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    func_80222D10(verts, nv, 4, gLoadedObject + 0x30, arg0);
+                    emit_textured_strip(verts, nv, 4, gLoadedObject + 0x30, arg0);
                 }
             }
         }

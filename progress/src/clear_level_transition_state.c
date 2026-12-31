@@ -11,7 +11,7 @@ extern s8 gAreaId;
  * and 10) when entered at area 1, called from setup_level_scene
  * right after the level camera is placed: clears the current
  * transition state's first word (*D_80072D10, the pointer set up by
- * the transition-state machine in func_80250E38) and, if the global
+ * the transition-state machine in update_camera_level_transition_slide) and, if the global
  * transition object D_80072CAC is present, zeroes its linked object's
  * state/field18 words and snaps the object's position to the linked
  * object's savedPosition.

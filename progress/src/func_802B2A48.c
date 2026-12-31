@@ -49,7 +49,7 @@ extern RibbonTexture *gLoadedObject;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
-void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
+void emit_textured_strip(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void fill_vertex_record(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
 void buildZRotationMatrix(f32);
 void draw_object(RibbonDraw *, s32, s32, s32);
@@ -178,7 +178,7 @@ blue -= blueStep;
             fill_vertex_record(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, gLoadedObject + 3);
         }
         if (vertexCount > 0) {
-            func_80222D10(vertices, vertexCount, 4, gLoadedObject, &ribbon->pos);
+            emit_textured_strip(vertices, vertexCount, 4, gLoadedObject, &ribbon->pos);
         }
         phase += phaseStep;
     }

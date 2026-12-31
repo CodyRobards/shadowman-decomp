@@ -23,7 +23,7 @@ s32 set_active_model();
 s32 func_802D1F54();
 s32 load_level_events();
 void initialize_puzzle_objects();
-void func_80248D18();
+void update_paired_actor_sequence();
 void initialize_elevator_objects();
 typedef struct {
     s32 unk0;
@@ -111,7 +111,7 @@ void load_level(s32 levelId) {
         break;
     case 1:
     case 17:
-        func_80248D18(D_80072CB0);
+        update_paired_actor_sequence(D_80072CB0);
     case 3:
     case 19:
         initialize_elevator_objects();

@@ -21,7 +21,7 @@ extern s32 *gLoadedObject;
 extern s32 D_80036B9C;
 void *alloc_vertices(s32);
 /* Builds a display list for a textured vertex strip and links it into the right list. */
-s32 func_80222D10(void *, u32, s32, s32 *, void *);
+s32 emit_textured_strip(void *, u32, s32, s32 *, void *);
 
 static inline void setPos(TrailVtx *v, f32 x, f32 y, f32 z)
 {
@@ -126,6 +126,6 @@ void draw_trail(TrailObj *obj)
             vtxIndex += 4;
  } while (seg < total);
  }
-        func_80222D10(verts, vtxIndex, 4, gLoadedObject, obj);
+        emit_textured_strip(verts, vtxIndex, 4, gLoadedObject, obj);
     }
 }

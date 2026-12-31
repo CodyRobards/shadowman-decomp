@@ -49,7 +49,7 @@ static inline void rotate(LVec *out, f32 *m, LVec *in)
     out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
+void emit_textured_strip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
 {
     f32 mf[4][4];
     LVec delta;

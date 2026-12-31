@@ -41,7 +41,7 @@ s32 camera_path_clear(void);
 f32 trace_horiz_clearance(void *);
 f32 trace_vert_clearance(void *);
 
-void func_802C8128(void) {
+void update_camera_motion_state_machine(void) {
     s32 first = (s32)trace_horiz_clearance(gCameraPos);
     s32 second = (s32)trace_vert_clearance(gCameraPos);
     if (gActorSlots.first != 0) {

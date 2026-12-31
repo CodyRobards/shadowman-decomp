@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80264698(M2C_UNK);                     /* extern */
+M2C_UNK fire_aimed_effect_channel(M2C_UNK);                     /* extern */
 
 void fire_effect_channel_0(void) {
-    func_80264698(0);
+    fire_aimed_effect_channel(0);
 }
 

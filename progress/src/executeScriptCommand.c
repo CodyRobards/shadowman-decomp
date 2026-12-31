@@ -48,7 +48,7 @@ void force_expire_effect_emitter(ScriptActor *);
 void spawn_slot_actor(s32, s32);
 void spawn_camera_particles_and_screen_fade(void);
 void retire_actor(void *);
-void func_80264698(s32);
+void fire_aimed_effect_channel(s32);
 void set_current_actor(void *);
 void spawn_single_muzzle_effect_at_camera(void);
 void spawn_muzzle_effects_at_camera(void);
@@ -136,7 +136,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         retire_actor(D_8007C854);
         return cmd->next;
     case 10:
-        func_80264698(1);
+        fire_aimed_effect_channel(1);
         return cmd->next;
     case 12:
         set_current_actor(gObjectTypeTable[0x15c / 4]);

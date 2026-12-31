@@ -58,11 +58,11 @@ void resolve_camera_contacts(s32 arg0, s32 arg1) {
     f32 side[1];
     f32 *m; ActorClass *cls;
     void (*touch)(Actor *, s32);
-    s32 n;
+    s32 entry;
     s32 sphere;
-    Object *obj;
+    Object *entryObj;
     Plane *plane;
-    f32 dist;
+    f32 absDist;
 
     for (sphere = 0; sphere < 15; sphere++) {
         if (gCameraSweep.entries[sphere].active != NULL) {
@@ -75,38 +75,38 @@ void resolve_camera_contacts(s32 arg0, s32 arg1) {
             flags[sphere] = 0;
         }
     }
-    for (n = 0; n < gContactEntryCount; n++) {
-        obj = gContactEntries[n].object;
+    for (entry = 0; entry < gContactEntryCount; entry++) {
+        entryObj = gContactEntries[entry].object;
         for (sphere = 0; sphere < 15; sphere++) {
             if (flags[sphere] == 0) {
                 continue;
             }
-            if (obj->actor == NULL) {
+            if (entryObj->actor == NULL) {
                 if (flags[sphere] & 0x20) {
                     continue;
                 }
-                gActiveModel = gContactEntries[n].model;
+                gActiveModel = gContactEntries[entry].model;
                 local.x = pos[sphere].x - gLevelOrigin.x;
                 local.y = pos[sphere].y - gLevelOrigin.y;
                 local.z = pos[sphere].z - gLevelOrigin.z;
             } else {
-                cls = obj->actor->cls;
-                if (cls->touch == NULL && !(obj->flags & 0x800)) {
+                cls = entryObj->actor->cls;
+                if (cls->touch == NULL && !(entryObj->flags & 0x800)) {
                     continue;
                 }
                 if ((flags[sphere] & 0x20) && cls->touch != D_247600) {
                     continue;
                 }
-                gActiveModel = obj->model;
-                local.x = pos[sphere].x - gContactEntries[n].object->pos.x;
-                local.y = pos[sphere].y - gContactEntries[n].object->pos.y;
-                local.z = pos[sphere].z - gContactEntries[n].object->pos.z;
-                transform_vec3(&local, &local, obj->rot);
+                gActiveModel = entryObj->model;
+                local.x = pos[sphere].x - gContactEntries[entry].object->pos.x;
+                local.y = pos[sphere].y - gContactEntries[entry].object->pos.y;
+                local.z = pos[sphere].z - gContactEntries[entry].object->pos.z;
+                transform_vec3(&local, &local, entryObj->rot);
             }
-            plane = &gActiveModel->planes[gContactEntries[n].face->plane];
+            plane = &gActiveModel->planes[gContactEntries[entry].face->plane];
             if (!(flags[sphere] & 1)) {
-                if (obj->actor != NULL) {
-                    gPlaneNormalY = -plane->y * obj->rot[4];
+                if (entryObj->actor != NULL) {
+                    gPlaneNormalY = -plane->y * entryObj->rot[4];
                 } else {
                     gPlaneNormalY = -plane->y;
                 }
@@ -117,41 +117,41 @@ void resolve_camera_contacts(s32 arg0, s32 arg1) {
             if ((gCameraMotion.surfaces[gCameraMotion.index].flags & 0x40) && sphere != 0 && sphere != 5) {
                 continue;
             }
-            if ((flags[sphere] & 0x10) && !(gContactEntries[n].face->type & 0x22)) {
+            if ((flags[sphere] & 0x10) && !(gContactEntries[entry].face->type & 0x22)) {
                 continue;
             }
-            dist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
-            dist = __builtin_fabsf(dist);
-            if (dist + 2.0f < gContacts[sphere].radius) {
-                hit.x = local.x + dist * plane->x;
-                hit.y = local.y + dist * plane->y;
-                hit.z = local.z + dist * plane->z;
-                if (point_in_face_polygon(hit.x, hit.y, hit.z, gContactEntries[n].face)) {
+            absDist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
+            absDist = __builtin_fabsf(absDist);
+            if (absDist + 2.0f < gContacts[sphere].radius) {
+                hit.x = local.x + absDist * plane->x;
+                hit.y = local.y + absDist * plane->y;
+                hit.z = local.z + absDist * plane->z;
+                if (point_in_face_polygon(hit.x, hit.y, hit.z, gContactEntries[entry].face)) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
-                        if (obj->actor == NULL) {
+                        if (entryObj->actor == NULL) {
                             gCameraSweep.entries[sphere].touched = 1;
-                            dist = (gContacts[sphere].radius - dist) * 0.1f;
-                            push.x = -plane->x * dist;
-                            push.y = -plane->y * dist;
-                            push.z = -plane->z * dist;
+                            absDist = (gContacts[sphere].radius - absDist) * 0.1f;
+                            push.x = -plane->x * absDist;
+                            push.y = -plane->y * absDist;
+                            push.z = -plane->z * absDist;
                             gExternalMotion.x += 2.0f * push.x;
                             gExternalMotion.y += 2.0f * push.y;
                             gExternalMotion.z += 2.0f * push.z;
                         } else {
-                            cls = obj->actor->cls;
+                            cls = entryObj->actor->cls;
                             gCurrentContactPlane = plane;
                             D_8007BE5C = sphere;
                             touch = cls->touch;
                             gCameraSweep.entries[sphere].touched = 1;
                             if (touch != NULL) {
-                                touch(obj->actor, 0);
+                                touch(entryObj->actor, 0);
                             }
-                            dist = (gContacts[sphere].radius - dist) * 0.1f;
-                            push.x = -plane->x * dist;
-                            push.y = -plane->y * dist;
-                            push.z = -plane->z * dist;
-                            m = obj->rot;
+                            absDist = (gContacts[sphere].radius - absDist) * 0.1f;
+                            push.x = -plane->x * absDist;
+                            push.y = -plane->y * absDist;
+                            push.z = -plane->z * absDist;
+                            m = entryObj->rot;
                             move.x = push.x * m[0] + push.y * m[1] + push.z * m[2];
                             move.y = push.x * m[3] + push.y * m[4] + push.z * m[5];
                             move.z = push.x * m[6] + push.y * m[7] + push.z * m[8];

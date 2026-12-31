@@ -67,9 +67,9 @@ extern const SpawnDefinition gActorInfoTable[];
 extern const SpawnMode gLevels[];
 extern char D_25B6C0[];
 extern s32 gLoadedObject;
-extern s32 D_8002C684[];
-extern s32 D_8002C7C4[];
-extern s32 D_8002C7D4[];
+extern s32 gSpawnAcquireSlotC684[];
+extern s32 gSpawnAcquireSlotC7C4[];
+extern s32 gSpawnAcquireSlotC7D4[];
 extern s32 gLevelId;
 extern u16 gSlotModelEntryIds[];
 typedef struct {
@@ -94,7 +94,7 @@ SpawnObject *alloc_object(void);
 s32 **get_object_list_heads(void);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
+SpawnNode *create_spawn_object(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
     SpawnObject *obj;
     s32 resource = type;
 
@@ -117,7 +117,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     case 7:
     case 25:
         obj->model = (SpawnModel *)get_model(4, 0.0f);
-        obj->resource = acquireObject(D_8002C684[0]);
+        obj->resource = acquireObject(gSpawnAcquireSlotC684[0]);
         resource = 4;
         gEffectState.elapsed[slot] = 0.0f;
         gEffectState.active[slot] = 1;
@@ -216,7 +216,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.mode[slot] = 9;
         obj->model = (SpawnModel *)get_model(24, 0.0f);
         resource = 24;
-        obj->resource = acquireObject(D_8002C7C4[0]);
+        obj->resource = acquireObject(gSpawnAcquireSlotC7C4[0]);
         break;
     case 13:
         gEffectState.elapsed[slot] = 0.0f;
@@ -226,7 +226,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.mode[slot] = 10;
         obj->model = (SpawnModel *)get_model(25, 0.0f);
         resource = 25;
-        obj->resource = acquireObject(D_8002C7D4[0]);
+        obj->resource = acquireObject(gSpawnAcquireSlotC7D4[0]);
         break;
     default:
         resource = -1;

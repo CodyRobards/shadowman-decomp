@@ -56,7 +56,7 @@ extern f32 gZRotationMatrix[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *alloc_vertices(s32);
-extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
+extern void emit_textured_strip(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomOffset(f32);
 extern void multiply_3x4_matrices(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void buildZRotationMatrix(f32);
@@ -237,7 +237,7 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  func_80222D10(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
+  emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
@@ -326,6 +326,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    func_80222D10(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
+    emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
   }
 }

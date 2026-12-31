@@ -17,7 +17,7 @@ typedef struct {
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+s32 emit_textured_strip(void *, u32, s32, void *, void *);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 s32 acquireObject(s32);
 extern Texture *gLoadedObject;
@@ -164,7 +164,7 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         alpha -= alphaStep;
                         alpha1 = alpha;
                     }
-                    func_80222D10(verts, count, 4, gLoadedObject, &arg0->pos);
+                    emit_textured_strip(verts, count, 4, gLoadedObject, &arg0->pos);
                 }
             }
         }

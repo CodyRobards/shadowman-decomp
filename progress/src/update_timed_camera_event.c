@@ -78,7 +78,7 @@ void func_80293208(EventState *);
 void *spawn_debris_particle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void clear_slot_actors(s32);
 
-s32 func_8024423C(EventState *event)
+s32 update_timed_camera_event(EventState *event)
 {
     EventActor *actor = event->actor;
     s32 *flags = event->flags;

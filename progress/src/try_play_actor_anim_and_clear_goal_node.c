@@ -18,7 +18,7 @@ extern ShadowmanActorNode *gActor;
  * If the current actor's flags48 bit 0x800 is set, play animation animId
  * (forwarding animArg to play_actor_anim), clear the actor's pending
  * goal node, and return 1; otherwise return 0 and do nothing. The actor
- * state machine (func_80288F70, state 2) calls this with animation 9
+ * state machine (update_actor_combat_state, state 2) calls this with animation 9
  * and stops advancing to its target when it returns 1.
  */
 s32 try_play_actor_anim_and_clear_goal_node(s32 animId, s32 animArg) {

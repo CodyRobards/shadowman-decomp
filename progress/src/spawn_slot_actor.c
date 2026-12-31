@@ -12,7 +12,7 @@ extern u8 D_002473F0[];
 extern void **D_80075510;
 extern u8 gCameraPos[];
 extern EffectFlagsView gEffectState;
-Obj *func_8026A828();
+Obj *create_spawn_object();
 void move_node_to_list_tail(void *arg0, void **arg1);
 void init_effect_channel(s32 arg0, s32 arg1);
 void set_effect_channel_flag(s32 a, s32 b);
@@ -30,7 +30,7 @@ void spawn_slot_actor(s32 actorId, s32 slot) {
     Ent *entity;
     f32 yaw180;
 
-    gActorSlots[slot].obj = func_8026A828(gCameraPos, gCameraPos - 0xC, actorId, 0, slot);
+    gActorSlots[slot].obj = create_spawn_object(gCameraPos, gCameraPos - 0xC, actorId, 0, slot);
     move_node_to_list_tail(gActorSlots[slot].obj, D_80075510);
     gActorSlots[slot].obj->func = D_002473F0;
     gActorSlots[slot].obj->id = slot;
