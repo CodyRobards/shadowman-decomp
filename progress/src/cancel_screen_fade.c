@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gScreenFadeState;
+extern M2C_UNK D_80059848;
 
-void cancel_screen_fade(void) {
-    M2C_FIELD(&gScreenFadeState, s8 *, 0) = 2;
-    M2C_FIELD(&gScreenFadeState, s16 *, 8) = -1;
-    M2C_FIELD(&gScreenFadeState, s8 *, 2) = 0;
-    M2C_FIELD(&gScreenFadeState, s8 *, 3) = 0;
-    M2C_FIELD(&gScreenFadeState, s8 *, 4) = 0;
+void func_8022E618(void) {
+    M2C_FIELD(&D_80059848, s8 *, 0) = 2;
+    M2C_FIELD(&D_80059848, s16 *, 8) = -1;
+    M2C_FIELD(&D_80059848, s8 *, 2) = 0;
+    M2C_FIELD(&D_80059848, s8 *, 3) = 0;
+    M2C_FIELD(&D_80059848, s8 *, 4) = 0;
 }
 
