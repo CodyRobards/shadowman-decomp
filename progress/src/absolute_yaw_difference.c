@@ -12,7 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 absolute_yaw_difference(f32 arg0, f32 arg1) {
-    return fabsf((f32) ((s32) (arg0 - arg1) % 360));
+/**
+ * Returns the absolute difference between two yaw angles in degrees, truncated to an integer and
+ * reduced modulo 360 before taking the absolute value (so the result is in 0..359). Used by actor
+ * aiming/turning code to test whether a body needs to rotate toward a target yaw.
+ */
+f32 absolute_yaw_difference(f32 yawA, f32 yawB) {
+    return fabsf((f32) ((s32) (yawA - yawB) % 360));
 }
 

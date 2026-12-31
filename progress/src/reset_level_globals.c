@@ -35,7 +35,7 @@ extern s8 D_8007AFA4;
 extern s8 D_8007AFBC;
 extern s8 D_8007AFE2;
 extern f32 gStepHeight;
-extern s16 D_8007AFFE;
+extern s16 gLastValidCameraGoalNode;
 extern s32 D_8007B000;
 extern f32 gAimYawFarLimit;
 extern s16 D_8007B0A0;
@@ -56,7 +56,7 @@ void reset_level_globals(void) {
     D_8007AF8C = 0;
     gPendingNodeGoal = -1;
     D_80031204 = 1;
-    D_8007AFFE = 0;
+    gLastValidCameraGoalNode = 0;
     D_8007B000 = 0;
     D_8007AF94 = 0;
     D_8007AF90 = 0;

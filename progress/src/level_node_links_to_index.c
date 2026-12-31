@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gNodes;
 
-s32 func_80292830(s32 arg0, s32 arg1) {
+s32 level_node_links_to_index(s32 arg0, s32 arg1) {
 s32 __repair_operand;
 
     s32 var_a2;

@@ -21,7 +21,7 @@ s32 func_8011C020(void *, void *, s32);
 s32 close_stream(s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 memBlockFree(s32);
-void func_80292830(s32, u32);
+void level_node_links_to_index(s32, u32);
 
 /**
  * Loads a level's node file and prepares the node graph.
@@ -108,7 +108,7 @@ s32 load_level_nodes(s32 *arg0, s16 arg1)
       {
         if (gNodes[nodeIndex].ids[index] != (-1))
         {
-          func_80292830(gNodes[nodeIndex].ids[index], nodeIndex);
+          level_node_links_to_index(gNodes[nodeIndex].ids[index], nodeIndex);
         }
       }
 
