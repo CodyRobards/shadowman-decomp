@@ -65,7 +65,14 @@ static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
     out[2] = x * gYawMatrix[6] + y * gYawMatrix[7] + z * gYawMatrix[8];
 }
 
-void func_802630C8(Camera *arg0) {
+/**
+ * Follow/orbit camera update, called by update_active_camera. Handles the trigger that switches to the
+ * alternate view, the camera-slot and yaw-angle input cycling, and the per-mode offset adjustments
+ * (underwater, low camera, specific subjects); then sweeps the desired position from the subject
+ * against collision, eases the camera position toward it, and eases yaw/pitch the short way around
+ * (through 360-degree wrap) toward the focus point.
+ */
+void update_orbit_camera(Camera *camera) {
     f32 sp10[3];
     CameraVec sp20;
     f32 sp30[3];
@@ -73,8 +80,8 @@ void func_802630C8(Camera *arg0) {
     f32 range;
     f32 posRate;
     f32 rotRate;
-    f32 d;
-    f32 ad;
+    f32 angleDelta;
+    f32 absDelta;
     f32 r;
     f32 d2;
 
@@ -182,9 +189,9 @@ void func_802630C8(Camera *arg0) {
     D_80030CD4.dir.y = D_80030CD4.dir2.y = sp10[1];
     D_80030CD4.dir.z = D_80030CD4.dir2.z = sp10[2];
     sweep_with_collision_response(&D_80030CD4, 0.0f);
-    arg0->target.x = D_80030CD4.out.x;
-    arg0->target.y = D_80030CD4.out.y;
-    arg0->target.z = D_80030CD4.out.z;
+    camera->target.x = D_80030CD4.out.x;
+    camera->target.y = D_80030CD4.out.y;
+    camera->target.z = D_80030CD4.out.z;
     if (gCameraSnapFrames != 0) {
         posRate = rotRate = 1.0f;
     } else if (gFrameDelta != 0.0f) {
@@ -194,60 +201,60 @@ void func_802630C8(Camera *arg0) {
         posRate = gCameraPosRate;
         rotRate = gCameraRotRate;
     }
-    arg0->pos.x += (arg0->target.x - arg0->pos.x) / posRate;
-    arg0->pos.y += (arg0->target.y - arg0->pos.y) / posRate;
-    arg0->pos.z += (arg0->target.z - arg0->pos.z) / posRate;
+    camera->pos.x += (camera->target.x - camera->pos.x) / posRate;
+    camera->pos.y += (camera->target.y - camera->pos.y) / posRate;
+    camera->pos.z += (camera->target.z - camera->pos.z) / posRate;
     func_802630C8_xform(&gCameraModes[gCameraSlotCounter].focus, sp10);
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
-    calcAnglesToTarget(&arg0->pos.x, sp10, &arg0->rot2.x);
-    arg0->rot2.x = 360.0f - arg0->rot2.x;
-    arg0->rot2.y = 360.0f - arg0->rot2.y;
-    d = arg0->rot2.x - arg0->rot.x;
-    ad = fabsf(d);
-    if (d >= 0.0f) {
-        if (180.0f < ad) {
-            arg0->rot.x -= (360.0f - ad) / rotRate;
-            if (arg0->rot.x < 0.0f) {
-                arg0->rot.x += 360.0f;
+    calcAnglesToTarget(&camera->pos.x, sp10, &camera->rot2.x);
+    camera->rot2.x = 360.0f - camera->rot2.x;
+    camera->rot2.y = 360.0f - camera->rot2.y;
+    angleDelta = camera->rot2.x - camera->rot.x;
+    absDelta = fabsf(angleDelta);
+    if (angleDelta >= 0.0f) {
+        if (180.0f < absDelta) {
+            camera->rot.x -= (360.0f - absDelta) / rotRate;
+            if (camera->rot.x < 0.0f) {
+                camera->rot.x += 360.0f;
             }
         } else {
-            arg0->rot.x = arg0->rot.x + ad / rotRate;
+            camera->rot.x = camera->rot.x + absDelta / rotRate;
         }
     } else {
-        if (180.0f < ad) {
-            arg0->rot.x += (360.0f - ad) / rotRate;
-            if (359.0f < arg0->rot.x) {
-                arg0->rot.x -= 360.0f;
+        if (180.0f < absDelta) {
+            camera->rot.x += (360.0f - absDelta) / rotRate;
+            if (359.0f < camera->rot.x) {
+                camera->rot.x -= 360.0f;
             }
         } else {
-            arg0->rot.x = arg0->rot.x - ad / rotRate;
+            camera->rot.x = camera->rot.x - absDelta / rotRate;
         }
     }
-    d = arg0->rot2.y - arg0->rot.y;
-    ad = fabsf(d);
-    if (d >= 0.0f) {
-        if (180.0f < ad) {
-            arg0->rot.y -= (360.0f - ad) / rotRate;
-            if (arg0->rot.y < 0.0f) {
-                arg0->rot.y += 360.0f;
+    angleDelta = camera->rot2.y - camera->rot.y;
+    absDelta = fabsf(angleDelta);
+    if (angleDelta >= 0.0f) {
+        if (180.0f < absDelta) {
+            camera->rot.y -= (360.0f - absDelta) / rotRate;
+            if (camera->rot.y < 0.0f) {
+                camera->rot.y += 360.0f;
             }
         } else {
-            arg0->rot.y = arg0->rot.y + ad / rotRate;
+            camera->rot.y = camera->rot.y + absDelta / rotRate;
         }
     } else {
-        if (180.0f < ad) {
-            arg0->rot.y += (360.0f - ad) / rotRate;
-            if (359.0f < arg0->rot.y) {
-                arg0->rot.y -= 360.0f;
+        if (180.0f < absDelta) {
+            camera->rot.y += (360.0f - absDelta) / rotRate;
+            if (359.0f < camera->rot.y) {
+                camera->rot.y -= 360.0f;
             }
         } else {
-            arg0->rot.y = arg0->rot.y - ad / rotRate;
+            camera->rot.y = camera->rot.y - absDelta / rotRate;
         }
     }
     if ((gCameraSlotCounter == 3) && (gAltViewActive == 0) &&
-        (fabsf(arg0->pos.x - arg0->target.x) + fabsf(arg0->pos.y - arg0->target.y) + fabsf(arg0->pos.z - arg0->target.z) < 75.0f)) {
+        (fabsf(camera->pos.x - camera->target.x) + fabsf(camera->pos.y - camera->target.y) + fabsf(camera->pos.z - camera->target.z) < 75.0f)) {
         gAltViewActive = 1;
     }
 }

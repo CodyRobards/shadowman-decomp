@@ -39,7 +39,13 @@ typedef struct
   char pad0[0x3E];
   s16 m3E;
 } Rec_func_802B7A44_temp_s5;
-void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
+/**
+ * Timed effect-node handler: on its first tick it spawns a debris-particle burst (count from the
+ * actor's weapon info, at the node's position or at each model point, plus extra debris for type 0xB)
+ * and plays its sound, then counts down its timer, flags the actor mid-burst, and frees the node when
+ * the timer expires. Dispatched from update_effect_nodes.
+ */
+void update_timed_debris_burst_effect(void *arg0, void *arg1, s32 *arg2)
 {
 
   char *__base_D_212078;

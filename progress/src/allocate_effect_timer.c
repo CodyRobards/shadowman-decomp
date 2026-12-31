@@ -18,7 +18,7 @@ typedef struct { s32 state; f32 timeLeft; } EffectTimerData;
  * Lazily allocates the effect node's private timer data (8 bytes,
  * stored at node+0x20): stage counter 0 and a countdown initialised
  * from the constant at 0x217D0C. update_effect_nodes calls this when
- * the node's timer slot is still NULL; func_802B7A44 then counts
+ * the node's timer slot is still NULL; update_timed_debris_burst_effect then counts
  * timeLeft down by gEffectDelta.
  */
 void allocate_effect_timer(void *node) {

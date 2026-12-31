@@ -13,7 +13,7 @@ extern Vec3F *gBody;
 
 /**
  * Draws the textured quad that follows the actor model (the caller,
- * func_80276424, calls this with the actor state right after drawing
+ * update_and_draw_actor_entry, calls this with the actor state right after drawing
  * the model when the state's direction pointer is set). The quad is
  * centred at the body position with the state's y, shifted backwards
  * along the direction, sized by the ROM constant at 0x215DE8, and

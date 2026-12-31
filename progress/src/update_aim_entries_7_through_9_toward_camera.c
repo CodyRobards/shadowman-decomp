@@ -30,7 +30,7 @@ extern f32 gAimYawOffsetEntry9;
  * Aims entries 7, 8 and 9 of the current actor's aim state at the camera
  * position, in update_aim_entry's aim mode (mode 1). Each entry gets its
  * own yaw offset (gAimYawOffsetEntry7/8/9, set to -90 by the caller
- * func_80290BE0), the actor body's rotation (+0x18) as the fallback
+ * update_player_actor_behaviour), the actor body's rotation (+0x18) as the fallback
  * direction when there is no target, and the body's position (+0x24)
  * as the origin. The release-mode counterpart for the same entries is
  * func_802916D8.

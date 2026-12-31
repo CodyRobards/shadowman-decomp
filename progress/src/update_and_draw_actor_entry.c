@@ -143,27 +143,33 @@ extern u8 gFreezeUpdates;
     o[1] = x * m[3] + y * m[4] + z * m[5] + m[10]; \
     o[2] = x * m[6] + y * m[7] + z * m[8] + m[11]; \
 }
-void func_80276424(Obj *arg0) {
+/**
+ * Updates and draws one actor entry: publishes the actor/state as the current globals, runs its
+ * per-type update callback and motion/animation when the update flag is set, then in the draw pass
+ * checks visibility and draws the model (or the animated/skinned path), finally restoring the previous
+ * active model.
+ */
+void update_and_draw_actor_entry(Obj *entry) {
     s32 pad[16];
     void (*fn)(void);
     Actor *a;
     State *st;
     State *p;
-    s32 idx;
-    s32 s6;
-    s32 *s2;
+    s32 updateTableIndex;
+    s32 savedSoundGroupIndex;
+    s32 *sweepState;
     u8 t;
 
-    a = arg0->actor;
+    a = entry->actor;
     gBody = a;
     st = a->state;
-    idx = arg0->m14;
+    updateTableIndex = entry->m14;
     gActor = st;
     D_8007AF84 = st->m10C;
-    s6 = gSoundGroupIndex;
-    s2 = NULL;
+    savedSoundGroupIndex = gSoundGroupIndex;
+    sweepState = NULL;
     if (gUpdateFlags & 1) {
-        update_camera_aim(arg0);
+        update_camera_aim(entry);
         if (!(gUpdateFlags & 1)) {
             goto part2;
         }
@@ -173,8 +179,8 @@ void func_80276424(Obj *arg0) {
         }
         if (gActor->m44 & 0x100000) {
             gActiveSweepState = gActor->m114;
-            s2 = gActor->m114;
-            s2[0x18] = (s32) a->mtx;
+            sweepState = gActor->m114;
+            sweepState[0x18] = (s32) a->mtx;
         }
         gCurrentActorType = gActor->m3B;
         if (set_active_model(gObjectList, a->m71, 2) == 0) {
@@ -185,17 +191,17 @@ void func_80276424(Obj *arg0) {
         } else {
             gActor->mE2 = gActiveModel->m3E != 2;
         }
-        assign_entry_to_zone_at_its_position(arg0);
-        gCurrentActorEntry = arg0;
+        assign_entry_to_zone_at_its_position(entry);
+        gCurrentActorEntry = entry;
         gActor->m44 &= ~0x20;
         resolve_melee_hits(gActor);
         if (gActor->m44 & 0x100000) {
             reset_contact_entry_count();
-            begin_contact_query(a->pos, *s2);
+            begin_contact_query(a->pos, *sweepState);
         }
         if (D_80031211 == 0) {
             if (!(gActor->m44 & 0x04000000)) {
-                fn = D_00212078[idx].update;
+                fn = D_00212078[updateTableIndex].update;
                 if (fn != NULL) {
                     if (gActor->m40 == 0x1F) {
                         D_8007AFA8 = gStepHeight;
@@ -262,7 +268,7 @@ part2:
         if (check_point_in_active_model_box(a) == 0 && !(gActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;
-            restore_previous_active_model((s16) s6);
+            restore_previous_active_model((s16) savedSoundGroupIndex);
             return;
         }
         a->m7E |= 0x20;
@@ -334,5 +340,5 @@ part2:
         }
     }
 end:
-    restore_previous_active_model((s16) s6);
+    restore_previous_active_model((s16) savedSoundGroupIndex);
 }

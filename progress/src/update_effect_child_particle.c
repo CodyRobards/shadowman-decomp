@@ -71,7 +71,15 @@ void buildRotationMatrix(void *, void *);
 ParticleTexture *acquireObject(s32);
 void spawn_jittered_particle(void *, void *);
 
-void update_effect_child_particle(Particle *p, Particle *parent)
+/**
+ * Updates and draws a child particle of a parent effect particle. While the parent is in state 0 the
+ * child orbits it (its local offset rotated by its spinning angles); when the parent detaches (state
+ * 1) the child inherits the parent position, gains velocity away from it, allocates a 15-point trail,
+ * then homes toward the camera position with random jitter while recording its trail. Each frame it
+ * may spawn a jittered particle opposite its velocity, draws itself as a fading sprite scaled by its
+ * remaining lifetime, and draws the widening, fading trail strip behind it.
+ */
+void update_effect_child_particle(Particle *particle, Particle *parent)
 {
   ParticleColor colors[4];
   ParticleVec position;
@@ -85,10 +93,10 @@ void update_effect_child_particle(Particle *p, Particle *parent)
   ParticleTexture *texture;
   TrailVertex *vertices;
   f32 scale;
-  f32 value;
+  f32 brightness;
   f32 spread;
   f32 spreadStep;
-  f32 fade;
+  f32 trailFade;
   f32 fadeStep;
   f32 range;
   f32 accel;
@@ -96,72 +104,72 @@ void update_effect_child_particle(Particle *p, Particle *parent)
   s32 index;
   u32 i;
   u32 vertexCount;
-  u32 shade;
+  u32 alphaLevel;
 
-  trail = p->trail;
+  trail = particle->trail;
   switch (parent->state)
   {
     case 0:
-      p->angles.x += p->angularVelocity.x;
-      p->angles.y += p->angularVelocity.y;
-      p->angles.z += p->angularVelocity.z;
-      buildRotationMatrix(&p->angles, matrix);
+      particle->angles.x += particle->angularVelocity.x;
+      particle->angles.y += particle->angularVelocity.y;
+      particle->angles.z += particle->angularVelocity.z;
+      buildRotationMatrix(&particle->angles, matrix);
       {
-        ParticleVec *local = &p->local;
+        ParticleVec *local = &particle->local;
         f32 x = local->x;
         f32 y = local->y;
         f32 z = local->z;
-        p->position.x = x * matrix[0].x + y * matrix[0].y + z * matrix[0].z;
-        p->position.y = x * matrix[1].x + y * matrix[1].y + z * matrix[1].z;
-        p->position.z = x * matrix[2].x + y * matrix[2].y + z * matrix[2].z;
+        particle->position.x = x * matrix[0].x + y * matrix[0].y + z * matrix[0].z;
+        particle->position.y = x * matrix[1].x + y * matrix[1].y + z * matrix[1].z;
+        particle->position.z = x * matrix[2].x + y * matrix[2].y + z * matrix[2].z;
       }
       break;
 
     case 1:
-      switch (p->state)
+      switch (particle->state)
       {
         case 0:
-          p->position.x += parent->position.x;
-          p->position.y += parent->position.y;
-          p->position.z += parent->position.z;
-          p->velocity.x = (p->position.x - parent->position.x) * 1.5f;
-          p->velocity.y = (p->position.y - parent->position.y) * 1.5f;
-          p->velocity.z = (p->position.z - parent->position.z) * 1.5f;
-          p->trail = trail = allocZeroedBlock(sizeof(ParticleTrail), 2, 0);
+          particle->position.x += parent->position.x;
+          particle->position.y += parent->position.y;
+          particle->position.z += parent->position.z;
+          particle->velocity.x = (particle->position.x - parent->position.x) * 1.5f;
+          particle->velocity.y = (particle->position.y - parent->position.y) * 1.5f;
+          particle->velocity.z = (particle->position.z - parent->position.z) * 1.5f;
+          particle->trail = trail = allocZeroedBlock(sizeof(ParticleTrail), 2, 0);
           if (trail != NULL)
           {
             trail->index = 0;
             trail->count = 0;
           }
-          p->state++;
+          particle->state++;
           break;
 
         case 1:
           range = 10.0f;
           jitter = randomOffset(range);
-                    p->velocity.x += (gCamera.position.x + jitter - p->position.x) * (gEffectState.dt * 0.012f);
+                    particle->velocity.x += (gCamera.position.x + jitter - particle->position.x) * (gEffectState.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.y += (gCamera.position.y + 50.0f + jitter - p->position.y) * (gEffectState.dt * 0.012f);
+          particle->velocity.y += (gCamera.position.y + 50.0f + jitter - particle->position.y) * (gEffectState.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.z += (gCamera.position.z + jitter - p->position.z) * (gEffectState.dt * 0.012f);
-          p->position.x += p->velocity.x * gEffectState.dt;
-          p->position.y += p->velocity.y * gEffectState.dt;
-          p->position.z += p->velocity.z * gEffectState.dt;
-          p->remaining -= gEffectState.dt;
-          if (p->remaining <= 0.0f)
+          particle->velocity.z += (gCamera.position.z + jitter - particle->position.z) * (gEffectState.dt * 0.012f);
+          particle->position.x += particle->velocity.x * gEffectState.dt;
+          particle->position.y += particle->velocity.y * gEffectState.dt;
+          particle->position.z += particle->velocity.z * gEffectState.dt;
+          particle->remaining -= gEffectState.dt;
+          if (particle->remaining <= 0.0f)
           {
-            p->remaining = 0.0f;
+            particle->remaining = 0.0f;
           }
-          p->velocity.x *= 0.85f / gEffectState.dt;
-          p->velocity.y *= 0.85f / gEffectState.dt;
-          p->velocity.z *= 0.85f / gEffectState.dt;
+          particle->velocity.x *= 0.85f / gEffectState.dt;
+          particle->velocity.y *= 0.85f / gEffectState.dt;
+          particle->velocity.z *= 0.85f / gEffectState.dt;
           if (trail != NULL)
           {
             if (trail->index-- == 0)
             {
               trail->index = 14;
             }
-            trail->points[trail->index] = p->position;
+            trail->points[trail->index] = particle->position;
             if (trail->count != 15)
             {
               trail->count++;
@@ -174,34 +182,34 @@ void update_effect_child_particle(Particle *p, Particle *parent)
 
   if (randomScaled(10.0f) > 7.0f)
   {
-    direction.x = -p->velocity.x;
-    direction.y = -p->velocity.y;
-    direction.z = -p->velocity.z;
-    position.x = p->position.x + parent->position.x;
-    position.y = p->position.y + parent->position.y;
-    position.z = p->position.z + parent->position.z;
+    direction.x = -particle->velocity.x;
+    direction.y = -particle->velocity.y;
+    direction.z = -particle->velocity.z;
+    position.x = particle->position.x + parent->position.x;
+    position.y = particle->position.y + parent->position.y;
+    position.z = particle->position.z + parent->position.z;
     spawn_jittered_particle(&position, &direction);
   }
-  position = p->position;
-  if (p->state == 0)
+  position = particle->position;
+  if (particle->state == 0)
   {
     position.x += parent->position.x;
     position.y += parent->position.y;
     position.z += parent->position.z;
     scale = 16.0f;
-    value = parent->remaining / parent->lifetime * 255.0f;
+    brightness = parent->remaining / parent->lifetime * 255.0f;
   }
   else
   {
-    f32 fraction = p->remaining / p->lifetime;
-    value = fraction * 255.0f;
+    f32 fraction = particle->remaining / particle->lifetime;
+    brightness = fraction * 255.0f;
     scale = fraction * 16.0f;
   }
-  shade = value;
-  alpha = shade;
+  alphaLevel = brightness;
+  alpha = alphaLevel;
   for (i = 0; i < 4; i++)
   {
-    colors[i].r = colors[i].g = colors[i].b = (u32) (p->remaining / p->lifetime * 255.0f);
+    colors[i].r = colors[i].g = colors[i].b = (u32) (particle->remaining / particle->lifetime * 255.0f);
     colors[i].a = ((u8 *) &alpha)[3];
   }
 
@@ -219,11 +227,11 @@ void update_effect_child_particle(Particle *p, Particle *parent)
     {
       spread = 6.0f;
       spreadStep = spread / trail->count * 2;
-      alpha = p->remaining / p->lifetime * 255.0f;
+      alpha = particle->remaining / particle->lifetime * 255.0f;
       index = trail->index;
-      upper.x = lower.x = trail->points[index].x - p->position.x;
-      upper.y = lower.y = trail->points[index].y - p->position.y;
-      upper.z = lower.z = trail->points[index].z - p->position.z;
+      upper.x = lower.x = trail->points[index].x - particle->position.x;
+      upper.y = lower.y = trail->points[index].y - particle->position.y;
+      upper.z = lower.z = trail->points[index].z - particle->position.z;
       upper.x += spread;
       upper.y += spread;
       upper.z += spread;
@@ -248,9 +256,9 @@ void update_effect_child_particle(Particle *p, Particle *parent)
             index = 0;
           }
           spread += spreadStep;
-          lower.x = upper.x = trail->points[index].x - p->position.x;
-          lower.y = upper.y = trail->points[index].y - p->position.y;
-          lower.z = upper.z = trail->points[index].z - p->position.z;
+          lower.x = upper.x = trail->points[index].x - particle->position.x;
+          lower.y = upper.y = trail->points[index].y - particle->position.y;
+          lower.z = upper.z = trail->points[index].z - particle->position.z;
           lower.x -= spread;
           upper.x += spread;
           lower.y -= spread;
@@ -266,11 +274,11 @@ void update_effect_child_particle(Particle *p, Particle *parent)
         }
 
         fadeStep = alpha / trail->count;
-        fade = alpha;
-        shade = 0;
+        trailFade = alpha;
+        alphaLevel = 0;
         for (i = 0; i < vertexCount; i += 4)
         {
-          u32 rgba = (shade & 0xFF) + 0xE3969300;
+          u32 rgba = (alphaLevel & 0xFF) + 0xE3969300;
           vertices[i].flag = 0;
           vertices[i].t = 0;
           vertices[i].s = 0;
@@ -287,11 +295,11 @@ void update_effect_child_particle(Particle *p, Particle *parent)
           vertices[i + 3].s = 0;
           vertices[i + 3].t = gLoadedObject->height << 6;
           vertices[i + 3].rgba = rgba;
-          shade = (u32) fade;
-          fade -= fadeStep;
+          alphaLevel = (u32) trailFade;
+          trailFade -= fadeStep;
         }
 
-        emit_textured_strip(vertices, vertexCount, 4, gLoadedObject, p);
+        emit_textured_strip(vertices, vertexCount, 4, gLoadedObject, particle);
       }
     }
   }

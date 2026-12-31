@@ -71,7 +71,13 @@ static inline void xform(Vec *out, Vec *in, f32 *m)
   out->y = (in->x * m[3]) + (in->y * m[4]) + (in->z * m[5]);
   out->z = (in->x * m[6]) + (in->y * m[7]) + (in->z * m[8]);
 }
-void func_802B3758(Arg *arg0)
+/**
+ * Draws a tapered ribbon effect: the acquired model at the effect position (when unk51 is 0) with
+ * life-based scale and length/extent alpha, then four spiral passes of 32 segments along the straight
+ * path back along the effect direction. Each segment rotates a radial offset that tapers from 100 down
+ * to 0, builds a ±4 vertical quad strip with fading purple alpha, and submits it as a textured strip.
+ */
+void draw_tapered_ribbon_effect(Arg *effect)
 {
   L1 l1;
   Vec A;
@@ -111,52 +117,52 @@ void func_802B3758(Arg *arg0)
   Vertex *vp;
 
   G = D_2169F0;
-  l1.v24 = arg0->unk54;
+  l1.v24 = effect->unk54;
   l1.f64 = get_model(0x20, 0.0f);
   l1.v18.x = 0.0f;
   l1.v18.y = 180.0f;
-  l1.v18.z = arg0->unk8C;
+  l1.v18.z = effect->unk8C;
   l1.f6C = 0;
   l1.f68 = 0;
   d = 32.0f;
   n = (4);
-  if (arg0->unk2C == 0.0f)
+  if (effect->unk2C == 0.0f)
   {
-    l1.f70 = (u32) (arg0->unk30 * 255.0f);
+    l1.f70 = (u32) (effect->unk30 * 255.0f);
   }
   else
   {
-    l1.f70 = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
+    l1.f70 = (u32) ((effect->unk30 * 255.0f) / effect->unk2C);
   }
-  l1.f30 = compute_life_scale(arg0, 1.0f, 0.95f);
+  l1.f30 = compute_life_scale(effect, 1.0f, 0.95f);
   l1.f80 = acquireObject(D_8002C844);
-  if (arg0->unk51 == 0)
+  if (effect->unk51 == 0)
   {
-    build_direction_matrix(&arg0->unk6C, l1.m34);
+    build_direction_matrix(&effect->unk6C, l1.m34);
     if (l1.f80 != 0)
     {
       draw_object(&l1, 2, 6, -1);
     }
   }
   l1.v18.z = 0.0f;
-  build_direction_matrix(&arg0->unk6C, l1.m34);
-  if (arg0->unk30 <= 0.0f)
+  build_direction_matrix(&effect->unk6C, l1.m34);
+  if (effect->unk30 <= 0.0f)
   {
     return;
   }
-  if (arg0->unk51 == 0)
+  if (effect->unk51 == 0)
   {
     alpha = 0xFF;
   }
   else
   {
-    alpha = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
+    alpha = (u32) ((effect->unk30 * 255.0f) / effect->unk2C);
   }
-  C = arg0->unk54;
-  if (arg0->unk51 == 1)
+  C = effect->unk54;
+  if (effect->unk51 == 1)
   {
-    a = arg0->unk60;
-    b = arg0->unk64;
+    a = effect->unk60;
+    b = effect->unk64;
     if (a != 0.0f)
     {
       len = b - a;
@@ -168,8 +174,8 @@ void func_802B3758(Arg *arg0)
   }
   else
   {
-    a = arg0->unk30;
-    b = arg0->unk2C;
+    a = effect->unk30;
+    b = effect->unk2C;
     if (a != 0.0f)
     {
       len = b - a;
@@ -180,16 +186,16 @@ void func_802B3758(Arg *arg0)
     }
   }
   count = 360 / n;
-  D.x = arg0->unk54.x - (arg0->unk6C.x * len);
-  D.y = arg0->unk54.y - (arg0->unk6C.y * len);
-  D.z = arg0->unk54.z - (arg0->unk6C.z * len);
+  D.x = effect->unk54.x - (effect->unk6C.x * len);
+  D.y = effect->unk54.y - (effect->unk6C.y * len);
+  D.z = effect->unk54.z - (effect->unk6C.z * len);
   E.x = C.x - D.x;
   E.y = C.y - D.y;
   E.z = C.z - D.z;
   F.x = E.x / d;
   F.y = E.y / d;
   F.z = E.z / d;
-  angStep = (arg0->unk8C - (arg0->unk8C - (arg0->unk98 * (arg0->unk68 * 3.0f)))) / d;
+  angStep = (effect->unk8C - (effect->unk8C - (effect->unk98 * (effect->unk68 * 3.0f)))) / d;
   gLoadedObject = &D_80036B9C;
   outer = 0.0f;
   step = (f32) count;
@@ -201,9 +207,9 @@ void func_802B3758(Arg *arg0)
       return;
     }
     I = D;
-    I.x -= arg0->unk54.x;
-    I.y -= arg0->unk54.y;
-    I.z -= arg0->unk54.z;
+    I.x -= effect->unk54.x;
+    I.y -= effect->unk54.y;
+    I.z -= effect->unk54.z;
     G.x = 100.0f;
     xstep = G.x / d;
     buildZRotationMatrix(outer);
@@ -278,7 +284,7 @@ void func_802B3758(Arg *arg0)
     }
     if (nverts > 0)
     {
-      emit_textured_strip(verts, nverts, 4, gLoadedObject, &arg0->unk54);
+      emit_textured_strip(verts, nverts, 4, gLoadedObject, &effect->unk54);
     }
     outer += step;
   }

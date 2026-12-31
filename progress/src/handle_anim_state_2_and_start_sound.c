@@ -6,7 +6,7 @@ extern void forward_actor_sound_command(int, ActorSoundView *, BodySoundView *);
 /**
  * Reaction-entry helper for the current actor (called from apply_actor_damage's
  * death cleanup, process_actor_damage_reaction and the wander state in
- * func_80279A60). If the actor's animState (+0x56, the -1/0/1/2 state
+ * update_actor_aim_behaviour). If the actor's animState (+0x56, the -1/0/1/2 state
  * play_actor_state_animation plays) is 2, it zeroes the body word at +0x10 and
  * resets the actor's saved position X (+0xB0) to a ROM float constant. Then,
  * unless the actor's sound-class byte (+0x40) is 0x38 (no sound node), it sends

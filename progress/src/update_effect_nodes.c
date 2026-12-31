@@ -24,7 +24,7 @@ void spawn_effect_particles(Rec *, s32, s32);
 void burst_random_effects_at_position(Rec *, s32, s32);
 void spawn_effect_at_each_model_point(Rec *, s32, s32);
 void free_sound_node(Rec *, s32);
-void func_802B7A44(Rec *, s32, s32);
+void update_timed_debris_burst_effect(Rec *, s32, s32);
 void burst_six_particles_and_free_node(Rec *, s32, s32);
 void func_802BA2DC(void);
 
@@ -98,7 +98,7 @@ void update_effect_nodes(void) {
                 goto b_end;
             b_3:
                 if (node->f20 == NULL) allocate_effect_timer(node);
-                func_802B7A44(node, node->f00, node->f08);
+                update_timed_debris_burst_effect(node, node->f00, node->f08);
                 goto b_end;
             b_def:
                 free_sound_node(node, 0);

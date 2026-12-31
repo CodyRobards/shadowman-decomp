@@ -10,6 +10,12 @@ u8 *str_chr(u8 *, s32);
 s32 parse_s32(u8 *, u8 **, s32);
 u32 parse_u32(u8 *, u8 **, s32);
 f64 parse_decimal_double(u8 *, u8 **);
+/**
+ * Core of the game's sscanf: walks the format string, skipping/storing input per conversion
+ * (%d/%i/%u/%x/%o/%p, %f/%e/%g, %c, %s, %[...] scansets, %n), honouring width, suppression '*', and
+ * h/l/L length modifiers, and stores into the varargs pointers. Returns the number of items assigned.
+ * Wrapped by sscanf.
+ */
 s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
 {
   u8 *format;

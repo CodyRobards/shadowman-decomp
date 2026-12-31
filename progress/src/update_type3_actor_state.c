@@ -199,7 +199,7 @@ void update_type3_actor_state(void) {
     Ent *type3Obj;
     s16 foundEntry;
     u8 actorState;
-    Ctl *q;
+    Ctl *ctl;
 
     setMem(&scratchVec, 0, 0xC);
     if (gCurrentLevel->m14->m3E != 2) {
@@ -306,9 +306,9 @@ void update_type3_actor_state(void) {
         gAimYawLimits = 1;
         return;
     case 14:
-        q = gActor->m10C;
-        if (q->m4 == 0x11) {
-            s32 f = q->m1C;
+        ctl = gActor->m10C;
+        if (ctl->m4 == 0x11) {
+            s32 f = ctl->m1C;
             if (f & 2) {
                 gActor->m5A = 1;
                 gActor->mA0 += D_80052776;
@@ -317,7 +317,7 @@ void update_type3_actor_state(void) {
                     play_actor_anim(0x12, 0xA);
                 }
             }
-        } else if (q->m4 == 0x12) {
+        } else if (ctl->m4 == 0x12) {
             if (set_state_if_anim_done(0xD) != 0) {
                 s32 x = D_00209890[gLevelId].m8;
                 gActor->mA0 = 0;

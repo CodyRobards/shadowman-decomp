@@ -1,7 +1,7 @@
 extern char gCameraRotRate[];
 void set_active_model(void *, void *, s32);
 void update_camera_mode0(void *);
-void func_802630C8(void *);
+void update_orbit_camera(void *);
 void update_camera_mode2(void *);
 void dispatch_camera_update(void);
 void update_camera_mode4(void *);
@@ -52,7 +52,7 @@ Lcase0:
   refresh_view_camera_matrices(&gMode0Camera);
   goto Lskip;
 Lcase1:
-  func_802630C8(&gMode1Camera);
+  update_orbit_camera(&gMode1Camera);
   refresh_view_camera_matrices(&gMode1Camera);
   goto Lskip;
 Lcase2:

@@ -16,7 +16,7 @@ void init_viewport_rect(void *, f32, f32, f32, f32, f32, f32);
  * resets the camera mode to 0, and recomputes each of the nine camera
  * modes' range as the length of its offset vector plus the ROM constant
  * at 0x20DD34. That range is later used as the radius of the camera's
- * contact/sweep query (see func_802630C8).
+ * contact/sweep query (see update_orbit_camera).
  */
 void init_viewports_and_camera_ranges(void) {
     f32 zero;

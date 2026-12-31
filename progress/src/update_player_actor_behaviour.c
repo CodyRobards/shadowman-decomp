@@ -103,7 +103,14 @@ u8 begin_attack_if_in_range(s32, f32);
 void update_object_rotation_matrix(void *);
 void update_aim_entry(s32, s32, void *, void *, void *, void *, f32);
 
-void func_80290BE0(void) {
+/**
+ * Per-frame update for the player actor. It handles the floor-height/body-variant early case,
+ * refreshes line of sight and damage, resets the aim yaw offsets, then runs the state machine on the
+ * actor state byte: idle, walking toward the target node, attack attempts/commits, lunging, turning,
+ * and the aiming states that update aim entries 7-9 toward the camera (including the manual yaw
+ * adjustment). Most paths end by accumulating velocity and moving the actor.
+ */
+void update_player_actor_behaviour(void) {
     Obj *p8007AFF8;
     u8 x;
     s32 s;

@@ -80,7 +80,14 @@ extern Game *gEffectContactOwner;
 extern s32 gLevelId;
 extern Ent209890 gLevels[];
 
-void shatter_actor_into_fragments(Actor *arg0) {
+/**
+ * Breaks an actor's model into falling fragments. It retires any previous fragment actor, plays the
+ * destruction sound for this actor id, copies the model's meshes and triangles into the fragment model
+ * (capped at 128 meshes / 512 tris) assigning each mesh a random velocity and rotation matrix, flags
+ * the object as a fragment and swaps its update function/kind, then spawns the debris effects or
+ * replacement objects for its type and restores the saved sound group.
+ */
+void shatter_actor_into_fragments(Actor *actor) {
     Vec3f pos;
     Vec3f rot;
     s32 total;
@@ -108,14 +115,14 @@ void shatter_actor_into_fragments(Actor *arg0) {
         retire_actor(D_80073328);
     }
     saved = gSoundGroupIndex;
-    obj = arg0->obj;
-    D_80073328 = arg0;
+    obj = actor->obj;
+    D_80073328 = actor;
     gFragLifeTicks = 0xC8;
     gSoundGroupIndex = obj->m71;
-    if (arg0->kind->flags & 0x10) {
+    if (actor->kind->flags & 0x10) {
         register_actor_spawn(obj, 0);
     }
-    switch (arg0->id) {
+    switch (actor->id) {
     case 0x29:
     case 0x2B:
         playSound(0xE5, &obj->pos, 0);
@@ -177,13 +184,13 @@ dst = gFragmentModel.tris;outVert = gFragmentModel.verts;outMesh = gFragmentMode
             spawn_effect(3, &obj->center, &rot, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
             mesh = obj->model->meshes;
             for (i = 0; (obj->model->meshCount < 0x80 ? obj->model->meshCount : 0x80) > i; i++, mesh++, outMesh++) {
-                Tri *src;
+                Tri *srcTri;
                 *outMesh = *mesh;
                 dst = &outTris[mesh->first];
-                src = &obj->model->tris[mesh->first];
+                srcTri = &obj->model->tris[mesh->first];
                 for (j = 0; j < mesh->count; j++, n++) {
-                    dst[j] = src[j];
-                    *outVert = verts[src[j].index];
+                    dst[j] = srcTri[j];
+                    *outVert = verts[srcTri[j].index];
                     outVert++;
                     dst[j].index = n;
                     dst[j].unk4 = 0;
@@ -200,9 +207,9 @@ gFragmentModel.m32 = cnt = total < 0x201 ? total : 0x200; gFragmentModel.m36 = c
             gFragmentModel.m1C = obj->model->m1C;
 obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; gFragmentModel.m40 = obj->model->m40;            obj->m72 = 0;
             obj->model = &gFragmentModel;
-            arg0->func = D_247A20;
-            arg0->id = 0;
-            arg0->kind = (Kind *)gActorInfoTable;
+            actor->func = D_247A20;
+            actor->id = 0;
+            actor->kind = (Kind *)gActorInfoTable;
             switch ((s16)(obj->m7A - 2)) {
             case 31:
                 if (get_state_value(3) > 0) {
@@ -238,14 +245,14 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; gFragmentModel.m40 = obj->
                 break;
             }
             if (spawned != NULL) {
-                Obj *o = spawned->obj;
-                o->m71 = obj->m71;
-                o->m74 = obj->m74;
-                o->m75 = obj->m75;
-                o->m76 = obj->m76;
-                o->m77 = obj->m77;
+                Obj *spawnedObj = spawned->obj;
+                spawnedObj->m71 = obj->m71;
+                spawnedObj->m74 = obj->m74;
+                spawnedObj->m75 = obj->m75;
+                spawnedObj->m76 = obj->m76;
+                spawnedObj->m77 = obj->m77;
                 if (obj->m7E & 0x20) {
-                    o->m7E |= 0x20;
+                    spawnedObj->m7E |= 0x20;
                 }
             }
             gSoundGroupIndex = saved;
