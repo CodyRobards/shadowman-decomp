@@ -2224,7 +2224,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1151038dc6527aa720055b7083e7c5d65aa0c45aea8ec7eea3f7f0615ce5e55f"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Best 630 (81%) uses a `u8 *q = D_8002C1C0` pointer, stores base to q+0x28, then computes end = base + size and stores it to 0x2C. The 0x68/0xA8 stores use base and the 0x6C/0xAC stores use end. Remaining diff: the target materialises the D_8002C1C0 address before the store, and the call's D_80053860 lui/addiu comes right after the stores. Ours places the lui/addiu for D_8002C1C0 later. Using &D_8002C1C0 directly in each store gives 1660 (the address folds into D_8002C1E8 offsets), so don't do that. Next step: try an order where the first store comes before `size` is finalised, or move osCreateMesgQueue's address loads between the stores.",
   "by": "claude-haiku-low-3",
   "created_at": 1795489984.7713146,
@@ -2867,15 +2867,6 @@
   "score_before": 555,
   "score_after": 555,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2601c226120c28a14980545a23afda56d8a7fa1d9ead5902ad69760196415fb4"
- },
- {
-  "function": "func_801193E0",
-  "text": "Tried local repair families inferred_record_layout, call_arity, signedness, declaration_order, address_temporary, temporary_hoist; all except call_arity left score 646 unchanged, while reducing first callee to one arg worsened to 1265. Tried four-argument s64 callee prototypes and s64 output slots; score 680, worse than the current rechecked saved best 646. No matching result and no progress in the allowed no-improvement budget, so moving on.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795492598.1137354,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "func_8011E320",
@@ -7213,15 +7204,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "func_801193E0",
-  "text": "Compiled inherited draft (score 646, 81% match). Target has 34 insns and loads a stack argument (lw from 0x38($sp)) that the draft does not model: the target's call to func_8011D040 gets its args from different regs (a1=s1, a2=s2, a3=s3). Tried: none beyond the inherited draft this session. Next step: re-derive the signature of func_801193E0 so the 5th/6th args come from the stack (e.g. a 7+ arg prototype or s64 typed arg) and recheck the call arg order against last_diff.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795548797.7645533,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "maybe_spawn_camera_joint_particle",
   "text": "Best scored candidate improved from 975 to 890 by correcting func_8011BA20 to its matched signature s8 *(s8 *, s8, s32), making arg0 signed, and representing the local as an s32/f32 union. Further f32 volatile, algebra regrouping and explicit temporary trials remained 890 or worsened (up to 1290). Target has bare signed div with no divide-by-zero check, while SN64 emits guarded divu even after signed signature; target also addresses D_218704 via absolute lui $at/lwc1 rather than relocatable global. Remaining FPU order/register mismatches follow from calculation expression. Next step: test a compiler/profile hypothesis for bare div; then address the float expression order using saved best.\nMatched-callee signature and union local improved score 975\u2192890; volatile and arithmetic regrouping did not improve.\nTarget signed div has no guard, while SN64 emits divu plus zero check/break. Float block still has FPU register order mismatch and global D_218704 relocation instead of fixed address sequence.",
   "by": "codex-gpt-6-luna-low-1",
@@ -9439,15 +9421,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
-  "function": "func_801193E0",
-  "text": "Current verified baseline remains score 646 (22 differing rows; target saves a0 in s4 and uses a2/a3 plus stack args at 0x38/0x3c). Explicit four-argument u64 callee prototypes worsened to 680 and shifted register save layout. Local call-arity variants dropping the first callee to one arg worsened to 1265; dropping args on second worsened more; declaration order unchanged at 646. Correct SN64 2.8.1 region profile diagnostic scored 1001 vs baseline 646. Next step: test pointer/aggregate output-store formulation to change allocator lifetime while preserving seven-argument incoming signature and four output words.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795561556.1588972,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_80232DA4",
   "text": "Boundary evidence confirms the fragment is not C: handwritten scd, xori, terminal jump to unmapped address, and stack adjustment delay slot. Reported proposed end at 0x80232DA8 for review. No compile possible; previous agents also classified these bytes as data/padding.",
   "by": "codex-gpt-6-luna-low-1",
@@ -9663,7 +9636,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:be7b8cab356bbf207a4e57953554161edea2ec66e48fedce1d9ae116f11770b9"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Rechecked saved score 125 (33/34 instructions); source equivalent to inherited candidate. Signedness/decl-order probes left output unchanged, statement-swap worsened to 145, call-arity to 945, synthetic backedge to 630. Residual: target keeps global address in v0 while load result in v1, candidate uses v1 for both; target uses addu move a0,s0 (candidate or), has an additional move a2,zero and shifts returned value to a3. No plausible isolated source correction found.\nCast size to s32 and reorder local declarations; same score/instructions. try_local_repairs swap, call arity, weight, backedge, signedness and declaration-order independent variants; only signedness/order neutral.\nSaved draft remains at score 125. Target uses distinct v0 address and v1 loaded value; candidate aliases them, and target's call setup differs at a0/a2/a3.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795563223.5705912,
@@ -10463,15 +10436,6 @@
   "score_after": 300
  },
  {
-  "function": "func_801193E0",
-  "text": "Signature found: func_801193E0(s32 *out, a1 unused, a2, a3, a4 and a5 from stack at 0x10/0x14 of caller). Both callees get (a2, a3, a4, a5) as their 4 args; the first callee's return is stored to out[0] (v0) and out[1] (v1), the second's to out[2], out[3]. Tried and worse: explicit u64 returns with hi/lo split (1710-1715), a two-word struct return (1897, returned via memory, adds a 0x28-byte frame). Saved best 646 with the (u32)(u64) draft still stands. Next step: from the 646 draft, keep the s32 callee returns but write the four stores in target order (out[0], out[1] for call 1; out[2], out[3] for call 2) with the stack args loaded as a4/a5 before the first call.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795573192.9417186,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_8011B5DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the target starts with `bnel $t4,$zero` to .L801201E0, outside this function's reported extent, so the boundary is probably wrong. The candidate also fails to link on unresolved `sqrt` and generated .rdata constant refs (score 3801). Next step: run report_boundary or get_boundary_evidence to fix the extent first, then map the fixed constants at 0x1028A0..0x1028C0 to address symbols.",
   "by": "claude-haiku-low-3",
@@ -10891,7 +10855,7 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "size as u32 (125); additionally a block-local s32 tmp = base before the end computation (125, no effect)\nBoth unchanged at 125. The lui $v0 vs $v1 register choice and the move $a2,$zero placement remain.",
   "by": "claude-haiku-low-11",
   "created_at": 1795577163.0309718,
@@ -13685,7 +13649,7 @@
   "score_after": 410
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Restored historical saved_best source and recompiled against current inputs; score 125. Reworked queue argument address ordering, reducing from 2080 to 125. Remaining 7 instruction differences: 5 register allocation, 1 operand, and 1 missing target instruction. Target preserves base pointer in $a3 for stores/addition; candidate uses $v0 directly, and target has an extra move $a2,$zero. No local repairs have improved the restored candidate.\nRestored saved_best and recompiled it; score 125. Changed osCreateMesgQueue arguments to match the historical address order, reducing from 2080 to 125.\n7 differences remain, mostly register allocation; target copies base into $a3 before stores/addition and has an extra move $a2,$zero.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795586873.2159467,
@@ -14755,15 +14719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b78bb031a709589e6ac68f0f130ad0236ceae6f40e6b6690dea23cc07a84e16f"
  },
  {
-  "function": "func_801193E0",
-  "text": "Compiled the saved m2c-style draft with 6 params (out, a1..a5) and separate r1/r2 temps; score 646, same as saved best.\nUnchanged output (646). Mismatch is in argument producers: target keeps a0 in s4 and loads 0x38/0x3c stack args into s2/s3 before the calls.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795590734.5911858,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_802727E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claude Haiku session: 8-byte body is `j func_80272810` with delay slot `addiu $v1,$zero,0x50`, a switch-case tail stub of func_802727A0. A standalone C wrapper always adds a frame (sw ra / jal / lw ra), so it cannot match as its own function. Not a C-level fix. Next step: resolve the boundary by merging into func_802727A0 or treating it as a fragment, via report_boundary, not by writing a wrapper.",
   "by": "claude-haiku-low-7",
@@ -15656,15 +15611,6 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_801193E0",
-  "text": "Not matched. Best this claim: 680 (s64 *out; *out = func(a2,a3,a4,a5); out[1] = second func(a2,a3,a4,a5)). Saved best 646 still better. Target: s4=out, s0=a2, s1=a3, s2=0x38(sp), s3=0x3c(sp); both callees get (s0,s1,s2,s3) as a0..a3; they return s64 in v0:v1 stored unshifted. Remaining diff is register allocation and prologue save order. Local copies in declaration order and a 0x10/0x14 variant had no effect. Next step: find a C shape that makes the compiler keep a4/a5 in s2/s3 across both calls.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795621698.0397787,
-  "score_before": 1715,
-  "score_after": 680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "setup_save_menu_item_table",
@@ -18446,15 +18392,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
-  "function": "func_801193E0",
-  "text": "No match. My s64 *out version with 6 params scored 970, worse than saved best 646. Residual: the target keeps arg0 in s4, spills a1 to 0x14(sp), and loads the stack args 0x38/0x3c into s2/s3 before the calls. The 64-bit result is stored as two words, and the target has sra $t0 sign-extension rows that my draft lacks. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then try the stack-arg loads as explicit locals (s32 s2 = stack arg 0x38) before the first call, instead of direct use in call arguments.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795660736.8487082,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_80246B38",
   "text": "Rechecked inherited score 600; exactly four operands differ because float constants at absolute 0x202A80/0x202A88 become .rdata+0/+8 relocations. Added unused direct absolute dereference locals; no instruction change. Function body otherwise matches.\nRechecked candidate score 600; direct absolute dereference temps produced unchanged assembly and unresolved .rdata.\nOnly four constant address operands remain mismatched: target absolute lui 0x20 with lwc1 0x2a80 and ldc1 0x2a88.",
   "by": "codex-gpt-6-luna-low-7",
@@ -18755,7 +18692,7 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9c756d65d2b8806a2d21fad6057a2752ad7101447ce07c479dc37bbde40dccd5"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 (try_compiler) the saved C scores 115 (96.6%). Remaining diffs: target does `move $a3,$v0` after the jal and keeps the base in $a3 (sw $a3,0x28; addu $a3,$a3,$s0), and has an extra `move $a2,$zero` before the call. Tried hoisting D_8002C1C0 into a direct global form with end computed early: much worse (1650). Next step (untested): keep the 115 version and make the base value come from a single s32 local that is reused for the 0x28 store and the end add, so the register lands in $a3.",
   "by": "claude-haiku-low-29",
   "created_at": 1795662877.1989377,
@@ -19674,15 +19611,6 @@
   "score_after": 195
  },
  {
-  "function": "func_801193E0",
-  "text": "Not matched. Best this claim 680 (saved best 646 remains). Tried: (s64*out, a1..a5) calling both callees with (a1,a2,a4,a5) -> 680; with (a2,a3,a4,a5) -> 680 (no effect). Target order: s0=a2, s1=a3, s2/s3 from stack 0x38/0x3c, a1 spilled to 0x14(sp). Next step: restore saved_best via get_candidate(base=\"saved_best\") and try keeping a1 live across the first call so it reproduces the sw $s1,0x14($sp) spill ordering.\nSignature (s64*out, a1..a5) calling both callees with (a2,a3,a4,a5); also (a1,a2,a4,a5) variant.\nBoth 680, no improvement over saved best 646.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795672089.5966847,
-  "score_before": 970,
-  "score_after": 680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_80289624",
   "text": "Verified score 220; best candidate preserved. Residual mismatch: extra addiu a0,zero,0 and mask OR instructions scheduled later. Explicit s32 zero cast unchanged; local loop-backedge degraded to 985; unsigned pointer and temp hoist neutral. Earlier removal of do/while also degraded.\nExplicit s32 cast zero; local backedge, unsigned pointer, temp hoist.\nNo improvement; explicit backedge degraded, others neutral.",
   "by": "codex-gpt-6-luna-low-8",
@@ -19853,7 +19781,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1c60ed8b1ef95915ae17df8d9f2e1be34317f2de07c1a7d1286a3db149ba40ce"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Not matched. The saved best (125, or 115 under sn-n64-281) is still the best base. Tried the next step from notes: moved `end = base + size` out of the do-while and wrote the stores straight-line. Scored 630, worse. Remaining diff: target keeps the base in $a3 (`move $a3,$v0` after the jal, then `sw $a3,0x28(...)` and `addu $a3,$a3,$s0`) and loads D_8002C1C0 before the stores; ours computes `addu $a3,$v0,$s0` late. Next step: keep the saved best's do-while shape and try a local `base` copy into a temp used for the 0x28 store before computing end.",
   "by": "claude-haiku-low-22",
   "created_at": 1795672691.6829975,
@@ -20396,15 +20324,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:56bc235d3ed118c74fbf764cf04fbee347900073bd8a255b044bcd7c9c8ae341"
  },
  {
-  "function": "func_801193E0",
-  "text": "Recompiled saved_best at 646 (34 insns), confirming historical score. Explicit s64 returns/sign extraction and explicit s64 storage experiments scored 1580, 971, and 1015; all worse. SN64 profile diagnostic on saved source scored 1001 versus KMC 646, so retain current compiler despite project-map recommendation. Main residual: candidate uses 32-bit callees and compiler emits sra sign-extension rows; target appears to return v0/v1 pairs, while also target call register map is arg0->$s4, arg2->$s0, arg3->$s1, stack 0x38->$s2 and 0x3c->$s3, with arg1 spilled at 0x14. Saved diff repeated 11 times across 6 agents. Next meaningful step needs inspect callee definitions/actual return behavior or encode target argument liveness, not repeat saved source.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795674475.9099092,
-  "score_before": 680,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_8011B5DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Do not tune or compile. Boundary evidence confirms entry at 0x8011B5DC is an actual bnel (delay slot starts at 0x8011B5E0), though its target is far outside this extent (0x801201E0). No incomplete-end warning; evidence does not support changing the function start/end. Exact C cannot represent this odd entry boundary in ordinary function compilation; refer to boundary review, retain current candidate unchanged.",
   "by": "codex-gpt-6-luna-low-7",
@@ -20713,14 +20632,6 @@
   "created_at": 1795676604.6643965,
   "score_before": 27067,
   "score_after": 27067
- },
- {
-  "function": "func_801193E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low, 2026-11-26): Not compiled. Saved best 646 (34 insns) is kept; the shown m2c candidate is not the best. Prior notes: target keeps s0=a2 and s1=a3, takes s2/s3 from stack 0x38/0x3c, and spills a1 to 0x14(sp); explicit s64 return and storage variants were all worse (971 to 1580). Next step (untested): start from saved_best via get_candidate(base=\"saved_best\") and change only the argument list order of the two callees so a1 is spilled and a2/a3 are the live pair.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795676616.3459601,
-  "score_before": 646,
-  "score_after": 646
  },
  {
   "function": "build_save_menu_item_pointers_sparse",
@@ -21050,7 +20961,7 @@
   "score_after": 30
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Stuck at 125 (96.3%) under sn-n64-281. Reproduced saved C, same score. Target keeps the returned base in $a3 (`move $a3,$v0`, `sw $a3,0x28`, `addu $a3,$a3,$s0`), while candidate uses $v0 for base. A full rewrite with `end` as a plain statement scored 630 (worse). Re-sending the same source gave no change. Next step: try computing `end` into $a3 via `s32 b2 = func(...)` copy before the stores, or check whether the `move $a2,$zero` before the call needs a separate statement.",
   "by": "claude-haiku-low-1",
   "created_at": 1795678946.602523,
@@ -21242,15 +21153,6 @@
   "score_before": 350,
   "score_after": 330,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
- },
- {
-  "function": "func_801193E0",
-  "text": "Fresh compile reconfirmed saved best at 646 points / 81%, 34 instructions. Target evidence: frame 0x28; output pointer in s4; arg2/arg3 retained in s0/s1; arg4/arg5 loaded from 0x38/0x3c(sp) into s2/s3; both calls receive arg2,arg3,arg4,arg5, with two-register return stored at output offsets 0/4 and 8/0xc. Saved C has old-style 3/4 argument call declarations and mismatched argument selection. Bounded experiment with explicit u64 return/four args scored 1380; four-arg s32 signatures and corrected call args scored 1070. These did not improve saved best and changed callee result handling/allocation. Preserve saved_best 646. Prior history reports 10 local repair trials; no boundary concern. Move on after recheck and focused call-signature probes.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795680357.7112274,
-  "score_before": 1110,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "submit_frame_rsp_task",
@@ -21563,7 +21465,7 @@
   "score_after": 490
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Rechecked saved candidate at score 125. Tried local declaration order/signedness/address-temporary variants (all 125), explicit loop-backedge rewrite (630), volatile threshold pointer rewrite (1130), and staging q before allocator call (1149). No approach improved the 125 saved best. Target loads threshold through $v0, compares in $v0, saves $ra in the branch delay slot, then keeps base in $v0 / passes it in $a3. Candidate instead uses $v1 as threshold address and misses the post-call base/end register schedule.\nLocal repairs, volatile address staging, and early q initialization did not improve 125.\nNo better score; explicit loop rewrite and broad source rewrites were substantially worse.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795682207.8873901,
@@ -22443,15 +22345,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_801193E0",
-  "text": "Not matched. Best stays 646 (int-returning m2c draft). 64-bit callee returns (s64/u64, halves stored to arg0[0..3]) score 1720: extra sra/srl and move $v0,$zero rows. Next step: target stores callee return words directly (sw $v0,0($s4); sw $v1,4($s4)); try a 2-word struct or union return instead of 64-bit shifts. Also the stack arg (lw $s2,0x38($sp)) is not modelled yet.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795687274.4557064,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "func_80262ADC",
@@ -25614,7 +25507,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:76b514c55852b7bc666614b918815fe34a6ebb434b1ee8b9ebefc650548b12a3"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-low-4: claimed but not yet compiled; released unworked to end the session at low effort. Start from the saved C (125). Open diffs per the earlier handoff: target `move $a3,$v0` after the jal with the base kept in $a3, and an extra `move $a2,$zero` before the call.",
   "by": "claude-haiku-low-4",
   "created_at": 1795720326.7018158,
@@ -25850,15 +25743,6 @@
   "created_at": 1795721315.1967683,
   "score_before": 535,
   "score_after": 535
- },
- {
-  "function": "func_801193E0",
-  "text": "Not matched. Two W2-struct-return variants scored 1834 and 3259, both worse than saved best 646. Frame 0x28 in target vs 0x38/0x50 here, so arg passing is wrong, not just the return type. Next step: restore saved_best (646) via get_candidate(base=saved_best). Target keeps s4=a0 (output ptr) and reads stack args only for the second call. Fix arg passing before touching return types.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795721411.443088,
-  "score_before": 1110,
-  "score_after": 1110,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "setup_face_plane",
@@ -27743,7 +27627,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Best score 115 (96.6%) at revision a9bcdb255396da63f330. Saved best 115 reproduced in this session. The non-do-while variant scored 620. Remaining diff: target has `move $a2,$zero` before the osCreateMesgQueue-adjacent setup and keeps base in $a3.\nMoved the do{...}while(0) wrapper form (kept from saved best) to get base kept in $a3; computing end before the first store (4e60975a84634225002c) scored 620, worse.\nBest 115 (96.6%) with the do-while form. Remaining diffs: target has move $a2,$zero before the call and move $a3,$v0 + sw $a3,0x28 + addu $a3,$a3,$s0 (base copy kept in $a3 for end computation).",
   "by": "claude-haiku-low-10",
   "created_at": 1795799325.2536123,
@@ -28501,14 +28385,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_801193E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Resumed from saved_best (646, rev 6c452f7e3048c6968f67). Did not compile: 61 prior attempts plateaued there. Target prologue saves s0-s4 and loads two stack args (lw s2,0x38(sp); lw s3,0x3C(sp)), so the function takes at least 8 words of args, but the current C declares only 6 params (arg0..arg5). That is the likely cause of the plateau. Next step: write a version with arg0 plus 7 s32 args (a0-a3 plus two stack args) and compare the stores at offsets 0/4/8/0xC against the target before any local-repair sweep.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795807733.9405704,
-  "score_before": 646,
-  "score_after": 646
- },
- {
   "function": "func_8011B5DC",
   "text": "Compiled once: score 2215 (candidate C scores the same as the saved best). The first target word 0x8011B5DC is a bnel to .L801201E0, outside the reported extent, and the suggested start is +4 (0x8011B5E0). Linker also reports .rdata+0x0/0x8/0x10/0x18 refs with no address in the ROM code. No C tuned against this extent. Next step: review the start boundary with get_boundary_evidence / report_boundary before any C work.",
   "by": "claude-haiku-low-9",
@@ -29263,7 +29139,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2c065f10085dac977553249ad22d8654dcc27a838b029e14c217ef7ec2087990"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Best remains 115 (score 0 target) under sn-n64-281. Diff: target copies allocator result v0->a3 after the jal, stores 0x28 from a3, computes end in a3, while our C keeps base/end in v0/a3 with the copy missing; target also shows an extra normalized `move $a2,$zero` row (delay-slot alignment). Tried this session: (1) explicit `start=base` / reversed copy variables used across the six stores \u2014 all CSE'd away, identical score 115; (2) declaring osCreateMesgQueue with a 4th argument and passing end/base/size/0 \u2014 no change, score 115; (3) search_flags across 11 variants \u2014 all 115; (4) compiler_experiments with 6 other compilers \u2014 125-4460, none better. So allocation is not caused by flags, compiler version, or an extra outgoing argument.\nduplicate s32 copies, 4-arg osCreateMesgQueue, 11 flag variants, 6 alternate compilers\nall scored 115 or worse; instruction diff unchanged",
   "by": "opencode-hy4-flash-free-14",
   "created_at": 1795813508.8045769,
@@ -30041,7 +29917,7 @@
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Stopping for session budget. Saved C is at 115 (96.6%) and the same source was already judged at this score 11 times by 3 agents, so further compiles of it are not productive. Remaining diff: target has `move $a2,$zero` before the call and `move $a3,$v0` after it, keeping the base in $a3 for `sw $a3,0x28; addu $a3,$a3,$s0`. Next step: add a separate local `s32 base2 = base;` used for the 0x28 store and the end computation, so GCC copies $v0 into $a3 after the jal; compile once.",
   "by": "claude-haiku-low-6",
   "created_at": 1795822966.0638685,
@@ -30560,15 +30436,6 @@
   "score_before": 385,
   "score_after": 385,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
-  "function": "func_801193E0",
-  "text": "Cannot get closer from the current approach: the 8-parameter prototype (arg0..arg7 for the target's stack args at 0x38/0x3c) scored 646, the same as the saved best, and the diff is a call-argument/register-order problem. Next step: check the saved best 646 candidate and keep the 8-arg prototype; then reproduce the target's spill order (sw $s4,0x20($sp) before 0x14($sp)) and the stack-arg loads into s2/s3 before the calls.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795830491.6843147,
-  "score_before": 646,
-  "score_after": 646,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "func_80110C1C",
@@ -32479,7 +32346,7 @@
   "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Tried the suggested separate local base2 used for the 0x28 store. It scored 620, worse than the saved best of 115, so the saved best is still the starting point. Its diff shows a dropped `move $a3,$v0` after the call and a reordered lui/addiu pair. Untested next step: keep `base` alive into the 0x28 store by writing the 0x28 store before `end` is computed, and check whether the target wants `end` computed in $a3 rather than from $v0.",
   "by": "claude-haiku-low-2",
   "created_at": 1795880237.1678114,
@@ -32577,7 +32444,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6ccbced483b64dda1f337ebddf01df4b741a74f6d3bfc7a7a32d9f549c9e0f24"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Stalled at best 115 (96.6%). Target: after the call, `move $a3,$v0` keeps base in $a3 for `sw $a3,0x28; addu $a3,$a3,$s0`. Separate base2 variant scored 620 (worse). Untested next step: keep base live into the 0x28 store without base2 (store `*(s32*)(q+0x28)=base;` before computing end). Machine-draft compile errors (undeclared D_80053860/D_80052800) are draft-only, not in the candidate.",
   "by": "claude-haiku-low-8",
   "created_at": 1795881254.07697,
@@ -32768,15 +32635,6 @@
   "score_before": 1540,
   "score_after": 1025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
- },
- {
-  "function": "func_801193E0",
-  "text": "Target reads 8 words of args: a0=dst ptr (kept in $s4), a2/a3 used as call args, and stack args 0x38/0x3C (arg4/arg5) loaded into $s2/$s3 and passed to two callees: func_8011CA50(a2,a3,a4,a5) and func_8011D040(a2,a3,a4,a5). Each returns a 64-bit value in $v0:$v1, stored as sw v0 then sw v1 to dst+0/+4 (first call) and dst+8/+12 (second call). Tried this session: (1) s64 returns with >>32 and low-word stores: 1506 (sra-based split emitted). (2) struct Pair64 return with field stores: 2050 (stack temporaries added, frame 0x40). Both worse than saved best 1001. Next step: restore saved_best and change only the prototype arg list to match the 4 stack args, without changing the return type; check whether callees need s64 prototypes with the two stores written as direct s64 assignment via *(s64*)arg0.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795903196.0216355,
-  "score_before": 1506,
-  "score_after": 1506,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "al_resampler_param",
@@ -32972,15 +32830,6 @@
   "score_before": 2450,
   "score_after": 2450,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
- },
- {
-  "function": "func_801193E0",
-  "text": "Not matched. Target signature is f(dst=a0, a1 unused, a2, a3, stack arg4 0x38, arg5 0x3C) with 4-word-arg callees; both calls pass (a2,a3,arg4,arg5). Tried this claim: (1) s64 returns with >>32 and low-word stores -> 1506 (sra $t0/$t1 extras); (2) struct Pair64{hi,lo} returns -> 2050 (memory-returned struct, adds stack locals). Saved best 1001 is intact; current candidate is not it. Next step: restore saved_best and try a s64 return where the two stores use a union/word-pair read, avoiding any shift on the result.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795904467.1774237,
-  "score_before": 1506,
-  "score_after": 1506,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "init_camera_at_active_object",
@@ -38913,7 +38762,7 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Saved best remains 115 and was rechecked. Moving end computation before the do-loop restores score 115; computing it before the q+0x28 store regresses to 365. Target residual is register lifetime after allocator call: target has move $a2,$zero, move $a3,$v0, stores base from $a3 at q+0x28 then adds size in $a3, and stores end at q+0x2c. Candidate currently omits the explicit $a3 copy and puts zero setup/reg allocation differently. Further equivalent scheduling and local variable variants were repetitive; best preserved.",
   "by": "codex-gpt-6-luna-low-9",
   "created_at": 1796076111.5661428,
@@ -40206,15 +40055,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_801193E0",
-  "text": "Rechecked saved draft score 810. Target calls func_8011CA50 and func_8011D040 with four arguments (a2,a3,stack[0x38],stack[0x3c]); both return a 64-bit pair in v0/v1, stored to dst offsets 0/4 and 8/0xC. s64 prototypes plus shifts scored 1376. Union {u64 value; u32 words[2];} improved to 1106; volatile output union improved to 1006. Saved best remains 810; most residuals are register allocation (dst s0 vs target s4, args stack regs). Next step: model all four arguments and 64-bit return with explicit typedef/struct, then test declaration order for target register allocation.\nBaseline score 810. s64 return with shift extraction scored 1376. Union overlay for each s64 return improved to 1106; marking output union pointer volatile improved to 1006, still above saved best.\ns64 callee return prototypes model the actual v0/v1 pair; union access removes shift-generated instructions. Remaining diff is mostly saved-register assignment: target keeps dst in s4 and stack args in s2/s3, candidate keeps dst in s0 and differs argument register allocation.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796152232.9790096,
-  "score_before": 1106,
-  "score_after": 810,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "update_positional_sound",
   "text": "Best this session 125 (rev bd01c9df1b26ab8b21b1; saved best 120 is a different source). Raw struct Snd96 {s32 unk0; s32 flags; s32 unk8; s16 volume;} with flags & 0x800000 (no bitfields: they give 1773). Putting the update path (volume>=0xFA1 when active) first and the stop path in the else fixed branch layout (1930 -> 125). Remaining diffs are all register swaps: target has s=arg0+8 in $s0 and volume in $s1, hoisted before the beqz; mine swaps them. Computing s inside the if gives right regs but addiu not hoisted (250). Tried no gain: register on volume/s, arg0-based addressing for first load, early return, dummy local for D_80074BF4. Next step: try declaring volume before s with s assigned from a prior expression (e.g. s = arg0 + 2 on s32* arg), or take &arg0->field via a typed struct arg so addiu is emitted as a field address.",
   "by": "claude-sonnet-5-5-2",
@@ -40418,15 +40258,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bee5c7c462ff69fb3d685917e1f2723c744d70631a1fb05e42329cce5c88f5aa"
- },
- {
-  "function": "func_801193E0",
-  "text": "Saved best 685 (was 810), revision 46ab17e4560af16c9479, 34/34 instructions. Signature that works: `void f(u64 *dst, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) { dst[0]=func_8011CA50(a2,a3,a4,a5); dst[1]=func_8011D040(a2,a3,a4,a5); }` with both callees declared `u64 f(s32,s32,s32,s32)`. dst is a0 (s4); a1 is unused. Remaining diff is only the saved-register assignment: the target has s0=a2, s1=a3, s2=a4(0x38), s3=a5(0x3c), while we get s2=a2, s3=a3, s0=a4, s1=a5 (reversed). Tried with no change: result temps r0/r1, pointer-offset stores, s64 vs u64, locals copied from the args, and 6 local-repair families. Next step: leave a1 out of the prototype or make a1 used (e.g. pass it in a dead call), or test whether the callees take only 3 real args plus a hidden 4th.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796169808.407793,
-  "score_before": 810,
-  "score_after": 685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "spawn_capped_particle",
@@ -40873,15 +40704,6 @@
   "score_before": 1212,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_801193E0",
-  "text": "Saved C revision 47181ba98547ec0a3f00 rechecked from 685 to 120 by grouping a2/a3 as u64 in the wrapper and both callee signatures. Same instruction multiset including registers. Only sw s2,0x18(sp) and lw s2,0x38(sp) are too early. Both pairs as u64 scored 155, only a4/a5 as u64 scored 295, stack struct for a4/a5 scored 1483 and hit the attempt cap. Next step: test u64 stack parameter split into s32 halves at calls to alter incoming stack load scheduling.",
-  "by": "codex-gpt-6.2-sol-low-3",
-  "created_at": 1796187437.4826272,
-  "score_before": 685,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "func_8011E3A8",
@@ -41460,15 +41282,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5d207e76ddf3426177cefa538a8d4597a63f65f638f5674fcf4c1b01f4a14f49"
  },
  {
-  "function": "func_801193E0",
-  "text": "Tried split-halves a3 as u64 wrapper arg (score 789, worse than saved best 120; frame grew to -0x30 with extra s5/s6 saves). Saved best 120 remains the baseline. Next step: keep saved best and test reordering of the sw s2 / lw s2 pair via a temporary u64 copy of the s2/s3 words.\nSplit a3 into two s32 halves in u64 wrapper signature\nScored 789 (worse than saved best 120); frame -0x30 with extra saves",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796194740.899464,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Re-verified saved candidate at 5 (99.8%): only mul.s $f1 operand order differs (target mul.s $f1,$f4,$f1; ours $f1,$f1,$f4). This exact source has already been judged 54 times by 20 agents, so no new compile was spent beyond this check. Untested next step: keep the mul.s operand order fixed by making the scale a separate f32 local initialised from arg1 after the length-squared test, and let the store of K8 go through a different temp than temp_fv1_2.",
   "by": "claude-haiku-low-38",
@@ -41645,15 +41458,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801193E0",
-  "text": "Not matched; saved best 120 (rechecked). Tried this session: copying stack args a4/a5 into s32 locals before the two calls, score 120 (no change). Residual is only the order of sw $s2,0x18($sp) / lw $s2,0x38($sp) relative to the s3 save and lw s3; all other rows match. Next step (untested): make the second u64 call use a4/a5 via a separate temp pair so the s2 load is scheduled before the s3 save, or try a u64 local for (a2) to shift the save order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195708.0561962,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile anything new. Re-reading the handoff: the only residual is mul.s operand order (target mul.s $f1,$f4,$f1 = arg1*K; draft is K*arg1), and the listed variants (operand swap, arg1-first temp, volatile scale, coalesced temps) were already judged without improvement. Next step (untested): try the scale as `arg1 * K` inside the compare's right-hand side only (keep the division's temp separate), or split the division numerator into its own f32 local.",
   "by": "claude-haiku-low-38",
@@ -41806,15 +41610,6 @@
   "score_before": 615,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_801193E0",
-  "text": "Not matched; saved best stays 120. Tried a temporary u64 t = func_8011CA50(...) before the first store: still 120, same diff (sw $s2/lw $s2 order). Note the header already defines u64 and s32, so redeclaring typedefs gives a compile error. Next step (untested): hoist the second call's a2 argument into a local u64 before the first call, so the s2 load is scheduled ahead of the s3 save.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196637.4217377,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -47703,15 +47498,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801193E0",
-  "text": "Score 120 wall (34/34 insns; only 4 reordered rows). Target: after `sw s4,0x20; s4=a0; sw s1,0x14; sw s0,0x10; s0=a2; s1=a3; sw s3,0x1c`, it does `sw s2,0x18; lw s2,0x38; lw s3,0x3c`. Ours hoists `sw s2,0x18; lw s2,0x38` to instructions 1-2, just after the frame addiu. 23 compiles/6 agents total. Tried (all score 120, IDENTICAL diff): `u64 v=a2` used in both calls; `s32 x=a4,y=a5` locals used in both calls; u32 a4/a5 signature. Worse: storing both call results into locals r0/r1 then into dst (450); m2c-style 4-s32-arg prototypes with 6-parameter signature (1105). Prior agents also tried a temporary u64 result before first store (120). Signature `(u64 *dst, s32 a1, u64 a2, s32 a4, s32 a5)` is correct: a2/a3 hold the u64, stack 0x38/0x3c hold a4/a5, a1 unused. Next step: find a source form that makes GCC emit the s2 save/load late \u2014 e.g. make a4 depend on an earlier computation, or use a typed struct/array destination so the first store's address computation delays the stack-argument load.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796321815.2005603,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "func_80106184",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary artifact, not standalone C: 7-instruction shared block with no prologue/epilogue. `lw $a0,0x10($sp)` reads the parent frame's outgoing-arg slot; tail `j func_801060FC` uses `$s3` with `addiu $a0,$s3,-0x5134` in the delay slot, but $s3 is a callee-saved register of the parent (func_801060D0) and is never assigned in this extent. Both default switch paths in the parent jump here after writing stack slot 0x10; the block overlaps the next symbol (0x80106190). 27 prior attempts across agents top out at 851. propose_change unavailable in this session; leaving boundary decision to review. No C can reproduce a callee-saved register use without a prologue.",
   "by": "opencode-hy4-flash-free-38",
@@ -49479,15 +49265,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801193E0",
-  "text": "Current-input score 120 (34/34 insns), only 4 reordered rows. Target places `sw $s2,0x18($sp); lw $s2,0x38($sp)` after `sw $s3,0x1c($sp)`; candidate hoists those two instructions immediately after the frame adjustment. Tried this session: baseline 120; explicit `t4=a4, t5=a5` temporaries 120 (identical diff); `u64 v=a2; t4=a4` 120 (identical); explicit result locals `r0/r1` 450 (worse). Historical: 23 compiles/6 agents, 25 local repairs, 10 explicit patches, 5969 automatic reuse/repair trials, all best 120. Return-type and parameter-name variants were worse (330/390/compile error). Treat as prologue scheduling/profile blocker, not a C-shape problem.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796491087.104799,
-  "score_before": 330,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Current-input baseline score 5 (35/35 insns), one commutative multiply operand row: target `mul.s $f1,$f4,$f1` (arg1 first, scale second), saved best `mul.s $f1,$f1,$f4`. 6 compile attempts this session: (1) saved-best source 5; (2) split `temp_fv0f = arg1 * (*(f32*)0x1005E0)` into its own statement 35 \u2014 operand order fixed but allocation shifted (mtc1 $a1,$f5, result $f4, 7 diff rows); (3) move `temp_fv0f` declaration first 35 (unchanged); (4) inline operand swap `arg1 * (*(f32*)0x1005E0)` 35 (same 7-row allocation shift); (5-6) function-scope `speed = arg1` with inline or separate `speed *= scale` 35 (unchanged). Historical: 65 explicit patches, 26 local repairs, best 5; header differs from saved inputs while compiler profile matches. Treat as FP commutative-canonicalization/allocation blocker.\nBaseline 5; split scaled assignment 35; declaration reorder 35; inline operand swap 35; speed compound-assignment variants 35; historical 65 patches/26 repairs best 5.\nStart from saved_best (score 5), dump rtl/greg for it and for the operand-swapped 35 candidate to identify which lifetime makes arg1 land in $f5 and the scaled product in $f4; then make one targeted lifetime/declaration change. No compiler_experiments tool is exposed.",
   "by": "manual-6e7539c919624e01",
@@ -49769,15 +49546,6 @@
   "score_before": 615,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_801193E0",
-  "text": "Score 120 residual: only sw/lw $s2 pair hoisted to frame top (target after sw $s3). compiler_passes sched: insn10 (lw s2, pseudo83) birthing-boosted launched early; insn12 (lw s3) not. Tried this session: (u64,u64) callee + stack u64 arg3 form = 155 (regalloc shifts, $s5 used, dst in s0) \u2014 worse, do not repeat; do{}while(0) around first call = 510 worse. Untried next step: give the a4/s2 pseudo a second genuine set (or make its load a subreg of a wider copy that keeps s0-s4 allocation) to drop the birthing boost; explicit t4=a4/t5=a5 and u64 v=a2 were already tried at 120 identical.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796510052.3116121,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -50542,15 +50310,6 @@
   "score_before": 5512,
   "score_after": 1660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:34315be535bb51e520b65f5124826c58d3ad9924fb48152644f0182f78374503"
- },
- {
-  "function": "func_801193E0",
-  "text": "Current-input recheck 120 (34/34 insns). Sole residual: scheduler hoists `sw $s2,0x18($sp); lw $s2,0x38($sp)` to instructions 1-2; target has them at 10-11 after `sw $s3,0x1c`. New current-input trials (all 120, byte-identical diff): `a4 + (a1 & 0)` at first call, at both calls, `a5 + (a1 & 0)`, scoped `s32 t4=a4` copy, scoped t4/t5 copy, and using a u64 local for a2 at only the first call. These add no RTL dependency the scheduler honours; the birthing boost on the a4/s2 pseudo persists. Profile/scheduler blocker.\n\nRechecked 120 (34 insns). Only the sw s2/lw s2 pair is hoisted before the other prologue saves. This session: six new dependency/temporary variants all scored 120 with byte-identical output; prior 29 local repairs and 13 patches also stuck at 120. Scheduler birthing boost on the a4 pseudo is not controllable from source under this profile.",
-  "by": "opencode-hy4-flash-free-40",
-  "created_at": 1796539126.9119582,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -52438,15 +52197,6 @@
   "handoff_inputs": "12aa80db038858804031ff8241991c493cf7b5f503361f4cefc04a973f5ee993:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801193E0",
-  "text": "Temp-split of first call result: still 120, same prologue scheduling diff. Likely scheduler/profile issue.",
-  "by": "claude-opus-5-5-low-1",
-  "created_at": 1796634832.032553,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "setup_actor_teleport_position",
   "text": "Same 240 diff reached 114 times by 36 agents; only the a0/a1 scratch register around %127 differs. Inlining the % into the store made no difference. Likely a regalloc quirk that C changes can't reach.",
   "by": "claude-opus-5-5-low-1",
@@ -53654,15 +53404,6 @@
   "score_after": 300
  },
  {
-  "function": "func_801193E0",
-  "text": "Baseline 120 (47181ba9) is a prologue-scheduling floor: only 4 reordered rows, draft hoists `sw $s2,0x18($sp); lw $s2,0x38($sp)` above all other saves while target keeps them after `sw $s3,0x1c`. New hypotheses this session (all judged, none better): split the u64 param into two s32 params with 4-s32 callee prototypes = 685; Pair struct for the two stack args = 1483; u64 temp local = 120 (identical); struct{u32 lo,hi} return type = 2491. Local repairs batch: entry_parameter_copy/clobber variants either failed to compile or scored 510/240; do-while wrappers 510/240. 120 is robust to C reshaping; likely a sched2/profile artifact.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796710966.574913,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 5 (rev 3f96c61db374146ba629): only diff is mul.s operand order \u2014 target `mul.s $f1,$f4,$f1` (arg1 first, dst=K) vs best `mul.s $f1,$f1,$f4`. All other 34 insns match byte-for-byte. Tried and judged worse: K*arg1 -> arg1*K inside the if condition (35, allocator moves arg1 to f5/lim to f4); two-statement load-K then `arg1*temp` (590); nested `temp = arg1*(temp=K)` and comma form (590); `lim` local statement with arg1 first (35, same 7-reg shift); declaration reorderings (identical). Any source that puts arg1 first in the RTL shifts lim off f1. Untested next step: find a spelling that keeps arg1 in f4 while dst coalesces to f1 (e.g. force K's pseudo live-range/priority), or accept this is a scheduler/allocator tie decided by pseudo numbering.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -53978,15 +53719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801193E0",
-  "text": "Cannot get closer in C: instruction multiset identical, only sw $s2/lw $s2 prologue placement differs (scheduler). Judged variants: baseline 120, locals copies 120 identical, u64 stack-param 155. 28 prior patches + local repairs all 120. Remaining cause is scheduler tuning/profile. Early release for that reason.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796738963.1373096,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Cannot get closer with tried C shapes: 7 judged variants this session + 85 prior attempts at same diff. arg1-first mul operand order always flips allocator (arg1 f4->f5, lim f1->f4, score 35); K-first keeps perfect allocation (score 5). Releasing early for that reason; next step named in next_experiment (struct-copy sum variant) is untested.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -54039,15 +53771,6 @@
   "score_before": 1212,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_801193E0",
-  "text": "Multiset identical; only prologue order: target saves s4,s1,s0,s3 then sw/lw s2 at rows 10-11, candidate moves sw/lw s2 to rows 1-2. 42 prior reaches at 120.\nBaseline compile 120; explicit param copies (d,v,p,q in target order) identical diff; try_local_repairs entry_parameter_copy/clobber/wide_return.\nCopies variant identical output at 120; wide_return_prototype local repair 330, entry-param-copy variants compile-errored (C89 decl-after-stmt).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796740697.7441292,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -54658,15 +54381,6 @@
   "created_at": 1796761332.320195,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_801193E0",
-  "text": "Score 120, identical multiset; only sw/lw $s2 (stack param a4) hoisted to rows 1-2 vs target rows 10-11. Tested this session: single-u64 stack param split (789, worse - spills s6), explicit param copies in both orders (120 identical), K&R definition (120 identical output), try_local_repairs signedness/declaration_order (120). Scheduler hoists the a4 entry load regardless of copy order/style; likely needs a different scheduling priority via source structure not yet found (e.g. first use of a4 delayed behind a use of a5 in a separate statement) or profile difference. Baseline revision 47181ba98547ec0a3f00 retained.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761484.0939603,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -55497,14 +55211,6 @@
   "created_at": 1796776801.3311408,
   "score_before": 640,
   "score_after": 435
- },
- {
-  "function": "func_801193E0",
-  "text": "Deep permuter: score 120 \u2192 120; 0 improvements; 936 candidates tested; 0 cached skips; 0 rejected; 75s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796775976.3807623,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "sound_volume_for_distance",
@@ -56572,15 +56278,6 @@
   "score_before": 615,
   "score_after": 380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_801193E0",
-  "text": "Score 120 identical multiset; only sw/lw $s2 (incoming stack word a4) hoisted to rows 1-2 vs target rows 10-11 (after sw $s3). This session tried: temp results t1/t2 (450, worse), dst alias block (120 same), mid-block param copy (120 same), swapped a4/a5 param decl order (261, worse), local repairs wide_return/entry_parameter_copy/clobber (330/no-compile). Prior sessions: param copies both orders, K&R, single-u64 stack param (789 spills s6), declaration_order/signedness repairs - all 120 or worse. Scheduler hoists the a4 load regardless of C spelling tried; may need different param typing (e.g. a4/a5 as one struct/u64 with a different split) or profile.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796858618.3676214,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -59548,15 +59245,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
  },
  {
-  "function": "func_801193E0",
-  "text": "Only 4 rows differ from target: our `sw $s2,0x18` + `lw $s2,0x38` pair is scheduled at prologue rows 1-2, target has them at rows 8-9 (after `sw $s3`). Everything else (registers, stack slots, instruction selection) matches; score stays 120. Tested this session via compile_variants: locals p=a4,q=a5 (both declaration orders), u64 v=a2 temp, u32 a4/a5 params, s64 a2, and r0/r1 store temps. First two produced byte-identical output to baseline; the rest were cut off by the move-on budget. Prior agents: 936 deep-permuter candidates, 38 local repairs, 36 explicit patches, all at 120. The s2 save/load pair is pinned together by an output dependence (sw reads s2, lw writes s2); the load is scheduled toward the top only in our build. Untested idea: change pseudo numbering upstream of a4's stack-arg load, e.g. pass the two s32 args as a 2-word struct by value (a4/a5 stay in a4/a5) and extract fields, or access a4 through a separate extern-like temp so its pseudo is created in a different order. Also worth trying: `void *dst` with byte offsets + explicit v0/v1 extraction via a `{u32 lo,hi;}` return struct.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796930187.1892715,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "init_scatter_actor",
   "text": "Cannot get closer in C: verified score 900, sole diff is SN64 divmodsi4 trap template (9 inserted insns) at variable-divisor % site per accepted knowledge/compiler profile. No C spelling removes it without breaking div opcode. Requesting can't-closer release.\nsaved_best compile 900, trap-only diff\nunchanged",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -62163,15 +61851,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_801193E0",
-  "text": "Only diff is a sched1 tie: `sw s2,0x18(sp); lw s2,0x38(sp)` are hoisted to rows 1-2 in every build, target keeps them at rows 8-9 (after sw s3,0x1c and before lw s3,0x3c). Explicit locals t4=a4/t5=a5, local `u64 *out = dst`, and r0/r1 result locals all produced byte-identical output (score 120). Need a dependency/lifetime change that lowers s2's save/load priority relative to s4/s1/s0/s3 saves.",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797316241.6019835,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "stream_start",
   "text": "Baseline 510 (rev bc7bc8c4c753eb368ab2) differs only in 12 regalloc + 3 operand rows. Operand rows: target `lw $v0,8($a0)` / `addiu $a0,$a0,0xc`, candidate `lw $v0,($a0)` / `addiu $a0,$a0,4` (candidate increments arg0 with `(arg0 += 2)` then `*arg0++`). Tested replacing those with `&arg0[2]`, `arg0[2]`, `&arg0[3]` (rev after compile_patch): scored 2160 \u2014 the volatile f14 stores and f10 store get reordered (16 `o` rows), much worse. Full rewrite with a local `CtrlBlk *p = &D_800512D8` scored 2952 ($s0 saved, frame changed). Next: try a separate induction pointer for the f14 stores while keeping arg0 unmodified, so the load uses offset 8 and the final f14 uses +0xC without reordering the volatile stores. Also note target copies arg1 to $t0 (candidate $t2/t3) and computes base directly into $v1 (candidate via $a1); constant 0xF424000 goes to $t2 in target, $a1 in candidate.",
   "by": "opencode-hy4-flash-free-41",
@@ -62663,15 +62342,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_801193E0",
-  "text": "Scheduler tie (best 120, rev 47181ba98547ec0a3f00): our sw/lw $s2 pair is hoisted to prologue rows 1-2; target keeps them at rows 8-9 after sw $s3. NEW FINDING (verified 2026-12-16): changing the two stack args into ONE s64 parameter with callee prototypes `u64 func_8011CA50(u64,u64); u64 func_8011D040(u64,u64);` and body `dst[0]=f(a2,a4); dst[1]=g(a2,a4);` FIXES the load/save order exactly (lw $s4,0x38 / lw $s5,0x3c now at rows 9-10), but rotates saved-register allocation: ours dst->s0, a2->s2/s3, stack->s4/s5; target dst->s4, a2->s0/s1, stack->s2/s3. That candidate scores 155. So the s64 spelling controls scheduling; the remaining task is forcing the target register assignment (dst s4, u64 a2 s0/s1, stack pair s2/s3) while keeping it. Rejected this session: struct Pair param 1483, volatile params 1483, s32*&a4 2036, s64+split-lo/hi 789, explicit temps/u32 params/extra params all identical 120. Do not retry those.\n\nConverged at 120 (96.4%) across 936 permuter candidates and ~40 earlier local repairs; this session added 12 variants. Residual is a pure scheduler tie: our sw $s2,0x18(sp)/lw $s2,0x38(sp) pair sits at prologue rows 1-2; target keeps them at rows 8-9 after sw $s3,0x1c(sp). NEW verified finding: spelling the two stack args as ONE s64 parameter with callee prototypes `u64 func_8011CA50(u64,u64); u64 func_8011D040(u64,u64);` and body `dst[0]=f(a2,a4); dst[1]=g(a2,a4);` fixes the save/load order exactly (rows 9-10) but rotates saved-register assignment (dst->s0, a2->s2/s3, stack->s4/s5 vs target dst->s4, a2->s0/s1, stack->s2/s3), scoring 155. Rejected: struct Pair param 1483, volatile params 1483, s32*&a4 2036, s64+split-lo/hi 789, explicit temps/u32 params/extra params all identical 120. Saved best 47181ba98547ec0a3f00 restored.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797477298.0848327,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "sound_volume_for_distance",
@@ -64609,15 +64279,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a2768acb9aeee91d216a14767a17c1f949d0acbd7aa93177a6511baa4465477a"
  },
  {
-  "function": "func_801193E0",
-  "text": "34-insn caller; best 120 with only 4 reordered rows (sw/lw $s2 hoisted to prologue). Registers already match target. All source-level variants tried converge to 120/155 or regress; prove_chain found no improving child. Hard scheduling plateau (89 prior attempts by 30 agents).",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797517571.7231317,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "memBlockAllocAligned",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 29; 30 differing rows (30 register; advisory).\nTarget: addiu $v0, $v1, -1\nCandidate: addiu $s1, $v1, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lw $v1, 8($s0)\nr T: addiu $v0, $v1, -1 | C: addiu $s1, $v1, -1\nr T: addu $v0, $v0, $s6 | C: addu $s1, $s1, $s6\nr T: and $s3, $v0, $a2 | C: and $s3, $s1, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHandoff (score-25 residual, register-only): target first loop uses `lw $v1,8($s0)` (block->addr in v1, scratch in v0); candidate uses v0 for addr and v1 for scratch. The second loop is identical math and MATCHES (also uses v1 for addr), so only the first loop's register allocation differs. Tried with no improvement: swapping first-loop temp to arg2 (95), flags as temp (966), need as temp (150), splitting aligned into aligned2/tmp (40), dropping temp via `(addr-1+align)` expression (230/295), paired_integer_lifetime phase locals for aligned/need (25, unchanged output), declaration order swap (25), expression forms `-1+addr`, `(shift+align)`, explicit s32 casts, all identical output at 25. Need-expression reorder `need = aligned - block->addr + size;` gave 30 (one row changed); `size - addr + aligned` gave 35; `size + aligned - addr` gave 230. Untested next: fresh block-local `s32 tmp` as first-loop temp (not a parameter pseudo); inspect compiler_passes greg/lreg pseudo priorities; or start from the score-30 `need = aligned - block->addr + size;` root.",
   "by": "opencode-hy4-flash-14",
@@ -65191,15 +64852,6 @@
   "score_after": 180
  },
  {
-  "function": "func_801193E0",
-  "text": "Saved score 120 reverified before trials and saved_best restored afterward. Only the $s2 save and incoming stack load are early. Two attempts took several minutes each and the batch stopped after the first variant, so ending this one-claim session with the original candidate restored.",
-  "by": "codex-gpt-6.2-sol-8",
-  "created_at": 1797564267.1570678,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
   "function": "vec3_normalize",
   "text": "The active SN64 profile emits two sqrtf fallback calls even with explicit __builtin_sqrtf (verified score 3129). The ROM has two bare sqrt.s and no calls. The double sqrt variant hit a saved-file synchronization failure. The historical -ffast-math trial scored 190, but this session exposes neither try_compiler nor compiler_experiments, so it cannot judge the remaining profile-backed hypothesis.\nExplicit __builtin_sqrtf under the active flags\nScore and two sqrtf calls unchanged",
   "by": "codex-gpt-6.2-sol-9",
@@ -65216,15 +64868,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
- },
- {
-  "function": "func_801193E0",
-  "text": "The by-value struct trial scored 1483 and the restored baseline rechecked at 120. Compiler dumps isolated the reorder to sched2. This session has compiled its one allowed claim and the available tools provide no compiler profile trial.",
-  "by": "codex-gpt-6.2-sol-9",
-  "created_at": 1797565334.2431686,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "spawn_particle",
@@ -65297,15 +64940,6 @@
   "score_before": 590,
   "score_after": 590,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
- },
- {
-  "function": "func_801193E0",
-  "text": "Score 120 = only 4 reordered rows: candidate hoists `sw $s2,0x18($sp)`+`lw $s2,0x38($sp)` to the prologue top; target groups them after the s0/s1 moves: ... s0lo, s0hi, sw s3, sw s2, lw s2, lw s3, a0, a1, sw ra, a2, jal ... Pass analysis (compiler_passes): sched1 moves the a4/a5 entry copies (insns 10/12) after the first call's a0-setup (insn 18) because adjust_priority/birthing_insn_p boosts single-set birth insns to max_priority 0x7f000001 when they enter the ready list; sched2 (reload_completed, no boost) then repeatedly blocks/loses for `lw $s2` until last and hoists it with its save to the head. Tried: do-while(0) wrapper around both statements -> 390 (much worse); struct-member stores `((Pair*)dst)->w0/w1` (MEM_IN_STRUCT) -> 120 identical, 0 rows changed. Third combo variant never ran (variant cap 2). Prior sessions: 35 explicit patches, 10 local repairs, Deep Permuter families (unused_parameter_insert, entry_parameter_clobber, entry_parameter_copy, call_statement_expression, argument_weight_scope, run_weight_scope, resumed_repair_root) all no gain.",
-  "by": "opencode-mimo-v2.6-flash-2",
-  "created_at": 1797579201.1498272,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "select_random_node_and_attack",
@@ -67540,7 +67174,7 @@
   "score_after": 20272
  },
  {
-  "function": "func_8021DD60",
+  "function": "init_rsp_task_buffer_queue",
   "text": "Compiler detection: func_8021DD60's saved C scores 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 125 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch; its code habits agree with that compiler better (+4 against +1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-30064771552",
   "created_at": 1795547701.2002459,
@@ -74772,14 +74406,6 @@
   "score_after": 435
  },
  {
-  "function": "func_801193E0",
-  "text": "Deep permuter: score 120 \u2192 120; 0 improvements; 936 candidates tested; 0 cached skips; 0 rejected; 75s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673434",
-  "created_at": 1796775976.3807623,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Deep permuter: score 5 \u2192 5; 0 improvements; 2138 candidates tested; 0 cached skips; 0 rejected; 1258s elapsed. Current candidate families finished.",
   "by": "RR.permuter-42949673106",
@@ -75510,15 +75136,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d6288afea4a2722927f403457358198b22a501a6c015e210beddd793f369c905"
- },
- {
-  "function": "func_801193E0",
-  "text": "SN64 default flags, saved 47181ba98547ec0a3f00 rechecked 120. Two u64 arguments score 155 even staging first return. do-while(0) on first, second, both call results scored 1325/545/1325. Hidden Result struct return gets dst s4 but frame 0x38, score 956. Postincrement and loop-scoped dst copy each 935. Next investigate reducing dst references while preserving direct stores.",
-  "by": "codex-gpt-6.3-astra-high-101",
-  "created_at": 1797815859.5932345,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
   "function": "spawn_particles_at_camera_motion_points",
@@ -167400,5 +167017,397 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:61f41efd26ac1ea02725d37be67e0556ac5d81b3ded42adedbd1565f3786db21"
+ },
+ {
+  "function": "copy_packed_chunk_to_buffer",
+  "text": "chunkSource/destBuffer stay s32, not pointers: the sign of the address distinguishes RAM (>=0, memcpy) from ROM (<0, dma_copy), and read_word/copy_memory_bytes/dma_copy all take s32 addresses. PC check is clean with s32.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798683418.9278915,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:2ca1e0c1e8088e3e504ef1a153037b06ab6d0e1e431ec191edcf559366066f4b"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Tried local repair families inferred_record_layout, call_arity, signedness, declaration_order, address_temporary, temporary_hoist; all except call_arity left score 646 unchanged, while reducing first callee to one arg worsened to 1265. Tried four-argument s64 callee prototypes and s64 output slots; score 680, worse than the current rechecked saved best 646. No matching result and no progress in the allowed no-improvement budget, so moving on.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795492598.1137354,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Compiled inherited draft (score 646, 81% match). Target has 34 insns and loads a stack argument (lw from 0x38($sp)) that the draft does not model: the target's call to func_8011D040 gets its args from different regs (a1=s1, a2=s2, a3=s3). Tried: none beyond the inherited draft this session. Next step: re-derive the signature of func_801193E0 so the 5th/6th args come from the stack (e.g. a 7+ arg prototype or s64 typed arg) and recheck the call arg order against last_diff.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795548797.7645533,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Current verified baseline remains score 646 (22 differing rows; target saves a0 in s4 and uses a2/a3 plus stack args at 0x38/0x3c). Explicit four-argument u64 callee prototypes worsened to 680 and shifted register save layout. Local call-arity variants dropping the first callee to one arg worsened to 1265; dropping args on second worsened more; declaration order unchanged at 646. Correct SN64 2.8.1 region profile diagnostic scored 1001 vs baseline 646. Next step: test pointer/aggregate output-store formulation to change allocator lifetime while preserving seven-argument incoming signature and four output words.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795561556.1588972,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Signature found: func_801193E0(s32 *out, a1 unused, a2, a3, a4 and a5 from stack at 0x10/0x14 of caller). Both callees get (a2, a3, a4, a5) as their 4 args; the first callee's return is stored to out[0] (v0) and out[1] (v1), the second's to out[2], out[3]. Tried and worse: explicit u64 returns with hi/lo split (1710-1715), a two-word struct return (1897, returned via memory, adds a 0x28-byte frame). Saved best 646 with the (u32)(u64) draft still stands. Next step: from the 646 draft, keep the s32 callee returns but write the four stores in target order (out[0], out[1] for call 1; out[2], out[3] for call 2) with the stack args loaded as a4/a5 before the first call.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795573192.9417186,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Compiled the saved m2c-style draft with 6 params (out, a1..a5) and separate r1/r2 temps; score 646, same as saved best.\nUnchanged output (646). Mismatch is in argument producers: target keeps a0 in s4 and loads 0x38/0x3c stack args into s2/s3 before the calls.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795590734.5911858,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched. Best this claim: 680 (s64 *out; *out = func(a2,a3,a4,a5); out[1] = second func(a2,a3,a4,a5)). Saved best 646 still better. Target: s4=out, s0=a2, s1=a3, s2=0x38(sp), s3=0x3c(sp); both callees get (s0,s1,s2,s3) as a0..a3; they return s64 in v0:v1 stored unshifted. Remaining diff is register allocation and prologue save order. Local copies in declaration order and a 0x10/0x14 variant had no effect. Next step: find a C shape that makes the compiler keep a4/a5 in s2/s3 across both calls.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795621698.0397787,
+  "score_before": 1715,
+  "score_after": 680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "No match. My s64 *out version with 6 params scored 970, worse than saved best 646. Residual: the target keeps arg0 in s4, spills a1 to 0x14(sp), and loads the stack args 0x38/0x3c into s2/s3 before the calls. The 64-bit result is stored as two words, and the target has sra $t0 sign-extension rows that my draft lacks. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then try the stack-arg loads as explicit locals (s32 s2 = stack arg 0x38) before the first call, instead of direct use in call arguments.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795660736.8487082,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched. Best this claim 680 (saved best 646 remains). Tried: (s64*out, a1..a5) calling both callees with (a1,a2,a4,a5) -> 680; with (a2,a3,a4,a5) -> 680 (no effect). Target order: s0=a2, s1=a3, s2/s3 from stack 0x38/0x3c, a1 spilled to 0x14(sp). Next step: restore saved_best via get_candidate(base=\"saved_best\") and try keeping a1 live across the first call so it reproduces the sw $s1,0x14($sp) spill ordering.\nSignature (s64*out, a1..a5) calling both callees with (a2,a3,a4,a5); also (a1,a2,a4,a5) variant.\nBoth 680, no improvement over saved best 646.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795672089.5966847,
+  "score_before": 970,
+  "score_after": 680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Recompiled saved_best at 646 (34 insns), confirming historical score. Explicit s64 returns/sign extraction and explicit s64 storage experiments scored 1580, 971, and 1015; all worse. SN64 profile diagnostic on saved source scored 1001 versus KMC 646, so retain current compiler despite project-map recommendation. Main residual: candidate uses 32-bit callees and compiler emits sra sign-extension rows; target appears to return v0/v1 pairs, while also target call register map is arg0->$s4, arg2->$s0, arg3->$s1, stack 0x38->$s2 and 0x3c->$s3, with arg1 spilled at 0x14. Saved diff repeated 11 times across 6 agents. Next meaningful step needs inspect callee definitions/actual return behavior or encode target argument liveness, not repeat saved source.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795674475.9099092,
+  "score_before": 680,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low, 2026-11-26): Not compiled. Saved best 646 (34 insns) is kept; the shown m2c candidate is not the best. Prior notes: target keeps s0=a2 and s1=a3, takes s2/s3 from stack 0x38/0x3c, and spills a1 to 0x14(sp); explicit s64 return and storage variants were all worse (971 to 1580). Next step (untested): start from saved_best via get_candidate(base=\"saved_best\") and change only the argument list order of the two callees so a1 is spilled and a2/a3 are the live pair.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795676616.3459601,
+  "score_before": 646,
+  "score_after": 646
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Fresh compile reconfirmed saved best at 646 points / 81%, 34 instructions. Target evidence: frame 0x28; output pointer in s4; arg2/arg3 retained in s0/s1; arg4/arg5 loaded from 0x38/0x3c(sp) into s2/s3; both calls receive arg2,arg3,arg4,arg5, with two-register return stored at output offsets 0/4 and 8/0xc. Saved C has old-style 3/4 argument call declarations and mismatched argument selection. Bounded experiment with explicit u64 return/four args scored 1380; four-arg s32 signatures and corrected call args scored 1070. These did not improve saved best and changed callee result handling/allocation. Preserve saved_best 646. Prior history reports 10 local repair trials; no boundary concern. Move on after recheck and focused call-signature probes.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795680357.7112274,
+  "score_before": 1110,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched. Best stays 646 (int-returning m2c draft). 64-bit callee returns (s64/u64, halves stored to arg0[0..3]) score 1720: extra sra/srl and move $v0,$zero rows. Next step: target stores callee return words directly (sw $v0,0($s4); sw $v1,4($s4)); try a 2-word struct or union return instead of 64-bit shifts. Also the stack arg (lw $s2,0x38($sp)) is not modelled yet.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795687274.4557064,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched. Two W2-struct-return variants scored 1834 and 3259, both worse than saved best 646. Frame 0x28 in target vs 0x38/0x50 here, so arg passing is wrong, not just the return type. Next step: restore saved_best (646) via get_candidate(base=saved_best). Target keeps s4=a0 (output ptr) and reads stack args only for the second call. Fix arg passing before touching return types.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795721411.443088,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Resumed from saved_best (646, rev 6c452f7e3048c6968f67). Did not compile: 61 prior attempts plateaued there. Target prologue saves s0-s4 and loads two stack args (lw s2,0x38(sp); lw s3,0x3C(sp)), so the function takes at least 8 words of args, but the current C declares only 6 params (arg0..arg5). That is the likely cause of the plateau. Next step: write a version with arg0 plus 7 s32 args (a0-a3 plus two stack args) and compare the stores at offsets 0/4/8/0xC against the target before any local-repair sweep.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795807733.9405704,
+  "score_before": 646,
+  "score_after": 646
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Cannot get closer from the current approach: the 8-parameter prototype (arg0..arg7 for the target's stack args at 0x38/0x3c) scored 646, the same as the saved best, and the diff is a call-argument/register-order problem. Next step: check the saved best 646 candidate and keep the 8-arg prototype; then reproduce the target's spill order (sw $s4,0x20($sp) before 0x14($sp)) and the stack-arg loads into s2/s3 before the calls.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795830491.6843147,
+  "score_before": 646,
+  "score_after": 646,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Target reads 8 words of args: a0=dst ptr (kept in $s4), a2/a3 used as call args, and stack args 0x38/0x3C (arg4/arg5) loaded into $s2/$s3 and passed to two callees: func_8011CA50(a2,a3,a4,a5) and func_8011D040(a2,a3,a4,a5). Each returns a 64-bit value in $v0:$v1, stored as sw v0 then sw v1 to dst+0/+4 (first call) and dst+8/+12 (second call). Tried this session: (1) s64 returns with >>32 and low-word stores: 1506 (sra-based split emitted). (2) struct Pair64 return with field stores: 2050 (stack temporaries added, frame 0x40). Both worse than saved best 1001. Next step: restore saved_best and change only the prototype arg list to match the 4 stack args, without changing the return type; check whether callees need s64 prototypes with the two stores written as direct s64 assignment via *(s64*)arg0.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795903196.0216355,
+  "score_before": 1506,
+  "score_after": 1506,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched. Target signature is f(dst=a0, a1 unused, a2, a3, stack arg4 0x38, arg5 0x3C) with 4-word-arg callees; both calls pass (a2,a3,arg4,arg5). Tried this claim: (1) s64 returns with >>32 and low-word stores -> 1506 (sra $t0/$t1 extras); (2) struct Pair64{hi,lo} returns -> 2050 (memory-returned struct, adds stack locals). Saved best 1001 is intact; current candidate is not it. Next step: restore saved_best and try a s64 return where the two stores use a union/word-pair read, avoiding any shift on the result.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795904467.1774237,
+  "score_before": 1506,
+  "score_after": 1506,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Rechecked saved draft score 810. Target calls func_8011CA50 and func_8011D040 with four arguments (a2,a3,stack[0x38],stack[0x3c]); both return a 64-bit pair in v0/v1, stored to dst offsets 0/4 and 8/0xC. s64 prototypes plus shifts scored 1376. Union {u64 value; u32 words[2];} improved to 1106; volatile output union improved to 1006. Saved best remains 810; most residuals are register allocation (dst s0 vs target s4, args stack regs). Next step: model all four arguments and 64-bit return with explicit typedef/struct, then test declaration order for target register allocation.\nBaseline score 810. s64 return with shift extraction scored 1376. Union overlay for each s64 return improved to 1106; marking output union pointer volatile improved to 1006, still above saved best.\ns64 callee return prototypes model the actual v0/v1 pair; union access removes shift-generated instructions. Remaining diff is mostly saved-register assignment: target keeps dst in s4 and stack args in s2/s3, candidate keeps dst in s0 and differs argument register allocation.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796152232.9790096,
+  "score_before": 1106,
+  "score_after": 810,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Saved best 685 (was 810), revision 46ab17e4560af16c9479, 34/34 instructions. Signature that works: `void f(u64 *dst, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) { dst[0]=func_8011CA50(a2,a3,a4,a5); dst[1]=func_8011D040(a2,a3,a4,a5); }` with both callees declared `u64 f(s32,s32,s32,s32)`. dst is a0 (s4); a1 is unused. Remaining diff is only the saved-register assignment: the target has s0=a2, s1=a3, s2=a4(0x38), s3=a5(0x3c), while we get s2=a2, s3=a3, s0=a4, s1=a5 (reversed). Tried with no change: result temps r0/r1, pointer-offset stores, s64 vs u64, locals copied from the args, and 6 local-repair families. Next step: leave a1 out of the prototype or make a1 used (e.g. pass it in a dead call), or test whether the callees take only 3 real args plus a hidden 4th.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796169808.407793,
+  "score_before": 810,
+  "score_after": 685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Saved C revision 47181ba98547ec0a3f00 rechecked from 685 to 120 by grouping a2/a3 as u64 in the wrapper and both callee signatures. Same instruction multiset including registers. Only sw s2,0x18(sp) and lw s2,0x38(sp) are too early. Both pairs as u64 scored 155, only a4/a5 as u64 scored 295, stack struct for a4/a5 scored 1483 and hit the attempt cap. Next step: test u64 stack parameter split into s32 halves at calls to alter incoming stack load scheduling.",
+  "by": "codex-gpt-6.2-sol-low-3",
+  "created_at": 1796187437.4826272,
+  "score_before": 685,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Tried split-halves a3 as u64 wrapper arg (score 789, worse than saved best 120; frame grew to -0x30 with extra s5/s6 saves). Saved best 120 remains the baseline. Next step: keep saved best and test reordering of the sw s2 / lw s2 pair via a temporary u64 copy of the s2/s3 words.\nSplit a3 into two s32 halves in u64 wrapper signature\nScored 789 (worse than saved best 120); frame -0x30 with extra saves",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796194740.899464,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched; saved best 120 (rechecked). Tried this session: copying stack args a4/a5 into s32 locals before the two calls, score 120 (no change). Residual is only the order of sw $s2,0x18($sp) / lw $s2,0x38($sp) relative to the s3 save and lw s3; all other rows match. Next step (untested): make the second u64 call use a4/a5 via a separate temp pair so the s2 load is scheduled before the s3 save, or try a u64 local for (a2) to shift the save order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195708.0561962,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Not matched; saved best stays 120. Tried a temporary u64 t = func_8011CA50(...) before the first store: still 120, same diff (sw $s2/lw $s2 order). Note the header already defines u64 and s32, so redeclaring typedefs gives a compile error. Next step (untested): hoist the second call's a2 argument into a local u64 before the first call, so the s2 load is scheduled ahead of the s3 save.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196637.4217377,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Score 120 wall (34/34 insns; only 4 reordered rows). Target: after `sw s4,0x20; s4=a0; sw s1,0x14; sw s0,0x10; s0=a2; s1=a3; sw s3,0x1c`, it does `sw s2,0x18; lw s2,0x38; lw s3,0x3c`. Ours hoists `sw s2,0x18; lw s2,0x38` to instructions 1-2, just after the frame addiu. 23 compiles/6 agents total. Tried (all score 120, IDENTICAL diff): `u64 v=a2` used in both calls; `s32 x=a4,y=a5` locals used in both calls; u32 a4/a5 signature. Worse: storing both call results into locals r0/r1 then into dst (450); m2c-style 4-s32-arg prototypes with 6-parameter signature (1105). Prior agents also tried a temporary u64 result before first store (120). Signature `(u64 *dst, s32 a1, u64 a2, s32 a4, s32 a5)` is correct: a2/a3 hold the u64, stack 0x38/0x3c hold a4/a5, a1 unused. Next step: find a source form that makes GCC emit the s2 save/load late \u2014 e.g. make a4 depend on an earlier computation, or use a typed struct/array destination so the first store's address computation delays the stack-argument load.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796321815.2005603,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Current-input score 120 (34/34 insns), only 4 reordered rows. Target places `sw $s2,0x18($sp); lw $s2,0x38($sp)` after `sw $s3,0x1c($sp)`; candidate hoists those two instructions immediately after the frame adjustment. Tried this session: baseline 120; explicit `t4=a4, t5=a5` temporaries 120 (identical diff); `u64 v=a2; t4=a4` 120 (identical); explicit result locals `r0/r1` 450 (worse). Historical: 23 compiles/6 agents, 25 local repairs, 10 explicit patches, 5969 automatic reuse/repair trials, all best 120. Return-type and parameter-name variants were worse (330/390/compile error). Treat as prologue scheduling/profile blocker, not a C-shape problem.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796491087.104799,
+  "score_before": 330,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Score 120 residual: only sw/lw $s2 pair hoisted to frame top (target after sw $s3). compiler_passes sched: insn10 (lw s2, pseudo83) birthing-boosted launched early; insn12 (lw s3) not. Tried this session: (u64,u64) callee + stack u64 arg3 form = 155 (regalloc shifts, $s5 used, dst in s0) \u2014 worse, do not repeat; do{}while(0) around first call = 510 worse. Untried next step: give the a4/s2 pseudo a second genuine set (or make its load a subreg of a wider copy that keeps s0-s4 allocation) to drop the birthing boost; explicit t4=a4/t5=a5 and u64 v=a2 were already tried at 120 identical.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796510052.3116121,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Current-input recheck 120 (34/34 insns). Sole residual: scheduler hoists `sw $s2,0x18($sp); lw $s2,0x38($sp)` to instructions 1-2; target has them at 10-11 after `sw $s3,0x1c`. New current-input trials (all 120, byte-identical diff): `a4 + (a1 & 0)` at first call, at both calls, `a5 + (a1 & 0)`, scoped `s32 t4=a4` copy, scoped t4/t5 copy, and using a u64 local for a2 at only the first call. These add no RTL dependency the scheduler honours; the birthing boost on the a4/s2 pseudo persists. Profile/scheduler blocker.\n\nRechecked 120 (34 insns). Only the sw s2/lw s2 pair is hoisted before the other prologue saves. This session: six new dependency/temporary variants all scored 120 with byte-identical output; prior 29 local repairs and 13 patches also stuck at 120. Scheduler birthing boost on the a4 pseudo is not controllable from source under this profile.",
+  "by": "opencode-hy4-flash-free-40",
+  "created_at": 1796539126.9119582,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Temp-split of first call result: still 120, same prologue scheduling diff. Likely scheduler/profile issue.",
+  "by": "claude-opus-5-5-low-1",
+  "created_at": 1796634832.032553,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Baseline 120 (47181ba9) is a prologue-scheduling floor: only 4 reordered rows, draft hoists `sw $s2,0x18($sp); lw $s2,0x38($sp)` above all other saves while target keeps them after `sw $s3,0x1c`. New hypotheses this session (all judged, none better): split the u64 param into two s32 params with 4-s32 callee prototypes = 685; Pair struct for the two stack args = 1483; u64 temp local = 120 (identical); struct{u32 lo,hi} return type = 2491. Local repairs batch: entry_parameter_copy/clobber variants either failed to compile or scored 510/240; do-while wrappers 510/240. 120 is robust to C reshaping; likely a sched2/profile artifact.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796710966.574913,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Cannot get closer in C: instruction multiset identical, only sw $s2/lw $s2 prologue placement differs (scheduler). Judged variants: baseline 120, locals copies 120 identical, u64 stack-param 155. 28 prior patches + local repairs all 120. Remaining cause is scheduler tuning/profile. Early release for that reason.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796738963.1373096,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Multiset identical; only prologue order: target saves s4,s1,s0,s3 then sw/lw s2 at rows 10-11, candidate moves sw/lw s2 to rows 1-2. 42 prior reaches at 120.\nBaseline compile 120; explicit param copies (d,v,p,q in target order) identical diff; try_local_repairs entry_parameter_copy/clobber/wide_return.\nCopies variant identical output at 120; wide_return_prototype local repair 330, entry-param-copy variants compile-errored (C89 decl-after-stmt).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796740697.7441292,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Score 120, identical multiset; only sw/lw $s2 (stack param a4) hoisted to rows 1-2 vs target rows 10-11. Tested this session: single-u64 stack param split (789, worse - spills s6), explicit param copies in both orders (120 identical), K&R definition (120 identical output), try_local_repairs signedness/declaration_order (120). Scheduler hoists the a4 entry load regardless of copy order/style; likely needs a different scheduling priority via source structure not yet found (e.g. first use of a4 delayed behind a use of a5 in a separate statement) or profile difference. Baseline revision 47181ba98547ec0a3f00 retained.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761484.0939603,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Deep permuter: score 120 \u2192 120; 0 improvements; 936 candidates tested; 0 cached skips; 0 rejected; 75s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796775976.3807623,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Score 120 identical multiset; only sw/lw $s2 (incoming stack word a4) hoisted to rows 1-2 vs target rows 10-11 (after sw $s3). This session tried: temp results t1/t2 (450, worse), dst alias block (120 same), mid-block param copy (120 same), swapped a4/a5 param decl order (261, worse), local repairs wide_return/entry_parameter_copy/clobber (330/no-compile). Prior sessions: param copies both orders, K&R, single-u64 stack param (789 spills s6), declaration_order/signedness repairs - all 120 or worse. Scheduler hoists the a4 load regardless of C spelling tried; may need different param typing (e.g. a4/a5 as one struct/u64 with a different split) or profile.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796858618.3676214,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Only 4 rows differ from target: our `sw $s2,0x18` + `lw $s2,0x38` pair is scheduled at prologue rows 1-2, target has them at rows 8-9 (after `sw $s3`). Everything else (registers, stack slots, instruction selection) matches; score stays 120. Tested this session via compile_variants: locals p=a4,q=a5 (both declaration orders), u64 v=a2 temp, u32 a4/a5 params, s64 a2, and r0/r1 store temps. First two produced byte-identical output to baseline; the rest were cut off by the move-on budget. Prior agents: 936 deep-permuter candidates, 38 local repairs, 36 explicit patches, all at 120. The s2 save/load pair is pinned together by an output dependence (sw reads s2, lw writes s2); the load is scheduled toward the top only in our build. Untested idea: change pseudo numbering upstream of a4's stack-arg load, e.g. pass the two s32 args as a 2-word struct by value (a4/a5 stay in a4/a5) and extract fields, or access a4 through a separate extern-like temp so its pseudo is created in a different order. Also worth trying: `void *dst` with byte offsets + explicit v0/v1 extraction via a `{u32 lo,hi;}` return struct.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796930187.1892715,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Only diff is a sched1 tie: `sw s2,0x18(sp); lw s2,0x38(sp)` are hoisted to rows 1-2 in every build, target keeps them at rows 8-9 (after sw s3,0x1c and before lw s3,0x3c). Explicit locals t4=a4/t5=a5, local `u64 *out = dst`, and r0/r1 result locals all produced byte-identical output (score 120). Need a dependency/lifetime change that lowers s2's save/load priority relative to s4/s1/s0/s3 saves.",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797316241.6019835,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Scheduler tie (best 120, rev 47181ba98547ec0a3f00): our sw/lw $s2 pair is hoisted to prologue rows 1-2; target keeps them at rows 8-9 after sw $s3. NEW FINDING (verified 2026-12-16): changing the two stack args into ONE s64 parameter with callee prototypes `u64 func_8011CA50(u64,u64); u64 func_8011D040(u64,u64);` and body `dst[0]=f(a2,a4); dst[1]=g(a2,a4);` FIXES the load/save order exactly (lw $s4,0x38 / lw $s5,0x3c now at rows 9-10), but rotates saved-register allocation: ours dst->s0, a2->s2/s3, stack->s4/s5; target dst->s4, a2->s0/s1, stack->s2/s3. That candidate scores 155. So the s64 spelling controls scheduling; the remaining task is forcing the target register assignment (dst s4, u64 a2 s0/s1, stack pair s2/s3) while keeping it. Rejected this session: struct Pair param 1483, volatile params 1483, s32*&a4 2036, s64+split-lo/hi 789, explicit temps/u32 params/extra params all identical 120. Do not retry those.\n\nConverged at 120 (96.4%) across 936 permuter candidates and ~40 earlier local repairs; this session added 12 variants. Residual is a pure scheduler tie: our sw $s2,0x18(sp)/lw $s2,0x38(sp) pair sits at prologue rows 1-2; target keeps them at rows 8-9 after sw $s3,0x1c(sp). NEW verified finding: spelling the two stack args as ONE s64 parameter with callee prototypes `u64 func_8011CA50(u64,u64); u64 func_8011D040(u64,u64);` and body `dst[0]=f(a2,a4); dst[1]=g(a2,a4);` fixes the save/load order exactly (rows 9-10) but rotates saved-register assignment (dst->s0, a2->s2/s3, stack->s4/s5 vs target dst->s4, a2->s0/s1, stack->s2/s3), scoring 155. Rejected: struct Pair param 1483, volatile params 1483, s32*&a4 2036, s64+split-lo/hi 789, explicit temps/u32 params/extra params all identical 120. Saved best 47181ba98547ec0a3f00 restored.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797477298.0848327,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "34-insn caller; best 120 with only 4 reordered rows (sw/lw $s2 hoisted to prologue). Registers already match target. All source-level variants tried converge to 120/155 or regress; prove_chain found no improving child. Hard scheduling plateau (89 prior attempts by 30 agents).",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797517571.7231317,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Saved score 120 reverified before trials and saved_best restored afterward. Only the $s2 save and incoming stack load are early. Two attempts took several minutes each and the batch stopped after the first variant, so ending this one-claim session with the original candidate restored.",
+  "by": "codex-gpt-6.2-sol-8",
+  "created_at": 1797564267.1570678,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "The by-value struct trial scored 1483 and the restored baseline rechecked at 120. Compiler dumps isolated the reorder to sched2. This session has compiled its one allowed claim and the available tools provide no compiler profile trial.",
+  "by": "codex-gpt-6.2-sol-9",
+  "created_at": 1797565334.2431686,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Score 120 = only 4 reordered rows: candidate hoists `sw $s2,0x18($sp)`+`lw $s2,0x38($sp)` to the prologue top; target groups them after the s0/s1 moves: ... s0lo, s0hi, sw s3, sw s2, lw s2, lw s3, a0, a1, sw ra, a2, jal ... Pass analysis (compiler_passes): sched1 moves the a4/a5 entry copies (insns 10/12) after the first call's a0-setup (insn 18) because adjust_priority/birthing_insn_p boosts single-set birth insns to max_priority 0x7f000001 when they enter the ready list; sched2 (reload_completed, no boost) then repeatedly blocks/loses for `lw $s2` until last and hoists it with its save to the head. Tried: do-while(0) wrapper around both statements -> 390 (much worse); struct-member stores `((Pair*)dst)->w0/w1` (MEM_IN_STRUCT) -> 120 identical, 0 rows changed. Third combo variant never ran (variant cap 2). Prior sessions: 35 explicit patches, 10 local repairs, Deep Permuter families (unused_parameter_insert, entry_parameter_clobber, entry_parameter_copy, call_statement_expression, argument_weight_scope, run_weight_scope, resumed_repair_root) all no gain.",
+  "by": "opencode-mimo-v2.6-flash-2",
+  "created_at": 1797579201.1498272,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "Deep permuter: score 120 \u2192 120; 0 improvements; 936 candidates tested; 0 cached skips; 0 rejected; 75s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673434",
+  "created_at": 1796775976.3807623,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "signed_divmod64",
+  "text": "SN64 default flags, saved 47181ba98547ec0a3f00 rechecked 120. Two u64 arguments score 155 even staging first return. do-while(0) on first, second, both call results scored 1325/545/1325. Hidden Result struct return gets dst s4 but frame 0x38, score 956. Postincrement and loop-scoped dst copy each 935. Next investigate reducing dst references while preserving direct stores.",
+  "by": "codex-gpt-6.3-astra-high-101",
+  "created_at": 1797815859.5932345,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  }
 ]

@@ -1,8 +1,8 @@
-extern s32 D_8002D4A4;
+extern s32 gGlobalStage;
 void set_flag(s32);
 
 void func_80243050(void) {
-    switch (D_8002D4A4) {
+    switch (gGlobalStage) {
     case 6:
         set_flag(0x84);
     case 5:

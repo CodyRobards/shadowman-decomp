@@ -10,23 +10,23 @@ typedef struct
 } OSMesgQueue;
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern s32 receiveMessage(OSMesgQueue *, OSMesg *, s32);
-extern volatile unsigned char D_8002C270;
-extern OSMesgQueue D_800590E0;
+extern volatile unsigned char gBackgroundTaskPending;
+extern OSMesgQueue gBackgroundTaskQueue;
 extern OSMesg D_800590F8;
 void func_802225D8(void)
 {
   OSMesg msg;
   void (*f)(s32);
-  osCreateMesgQueue(&D_800590E0, &D_800590F8, 1);
+  osCreateMesgQueue(&gBackgroundTaskQueue, &D_800590F8, 1);
   for (;;)
   {
-    receiveMessage(&D_800590E0, &msg, 1);
+    receiveMessage(&gBackgroundTaskQueue, &msg, 1);
     f = *((void (**)(s32)) msg);
     if (f)
     {
       f(*((s32 *) (((char *) msg) + 4)));
     }
- do { f = *((void (**)(s32)) (((char *) msg) + 8)); if (f) { f(*((s32 *) (((char *) msg) + 0xC))); } D_8002C270 = 0; } while (0);
+ do { f = *((void (**)(s32)) (((char *) msg) + 8)); if (f) { f(*((s32 *) (((char *) msg) + 0xC))); } gBackgroundTaskPending = 0; } while (0);
   }
 
 }

@@ -167,7 +167,7 @@ void set_actor_state(s32);
 void func_80283994(void);
 u8 refresh_actor_line_of_sight_if_due(void);
 void get_actor_yaw_difference(void);
-void func_8010C0E8(Ent *);
+void compute_actor_object_body_axes(Ent *);
 void update_script_actor_line_of_sight_yaw(Ent *);
 void update_weapon_model_sequence(Ent *);
 s16 find_entry_at_body_by_kind(u16);
@@ -241,7 +241,7 @@ void func_80282AB0(void) {
     }
     get_actor_yaw_difference();
     if (gActor->m3B != 1) {
-        func_8010C0E8(D_8007B1A0);
+        compute_actor_object_body_axes(D_8007B1A0);
         update_script_actor_line_of_sight_yaw(D_8007B1A0);
     }
     update_weapon_model_sequence(D_8007B1A0);

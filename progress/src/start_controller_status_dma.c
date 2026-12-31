@@ -20,19 +20,26 @@ M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK gPifRam;
 extern u8 gPifCommandType;
 
-s32 start_controller_status_dma(s32 arg0) {
-    u8 *__base_D_8004EE30;
-    s32 temp_s0;
+/**
+ * Starts a controller-status PIF transaction for run_controller_pak_thread's command 2: waits for the
+ * SI queue, and if the command-type byte at gPifCommandType is nonzero first builds the status request
+ * in gPifRam, DMAs it (direction 1) and waits for completion on messageQueue. It then DMAs gPifRam in
+ * direction 0, clears gPifCommandType, releases the pad-read lock and returns the direction-0 DMA
+ * call's result.
+ */
+s32 start_controller_status_dma(s32 messageQueue) {
+    u8 *commandTypeFlag;
+    s32 unusedResult;
 
     init_si_queue_and_wait();
-    __base_D_8004EE30 = &gPifCommandType;
-    if ((*__base_D_8004EE30) != 0) {
+    commandTypeFlag = &gPifCommandType;
+    if ((*commandTypeFlag) != 0) {
         build_pif_status_request(0);
         __osSiRawStartDma(1, &gPifRam);
-        receiveMessage(arg0, 0, 1);
+        receiveMessage(messageQueue, 0, 1);
     }
-    arg0 = __osSiRawStartDma(0, &gPifRam);
-    (*__base_D_8004EE30) = 0;
+    messageQueue = __osSiRawStartDma(0, &gPifRam);
+    (*commandTypeFlag) = 0;
     releasePadReadLock();
-    return arg0;
+    return messageQueue;
 }

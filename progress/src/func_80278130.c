@@ -80,7 +80,7 @@ void set_actor_state();
 s32 find_nearest_visible_node(void *, f32);
 void update_actor_ground_contact(void);
 void get_actor_yaw_difference();
-void func_8010C0E8();
+void compute_actor_object_body_axes();
 void update_script_actor_line_of_sight_yaw();
 void update_weapon_model_sequence();
 s32 find_entry_at_body_by_kind();
@@ -191,7 +191,7 @@ void func_80278130(void)
         }
         get_actor_yaw_difference();
         if (gActor->mode != 1) {
-            func_8010C0E8(gActorObject4);
+            compute_actor_object_body_axes(gActorObject4);
             update_script_actor_line_of_sight_yaw(gActorObject4);
         }
         update_weapon_model_sequence(gActorObject4);

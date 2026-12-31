@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021DD60();                            /* extern */
+M2C_UNK init_rsp_task_buffer_queue();                            /* extern */
 M2C_UNK func_8021E280();                            /* extern */
 M2C_UNK init_pad_thread();                            /* extern */
 M2C_UNK func_802224D0();                            /* extern */
@@ -29,7 +29,7 @@ void func_8021D53C(void) {
     init_pad_thread();
     func_8022B80C();
     func_802224D0();
-    func_8021DD60();
+    init_rsp_task_buffer_queue();
     func_8021E280();
     func_80230DC0();
 }

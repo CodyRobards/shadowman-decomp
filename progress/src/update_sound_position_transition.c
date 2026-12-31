@@ -12,7 +12,7 @@ typedef struct
   s32 y;
   s32 z;
 } Words3;
-extern s32 D_8002D4A4;
+extern s32 gGlobalStage;
 extern f32 gFrameDelta;
 void playSound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
@@ -20,7 +20,7 @@ void stop_sound(s32);
 void send_audio_sound_request(s32, s32, s32, s32);
 
 /**
- * Four-state transition driven by the global stage counter D_8002D4A4 (0..6)
+ * Four-state transition driven by the global stage counter gGlobalStage (0..6)
  * and this node's required stage (s16 at node+0x7C). State 0 saves the
  * position at node+0x24 and computes a target Y (saved Y plus
  * (6 - requiredStage) times a ROM constant); if the stage is already
@@ -44,7 +44,7 @@ void update_sound_position_transition(void *owner)
       targetY = transition->targetY + (((f32) (6 - (*((s16 *) (node + 0x7C))))) * (*((f32 *) 0x203278)));
       transition->state = 1;
       transition->targetY = targetY;
-      if (D_8002D4A4 >= (*((s16 *) (node + 0x7C))))
+      if (gGlobalStage >= (*((s16 *) (node + 0x7C))))
     {
       transition->state = 3;
       *((f32 *) (node + 0x5C)) = transition->targetY;
@@ -52,7 +52,7 @@ void update_sound_position_transition(void *owner)
       return;
 
     case 1:
-      if (D_8002D4A4 >= (*((s16 *) (node + 0x7C))))
+      if (gGlobalStage >= (*((s16 *) (node + 0x7C))))
     {
       send_audio_sound_request(0xA, 0x36, 1, 0x7F);
       transition->state = 2;

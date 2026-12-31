@@ -59,7 +59,7 @@ extern u16 gScreenWidth, gScreenHeight;
 extern s32 D_8002C1B8;
 extern u8 gCurrentViewChanged, D_8002C1BD, D_8002C1BE;
 extern s32 gFrameBufferIndex;
-extern u8 D_8002C270;
+extern u8 gBackgroundTaskPending;
 extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
 extern void (*gCurrentView)(void);
@@ -152,7 +152,7 @@ void func_8021D5A0(void)
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
                              time, rate, gCamera.mode, gFrameTicks);
             }
-            if (D_8002C270 != 0) {
+            if (gBackgroundTaskPending != 0) {
                 sprintf(debug.position, D_20002C, debug.position);
             }
             draw_centered_text(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);

@@ -4,7 +4,7 @@ s32 stop_sound(s32);                         /* extern */
 s32 set_flag(s32);                     /* extern */
 s32 flag_is_set(s32);                         /* extern */
 s32 free_effect_emitter_if_expired(void *);                      /* extern */
-extern s32 D_8002D4A4;
+extern s32 gGlobalStage;
 
 typedef struct Emitter {
     u8 pad[0x44];
@@ -39,7 +39,7 @@ void expire_owner_effect_emitter(void *owner) {
     register EmitterSlot *slot;
 
     slot = ((EmitterOwner *)(owner))->slot;
-    if ((slot->emitter != (Emitter *)NULL) && (D_8002D4A4 >= slot->expiryThreshold)) {
+    if ((slot->emitter != (Emitter *)NULL) && (gGlobalStage >= slot->expiryThreshold)) {
         if (flag_is_set(0xA6) == 0) {
             queue_sound(0x66, 0x3F, 0x7FFF);
             send_audio_sound_request(0, 0x34, 1, 0x7F);

@@ -3,24 +3,23 @@ extern unsigned char gSaveMenuState[];
 int encode_pak_char(int);
 int convert_save_name_char(int);
 /**
- * Finds an unused save-name starting letter: starting from encoded 'A', it scans the 16 occupied save
- * entries (60-byte records in gSaveMenuState, flag at +0x5B, first name char at +0x42); whenever an
- * occupied entry starts with the candidate code it advances the candidate and restarts the scan.
- * Returns the candidate converted back to ASCII.
+ * Finds an unused save-name starting letter: starting from encoded 'A', it scans the 16 save
+ * entries (60-byte records in gSaveMenuState, occupied flag at +0x5B, first name char at +0x42);
+ * whenever an occupied entry starts with the candidate code it advances the candidate and restarts
+ * the scan. Returns the candidate converted back to ASCII.
  */
 unsigned char find_unused_save_name_char(void) {
-    unsigned char i = 0;
-    int a = encode_pak_char(0x41);
-    while (i < 16) {
-        unsigned char *e = gSaveMenuState + i * 60;
-        if (e[0x5B] != 0 && e[0x42] == (unsigned char)a) {
-            i++;
-            a++;
-            i = 0;
+    unsigned char slotIndex = 0;
+    int candidateCode = encode_pak_char(0x41);
+    while (slotIndex < 16) {
+        unsigned char *entry = gSaveMenuState + slotIndex * 60;
+        if (entry[0x5B] != 0 && entry[0x42] == (unsigned char)candidateCode) {
+            slotIndex++;
+            candidateCode++;
+            slotIndex = 0;
         } else {
-            i++;
+            slotIndex++;
         }
     }
-    return convert_save_name_char((unsigned char)a);
+    return convert_save_name_char((unsigned char)candidateCode);
 }
-

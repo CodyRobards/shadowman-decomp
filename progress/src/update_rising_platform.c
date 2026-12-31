@@ -11,7 +11,7 @@ extern s32 gCameraPos;
 extern PlatformActor *gActiveRisingPlatform;
 void func_802534E0(PlatformActor *, PlatformBounds *);
 void *create_list_head(void);
-void *func_80239174(void *, PlatformBounds *, s32, s32, s32);
+void *insert_new_object_node(void *, PlatformBounds *, s32, s32, s32);
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
 s32 point_inside_box(f32, f32, f32, PlatformBounds *);
 
@@ -38,7 +38,7 @@ void update_rising_platform(PlatformActor *platform) {
         if (gCollisionBoxListHead == 0) {
             gCollisionBoxListHead = create_list_head();
         }
-        func_80239174(gCollisionBoxListHead, &platformData->bounds, 0, 0, 0);
+        insert_new_object_node(gCollisionBoxListHead, &platformData->bounds, 0, 0, 0);
         platformData->pos = platformObj->pos;
         platformData->state = 1;
         break;

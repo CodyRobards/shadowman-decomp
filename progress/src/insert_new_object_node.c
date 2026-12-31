@@ -1,11 +1,11 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void *func_802390CC();                              /* extern */
+void *allocate_list_node();                              /* extern */
 
-void *func_80239174(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *insert_new_object_node(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     register void *temp_v0;
 
-    temp_v0 = func_802390CC();
+    temp_v0 = allocate_list_node();
     if (temp_v0 != NULL) {
         (*(void **)((char *)(temp_v0) + 0)) = (void *) *arg0;
         (*(void ***)((char *)(temp_v0) + 4)) = arg0;

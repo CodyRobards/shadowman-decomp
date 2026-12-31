@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_80239408();                              /* extern */
 
-void func_802390CC(void) {
+void allocate_list_node(void) {
     M2C_FIELD(func_80239408(), s32 *, 0x18) = 0;
 }
 

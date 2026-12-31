@@ -4,7 +4,7 @@ s32 lookup_texture_entry();
 s32 func_80225CD0();
 s32 func_80232DB0();
 s32 refresh_view_camera_matrices();
-s32 func_80239174();
+s32 insert_new_object_node();
 s32 mark_texture_entry_for_reload();
 s32 func_802429C0();
 s32 link_zone_triggers_to_objects();
@@ -78,7 +78,7 @@ void load_level(s32 levelId) {
         gViewModelActive = 1;
         load_view_model(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
     }
-    D_80075510 = func_80239174(gLevelObjectListHead, 0, 0, D_2C0674, 0x20);
+    D_80075510 = insert_new_object_node(gLevelObjectListHead, 0, 0, D_2C0674, 0x20);
     init_level_gauge_state(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
     gFrameCounters = 2;
     if (gLevels[levelId].unk18 != -1) {
