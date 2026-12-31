@@ -44,7 +44,7 @@ extern const EntityType gWeaponInfo[];
 extern u8 D_8007DB80;
 
 void set_actor_state(u8);
-void func_80274468(void);
+void handle_anim_state_2_and_start_sound(void);
 void start_actor_reaction(s32);
 void set_actor_active_flags(Entity *);
 void reset_actor_attack_state(void);
@@ -135,7 +135,7 @@ void apply_actor_damage(void) {
                     gActor->unk54 = 0;
                     set_actor_state(0);
                     gActor->flags &= ~2;
-                    func_80274468();
+                    handle_anim_state_2_and_start_sound();
                 }
                 gActor->health = 0;
             }

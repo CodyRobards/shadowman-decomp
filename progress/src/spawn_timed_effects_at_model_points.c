@@ -9,7 +9,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, Vec3 *, Vec3 *, f32, f32, s32);
-void func_802BA2B0(s32, s32, s32);
+void forward_actor_sound_command(s32, s32, s32);
 /**
  * Effect-node update called from update_effect_nodes: while its timer runs, spawn sub-effects (by node
  * type) at a growing number of the actor model's motion points, with random directions, then count the
@@ -57,6 +57,6 @@ void spawn_timed_effects_at_model_points(Effect *effectNode, Actor *actor) {
             timer->cur -= gEffectFrameTimes[1];
         }
     } else {
-        func_802BA2B0(4, effectNode->unk0, effectNode->unk8);
+        forward_actor_sound_command(4, effectNode->unk0, effectNode->unk8);
     }
 }

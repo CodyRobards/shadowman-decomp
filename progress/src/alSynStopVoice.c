@@ -15,6 +15,12 @@ typedef s32 M2C_UNK32;
 void *__allocParam();
 
 /* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
+/**
+ * Stop a voice by queuing a stop event: if the voice's handler at +8 is set, allocate a parameter
+ * block, fill it with event type 0xF (at +8, with +0 zeroed) and the stop time (synth time at +0x1C
+ * plus the handler's tick delta at +0xD8, stored at +4), then send it as message 3 through the handler
+ * owner's setParam function at +8.
+ */
 void alSynStopVoice(void *synth, void *voice) {
     s32 (*fn)(void *, s32, void *);
     s32 time;

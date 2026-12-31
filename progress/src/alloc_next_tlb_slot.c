@@ -29,39 +29,46 @@ typedef struct {
     u8 m17CB;
 } Rec_func_80117538_temp_v1_2;
 
+/**
+ * Returns the next TLB slot index from the round-robin cursor at gTlbPageManager+0x1C74 (incremented
+ * each call, wrapping back to 1 at 0x1F so slot 0 is never handed out). For the returned slot's entry
+ * it frees the two TLB page slots listed at +0x17CA/+0x17CB (when not 0xFF): marks each page record's
+ * +0x933 byte 0xFF and clears the entry byte to 0xFF. Called by map_pages_to_tlb_slot before reusing a
+ * slot for a new page group.
+ */
 s32 alloc_next_tlb_slot(void) {
-    u8 *__base_D_800639B0;
+    u8 *pageManager;
 char *__repair_addr;
 
-    s32 temp_a2;
-    s32 var_v0;
-    u16 temp_v0;
-    u16 temp_v1;
-    u8 temp_v0_2;
-    u8 temp_v0_3;
-    void *temp_v1_2;
+    s32 slotIndex;
+    s32 slotCursorShifted;
+    u16 nextCursor;
+    u16 slotCursorOld;
+    u8 firstPageSlot;
+    u8 secondPageSlot;
+    void *slotEntry;
 
-    __base_D_800639B0 = gTlbPageManager;
-    temp_v1 = (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74);
-    temp_v0 = temp_v1 + 1;
-    (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74) = temp_v0;
-    if ((s16) temp_v0 >= 0x1F) {
-        (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74) = 1U;
+    pageManager = gTlbPageManager;
+    slotCursorOld = (((Rec_func_80117538_D_800639B0 *) pageManager)->m1C74);
+    nextCursor = slotCursorOld + 1;
+    (((Rec_func_80117538_D_800639B0 *) pageManager)->m1C74) = nextCursor;
+    if ((s16) nextCursor >= 0x1F) {
+        (((Rec_func_80117538_D_800639B0 *) pageManager)->m1C74) = 1U;
     }
-    var_v0 = temp_v1 << 0x10;
-    temp_a2 = var_v0 >> 0x10;
-    temp_v1_2 = (temp_a2 * 4) + __base_D_800639B0;
-    temp_v0_2 = (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CA);
-    if (temp_v0_2 != 0xFF) {
-__repair_addr = (char *)(((temp_v0_2 * 0x10) + __base_D_800639B0));
+    slotCursorShifted = slotCursorOld << 0x10;
+    slotIndex = slotCursorShifted >> 0x10;
+    slotEntry = (slotIndex * 4) + pageManager;
+    firstPageSlot = (((Rec_func_80117538_temp_v1_2 *) slotEntry)->m17CA);
+    if (firstPageSlot != 0xFF) {
+__repair_addr = (char *)(((firstPageSlot * 0x10) + pageManager));
 
         M2C_FIELD(__repair_addr, u8 *, 0x933) = 0xFF;
-        (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CA) = 0xFFU;
+        (((Rec_func_80117538_temp_v1_2 *) slotEntry)->m17CA) = 0xFFU;
     }
-    temp_v0_3 = (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CB);
-    if (temp_v0_3 != 0xFF) {
-        M2C_FIELD(((temp_v0_3 * 0x10) + __base_D_800639B0), u8 *, 0x933) = 0xFF;
-        (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CB) = 0xFFU;
+    secondPageSlot = (((Rec_func_80117538_temp_v1_2 *) slotEntry)->m17CB);
+    if (secondPageSlot != 0xFF) {
+        M2C_FIELD(((secondPageSlot * 0x10) + pageManager), u8 *, 0x933) = 0xFF;
+        (((Rec_func_80117538_temp_v1_2 *) slotEntry)->m17CB) = 0xFFU;
     }
-    return temp_a2;
+    return slotIndex;
 }

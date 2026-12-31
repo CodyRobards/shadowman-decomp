@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8011B340(s32 arg0, s32 arg1, s32 arg2) {
+void multiply_complex_array_128(s32 arg0, s32 arg1, s32 arg2) {
     f32 temp_ft0;
     f32 temp_ft0f;
     f32 temp_fv0;

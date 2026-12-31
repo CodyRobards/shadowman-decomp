@@ -62,7 +62,7 @@ struct SpawnObject
   SpawnNode *node;
 };
 extern s32 gSoundGroupIndex;
-extern const SpawnResources D_200468[];
+extern const SpawnResources gModelTableRomDefs[];
 extern const SpawnDefinition D_203A10[];
 extern const SpawnMode gLevels[];
 extern char D_25B6C0[];
@@ -251,7 +251,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     obj->node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     obj->node->definition = &D_203A10[type];
     if (resource != -1) {
-        D_80075B40[slot] = *D_200468[resource].ids;
+        D_80075B40[slot] = *gModelTableRomDefs[resource].ids;
         func_80230D88(D_80075B40[slot], &obj->model);
         func_80230D88(D_80075B40[slot], &obj->node->owner->model);
     } else {

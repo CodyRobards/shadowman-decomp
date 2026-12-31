@@ -75,7 +75,7 @@ void turn_body_yaw(f32);
 f32 absolute_yaw_difference(f32, f32);
 f32 func_80272214(f32);
 f32 get_actor_yaw_difference(void);
-void func_80274468(void);
+void handle_anim_state_2_and_start_sound(void);
 void trigger_actor_reaction_once(void);
 void playSound(s32, void *, s32);
 void stop_sound(s32, void *);
@@ -217,7 +217,7 @@ void func_80279A60(void) {
             p->vCC = (node[1] - gBody->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gBody->z2C) * *(f32 *)0x21443C;
             stop_sound(p->m108, p);
-            func_80274468();
+            handle_anim_state_2_and_start_sound();
         }
         turn_body_yaw((randomNext() & 0xF) + 0xF);
         if (gBody->f18 < *(f32 *)0x214440) {

@@ -16,6 +16,12 @@ s32 spawn_queued_object_task(f32 *, u16, s32, s16, f32);       /* extern */
 M2C_UNK set_active_model(s32, s16, M2C_UNK);           /* extern */
 extern s32 gObjectList;
 
+/**
+ * Activate the model for the record's object id (+0x24, mode 1 loading it if needed), then queue an
+ * object task at the record's position (+4/+8/+0xC), passing its +0x1A value, the caller's low 16
+ * bits, the object id and its +0x14 value converted to float. Returns whether the spawned task result
+ * byte is nonzero.
+ */
 s32 set_active_model_and_spawn_queued_task(void *arg0, s32 arg1) {
     f32 sp18[3];
 

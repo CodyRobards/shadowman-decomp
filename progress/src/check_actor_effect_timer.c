@@ -1,4 +1,4 @@
-s32 func_802BA2B0(s32, s32, s32);
+s32 forward_actor_sound_command(s32, s32, s32);
 extern void *gEffectNodeList;
 inline static f32 inline_fn(f32 arg0)
 {
@@ -36,7 +36,7 @@ s32 check_actor_effect_timer(s32 target_id, u32 effect_kind)
       if (effect_kind >= 6U)
       {
         timer_ptr = *((f32 **) (((char *) node) + 0x24));
- do { if (timer_ptr != NULL) { result = 1; if (!((*((f32 *) 0x217F28)) <= inline_fn(*timer_ptr))) { func_802BA2B0(4, *((s32 *) (((char *) node) + 0)), *((s32 *) (((char *) node) + 8))); return 2; } return 1; } } while (0);
+ do { if (timer_ptr != NULL) { result = 1; if (!((*((f32 *) 0x217F28)) <= inline_fn(*timer_ptr))) { forward_actor_sound_command(4, *((s32 *) (((char *) node) + 0)), *((s32 *) (((char *) node) + 8))); return 2; } return 1; } } while (0);
         goto block_9;
       }
       return result;

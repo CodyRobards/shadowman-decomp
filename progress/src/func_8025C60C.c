@@ -16,14 +16,14 @@ M2C_UNK func_8022E618();                            /* extern */
 M2C_UNK func_8022E640();                            /* extern */
 M2C_UNK init_fragment_model();                            /* extern */
 M2C_UNK func_8026A800();                            /* extern */
-M2C_UNK func_80296840();                            /* extern */
+M2C_UNK init_model_table_entries();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_209FF4;
 
 void func_8025C60C(void) {
     func_802D0850(&D_209FF4);
     func_8026A800();
-    func_80296840();
+    init_model_table_entries();
     func_8022E618();
     func_8022E640();
     init_fragment_model();

@@ -37,7 +37,7 @@ extern s32 gFrameTicks;
 f32 trace_floor_height(s32, s32, s32);
 void update_object_rotation_matrix(void *);
 void apply_actor_damage(void *);
-void func_80274468(void);
+void handle_anim_state_2_and_start_sound(void);
 void trigger_actor_reaction_once(void);
 void stop_sound(s8 *);
 s32 playSound(s16, s32, s32);
@@ -81,7 +81,7 @@ void process_actor_damage_reaction(void) {
         if (gActor->unk9C == 0) {
             gActor->unk9C = 1;
             gActor->unk44 |= 0x10000;
-            func_80274468();
+            handle_anim_state_2_and_start_sound();
             stop_sound(gActor->unk108);
             gActor->unk108 = 0;
             playSound(0xEE, (s32)&gBody->unk24, 0);

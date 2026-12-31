@@ -80,7 +80,7 @@ void spawn_particle_with_base_velocity(Vec3f *, f32, s32);
 void spawn_particle_scatter(Vec3f *, f32);
 void play_indexed_sound(Vec3f *, s32);
 void free_sound_node(RingObj *, s32);
-void func_802BA2B0(s32, s32, s32);
+void forward_actor_sound_command(s32, s32, s32);
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m)
 {
@@ -416,7 +416,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
   }
   else
   {
-    func_802BA2B0(4, arg0->unk0, arg0->unk8);
+    forward_actor_sound_command(4, arg0->unk0, arg0->unk8);
   }
 }
 

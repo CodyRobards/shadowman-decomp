@@ -15,18 +15,23 @@ typedef s32 M2C_UNK32;
 M2C_UNK sample_anim_track(void *, f32, void *);         /* extern */
 extern f32 gFrameDelta;
 
-void advance_anim_player(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    void *temp_a0;
+/**
+ * Advances an animation player by one frame: its time (player+0xC) increases by rate (player+0x10) *
+ * gFrameDelta, wraps by subtracting (track word at +8 minus 0x14) when it passes that length, then
+ * samples the player's track (player+0x14) into the player at the truncated integer time.
+ */
+void advance_anim_player(void *player) {
+    f32 newTime;
+    f32 wrapLength;
+    void *track;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xC) + (M2C_FIELD(arg0, f32 *, 0x10) * gFrameDelta);
-    temp_a0 = M2C_FIELD(arg0, void **, 0x14);
-    M2C_FIELD(arg0, f32 *, 0xC) = temp_fv0;
-    temp_fv0f = (f32) (M2C_FIELD(temp_a0, u16 *, 8) - 0x14);
-    if (temp_fv0f < temp_fv0) {
-        M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0 - temp_fv0f);
+    newTime = M2C_FIELD(player, f32 *, 0xC) + (M2C_FIELD(player, f32 *, 0x10) * gFrameDelta);
+    track = M2C_FIELD(player, void **, 0x14);
+    M2C_FIELD(player, f32 *, 0xC) = newTime;
+    wrapLength = (f32) (M2C_FIELD(track, u16 *, 8) - 0x14);
+    if (wrapLength < newTime) {
+        M2C_FIELD(player, f32 *, 0xC) = (f32) (newTime - wrapLength);
     }
-    sample_anim_track(temp_a0, (f32) (s32) M2C_FIELD(arg0, f32 *, 0xC), arg0);
+    sample_anim_track(track, (f32) (s32) M2C_FIELD(player, f32 *, 0xC), player);
 }
 

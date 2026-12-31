@@ -14,24 +14,31 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alLink(s32, void *);                        /* extern */
 
-void alEvtqNew(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_s0;
-    s32 var_s1;
+/**
+ * Libultra ALEventQueue constructor: zeroes the five queue words at offsets 0..0x10, then links
+ * eventCount events (0x1C bytes apart, starting at events) into the queue with alLink. Called by
+ * init_sound_player with the player's event queue, a heap buffer of maxEvents events (0x60 at boot),
+ * and that count. The if/else around the identical alLink calls and the M2C_FIELD writes are
+ * match-required scaffolding.
+ */
+void alEvtqNew(void *queue, s32 events, s32 eventCount) {
+    s32 event;
+    s32 index;
 
-    var_s1 = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    if (arg2 > 0) {
-        var_s0 = arg1;
-        do {/*__repair_call_balance*/if(var_s1){
-            alLink(var_s0, arg0);}else{
-            alLink(var_s0, arg0);}/*__repair_loop_weight*/do {
-            var_s1 += 1;} while (0);
-            var_s0 += 0x1C;
-        } while (var_s1 < arg2);
+    index = 0;
+    M2C_FIELD(queue, s32 *, 0x10) = 0;
+    M2C_FIELD(queue, s32 *, 8) = 0;
+    M2C_FIELD(queue, s32 *, 0xC) = 0;
+    M2C_FIELD(queue, s32 *, 0) = 0;
+    M2C_FIELD(queue, s32 *, 4) = 0;
+    if (eventCount > 0) {
+        event = events;
+        do {/*__repair_call_balance*/if(index){
+            alLink(event, queue);}else{
+            alLink(event, queue);}/*__repair_loop_weight*/do {
+            index += 1;} while (0);
+            event += 0x1C;
+        } while (index < eventCount);
     }
 }
 

@@ -1,6 +1,6 @@
 extern void setMem(void *, int, int);
 extern void transform_motion_point(int, int, void *, void *);
-extern void func_802BA2B0(int, int, int);
+extern void forward_actor_sound_command(int, int, int);
 extern int D_80072BC8;
 extern int D_80072BCC;
 
@@ -23,7 +23,7 @@ void update_effect_node_motion_or_sound(void *node, void *ownerObject) {
             transform_motion_point(motionObject, D_80072BCC, originPoint, transformedPoint);
         }
     } else {
-        func_802BA2B0(4, *(int *)((char *)node + 0), *(int *)((char *)node + 8));
+        forward_actor_sound_command(4, *(int *)((char *)node + 0), *(int *)((char *)node + 8));
     }
 }
 

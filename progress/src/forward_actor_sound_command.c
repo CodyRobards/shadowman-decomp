@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK manage_actor_sound_node();                            /* extern */
 
-void func_802BA2B0(void) {
+void forward_actor_sound_command(void) {
     manage_actor_sound_node();
 }
 
