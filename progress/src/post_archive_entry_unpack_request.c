@@ -12,21 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK gEntryUnpackRequestQueue;
-extern M2C_UNK gEntryUnpackRequest;
+M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern M2C_UNK D_8004AD90;
+extern M2C_UNK D_8004AE78;
 
-/**
- * Fills the static gEntryUnpackRequest message (archive at word 0, entry id at word 3, destination
- * buffer at word 1, reply queue at word 5) and sends it to the entry-unpack request queue for
- * entry_unpack_loader_loop to unpack; unlike queue_archive_entry_unpack_request it does not wait for a
- * reply.
- */
-void post_archive_entry_unpack_request(s32 archive, s16 entryId, s32 destBuffer, s32 replyQueue) {
-    M2C_FIELD(&gEntryUnpackRequest, s32 *, 0) = archive;
-    M2C_FIELD(&gEntryUnpackRequest, s32 *, 0xC) = (s32) entryId;
-    M2C_FIELD(&gEntryUnpackRequest, s32 *, 4) = destBuffer;
-    M2C_FIELD(&gEntryUnpackRequest, s32 *, 0x14) = replyQueue;
-    sendMessage(&gEntryUnpackRequestQueue, &gEntryUnpackRequest, 1);
+void func_80104658(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(&D_8004AE78, s32 *, 0) = arg0;
+    M2C_FIELD(&D_8004AE78, s32 *, 0xC) = (s32) arg1;
+    M2C_FIELD(&D_8004AE78, s32 *, 4) = arg2;
+    M2C_FIELD(&D_8004AE78, s32 *, 0x14) = arg3;
+    func_80116EB0(&D_8004AD90, &D_8004AE78, 1);
 }
 
