@@ -34,7 +34,7 @@ M2C_UNK resolve_melee_hits(void *);                      /* extern */
 s32 check_point_in_active_model_box(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
 u16 get_actor_weapon_stat_decile(void);                             /* extern */
-M2C_UNK func_802763B4(s32);                         /* extern */
+M2C_UNK restore_previous_active_model(s32);                         /* extern */
 M2C_UNK draw_actor_model_type35();                            /* extern */
 M2C_UNK draw_detached_slot0_actor();                            /* extern */
 M2C_UNK draw_oriented_actor_quad(void *);                      /* extern */
@@ -262,7 +262,7 @@ part2:
         if (check_point_in_active_model_box(a) == 0 && !(gActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;
-            func_802763B4((s16) s6);
+            restore_previous_active_model((s16) s6);
             return;
         }
         a->m7E |= 0x20;
@@ -334,5 +334,5 @@ part2:
         }
     }
 end:
-    func_802763B4((s16) s6);
+    restore_previous_active_model((s16) s6);
 }

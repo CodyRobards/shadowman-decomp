@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK update_frame_timing();                            /* extern */
 M2C_UNK update_input_state();                            /* extern */
 M2C_UNK handle_menu_grid_input();                            /* extern */
-M2C_UNK func_8025E214();                            /* extern */
+M2C_UNK draw_menu_grid_and_detail();                            /* extern */
 extern M2C_UNK D_25D6EC;
 extern M2C_UNK D_25E928;
 extern s8 gCurrentViewChanged;
@@ -23,11 +23,11 @@ extern s32 gInputPressed;
 extern M2C_UNK *gCurrentView;
 extern M2C_UNK *D_80074C44;
 
-void func_8025DF9C(void) {
+void update_menu_grid_frame(void) {
     update_input_state();
     update_frame_timing();
     handle_menu_grid_input();
-    func_8025E214();
+    draw_menu_grid_and_detail();
     if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25D6EC;
         gCurrentViewChanged = 1;

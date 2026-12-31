@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80268668(void *arg0) {
+void set_contact_object_state_24(void *arg0) {
     *M2C_FIELD(arg0, s32 **, 0x6C) = 0x18;
 }
 

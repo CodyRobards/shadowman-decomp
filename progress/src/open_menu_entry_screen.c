@@ -46,7 +46,7 @@ extern u8 D_202AA8[];
 extern u8 D_202C3C[];
 extern u8 D_246C08[];
 extern u8 gCurrentViewChanged;
-extern u8 D_8002DBB0[];
+extern u8 gKind4MenuEntryDesc[];
 extern u8 gGameArchive[];
 extern void *gCurrentView;
 extern u8 gMenuState[];
@@ -67,7 +67,7 @@ void rotate_menu_pending_result(void *);
  * view, loads and fixups the entry's menu asset (asset id taken from the
  * descriptor at the current slot index), opens it as the current menu
  * screen, and rotates the pending menu result. For the kind-4 descriptor
- * (D_8002DBB0) it then walks the loaded object's node list and drops nodes
+ * (gKind4MenuEntryDesc) it then walks the loaded object's node list and drops nodes
  * whose mask float converts to bits absent from gEntryTotals.flags,
  * replacing the node's slot pointer with the default table. Finally it
  * clears the entry's state and records it as the current menu entry.
@@ -88,7 +88,7 @@ void open_menu_entry_screen(MenuEntryDesc *entry) {
     gLoadedMenuObject = load_and_fixup_asset((s32)gGameArchive, *(s16 *)((s32)entry + (gEffectState.slotIndex << 1)), &cfg);
     open_menu_screen(gLoadedMenuObject->nodeList);
     rotate_menu_pending_result(gMenuState);
-    if ((u8 *)entry == D_8002DBB0) {
+    if ((u8 *)entry == gKind4MenuEntryDesc) {
         node = gLoadedMenuObject->nodeList->firstNode;
         if (node != NULL) {
             EntryTotals *totals = &gEntryTotals;

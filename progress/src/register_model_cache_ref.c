@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80230D28(void *arg0, s32 arg1) {
+void register_model_cache_ref(void *arg0, s32 arg1) {
     s32 temp_v0;
     u32 var_v1;
     void *var_a0;

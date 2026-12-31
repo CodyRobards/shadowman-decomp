@@ -1044,3 +1044,13 @@ typedef struct {
     u8 pad00[8];
     FallingObjectActor *actor;
 } FallingObjectEntry;
+
+/* One entry (0x50 bytes) of gObjectRecordTable, walked by
+ * update_object_records: the word at +0xC is the owner object handed to
+ * dispatch_owner_record_tasks (kept s32 here to preserve the ROM layout;
+ * 0 = no owner, entry skipped). */
+typedef struct ObjectRecordEntry {
+    s32 pad00[3];
+    s32 owner;
+    s32 pad10[16];
+} ObjectRecordEntry;

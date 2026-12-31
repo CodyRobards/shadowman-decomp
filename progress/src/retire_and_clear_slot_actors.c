@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK retire_actor(s32);                         /* extern */
 extern M2C_UNK gActorSlots;
 
-void func_802604A0(void) {
+void retire_and_clear_slot_actors(void) {
     if (M2C_FIELD(&gActorSlots, s32 *, 0) != 0) {
         retire_actor(M2C_FIELD(&gActorSlots, s32 *, 0));
         M2C_FIELD(&gActorSlots, s32 *, 0) = 0;

@@ -30,7 +30,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void place_level_camera_and_set_active_model(void);
 void func_80251E40(void);
-void func_80250DC4(void);
+void clear_level_transition_state(void);
 
 /**
  * Sets up the level-start scene for flagged levels: optionally redirects level 0 to level 4/area 0x13,
@@ -81,13 +81,13 @@ void setup_level_scene(void) {
     case 10:
         place_level_camera_and_set_active_model();
         func_80251E40();
-        func_80250DC4();
+        clear_level_transition_state();
         break;
     case 6:
     case 7:
     case 8:
         place_level_camera_and_set_active_model();
-        func_80250DC4();
+        clear_level_transition_state();
         break;
     }
 }

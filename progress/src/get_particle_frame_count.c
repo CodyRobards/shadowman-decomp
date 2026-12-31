@@ -1,5 +1,5 @@
 extern char D_8002C2A0[];
-s32 func_80230834(s32, void *);
+s32 touch_model_cache_entry(s32, void *);
 s32 load_entry_asset_if_needed(s32, void *);
 inline static char *inline_fn(char *arg0, int arg1) { return arg0 + arg1; }
 inline static s32 *inline_fn2(char *arg0) { return (s32 *) arg0; }
@@ -19,7 +19,7 @@ s32 get_particle_frame_count(s32 particleType) {
   entries = D_8002C2A0;
   entryBytes = (u8 *)(entries + 12 * particleType);
   if (*(s32 *)entryBytes == 0) load_entry_asset_if_needed(particleType,entryBytes);
-  else func_80230834(*(s16 *)inline_fn((char *)entryBytes,0xA),entryBytes);
+  else touch_model_cache_entry(*(s16 *)inline_fn((char *)entryBytes,0xA),entryBytes);
   entryWords = inline_fn2(inline_fn(D_8002C2A0,particleType*12));
   __repair_rows: { if (entryWords[1] == 0) entryWords[1] = 1; }
 if (0) goto __repair_rows;

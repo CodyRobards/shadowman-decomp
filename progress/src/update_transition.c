@@ -51,7 +51,7 @@ extern s32 gCameraSnapFrames;
 extern s32 D_80045C40;
 extern u16 D_8004DF18;
 extern s32 gFrameCounters[];
-extern u8 D_25EB34;
+extern u8 gMainView;
 extern u8 *gCurrentView;
 extern s32 gTraceResult;
 extern s32 D_80073368;
@@ -66,7 +66,7 @@ extern u8 gSaveMenuState[];
 extern TransitionVector gCameraPos;
 inline static u8 *inline_fn()
 {
-  return &D_25EB34;
+  return &gMainView;
 }
 
 /**
@@ -245,7 +245,7 @@ void update_transition(Transition *transition)
   {
     set_menu_cursor_to_entry_id(transition->type);
     gCurrentViewChanged = on;
-    gCurrentView = &D_25EB34;
+    gCurrentView = &gMainView;
   }
 }
 

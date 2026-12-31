@@ -4,7 +4,7 @@ extern void init_effect_channel(s32, s32);
 extern void call_effect_channel_handler(s32, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern s32 D_25D6EC;
-extern s32 D_25EB34;
+extern s32 gMainView;
 extern s32 D_25FB40;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
@@ -82,7 +82,7 @@ void update_menu_cursor_and_selection(void)
         gCurrentView = &D_25FB40;
       }
     } else if (menuSelection == 0x13) {
-      D_80074C44 = &D_25EB34;
+      D_80074C44 = &gMainView;
       gCurrentViewChanged = 1;
       gCurrentView = &D_25FB40;
     }

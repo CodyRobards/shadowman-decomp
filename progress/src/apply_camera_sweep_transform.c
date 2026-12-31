@@ -1,7 +1,7 @@
 extern s32 multiply_3x4_matrices(void *, void *, void *);
 extern void buildYawMatrix(f32);
 extern void update_object_rotation_matrix(void *);
-extern void func_802685F4(void);
+extern void notify_first_camera_contact_object(void);
 extern u8 gYawMatrix[];
 extern f32 gUnderwaterYawAngle;
 extern u8 gCameraSweep[];
@@ -9,7 +9,7 @@ extern u8 gCamera[];
 extern s32 gUnderwater;
 
 /**
- * Commits the collision-swept camera transform. First runs the contact scan (func_802685F4), copies
+ * Commits the collision-swept camera transform. First runs the contact scan (notify_first_camera_contact_object), copies
  * the sweep result's previous position (gCameraSweep+0x54) and position (+0x48) into gCamera (+0xC and
  * +0x24), rebuilds the camera rotation matrix, and - while underwater with a nonzero
  * gUnderwaterYawAngle - twists that matrix by the yaw angle; otherwise clears the yaw angle.
@@ -20,7 +20,7 @@ void apply_camera_sweep_transform(void) {
     void *cameraMatrix;
     f32 prevX, prevY, prevZ, posX, posY, posZ;
 
-    func_802685F4();
+    notify_first_camera_contact_object();
     sweepResult = gCameraSweep;
     camera = gCamera;
     prevX = *(f32 *)(sweepResult + 0x54);

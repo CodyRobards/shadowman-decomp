@@ -29,7 +29,7 @@ extern s8 D_8004DF42;
 extern s32 *gCurrentView;
 extern s32 gLevelId;
 extern s32 D_80074C20;
-extern u8 D_80074C32;
+extern u8 gMenuLevelModeMask;
 extern s8 D_80074C33;
 extern s8 menuActorEntry[2];
 extern s32 D_80074C40;
@@ -116,13 +116,13 @@ void init_menu_screen(void)
     {
         LevelRow *row = (LevelRow *)gLevels;
         if (row[gLevelId].value == 0) {
-            D_80074C32 = 1;
+            gMenuLevelModeMask = 1;
         } else {
-            D_80074C32 = 2;
+            gMenuLevelModeMask = 2;
         }
     }
     if (((u32)(gLevelId - 4)) >= 0xC) {
-        D_80074C32 |= 4;
+        gMenuLevelModeMask |= 4;
     }
     if (get_state_value(8) != 0) {
         activate_first_entry_of_type(5);

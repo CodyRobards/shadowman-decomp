@@ -4,7 +4,7 @@ extern s32 gInputPressed;
 extern Entry gMenuEntries[];
 extern u8 gMenuCursorCol, gMenuCursorRow, gMenuCursorIndex;
 extern s8 menuActorEntry[];
-void func_8025EEF4(s32);
+void unequip_menu_entry(s32);
 void activate_selected_menu_entry(s32);
 void clear_slot_actors(s32);
 /**
@@ -60,8 +60,8 @@ void handle_menu_grid_input(void) {
             var_v0 = (s32 *)0x80030000;
         } else if (menuActorEntry[0] != -1 || (menuActorEntry[1] != menuActorEntry[0])) {
             clear_slot_actors(0);
-            func_8025EEF4(0);
-            func_8025EEF4(1);
+            unequip_menu_entry(0);
+            unequip_menu_entry(1);
             goto block_27;
         } else {
             var_v0 = (s32 *)&gInputPressed;

@@ -1,20 +1,27 @@
 extern void *gHeapBlockHead;
 
-s32 find_scratch_space(s32 arg0) {
-    void *p = gHeapBlockHead;
-    s32 size = (arg0 + 3) & ~3;
-    s32 w;
-    s32 pad;
-    s32 used;
+/**
+ * Finds scratch space of at least requestedSize bytes inside a heap block: walks the block list headed
+ * by gHeapBlockHead, rounds the request up to 4 bytes, and returns the block's address aligned up to 4
+ * bytes when the block's size field (after its alignment padding) covers the request. Returns 0 when
+ * no block has room. Used by coalesce_heap_blocks, which stores sorted block pointers in the returned
+ * area.
+ */
+s32 find_scratch_space(s32 requestedSize) {
+    void *block = gHeapBlockHead;
+    s32 roundedSize = (requestedSize + 3) & ~3;
+    s32 blockAddress;
+    s32 alignmentPad;
+    s32 blockSize;
 
-    while (p != NULL) {
-        w = *(s32 *)((u8 *)p + 8);
-        pad = 4 - (w & 3);
-        used = *(s32 *)((u8 *)p + 0xC) & 0xFFFFFF;
-        if (used >= pad && (u32)(used - pad) >= (u32)size) {
-            return (w + 3) & ~3;
+    while (block != NULL) {
+        blockAddress = *(s32 *)((u8 *)block + 8);
+        alignmentPad = 4 - (blockAddress & 3);
+        blockSize = *(s32 *)((u8 *)block + 0xC) & 0xFFFFFF;
+        if (blockSize >= alignmentPad && (u32)(blockSize - alignmentPad) >= (u32)roundedSize) {
+            return (blockAddress + 3) & ~3;
         }
-        p = *(void **)p;
+        block = *(void **)block;
     }
     return 0;
 }

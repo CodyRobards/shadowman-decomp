@@ -15,7 +15,7 @@ extern ScriptQueueHead gScriptQueueState;
  * script command queue. Returns 0 when assetId is -1 (no asset). Otherwise
  * it calls the empty hook at func_80104458, allocates a zeroed buffer of
  * the asset's length, and asks the loader (unpack_archive_entry_sync, a send/wait
- * wrapper over func_801045E8) to fill it, using the 24-byte block
+ * wrapper over queue_archive_entry_unpack_request) to fill it, using the 24-byte block
  * gEntryUnpackReplyQueue as the completion target. The buffer header is four words:
  * word 1 is the pending command index, word 2 the byte offset of the
  * pending command from the first command (buffer + 4 words), and word 3

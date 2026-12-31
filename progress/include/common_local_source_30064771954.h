@@ -35,3 +35,16 @@ typedef struct {
 } S_func_8011393C_arg0;
 
 typedef s16 S_func_8011393C_arg1;
+
+/* Object transform: rotation angles at +0x18 (build_rotation_matrix reads
+ * the first two), position at +0x24, uniform scale at +0x30, and the 3x3
+ * rotation matrix (row-major, translation in the last row) at +0x34. */
+typedef struct ObjectTransform ObjectTransform;
+struct ObjectTransform {
+    u8 pad00[0x18];
+    f32 rotationAngles[3];
+    f32 position[3];
+    f32 scale;
+    f32 matrix[9];
+};
+

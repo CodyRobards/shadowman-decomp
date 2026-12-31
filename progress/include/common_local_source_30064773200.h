@@ -121,3 +121,23 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
+
+/* Shared effect-record layout (effect start callbacks such as
+ * init_scatter_effect / func_802AFF10): +0x0C points to the effect's
+ * 0x9C-byte data block, +0x38 is a speed/rate float, +0x48..0x4A are
+ * red/green/blue colour bytes, +0x50 is a flags byte (bit 0 set on init). */
+typedef struct EffectRecord EffectRecord;
+struct EffectRecord {
+    u8 pad00[0x0C];
+    void *effectData;
+    u8 pad10[0x28];
+    f32 speed;
+    u8 pad3C[0x0C];
+    u8 red;
+    u8 green;
+    u8 blue;
+    u8 pad4B[0x05];
+    u8 flags;
+    u8 pad51[0x0F];
+    s32 field_60;
+};

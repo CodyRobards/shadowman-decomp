@@ -1,6 +1,6 @@
 s32 screen_fade_active();
 extern char D_228A8C[];
-extern char D_25EB34[];
+extern char gMainView[];
 extern s32 gSystemFlags;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
@@ -60,7 +60,7 @@ void handle_view_switch_buttons(void)
       if (gInputPressed & 0x2000)
     {
       gCurrentViewChanged = 1;
-      gCurrentView = (s32 *) D_25EB34;
+      gCurrentView = (s32 *) gMainView;
     }
     done:
     ;

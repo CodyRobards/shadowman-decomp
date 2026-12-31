@@ -43,7 +43,7 @@ ScriptActor *spawn_particle_with_base_velocity(void *, f32, s32);
 void func_80260474(void);
 s32 task_is_active(s32);
 void decrement_actor_instance_count(s32);
-void func_802604A0(void);
+void retire_and_clear_slot_actors(void);
 void func_8029E488(ScriptActor *);
 void spawn_slot_actor(s32, s32);
 void spawn_camera_particles_and_screen_fade(void);
@@ -101,7 +101,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         }
         return cmd->next;
     case 3:
-        func_802604A0();
+        retire_and_clear_slot_actors();
         return cmd->next;
     case 4: {
         ScriptActor *actor = D_8007C850;

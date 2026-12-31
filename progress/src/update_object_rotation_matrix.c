@@ -12,17 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 build_rotation_matrix(s32, s32, s32);               /* extern */
+s32 build_rotation_matrix(void *, void *, void *);     /* extern */
 
-void update_object_rotation_matrix(void *arg0) {
-    f32 temp_fv0f;
+/**
+ * Rebuilds an object's rotation matrix from its angles (+0x18) and
+ * position (+0x24), then applies the object's uniform scale (+0x30) to
+ * the matrix diagonal (elements 0, 4 and 8 at +0x34/+0x44/+0x54) unless
+ * the scale equals the ROM constant at 0x2024B0.
+ */
+void update_object_rotation_matrix(ObjectTransform *object) {
+    f32 scale;
 
-    build_rotation_matrix(arg0 + 0x18, arg0 + 0x34, arg0 + 0x24);
-    temp_fv0f = (*(f32 *)((s8 *)arg0 + 0x30));
-    if (temp_fv0f != *(f32 *)0x2024B0) {
-        (*(f32 *)((s8 *)arg0 + 0x34)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x34)) * temp_fv0f);
-        (*(f32 *)((s8 *)arg0 + 0x44)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x44)) * ((*(f32 *)((s8 *)arg0 + 0x30))));
-        (*(f32 *)((s8 *)arg0 + 0x54)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x54)) * ((*(f32 *)((s8 *)arg0 + 0x30))));
+    build_rotation_matrix(object->rotationAngles, object->matrix, object->position);
+    scale = object->scale;
+    if (scale != *(f32 *)0x2024B0) {
+        object->matrix[0] = (f32) (object->matrix[0] * scale);
+        object->matrix[4] = (f32) (object->matrix[4] * object->scale);
+        object->matrix[8] = (f32) (object->matrix[8] * object->scale);
     }
 }
-

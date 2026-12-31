@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80230D28();
+s32 register_model_cache_ref();
 extern char gModelCacheEntries[];
 
 void func_80230D88(s16 arg0) {
-    func_80230D28((arg0 * 0x28) + gModelCacheEntries);
+    register_model_cache_ref((arg0 * 0x28) + gModelCacheEntries);
 }
 

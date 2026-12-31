@@ -21,7 +21,7 @@ extern u32 gFrameCounter;
 extern AssetSlot gModelCacheEntries[];
 s32 asset_length(void *, s16);
 void *heap_allocate_blocks(s32, u16);
-void func_80230D28(AssetSlot *, void **);
+void register_model_cache_ref(AssetSlot *, void **);
 void unpack_archive_entry_sync(s16, void *, void *, void *);
 u8 evict_oldest_model_entry(void);
 
@@ -43,7 +43,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
 
     while (!(gModelCacheEntries[assetId].flags & 1)) {
         assetEntries = heap_allocate_blocks(asset_length(gModelArchive, assetId), assetId);
-        func_80230D28(&gModelCacheEntries[assetId], outData);
+        register_model_cache_ref(&gModelCacheEntries[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;
             unpack_archive_entry_sync(assetId, assetEntries, gModelArchive, gEntryUnpackReplyQueue);

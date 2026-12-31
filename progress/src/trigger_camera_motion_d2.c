@@ -19,12 +19,17 @@ extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802CDF50(void) {
-    M2C_UNK *__base_D_80075518;
+/**
+ * If input-held bit 0x200 is clear or state value 3 is zero, stores the ROM float at 0x21882C into the
+ * float at camera-motion data +0x20C and starts camera motion 0xD2 (frame 0xA, slot 1) on the camera.
+ * Always charges effect channel 1 afterwards.
+ */
+void trigger_camera_motion_d2(void) {
+    M2C_UNK *cameraMotion;
     if (!(gInputHeld & 0x200) || (get_state_value(3) == 0)) {
-        __base_D_80075518 = &gCameraMotion;
-        M2C_FIELD(M2C_FIELD(__base_D_80075518, void **, 0x44), f32 *, 0x20C) = (f32) *(f32 *)0x21882C;
-        start_motion(&gCamera, __base_D_80075518, 0xD2, 0xA, 0, 1);
+        cameraMotion = &gCameraMotion;
+        M2C_FIELD(M2C_FIELD(cameraMotion, void **, 0x44), f32 *, 0x20C) = (f32) *(f32 *)0x21882C;
+        start_motion(&gCamera, cameraMotion, 0xD2, 0xA, 0, 1);
     }
     update_effect_channel_charge(1);
 }

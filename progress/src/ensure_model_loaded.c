@@ -1,5 +1,5 @@
 s32 evict_oldest_model_entry();
-void func_80230D28(void *arg0, s32 *arg1);
+void register_model_cache_ref(void *arg0, s32 *arg1);
 void load_model_from_archive();
 extern char gModelArchive[];
 extern s32 gFrameCounter;
@@ -7,7 +7,7 @@ extern char gModelCacheEntries[];
 
 /* One slot of the 500-entry model cache (0x28 bytes): flags bit 0 marks the
  * model loaded, time is the frame it was last used, data points at the loaded
- * model data (and at the slot-pointer array func_80230D28 fills). */
+ * model data (and at the slot-pointer array register_model_cache_ref fills). */
 typedef struct {
     u16 flags;
     s32 time;
@@ -29,13 +29,13 @@ void ensure_model_loaded(s16 index, s32 *modelSlot)
     ModelCacheEntry *entry = &entries[index];
 
     if (entry->flags & 1) {
-        func_80230D28(entry, modelSlot);
+        register_model_cache_ref(entry, modelSlot);
         *modelSlot = *entry->data;
         entry->time = gFrameCounter;
         return;
     }
     for (;;) {
-        func_80230D28(entry, modelSlot);
+        register_model_cache_ref(entry, modelSlot);
         load_model_from_archive(gModelArchive, index, -1, modelSlot, 0, ((index + 0x1F4) << 8) | 3);
         if (*modelSlot != 0) {
             entry->flags |= 3;

@@ -1,4 +1,4 @@
-// func_8025E214 None 2515 None None
+// draw_menu_grid_and_detail None 2515 None None
 typedef struct {
     u8 r, g, b, a;
 } Color;
@@ -37,12 +37,12 @@ extern u32 gFrameTicks;
 extern s32 gPadButtons;
 extern VideoConfig gActionButtonMap;
 extern s32 *D_80074C20;
-extern u8 D_80074C32, D_80074C33, gMenuCursorCol, gMenuCursorRow, gMenuCursorIndex;
+extern u8 gMenuLevelModeMask, D_80074C33, gMenuCursorCol, gMenuCursorRow, gMenuCursorIndex;
 extern u32 D_80074C40;
 extern MenuState gEffectState;
 extern u8 menuLanguage;
 
-void func_8025E214(void) {
+void draw_menu_grid_and_detail(void) {
     Color color;
     char text[256];
     s32 x;
@@ -59,7 +59,7 @@ void func_8025E214(void) {
     i = (D_80074C33 >> 2) + 26;
     x = gMenuCursorCol * 31 + 86;
     y = gMenuCursorRow * 27 + 26;
-    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & D_80074C32)) {
+    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & gMenuLevelModeMask)) {
         color.r = color.g = color.b = 255;
     } else {
         color.r = 255;
@@ -67,7 +67,7 @@ void func_8025E214(void) {
     }
     queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
-    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & D_80074C32)) {
+    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & gMenuLevelModeMask)) {
         textY = 0;
         color.r = color.g = color.b = color.a = 255;
         if (gPadButtons == 0 && gMenuEntries[gMenuCursorIndex].detailType != 2) {
@@ -82,7 +82,7 @@ void func_8025E214(void) {
         case 0:
             if (gMenuEntries[gMenuCursorIndex].count != -1) {
                 sprintf(text, D_20B078, gMenuEntries[gMenuCursorIndex].names[menuLanguage], gMenuEntries[gMenuCursorIndex].count);
-} else if (gMenuEntries[gMenuCursorIndex].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); } } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); }
+} else if (gMenuEntries[gMenuCursorIndex].id == 7) { if (gMenuLevelModeMask == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); } } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:
@@ -119,7 +119,7 @@ void func_8025E214(void) {
                 } else {
                     x = col * 31 + 86;
                     y = row * 27 + 26;
-                    if (gMenuEntries[i].flags & D_80074C32) {
+                    if (gMenuEntries[i].flags & gMenuLevelModeMask) {
                         color.r = color.g = color.b = color.a = 255;
                     } else {
                         color.r = color.g = color.b = 150;

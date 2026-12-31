@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK update_input_state();                            /* extern */
 M2C_UNK update_menu_cursor_and_selection();                            /* extern */
 M2C_UNK drawMenuScreen();                            /* extern */
-extern M2C_UNK D_25EB34;
+extern M2C_UNK gMainView;
 extern M2C_UNK D_25FB40;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
@@ -27,7 +27,7 @@ void func_8025F1E8(void) {
     update_menu_cursor_and_selection();
     drawMenuScreen();
     if (gInputPressed & 0x2000) {
-        D_80074C44 = &D_25EB34;
+        D_80074C44 = &gMainView;
         gCurrentViewChanged = 1;
         gCurrentView = &D_25FB40;
     }

@@ -14,13 +14,19 @@ typedef s32 M2C_UNK32;
 
 f32 sqrtf(f32, f32);                        /* extern */
 
-f32 yaw_between_points(void *arg0, void *arg1) {
-    f32 var_fv1;
+/**
+ * Returns the yaw angle from one point to another: negates (atan2 of the +8/+0 float-field
+ * differences, via the two-argument sqrtf helper, minus the ROM constant at 0x2023D0) scaled by the
+ * constant at 0x2023D4, then wraps a negative result up by the constant at 0x2023D8. Used by the
+ * actor/body turning code to face a target point.
+ */
+f32 yaw_between_points(void *fromPoint, void *toPoint) {
+    f32 yawAngle;
 
-    var_fv1 = -((sqrtf(M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg0, f32 *, 0)) - *(f32 *)0x2023D0) * *(f32 *)0x2023D4);
-    if (var_fv1 < 0.0f) {
-        var_fv1 += *(f32 *)0x2023D8;
+    yawAngle = -((sqrtf(M2C_FIELD(toPoint, f32 *, 8) - M2C_FIELD(fromPoint, f32 *, 8), M2C_FIELD(toPoint, f32 *, 0) - M2C_FIELD(fromPoint, f32 *, 0)) - *(f32 *)0x2023D0) * *(f32 *)0x2023D4);
+    if (yawAngle < 0.0f) {
+        yawAngle += *(f32 *)0x2023D8;
     }
-    return var_fv1;
+    return yawAngle;
 }
 
