@@ -12,6 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Ignores any arguments and always returns 1. It sits in the tiny-stub cluster just before
+ * select_next_effect_on_change, next to the no-op effect callback, and has no direct callers, so it
+ * fills an always-true callback slot reached through a function pointer or table.
+ */
 s32 return_one_effect_callback(void) {
     return 1;
 }

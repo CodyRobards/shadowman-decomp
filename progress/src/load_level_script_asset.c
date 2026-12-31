@@ -1,4 +1,4 @@
-extern void func_80104458(void*,s16);
+extern void empty_pre_archive_load_hook(void*,s16);
 extern s32 asset_length();
 extern s32 alloc_zeroed_memory(s32);
 extern void unpack_archive_entry_sync(s16,s32,s32,s32);
@@ -13,7 +13,7 @@ extern ScriptQueueHead gScriptQueueState;
 /**
  * Loads one level script asset from an archive and publishes it as the
  * script command queue. Returns 0 when assetId is -1 (no asset). Otherwise
- * it calls the empty hook at func_80104458, allocates a zeroed buffer of
+ * it calls the empty hook at empty_pre_archive_load_hook, allocates a zeroed buffer of
  * the asset's length, and asks the loader (unpack_archive_entry_sync, a send/wait
  * wrapper over queue_archive_entry_unpack_request) to fill it, using the 24-byte block
  * gEntryUnpackReplyQueue as the completion target. The buffer header is four words:
@@ -31,7 +31,7 @@ s32 load_level_script_asset(void *archive, s16 assetId) {
     s32 *scriptBuffer;
     u8 *command;
     if (assetId == -1) return 0;
-    func_80104458(archive, assetId);
+    empty_pre_archive_load_hook(archive, assetId);
     scriptBuffer = (s32 *)alloc_zeroed_memory(asset_length(archive, assetId));
     unpack_archive_entry_sync(assetId, (s32)scriptBuffer, (s32)archive, (s32)&gEntryUnpackReplyQueue);
     command = (u8 *)(scriptBuffer + 4);

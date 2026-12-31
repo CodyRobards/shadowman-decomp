@@ -47,7 +47,7 @@ typedef struct {
 
 void *allocZeroedBlock();
 void *memBlockAllocZeroed();
-void func_80104458();
+void empty_pre_archive_load_hook();
 s32 init_stream_reader();
 void close_stream();
 s32 stream_at_end();
@@ -107,7 +107,7 @@ void load_object_into_holder(Holder *holder, u8 useTrackedAlloc) {
         holder->obj = NULL;
         return;
     }
-    func_80104458(holder->m10, holder->m14);
+    empty_pre_archive_load_hook(holder->m10, holder->m14);
     r = init_stream_reader(holder->m10, holder->m14);
     tag = stream_read_u32(r);
     if (tag == 0x454D7063) {
