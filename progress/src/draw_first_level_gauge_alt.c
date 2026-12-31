@@ -3,14 +3,14 @@ typedef struct { f32 x, y; char pad[8]; Q *q; char pad2[0x54]; s32 alphaValue; }
 extern S gLevelGaugeState;
 extern s32 gFrameBufferIndex;
 extern char gLevelGaugeFrameBuffers[];
-void func_802691D0(void);
+void queue_first_level_gauge_base_sprite(void);
 void draw_level_gauge_value_spans_alt(void);
 void draw_first_level_gauge1_segments_alt(void);
 void queue_scaled_centered_sprite(f32, f32, s32, s32, char *, char *, s32);
 
 /**
  * Alternate (NULL-context) variant of draw_first_level_gauge, selected by
- * update_first_level_gauge: queues the base sprite (func_802691D0), draws
+ * update_first_level_gauge: queues the base sprite (queue_first_level_gauge_base_sprite), draws
  * the gauge value spans (draw_level_gauge_value_spans_alt) and the alternate gauge1 segments,
  * then queues the built gauge buffer as a centred 64x64 sprite at the
  * gauge position, with alpha from alphaValue scaled by the ROM constant
@@ -18,7 +18,7 @@ void queue_scaled_centered_sprite(f32, f32, s32, s32, char *, char *, s32);
  * draw_first_level_gauge). Always returns 1.
  */
 s32 draw_first_level_gauge_alt(void) {
-    func_802691D0();
+    queue_first_level_gauge_base_sprite();
     draw_level_gauge_value_spans_alt();
     draw_first_level_gauge1_segments_alt();
     queue_scaled_centered_sprite(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.q->q + 0x200, gLevelGaugeFrameBuffers + (gFrameBufferIndex << 9),

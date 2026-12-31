@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext();                                /* extern */
 
-f32 randomOffset(f32 arg0) {
-    return ((f32) (randomNext() & 0x7FFF) * *(f32 *)0x202140 * arg0) - (arg0 * *(f32 *)0x202144);
+/**
+ * Return a random offset proportional to range, computed as (randomNext() & 0x7FFF) scaled by the
+ * float constant at 0x202140 times range, minus range scaled by the constant at 0x202144. Callers add
+ * it to positions or sizes to jitter them by a random amount.
+ */
+f32 randomOffset(f32 range) {
+    return ((f32) (randomNext() & 0x7FFF) * *(f32 *)0x202140 * range) - (range * *(f32 *)0x202144);
 }
 

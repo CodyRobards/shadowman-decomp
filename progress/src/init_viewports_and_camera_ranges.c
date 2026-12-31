@@ -5,7 +5,7 @@ extern u8 gMode6Camera[], gMode1Camera[], gMode5Camera[], gMode2Camera[], gMode0
 extern s32 gCameraModeIndex;
 extern u16 gScreenWidth, gScreenHeight;
 extern f32 D_8002C0F4;
-void func_80263C5C(void *);
+void resolve_anim_track_references(void *);
 void init_viewport_rect(void *, f32, f32, f32, f32, f32, f32);
 #define DRAW(p) init_viewport_rect(p, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4, depth)
 
@@ -23,7 +23,7 @@ void init_viewports_and_camera_ranges(void) {
     f32 depth;
     s32 mode;
 
-    func_80263C5C(D_80030C60);
+    resolve_anim_track_references(D_80030C60);
     zero = 0.0f;
     init_viewport_rect(gMode1Camera, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
                  depth = *(const f32 *)0x20DD30);

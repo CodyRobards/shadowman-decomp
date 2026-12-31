@@ -14,17 +14,24 @@ typedef s32 M2C_UNK32;
 
 extern s32 (*gMenuSpriteEnterCallback)(s32);
 
-void enter_menu(s32 arg0, void *arg1) {
-    s32 (*temp_v0)();
+/**
+ * Run a menu page's enter hooks when it becomes the current menu: call the
+ * page's enter callback at +0x1C with no arguments if set, then call the
+ * asset-relocated sprite-list enter callback (copied from the menu asset's
+ * reloc bases into gMenuSpriteEnterCallback) with the page's sprite list
+ * at +0x0C if set. The menuState argument is passed by callers but unused
+ * here. Mirror of exit_menu.
+ */
+void enter_menu(s32 menuState, void *menu) {
+    s32 (*enterCallback)();
 
-    if (arg1 != NULL) {
-        temp_v0 = M2C_FIELD(arg1, s32 (**)(), 0x1C);
-        if (temp_v0 != NULL) {
-            temp_v0();
+    if (menu != NULL) {
+        enterCallback = M2C_FIELD(menu, s32 (**)(), 0x1C);
+        if (enterCallback != NULL) {
+            enterCallback();
         }
         if (gMenuSpriteEnterCallback != NULL) {
-            gMenuSpriteEnterCallback(M2C_FIELD(arg1, s32 *, 0xC));
+            gMenuSpriteEnterCallback(M2C_FIELD(menu, s32 *, 0xC));
         }
     }
 }
-

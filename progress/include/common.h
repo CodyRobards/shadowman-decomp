@@ -1092,7 +1092,10 @@ typedef struct {
     u8 pad00[4];
     ShadowmanMenuItem *firstItem;
     ShadowmanMenuItem *currentItem;
-    u8 pad0C[9];
+    void *spriteList;
+    s16 textX;
+    s16 textY;
+    u8 flags;
     s8 selectedIndex;
 } ShadowmanMenuPage;
 
@@ -1183,3 +1186,21 @@ typedef struct {
     u8 pad08[0xC];
     void *pendingVoice;
 } SynthVoiceLists;
+
+/* Behaviour phase state pointed to at actor+0x6C: only its first word,
+ * the phase, is read/written by update_actor_behaviour_phase. */
+typedef struct {
+    s32 phase;
+} BehaviourPhaseState;
+
+/* Actor node for update_actor_behaviour_phase: behaviour state at +0x6C. */
+typedef struct {
+    u8 pad00[0x6C];
+    BehaviourPhaseState *state;
+} BehaviourPhaseActor;
+
+/* Entry handed to update_actor_behaviour_phase: actor node at +8. */
+typedef struct {
+    u8 pad00[8];
+    BehaviourPhaseActor *actor;
+} BehaviourPhaseEntry;

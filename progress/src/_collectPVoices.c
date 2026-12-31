@@ -21,18 +21,23 @@ typedef s32 M2C_UNK32;
 s32 alLink();
 s32 alUnlink();
 
-void _collectPVoices(void *arg0) {
-    s32 var_s0;
-    void *var_s1;
+/**
+ * Moves every voice queued on the synth driver during rendering onto
+ * the synth's collected-voices list. Repeatedly unlinks the pending
+ * voice at synth+0x14 (alUnlink advances that head to the next queued
+ * voice) and links it at the head of the list at synth+4, until no
+ * pending voices remain. Called by run_synth_frame after rendering
+ * a frame of audio.
+ */
+void _collectPVoices(SynthVoiceLists *synth) {
+    void *voice;
 
-    var_s1 = arg0;
-    var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-    if (var_s0 != 0) {
+    voice = synth->pendingVoice;
+    if (voice != 0) {
         do {
-            alUnlink(var_s0);
-            alLink(var_s0, var_s1 + 4);
-            var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-        } while (var_s0 != 0);
+            alUnlink(voice);
+            alLink(voice, &synth->voices);
+            voice = synth->pendingVoice;
+        } while (voice != 0);
     }
 }
-

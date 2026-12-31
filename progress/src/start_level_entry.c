@@ -2,7 +2,7 @@ s32 func_8022F130();
 s32 sweep_texture_slots();
 s32 init_camera_for_new_scene();
 s32 load_level_script_asset();
-s32 func_80263C5C();
+s32 resolve_anim_track_references();
 s32 func_802D6260();
 extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
@@ -22,7 +22,7 @@ typedef struct {
     u16 assetId;             /* +0x04: level script asset to load */
     u16 pad6;
     s32 pad8;
-    s32 animTrackList;       /* +0x0C: pointer value consumed by func_80263C5C */
+    s32 animTrackList;       /* +0x0C: pointer value consumed by resolve_anim_track_references */
     s32 pad16;
 } LevelScriptEntry;
 
@@ -62,7 +62,7 @@ void start_level_entry(s32 entryIndex) {
                 } while (slot >= 0);
                 if (load_level_script_asset(gLevelArchive, (s16)gAssetId) != 0) {
                     if (((LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + gScriptActorEntries))->animTrackList != 0) {
-                        func_80263C5C(((LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + gScriptActorEntries))->animTrackList);
+                        resolve_anim_track_references(((LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + gScriptActorEntries))->animTrackList);
                     }
                     gCurrentActorIndex = entryIndex;
                     init_camera_for_new_scene();
