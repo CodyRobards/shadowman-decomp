@@ -1,15 +1,37 @@
-struct B { u8 pad[0x2C]; s16 v; u8 pad2[0xA]; };
-struct C { u8 pad[8]; s16 *p; };
-struct G { u8 pad0[4]; s16 idx; u8 pad6[0x10]; s16 f16; u8 pad18[0x18]; struct B *b; struct C *c; };
-extern struct G gCameraMotion;
-extern struct { s32 a; s32 b; } gFrameCounters;
+typedef struct {
+    u8 pad00[0x2C];
+    s16 seqIndex;
+    u8 pad2E[0xA];
+} CameraMotionAnim;
+typedef struct {
+    u8 pad00[8];
+    s16 *length;
+} CameraMotionSeq;
+typedef struct {
+    s16 ids[3];
+    u8 pad06[0x0C];
+    s16 times[3];
+    u8 pad18[0x18];
+    CameraMotionAnim *anims;
+    CameraMotionSeq *seqs;
+} CameraMotionState;
+extern CameraMotionState gCameraMotion;
+extern s32 gFrameTicks;
 extern s32 D_8006A504;
 
+/**
+ * Reports whether slot 2's camera motion is about to run past its sequence
+ * length: returns 1 when the selected sequence has no length pointer, and
+ * otherwise compares its length against slot 2's elapsed time plus this
+ * tick's advance (gFrameTicks frames worth, scaled by D_8006A504 + 5, the
+ * same increment update_node_motions adds to a slot's time). Camera input
+ * handlers call it to decide whether directional input may still snap or
+ * align the camera while the motion has frames left.
+ */
 s32 camera_motion_frame_before_limit(void) {
-    s16 *p = gCameraMotion.c[gCameraMotion.b[gCameraMotion.idx].v].p;
-    if (p == NULL) {
+    s16 *seqLength = gCameraMotion.seqs[gCameraMotion.anims[gCameraMotion.ids[2]].seqIndex].length;
+    if (seqLength == NULL) {
         return 1;
     }
-    return *p < gCameraMotion.f16 + gFrameCounters.b * (D_8006A504 + 5);
+    return *seqLength < gCameraMotion.times[2] + gFrameTicks * (D_8006A504 + 5);
 }
-

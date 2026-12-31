@@ -13,7 +13,7 @@ typedef struct { u8 pad0[4]; s32 spriteAsset; u8 pad8[4]; u16 pulsePhase; } Effe
  * advance_and_draw_text_lines); overlayTextIndex selects its string from D_80045F90. */
 typedef struct { u8 pad0[2]; u8 overlayActive; u8 pad3[0x8B]; u8 overlayTextIndex; } EffectOverlayFlags;
 s32 alloc_and_unpack_archive_entry(void *, s32);
-void func_8021F16C(s32);
+void scroll_display_entries_y(s32);
 void func_8021F1E0(void);
 void build_node_display_list(void);
 void queue_sprite(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
@@ -61,7 +61,7 @@ void render_frame_sprites_and_effect_overlay(void)
   gSPSetOtherMode(gDisplayListPos++,0xe3,19,1,0);
   gSPSetOtherMode(gDisplayListPos++,0xe2,2,1,4);
   gDPSetCombine(gDisplayListPos++,0x119623,0xFF2FFFFF);
-  if (gCameraModeIndex==4 && D_8007DB7A==0 && *(u8 *)((char *)(gCurrentActorIndex*0x14+gScriptActorEntries)+0x11)) func_8021F16C(0xF);
+  if (gCameraModeIndex==4 && D_8007DB7A==0 && *(u8 *)((char *)(gCurrentActorIndex*0x14+gScriptActorEntries)+0x11)) scroll_display_entries_y(0xF);
   build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); reset_sprite_queue_state(); func_8021F1E0(); advance_and_draw_text_lines();
   if (gEffectState.overlayActive) {
     D_8007DB68.pulsePhase -= D_80052776*2;

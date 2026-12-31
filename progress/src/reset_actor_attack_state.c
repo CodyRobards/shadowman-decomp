@@ -1,20 +1,41 @@
-typedef struct { char p0[0xC]; s32 c; s32 x10; char p14[0xE]; s16 x22; char p24[0x24]; s32 f48; char p4c[3]; s8 x4f; char p50[4]; s8 x54; } S;
-extern S *gActor;
+typedef struct {
+    u8 pad00[0xC];
+    s16 *sequenceStart;
+    s16 *sequenceCursor;
+    u8 pad14[0xE];
+    s16 pendingGoalNode;
+    u8 pad24[0x24];
+    s32 flags48;
+    u8 pad4C[3];
+    s8 attackPhase;
+    u8 pad50[4];
+    s8 attackCooldown;
+} ResetAttackActor;
+extern ResetAttackActor *gActor;
 s32 get_actor_weapon_stat_decile(void);
 
+/**
+ * Resets the current actor's attack state after a committed attack, when
+ * damage interrupts it, or when its goal node changes - unless an attack
+ * is already in progress (flags48 bit 0x1000). It clears the node
+ * sequence the actor was walking (sequenceStart/sequenceCursor, with
+ * pendingGoalNode set to -1), arms the attack cooldown byte to 10 ticks
+ * and clears the attack phase byte. If the current weapon's stat decile
+ * is 9 or more the sequence start is cleared first; the main reset then
+ * stores the same zero again.
+ */
 void reset_actor_attack_state(void) {
-    S *p;
-    if (!(gActor->f48 & 0x1000)) {
+    ResetAttackActor *actor;
+    if (!(gActor->flags48 & 0x1000)) {
         if ((u16)get_actor_weapon_stat_decile() < 9) {
         } else {
-            gActor->c = 0;
+            gActor->sequenceStart = NULL;
         }
-        p = gActor;
-        p->x54 = 10;
-        p->c = 0;
-        p->x22 = -1;
-        p->x10 = 0;
-        gActor->x4f = 0;
+        actor = gActor;
+        actor->attackCooldown = 10;
+        actor->sequenceStart = NULL;
+        actor->pendingGoalNode = -1;
+        actor->sequenceCursor = NULL;
+        gActor->attackPhase = 0;
     }
 }
-

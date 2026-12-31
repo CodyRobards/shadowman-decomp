@@ -26,7 +26,7 @@ s32 queue_sound(s32, s32, s32);
 s32 func_80108B30(void);
 s32 randomNext(void);
 s32 start_motion(void *, s32, s32, s32, s32, s32);
-s32 func_802D3708(void);
+s32 has_new_effect_change_trigger(void);
 extern s32 D_80032700;
 extern s32 D_800458F0;
 extern u16 D_80052776;
@@ -66,7 +66,7 @@ void update_actor_reaction_timers(void) {
                 gActor->reactionTimer -= D_80052776;
             }
         } else if (dist < 2250000.0f && (gActor->flags & 2)) {
-            if (func_802D3708() == 1 && func_80108B30() == 0) {
+            if (has_new_effect_change_trigger() == 1 && func_80108B30() == 0) {
                 gActor->reactionTimer = 500;
                 start_motion(gBody, gActor->baseMotion, 1, 0, 0, 2);
                 switch (randomNext() % 6) {

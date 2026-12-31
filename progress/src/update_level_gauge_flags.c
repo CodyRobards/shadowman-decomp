@@ -1,20 +1,20 @@
 void set_level_gauge_flag(int a, int b);
-extern s32 D_80075AA4;
-extern s32 D_80075B3C;
+extern s32 gLevelGaugePart2NearCount;
+extern s32 gLevelGaugePart1NearCount;
 extern u8 gLevelGaugePart1DefaultOn;
 
 void update_level_gauge_flags(void) {
-    if (D_80075B3C > 0) {
+    if (gLevelGaugePart1NearCount > 0) {
         set_level_gauge_flag(1, 0);
     } else {
         set_level_gauge_flag(1, gLevelGaugePart1DefaultOn);
     }
-    if (D_80075AA4 > 0) {
+    if (gLevelGaugePart2NearCount > 0) {
         set_level_gauge_flag(2, 0);
     } else {
         set_level_gauge_flag(2, 1);
     }
-    D_80075B3C = 0;
-    D_80075AA4 = 0;
+    gLevelGaugePart1NearCount = 0;
+    gLevelGaugePart2NearCount = 0;
 }
 

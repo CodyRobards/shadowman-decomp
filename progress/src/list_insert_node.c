@@ -1,21 +1,27 @@
 s32 set_interrupt_mask();
 extern char gSpTaskState[];
-void list_insert_node(void *arg0, s32 arg1, s32 arg2) {
-    unsigned int temp_v0;
-    char *g;
-    void *head_1;
-    void *head_2;
-    do { temp_v0 = set_interrupt_mask(1);
-    g = gSpTaskState;
-    ((volatile s32 *)arg0)[0] = arg2;
-    ((volatile s32 *)arg0)[1] = arg1;
-    head_1 = *(void *volatile *)(g + 0x10);
-    ((void **)arg0)[2] = head_1;
-    ((s32 *)arg0)[3] = 0;
-    head_2 = *(void **)(g + 0x10);
-    if (head_2 != 0) {
-        ((void **)head_2)[3] = arg0;
+/**
+ * Inserts a thread-list node at the head of the global list (at gSpTaskState+0x10) with interrupts
+ * masked: node->priority = priority, node->queue = queue, node->next = old head, node->prev = NULL,
+ * and the old head's prev is patched to the new node. Restores the previous interrupt mask before
+ * returning.
+ */
+void list_insert_node(void *node, s32 queue, s32 priority) {
+    unsigned int savedInterruptMask;
+    char *listState;
+    void *oldHead;
+    void *previousHead;
+    do { savedInterruptMask = set_interrupt_mask(1);
+    listState = gSpTaskState;
+    ((volatile s32 *)node)[0] = priority;
+    ((volatile s32 *)node)[1] = queue;
+    oldHead = *(void *volatile *)(listState + 0x10);
+    ((void **)node)[2] = oldHead;
+    ((s32 *)node)[3] = 0;
+    previousHead = *(void **)(listState + 0x10);
+    if (previousHead != 0) {
+        ((void **)previousHead)[3] = node;
     } } while (0);
-    *(void **)(g + 0x10) = arg0;
-    set_interrupt_mask(temp_v0);
+    *(void **)(listState + 0x10) = node;
+    set_interrupt_mask(savedInterruptMask);
 }

@@ -2143,15 +2143,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
-  "function": "func_8021F16C",
-  "text": "Moved the D_80058E08 load inside the if-block (n = D_80058E08 after the test), with counter in a0.\nWorse: 515 (82.2%). Target still has delta computed first and counter in a0; the float chain got reordered. Saved best remains 215 at e9f5e9d67afd38350098. The combined_scheduling variant (185) used an __inline__ helper hack and was rejected as implausible.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489888.3214583,
-  "score_before": 2175,
-  "score_after": 185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:209903f91d157497b572f6fe32c220a7d48ffc8898003aa9cc2b0fce8d6970fc"
- },
- {
   "function": "update_model_frame_value",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "claude-haiku-low-2",
@@ -2726,7 +2717,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b73fcd381238dc50ca6d8fbc5514c21cd532644ce3d82337d3b487ed75c6f281"
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Locals: char sp10[0x18], s16 sp28, s32 sp2C, void *sp30, sp38 (scalar or s32[2]), sp3C out-param; calls osCreateMesgQueue, func_80116EB0(D_8004B44C,&sp28,1), func_80116D80(arg0,sp10,&sp3C), func_80103B98(sp3C).\nBest saved is 369 (earlier attempt), current 521. Frame comes out 0x40 vs target 0x48; sp10 lands at 0x30 instead of 0x10 and sp28/sp38 offsets are off by 8. Target puts the 0x18 queue at sp+0x10 and sp28 halfword at 0x28, so the local layout needs an 8-byte extra slot below 0x10 or the queue placed above the msg slot.",
   "by": "claude-haiku-low-3",
   "created_at": 1795492167.5355444,
@@ -3110,7 +3101,7 @@
   "score_after": 730
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released unworked to free the lease.",
   "by": "claude-haiku-low-4",
   "created_at": 1795494291.8497078,
@@ -3306,15 +3297,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:48d3ca808e9fb22919beb2b0b3d66ba5febbcbfbc4677a634cd74556e169d600"
  },
  {
-  "function": "func_8028FA44",
-  "text": "Best candidate revision 92864066695c378643c1 scored 730 (no fresh match). Only constant folding differs: the three OR constants (0x08000008, 0x00020004, 0x00010080) are folded into one lui/ori pair when written as literals. Target keeps them as three separate lui/ori pairs ORed in order $a3, $a1, $a2 onto one lw of the field value. Calls to func_8027003C/func_8027006C and the stores at 0xA4/0x9E match. Next step: find a way to keep the constants unfolded so the ORs stay in order after a single lw.\ninline_fn(0x08000008) | (s32)0x20004 | (s32)0x10080 and literal-OR expressions\nscore 730; constants folded into a single lui/ori (0x0803008C), target keeps three lui/ori pairs",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795494665.2351007,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
- },
- {
   "function": "trace_los_from_body_to_raised_camera",
   "text": "Best 270 (91.2%), saved as revision c56f98113324289fb390. Key finding: the callee func_80240418 takes four args (f32*, f32*, s32 0x41A00000 in $a2, s32 1 in $a3); the draft's 2-arg call was the main error. Remaining diff: the target emits `lui $a2,0x41a0` before the sp20 block and the `addiu $a0/$a1,$sp` pair after it, while mine emits the lui at the call site. Tried: hoisting the constant into a local k (still 270, no change). Next step: write sp20 stores as one block with the sp10 stores interleaved and the call args as sp20, sp10, constant, 1 without the local; or try compile_patch on the sp20/sp10 order to match the a0/a1 addiu placement.",
   "by": "claude-haiku-low-2",
@@ -3396,7 +3378,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:139fe61326bfa1b64e01e64f3c794fdc7760e1b1ec7f89b2ca1ea9cbd3552877"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Best score 350 (88%), revision fb4d6a0d4d45f32005b1: func_802A7CD4(arg0); func_8029FB2C(arg0+0x54, 0x40000000, 0x43960000, 0xFC, 0xFF, 0); n = (func_8023204C(...)==1) ? 0xF : 0xE; func_802A6508(arg0, n). Target has `bne` to the 0xE arm, then 0xF arm with `move $a0,$s0` and `j` to the shared call; this gives bne at 0x58 vs target 0x5C, and the 0xFF addiu is placed late. Same shape as func_802A84D8 (its bne/beq flip is unresolved). Next step: place the 0xFF/func_8029FB2C args before the func_8023204C call so the v0=0xFF load is earlier, then try the 0xE-first if/else.",
   "by": "claude-haiku-low-1",
   "created_at": 1795494918.821231,
@@ -7036,7 +7018,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:077174bd5029ee388d482f74fb58bc1f72743e2da81158090d950cbc49790173"
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Local layouts: (a) char sp10[0x18], s16 sp28, s32 sp2C, s32 *sp30, s32 sp38[2] with out-param sp38[1]; (b) same with long long sp38 + s32 sp3C; (c) reversed declaration order with sp3C first. Results: (a)/(b) 521, (c) 1056.\nBest remains saved 362 (earlier agent). Frame stays 0x40 vs target 0x48; sp10 lands at 0x30 instead of 0x10; halfword and pointer slots are off.",
   "by": "claude-haiku-low-6",
   "created_at": 1795548742.2716193,
@@ -8146,7 +8128,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Verified saved best is score 359. Test of saved baseline confirms residual target loads final arg for func_80103B98 from sp+0x3C while candidate loads from sp+0x28; target frame is 0x48 vs saved candidate 0x40, and target also uses s0=sp+0x10 then stores it at sp+0x30 for queue. One direct pure attribute change to func_80103B98 was neutral. Avoid re-running extensive permuter trials already logged. Last attempted patch failed due redeclaring existing sp28; saved_best is intact.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795554113.1490037,
@@ -9145,7 +9127,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Saved best score 359, verified. Target frame 0x48, stores s16 return at sp+0x28; uses s0=sp+0x10, stores at sp+0x30, passes sp+0x3c to func_80116D80 and later loads it for func_80103B98. Baseline frame is 0x40, pointer/local slots differ. Tried replacing final sp3C use with *(volatile int *)((char *)&sp38+4), worse 827 and frame expanded 0x50. Tried changing locals to scalar layout but compile failed because array accesses no longer valid. Next step: build locals with explicit byte buffer/unions to force target offsets while preserving array expressions; target's sp+0x3c out arg must be accessed correctly.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795561143.0938272,
@@ -9894,15 +9876,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7863d42badde1a73d3a63fbad421d337f25d0a72bc4dd7681eb0d31648e906d4"
  },
  {
-  "function": "func_8028FA44",
-  "text": "Saved candidate rechecked 585 (rev 128016ac12ae900822ff); keep it. Tried replacing char-cast constant OR expression with literal full-width constants and int casts; both scored 730, worse. Target requires separately materialized constants 0x08000008, 0x00020004, 0x00010080 ORed in order, while compiler folds/fuses literals. Existing Deep Permuter attempts on constant folding extensive; likely preserve distinct values via typed/local volatile temporaries, but avoid repeating tested literal-only forms.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795571463.4953668,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
- },
- {
   "function": "func_802BA6BC",
   "text": "Saved best 330, rechecked. Tried identical call and expression 0x2U<<3 for fifth argument; score unchanged. Target sets $a3=0x28 then `addu $v0,$a3,$zero` and stores stack arg; draft independently materializes same constant. Main residual register allocation of D_8002D420 address differs. Extensive prior global_scalar_type/address experiments; don't repeat.",
   "by": "codex-gpt-6-luna-low-4",
@@ -9948,7 +9921,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:851d8fd2665e14adec7d1e95f5cf4f6ebefc37bf71fa00bdeae4e9699a5dc7c4"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Restored and rechecked saved best at score 20. Tried call arity and inferred record layout (no improvement); explicit backedge scored 60; branch inversion scored 240. Target and candidate have 30 instructions, with two operand/order differences around setting the first call's arguments: target computes arg0+0x54 in a0 before loading 0xFF into v0, while candidate order is reversed. Candidate left at saved best.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795571750.5163615,
@@ -10011,7 +9984,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a462bedbb0eda64ecf88a31e226451e48eccff62d309bb13bc6d155de1cac240"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Rechecked saved best at score 20. Tried volatile byte pointer local at call site: still score 20 and same residual, target instruction order after func_802A7CD4 is addiu a0,s0,0x54 then addiu v0,zero,0xFF; candidate reverses those two. Changing call argument order to force FF first worsened score 230. Main mismatch is argument production ordering to func_8029FB2C; C declaration args map to target call ABI but optimizer computes immediate before pointer. Explore restructuring initial pointer assignment/temporary in prior expression to force address setup first, without changing call ABI. Exact best residual only 2 instruction reorder/operand sites; score 20 current verified.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795572171.600832,
@@ -10134,7 +10107,7 @@
   "score_after": 130
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Session (low effort, 2 compiles, no improvement): (1) sp3C as s32[2] array: 359 (no change). (2) sp28[3] with plain s32 sp3C: 368 (worse, frame grows to 0x50). Saved best 359 still stands; restore it via get_candidate(base=\"saved_best\") before trying more. Residual unchanged: target has 0x48 frame, arg slot at sp+0x3c, sh $v0 at sp+0x28. Next step: from saved_best, make the 0x48 frame come from a 4-word local (not a 3-element sp28) so that the sp+0x3c slot is the call's argument spill.",
   "by": "claude-haiku-low-10",
   "created_at": 1795573120.6591983,
@@ -10920,15 +10893,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_8028FA44",
-  "text": "Tried reading the field into a local and ORing each literal constant in sequence: scored 620, worse than saved 585. The compiler still folds the three constants into fewer lui/ori pairs and reads the field before the record stores. Saved 585 candidate stands. Next step: keep the saved candidate; the open problem is forcing three separate lui/ori constant loads (0x08000008, 0x00020004, 0x00010080), which may need a volatile or opaque-constant form.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795578236.5087812,
-  "score_before": 730,
-  "score_after": 620,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
- },
- {
   "function": "func_802B1D64",
   "text": "Best remains saved 90 (revision 0426f00be688bdaccae9). Tried this session: moving the 0x48/0x49/0x4A byte stores after the float/flags loads and before the 0x60/0x50/0x38 stores scored 620 (worse; the compiler re-sequences the immediates). Next step: keep the saved statement order and only try to get the 0x9C allocator argument (addiu $a0) emitted before the 0xB4/0xFF byte stores, e.g. by assigning the 0x9C/2/0 args to locals declared before the stores.",
   "by": "claude-haiku-low-7",
@@ -11025,7 +10989,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Tried: try_local_repairs (do-while wrappers scored 60 and 80); flag=0xFF temporary before func_8029FB2C scored 350 (worse than saved 20). Target has a shared tail (bne to 0x5c, j func_802A7FE0+0x60) after the two func_802A6508 calls that the if/else form does not produce. Next step: model the shared tail explicitly (single call to func_802A6508 with n chosen by if, or goto to a shared label), then re-test the 0xFF argument ordering on top of that.",
   "by": "claude-haiku-low-10",
   "created_at": 1795578443.248928,
@@ -13401,7 +13365,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Saved best remains 20 (rechecked). Tried two alternative shapes this session: shared call via `n = cond ? 0xF : 0xE` (350) and inverted `!= 1` branch (520); both worse. Target has the ==1 path (a1=0xF) fall through and the bne delay slot carries `move $a0,$s0`, with `j` to the shared call. Next step: restore saved_best and try compile_patch on only the if/else ordering, keeping the explicit call in each branch, to fix the bne target offset (0x5c vs 0x58) and the a0 move placement.\nshared-call ternary and inverted-branch variants\nscores 350 and 520, both worse than saved 20",
   "by": "claude-haiku-low-2",
   "created_at": 1795587430.5614865,
@@ -13741,7 +13705,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_801067D4",
+  "function": "release_tlb_page_group_and_free_node",
   "text": "Two variants fixing the call to func_80116D80(sp10, &sp3C, 1): (a) s16 sp28[2] with s32 sp3C (613); (b) s32 sp28[2] with s32 sp3C (413). Both worse than saved best 359.\nCall order now matches the assembly (a0=sp+0x10, a2=1), but the stack layout is off: target puts the out-slot at sp+0x3c and the halfword 2 at sp+0x28; in both variants the out-slot lands at sp+0x30/0x38 and the sw $s0 saves are missing. Saved best 359 unchanged.",
   "by": "claude-haiku-low-2",
   "created_at": 1795588578.7137413,
@@ -14009,7 +13973,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a462bedbb0eda64ecf88a31e226451e48eccff62d309bb13bc6d155de1cac240"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Queued function saved best 20 (99.3%) rechecks at 20; target/candidate exact 30 instructions, only residual is order of `addiu $a0,$s0,0x54` and `addiu $v0,$zero,0xff`. Repeating saved-best source returns same diff (heavily tried). One manual declaration insertion failed C89; current saved best remains. Automatic local call-scope pass had historical score 80 but wasn't tested here. Suggest continue from saved best, resolve source sequencing of first arg address vs fifth call argument.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795589441.3585463,
@@ -18373,7 +18337,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Saved best 20 (99.3%) rechecked. Only residual: target computes `addiu $a0,$s0,0x54` before `addiu $v0,$zero,0xff` (the 0xFF stack arg); ours has them swapped. Tried: hoisting `temp = arg0+0x54` before the call (score 60, worse). Heavily tried; no further useful tries seen. Next step: try compile_patch that moves the 0xFF argument into a local declared before the call.",
   "by": "claude-haiku-low-28",
   "created_at": 1795665609.973023,
@@ -19302,7 +19266,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Saved best rechecked 20 (30 target/candidate insns). Only residual is order: target addiu a0,s0,0x54 then addiu v0,zero,0xff; candidate reversed. Tried adding an arg_ff local declaration (initialization not added) to shape; same score/diff. Prior handoff says explicit hoist temp worse (60). Earlier equivalent local experiments extensive.\nIntroduce argument local; automatic local pass; historical temp hoist.\nStill score 20, only the same pair reordered; temp hoist previously 60.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795672930.983929,
@@ -19915,7 +19879,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7863d42badde1a73d3a63fbad421d337f25d0a72bc4dd7681eb0d31648e906d4"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Current best remains 20; only mismatch is two swapped instructions. Tried unused locals and assigning 0xFF to a local, no change. Removing do-while around func_802A7CD4 scored 80; restoring scored 20. Scope/address temporary variants scored 60-80 or unchanged. Prior history records 33 local repair attempts and 18 repeats of same best diff; move on.\nlocals/constant assignments, call scopes, address temps; no improvement\ntarget orders addiu a0,s0,0x54 before addiu v0,zero,0xff; candidate reverses; rest matches",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795675840.8061879,
@@ -25669,7 +25633,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:851d8fd2665e14adec7d1e95f5cf4f6ebefc37bf71fa00bdeae4e9699a5dc7c4"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Recompiled the saved candidate (revision b157c010a5b37dba0f6a): still 20, the only diff is the swapped order of `addiu $a0,$s0,0x54` and `addiu $v0,$zero,0xff` at rows 5-6. This already has 19 identical compiles from 5 agents, so I did not spend more attempts. Next step (untested): pass the 0xFF argument through a named local set before the first call to func_8029FB2C, so the compiler schedules the constant load ahead of the address add.",
   "by": "claude-haiku-low-9",
   "created_at": 1795726705.492028,
@@ -27762,7 +27726,7 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
  },
  {
-  "function": "func_802A7FE0",
+  "function": "init_glow_effect_and_play_sound",
   "text": "Staged the 0xFF argument through a named local `s32 c = 0xFF;` before the func_8029FB2C call, with the do-while removed.\nWorse: score 60 vs saved best 20. The diff is now a reordered `addiu $v0,$zero,0xff` (target row 6 vs row 9). Restore saved_best before continuing.",
   "by": "claude-haiku-low-3",
   "created_at": 1795808757.4452317,
@@ -167458,42 +167422,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:a25c1f3f443aea04a1b2f1b331194a554e899130b73a47a4e755eb7dbfcdb2a5"
  },
  {
-  "function": "store_value_in_slot_pair",
-  "text": "PC note: check_for_pc clean (0 errors/warnings). Kept for match: source[0] is read as a pointer to a u16 via **(u16 **)source; on the 64-bit port that word must hold a real pointer, so callers must not truncate it to s32.",
-  "by": "opencode-muse-ember-1.1-7",
-  "created_at": 1798686482.8930526,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
- },
- {
-  "function": "set_state_value",
-  "text": "ROM float constants at 0x20E1E4/0x20E1E8/0x20E1EC stay as absolute addresses: that segment is not loaded, so no symbols exist for them. D_80075AF4 (gauge-state word 19, set to 1 here and in func_80269EA4) is left unnamed: only two writers are known, not enough to name it safely. PC check passes clean.",
-  "by": "opencode-muse-ember-1.1-3",
-  "created_at": 1798686485.2702336,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:716492db50e79e34655e399a1f9d4108c1a0d53740d49a81e83256ab1267928e"
- },
- {
-  "function": "spawn_effects_from_actor_motion_points_toward_camera",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795228919.39562,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c2282a746698607fc3d2743e9be16dacbd344bb1be575228974ad4cddbaab7b1"
- },
- {
-  "function": "spawn_effects_from_actor_motion_points_toward_camera",
-  "text": "Rechecked draft scores 120/30 instructions. Target has initial global load before stack allocation (lui/lw, then addiu sp/sw ra), then lbu field test. Candidate starts with prologue; four reorder rows. Target also reloads global at branch delay/second test; initial candidate broadly matched. Cached pointer/volatile local rewrite regressed to 1216 with s0 save, wrong branch shapes. Explicit goto plus byte local restored score 120, with prologue-order diff still; move-on reached. Next step: use an expression scoped in first if to prompt initial D_8007AFF8 access before stack setup without a named persistent pointer.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795488996.2097871,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c2282a746698607fc3d2743e9be16dacbd344bb1be575228974ad4cddbaab7b1"
- },
- {
   "function": "al_env_scale_by_rate",
   "text": "Three compiles on alternate draft all returned score 210; inherited saved best remains 195. Differences are mostly integer/FPU instruction ordering and register allocation. Initial counter placement as `var_v1=0` produced $a0 where target uses $v1; same candidate recompile repeated identical diff. Saved-best candidate includes m2c loop-weight repair annotation.\nMeasured an unannotated loop candidate; score 210. Repeated and tried a temporary-category compile, both same output.\nNo better than saved score 195; target places counter in $v1 and delays the FPU constant load relative to initial draft.",
   "by": "codex-gpt-6-luna-low-1",
@@ -167636,6 +167564,42 @@
   "score_after": 75
  },
  {
+  "function": "store_value_in_slot_pair",
+  "text": "PC note: check_for_pc clean (0 errors/warnings). Kept for match: source[0] is read as a pointer to a u16 via **(u16 **)source; on the 64-bit port that word must hold a real pointer, so callers must not truncate it to s32.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798686482.8930526,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
+ },
+ {
+  "function": "set_state_value",
+  "text": "ROM float constants at 0x20E1E4/0x20E1E8/0x20E1EC stay as absolute addresses: that segment is not loaded, so no symbols exist for them. D_80075AF4 (gauge-state word 19, set to 1 here and in func_80269EA4) is left unnamed: only two writers are known, not enough to name it safely. PC check passes clean.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798686485.2702336,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:716492db50e79e34655e399a1f9d4108c1a0d53740d49a81e83256ab1267928e"
+ },
+ {
+  "function": "spawn_effects_from_actor_motion_points_toward_camera",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795228919.39562,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c2282a746698607fc3d2743e9be16dacbd344bb1be575228974ad4cddbaab7b1"
+ },
+ {
+  "function": "spawn_effects_from_actor_motion_points_toward_camera",
+  "text": "Rechecked draft scores 120/30 instructions. Target has initial global load before stack allocation (lui/lw, then addiu sp/sw ra), then lbu field test. Candidate starts with prologue; four reorder rows. Target also reloads global at branch delay/second test; initial candidate broadly matched. Cached pointer/volatile local rewrite regressed to 1216 with s0 save, wrong branch shapes. Explicit goto plus byte local restored score 120, with prologue-order diff still; move-on reached. Next step: use an expression scoped in first if to prompt initial D_8007AFF8 access before stack setup without a named persistent pointer.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795488996.2097871,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c2282a746698607fc3d2743e9be16dacbd344bb1be575228974ad4cddbaab7b1"
+ },
+ {
   "function": "al_env_scale_by_rate",
   "text": "check_for_pc: 0 errors/warnings. The two SDK pool floats remain absolute ROM addresses (0x1022E8 scale, 0x1022EC pow start) in the unsplit segment \u2014 naming them as extern symbols would change lui/lwc1 absolute addressing and break the match; replace with real pool symbols when that segment is split for the PC port.",
   "by": "opencode-muse-ember-1.1-6",
@@ -167643,5 +167607,86 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:56bc235d3ed118c74fbf764cf04fbee347900073bd8a255b044bcd7c9c8ae341"
+ },
+ {
+  "function": "spawn_particle_at_position",
+  "text": "Position argument keeps its matched s32 type (callers pass an f32* position; changing the prototype needs joint caller changes and risks the match). +.0x10/+0x14 float fields have no known names in EffectParticle (they sit in its pad area after size); ROM constants at 0x21595C/0x215960 are unmapped overlay floats with no symbols to name.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798686951.19986,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:d632f8c6aa4ed9054444eacc1a88fb601f71bdbf9f104b91d46a562e1f502930"
+ },
+ {
+  "function": "camera_motion_frame_before_limit",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. Field names follow update_node_motions' MotionState layout (ids[2] at +4, times[2] at +0x16, anims +0x30, seqs +0x34; AnimSeq.length at +8). gFrameTicks (0x80052774) is written directly instead of gFrameCounters+4 and still matches. D_8006A504 kept unnamed: same tick-scaling global as update_node_motions, exact meaning not pinned.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798687098.6819248,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:54793ecd0d2fea1ce27344a3767fae6d7cb360db3897b59f9b32437a0e79d26e"
+ },
+ {
+  "function": "trigger_camera_motion_channel0_from_pressed_input",
+  "text": "ROM float at 0x218840 is unmapped (no symbol); kept as absolute address like the neighbouring channel-1 function. PC check clean.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798687205.2480168,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:db7b91599074f7ae5af488f57775c0573508a1d23c368bb757c82d64f66993ae"
+ },
+ {
+  "function": "spawn_center_particle_step",
+  "text": "D_8007C2AC is set to 1 here; search_rom found no other direct reader/writer in searched functions, so its name was left as-is (not yet identified). PC check: 0 errors, 0 pointer-size warnings.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798687233.914454,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:3c3544c073969131ca86cdb4ab1df4cad1b1423845d04b35b5107bf89f61fac4"
+ },
+ {
+  "function": "scroll_display_entries_y",
+  "text": "Moved the D_80058E08 load inside the if-block (n = D_80058E08 after the test), with counter in a0.\nWorse: 515 (82.2%). Target still has delta computed first and counter in a0; the float chain got reordered. Saved best remains 215 at e9f5e9d67afd38350098. The combined_scheduling variant (185) used an __inline__ helper hack and was rejected as implausible.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489888.3214583,
+  "score_before": 2175,
+  "score_after": 185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:209903f91d157497b572f6fe32c220a7d48ffc8898003aa9cc2b0fce8d6970fc"
+ },
+ {
+  "function": "apply_global_stage_flags",
+  "text": "Already polished: candidate revision 1f7e9d82b0442f2b644a has description comment and rechecked score 0. Re-claimed spuriously after generation change; polish_function now errors 'compiler context changed'. Release so claim_readable can move on.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798687552.7526932,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:3deeaae6f516f1f6b0ce463eb89accdeea930543465675e149c262f8ab3bcb8e"
+ },
+ {
+  "function": "setup_wandering_actor_turn",
+  "text": "Best candidate revision 92864066695c378643c1 scored 730 (no fresh match). Only constant folding differs: the three OR constants (0x08000008, 0x00020004, 0x00010080) are folded into one lui/ori pair when written as literals. Target keeps them as three separate lui/ori pairs ORed in order $a3, $a1, $a2 onto one lw of the field value. Calls to func_8027003C/func_8027006C and the stores at 0xA4/0x9E match. Next step: find a way to keep the constants unfolded so the ORs stay in order after a single lw.\ninline_fn(0x08000008) | (s32)0x20004 | (s32)0x10080 and literal-OR expressions\nscore 730; constants folded into a single lui/ori (0x0803008C), target keeps three lui/ori pairs",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795494665.2351007,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
+ },
+ {
+  "function": "setup_wandering_actor_turn",
+  "text": "Saved candidate rechecked 585 (rev 128016ac12ae900822ff); keep it. Tried replacing char-cast constant OR expression with literal full-width constants and int casts; both scored 730, worse. Target requires separately materialized constants 0x08000008, 0x00020004, 0x00010080 ORed in order, while compiler folds/fuses literals. Existing Deep Permuter attempts on constant folding extensive; likely preserve distinct values via typed/local volatile temporaries, but avoid repeating tested literal-only forms.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795571463.4953668,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
+ },
+ {
+  "function": "setup_wandering_actor_turn",
+  "text": "Tried reading the field into a local and ORing each literal constant in sequence: scored 620, worse than saved 585. The compiler still folds the three constants into fewer lui/ori pairs and reads the field before the record stores. Saved 585 candidate stands. Next step: keep the saved candidate; the open problem is forcing three separate lui/ori constant loads (0x08000008, 0x00020004, 0x00010080), which may need a volatile or opaque-constant form.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795578236.5087812,
+  "score_before": 730,
+  "score_after": 620,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
  }
 ]

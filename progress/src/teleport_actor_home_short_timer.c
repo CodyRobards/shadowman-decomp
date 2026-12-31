@@ -12,20 +12,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomNext();                                /* extern */
-M2C_UNK commit_actor_attack(u8);                          /* extern */
-extern void *gBody;
-extern void *gActor;
+s32 randomNext();
+void commit_actor_attack();
+extern ShadowmanActorBody *gBody;
+extern ShadowmanActorNode *gActor;
 
+/**
+ * Teleports the wandering actor back to its saved home position:
+ * clears teleportHome, copies savedPosition into position, reloads
+ * the teleport timer with a short random delay (7..22, matching
+ * teleport_actor_to_random_spot_short_timer), commits the actor's
+ * attack, and restores the body yaw from savedYaw. Called by
+ * update_wander_ai when the actor is away from home or its wander
+ * timer expires.
+ */
 void teleport_actor_home_short_timer(void) {
-    void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &gActor;
-    M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = 0;
-    M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x70) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB0);
-    M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x74) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB4);
-    M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x78) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB8);
-    M2C_FIELD((*__base_D_8007AFF8), s16 *, 0xA0) = (s16) ((randomNext() & 0xF) + 7);
-    commit_actor_attack(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B));
-    M2C_FIELD(gBody, f32 *, 0x1C) = (f32) M2C_FIELD((*__base_D_8007AFF8), u16 *, 0x2C);
+    gActor->teleportHome = 0;
+    gActor->position[0] = gActor->savedPosition[0];
+    gActor->position[1] = gActor->savedPosition[1];
+    gActor->position[2] = gActor->savedPosition[2];
+    gActor->teleportTimer = (randomNext() & 0xF) + 7;
+    commit_actor_attack(gActor->attackType);
+    gBody->rotation[1] = gActor->savedYaw;
 }
-

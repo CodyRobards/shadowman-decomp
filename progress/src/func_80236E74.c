@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 is_light_sphere_visible(s32);                             /* extern */
 M2C_UNK apply_light_to_vertices(s32);                         /* extern */
-M2C_UNK func_80236D44();                            /* extern */
+M2C_UNK animate_two_phase_pool_light();                            /* extern */
 
 void func_80236E74(s32 arg0) {
-    func_80236D44();
+    animate_two_phase_pool_light();
     if (is_light_sphere_visible(arg0) != 0) {
         apply_light_to_vertices(arg0);
     }

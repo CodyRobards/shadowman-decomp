@@ -14,14 +14,19 @@ typedef s32 M2C_UNK32;
 
 s32 stream_read_byte();
 
-s32 stream_read_u32(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s2;
+/**
+ * Reads a big-endian 32-bit word from a chunked stream by assembling four stream_read_byte results,
+ * first byte most significant. Used by the archive, model and sound loaders that consume
+ * stream_read_byte.
+ */
+s32 stream_read_u32(s32 stream) {
+    s32 byte2;
+    s32 byte1;
+    s32 byte0;
 
-    temp_s2 = stream_read_byte() & 0xFF;
-    temp_s1 = stream_read_byte(arg0) & 0xFF;
-    temp_s0 = stream_read_byte(arg0) & 0xFF;
-    return (stream_read_byte(arg0) & 0xFF) + (temp_s0 << 8) + (temp_s1 << 0x10) + (temp_s2 << 0x18);
+    byte0 = stream_read_byte() & 0xFF;
+    byte1 = stream_read_byte(stream) & 0xFF;
+    byte2 = stream_read_byte(stream) & 0xFF;
+    return (stream_read_byte(stream) & 0xFF) + (byte2 << 8) + (byte1 << 0x10) + (byte0 << 0x18);
 }
 

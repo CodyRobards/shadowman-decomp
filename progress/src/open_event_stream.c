@@ -16,16 +16,22 @@ s32 init_stream_reader();
 s32 close_stream();
 s32 stream_read_u32();
 
-s32 open_event_stream(s32 arg0, s16 arg1) {
-    s32 temp_v0;
-    s32 var_v0;
+/**
+ * Opens an archive entry as a stream with init_stream_reader, then validates its two big-endian magic
+ * words: 0x45657674 ("Eevt") followed by 0x76303032 ("v002"). If opening fails or either magic
+ * differs, it closes the stream and returns 0; otherwise it returns the stream, positioned just past
+ * the magics for the caller (load_event_records_from_stream) to read event records from.
+ */
+s32 open_event_stream(s32 archive, s16 entryIndex) {
+    s32 stream;
+    s32 result;
 
-    temp_v0 = init_stream_reader(arg0, arg1);
-    var_v0 = temp_v0;
-    if ((temp_v0 != 0) && ((stream_read_u32(temp_v0) != 0x45657674) || (var_v0 = temp_v0, (stream_read_u32(temp_v0) != 0x76303032)))) {
-        close_stream(temp_v0);
-        var_v0 = 0;
+    stream = init_stream_reader(archive, entryIndex);
+    result = stream;
+    if ((stream != 0) && ((stream_read_u32(stream) != 0x45657674) || (result = stream, (stream_read_u32(stream) != 0x76303032)))) {
+        close_stream(stream);
+        result = 0;
     }
-    return var_v0;
+    return result;
 }
 

@@ -18,19 +18,26 @@ extern char D_80036D88[];
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x20, 0x24, 0x28, 0x2c], gap at: 0x14. */
 typedef struct { unsigned char pad_0[12]; float field_C; float field_10; float field_14; unsigned char pad_18[52]; float field_4C; float field_50; float field_54; } __repair_record_temp_v0;
-void spawn_particle_at_position(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 temp_fv0;
-    void *temp_v0;
+/**
+ * Spawns a particle at the given position (no velocity) using template data D_80036D88, then fills in
+ * its size (+0xC) and the following float fields (+0x10/+0x14) from the arguments. It also sets scale
+ * (+0x4C) from the ROM constant at 0x21595C and both duration (+0x50) and life (+0x54) from the ROM
+ * constant at 0x215960. If the particle pool is empty, it does nothing. Called by the underwater
+ * camera/motion particle spawners.
+ */
+void spawn_particle_at_position(s32 position, f32 size, f32 field10Value, f32 field14Value) {
+    f32 lifetime;
+    void *particle;
 
-    temp_v0 = spawn_particle(arg0, 0, D_80036D88);
-    if (temp_v0 != NULL) {
-        ((__repair_record_temp_v0*)temp_v0)->field_C = arg1;
-        ((__repair_record_temp_v0*)temp_v0)->field_10 = arg2;
-        ((__repair_record_temp_v0*)temp_v0)->field_14 = arg3;
-        ((__repair_record_temp_v0*)temp_v0)->field_4C = (f32) *(f32 *)0x21595C;
-        temp_fv0 = *(f32 *)0x215960;
-        ((__repair_record_temp_v0*)temp_v0)->field_54 = temp_fv0;
-        ((__repair_record_temp_v0*)temp_v0)->field_50 = temp_fv0;
+    particle = spawn_particle(position, 0, D_80036D88);
+    if (particle != NULL) {
+        ((__repair_record_temp_v0*)particle)->field_C = size;
+        ((__repair_record_temp_v0*)particle)->field_10 = field10Value;
+        ((__repair_record_temp_v0*)particle)->field_14 = field14Value;
+        ((__repair_record_temp_v0*)particle)->field_4C = (f32) *(f32 *)0x21595C;
+        lifetime = *(f32 *)0x215960;
+        ((__repair_record_temp_v0*)particle)->field_54 = lifetime;
+        ((__repair_record_temp_v0*)particle)->field_50 = lifetime;
     }
 }
 

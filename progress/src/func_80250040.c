@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 f32 distance_between_points(M2C_UNK *, s32);                  /* extern */
 extern M2C_UNK gCameraPos;
-extern s32 D_80075B3C;
+extern s32 gLevelGaugePart1NearCount;
 
 void func_80250040(void *arg0) {
     if (distance_between_points(&gCameraPos, M2C_FIELD(arg0, s32 *, 8) + 0x24) < *(f32 *)0x2031A0) {
-        D_80075B3C += 1;
+        gLevelGaugePart1NearCount += 1;
     }
 }
 

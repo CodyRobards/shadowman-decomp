@@ -41,7 +41,7 @@ extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern Actor gCameraMotion;
 extern Actor gCamera;
-extern s32 D_80075AA4;
+extern s32 gLevelGaugePart2NearCount;
 extern u8 D_8007DB9B;
 
 #define K_202EC4 (*(f32 *)0x202EC4)
@@ -159,7 +159,7 @@ void update_object_trigger(Arg *ctx)
         }
     }
     if (distSq < K_202ED4) {
-        D_80075AA4 += 1;
+        gLevelGaugePart2NearCount += 1;
         if (flag_is_set(0x28) == 0) {
             queue_sound(0x52, 0x3F, 0x7FFF);
             set_flag(0x28);
