@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A381C(void *);                      /* extern */
+M2C_UNK retire_collect_particle_if_expired(void *);                      /* extern */
 extern void *gCollectParticle;
 extern s8 gFreezeUpdates;
 
@@ -20,7 +20,7 @@ void func_802A3868(void) {
     if (gCollectParticle != NULL) {
         gFreezeUpdates = 0;
         M2C_FIELD(gCollectParticle, s32 *, 0x54) = 0;
-        func_802A381C(gCollectParticle);
+        retire_collect_particle_if_expired(gCollectParticle);
     }
 }
 

@@ -1,7 +1,7 @@
 /**
  * Converts a non-negative float to u64 by splitting it into high and low 32-bit words (dividing by
  * 2^32 for the high word, then adding/subtracting the truncated remainder); returns 0 for negative
- * input. The signed wrapper func_8011E3B0 handles negatives by negating before/after calling this.
+ * input. The signed wrapper convert_f32_to_s64 handles negatives by negating before/after calling this.
  */
 u64 convert_f32_to_u64(f32 value) {
     f64 remaining = value;

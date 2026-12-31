@@ -67,7 +67,7 @@ extern void *gCameraAuxBuffer;
 extern Instance gCamera;
 extern s32 gUnderwater;
 extern Block75F58 gSlotActorSaveRecord;
-extern u8 D_8007BD98;
+extern u8 gCameraLevelKind;
 extern Vec D_8007BDA8, gPrevCameraPos;
 extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
 extern s32 D_8007BDF4;
@@ -101,7 +101,7 @@ void init_camera(void)
     s16 index;
     Slot *slot;
 
-    D_8007BD98 = gLevels[gLevelId].kind;
+    gCameraLevelKind = gLevels[gLevelId].kind;
     if (gLevelId == 8 && D_21A15C[gEffectTableIndex].kind == 0x10) {
         gCamera.pos.x = 21586.0f;
         gCamera.pos.y = 2763.0f;
@@ -144,7 +144,7 @@ void init_camera(void)
         if (gCameraViewIndex < 2) {
             index = 5;
             gCameraObjectEnabled = 0;
-            D_8007BD98 = 0;
+            gCameraLevelKind = 0;
         }
     }
     gCamera.model = memBlockAllocZeroed(0x8D40, 2, 0);

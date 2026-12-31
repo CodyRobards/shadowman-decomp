@@ -44,7 +44,7 @@ Texture *acquireObject(s32);
 s32 get_model(s32, f32);
 void build_direction_matrix(void *, void *);
 f32 compute_life_scale(void *, f32, f32);
-u8 func_802B6E08(void);
+u8 level8_current_actor_fx_suppressed(void);
 
 static inline u32 divide(f32 a, f32 b) {
     if (b != 0.0f) {
@@ -65,7 +65,7 @@ void func_802AB484(Effect *effect) {
     f32 intensity, step;
     u32 alpha0, alpha1;
 
-    if (!func_802B6E08()) {
+    if (!level8_current_actor_fx_suppressed()) {
         gLoadedObject = gTextureEntries;
         if (gLoadedObject != 0) {
             switch ((u32)effect->frame) {
@@ -111,7 +111,7 @@ void func_802AB484(Effect *effect) {
     if (trails == 0) return;
     gLoadedObject = acquireObject(0x18);
     if (gLoadedObject == 0) return;
-    if (func_802B6E08() == 1) {
+    if (level8_current_actor_fx_suppressed() == 1) {
         red = 0x4A;
         green = 0xF;
         blue = 0x80;

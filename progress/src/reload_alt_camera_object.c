@@ -15,12 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK setup_camera_object_and_textures(M2C_UNK);                     /* extern */
 M2C_UNK restore_default_camera_pointers();                            /* extern */
 extern s32 gCameraViewIndex;
-extern s8 D_8007BD98;
+extern s8 gCameraLevelKind;
 extern s8 gCameraObjectEnabled;
 
-void func_802BFA9C(void) {
+/**
+ * Script-command handler: when the camera view index is below 3, forces the alternate camera-object
+ * kind (gCameraLevelKind = 1), restores the default camera pointers, re-setups the camera object and
+ * textures, and marks the camera object enabled.
+ */
+void reload_alt_camera_object(void) {
     if (gCameraViewIndex < 3) {
-        D_8007BD98 = 1;
+        gCameraLevelKind = 1;
         restore_default_camera_pointers();
         setup_camera_object_and_textures(0);
         gCameraObjectEnabled = 1;

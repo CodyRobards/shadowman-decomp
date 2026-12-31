@@ -12,29 +12,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 reverse_code_bits(u32 arg0, s32 arg1) {
+/**
+ * Reverses the low bitCount bits of code, building the result bit by bit from the low end. Used by
+ * assign_canonical_huffman_codes so Huffman codes can be emitted MSB-first.
+ */
+s32 reverse_code_bits(u32 code, s32 bitCount) {
   s32 temp_a1;
-  u16 temp_v0;
-  s32 var_v1;
-  u32 var_a0;
-  var_a0 = arg0;
-  temp_v0 = arg1 - 1;
-  var_v1 = 0;
-  if ((temp_v0 & 0xFF) != 0xFF)
+  u16 bitsRemaining;
+  s32 reversed;
+  u32 remainingCode;
+  remainingCode = code;
+  bitsRemaining = bitCount - 1;
+  reversed = 0;
+  if ((bitsRemaining & 0xFF) != 0xFF)
   {
     do
     {
-      var_v1 *= 2;
-      if (var_a0 & 1)
+      reversed *= 2;
+      if (remainingCode & 1)
       {
-        var_v1 |= 1;
+        reversed |= 1;
       }
-      temp_v0 = temp_v0 - 1;
-      var_a0 = var_a0 >> 1;
+      bitsRemaining = bitsRemaining - 1;
+      remainingCode = remainingCode >> 1;
     }
-    while ((temp_v0 & 0xFF) != 0xFF);
+    while ((bitsRemaining & 0xFF) != 0xFF);
   }
-  return var_v1;
+  return reversed;
 }
 
 

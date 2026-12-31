@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gExternalMotion;
 
-void func_802BC4A4(void *arg0, f32 arg1) {
+void accumulate_external_motion(void *arg0, f32 arg1) {
     M2C_FIELD(&gExternalMotion, f32 *, 0) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 0) + (M2C_FIELD(arg0, f32 *, 0) * arg1));
     M2C_FIELD(&gExternalMotion, f32 *, 4) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 4) * arg1));
     M2C_FIELD(&gExternalMotion, f32 *, 8) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 8) + (M2C_FIELD(arg0, f32 *, 8) * arg1));

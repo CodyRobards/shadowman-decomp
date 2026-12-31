@@ -1,4 +1,3 @@
-/* identical to shake_camera_for_current_weapon (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,13 +12,27 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 apply_weapon_camera_shake(f32);
-extern u8 gWeaponInfo[];
-extern void *gActor;
+/* One gWeaponInfo entry (0x6C bytes); only the +0x10 float is read here.
+ * apply_weapon_camera_shake forwards it to get_actor_range_or_sentinel
+ * as the candidate distance for its range check. */
+typedef struct {
+    u8 pad00[0x10];
+    f32 shakeDistance;
+    u8 pad14[0x6C - 0x14];
+} WeaponInfoEntry;
 
+s32 apply_weapon_camera_shake(f32 shakeDistance);
+extern WeaponInfoEntry gWeaponInfo[];
+extern ShadowmanActorNode *gActor;
+
+/**
+ * Shake the camera for the current weapon: passes the shakeDistance
+ * (+0x10) of the gWeaponInfo entry selected by the current actor's
+ * weaponIndex byte (+0x40, stride 0x6C) to apply_weapon_camera_shake,
+ * which applies the shake strength from the same entry when the actor
+ * is in range. Identical twin of shake_camera_for_current_weapon;
+ * reached through a pointer/table rather than a direct call.
+ */
 void trigger_current_weapon_camera_shake(void) {
-    u8 *__base_D_212078;
-    __base_D_212078 = gWeaponInfo;
-    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
+    apply_weapon_camera_shake(gWeaponInfo[gActor->weaponIndex].shakeDistance);
 }
-

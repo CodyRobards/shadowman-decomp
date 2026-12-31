@@ -5,7 +5,7 @@ typedef struct MenuValueSlot {
     f32 (*transform)(f32);
 } MenuValueSlot;
 u64 convert_f32_to_u64(f32);
-s64 func_8011E3B0(f32);
+s64 convert_f32_to_s64(f32);
 #define FLOAT_TO_U32_AT(x, address) ({ f32 _x = (x); f32 _limit = *(f32 *)(address); u32 _result; if (!(_limit <= _x)) _result = (s32)_x; else { _result = (s32)(_x - _limit); _result |= 0x80000000; }; _result; })
 /**
  * Stores a float into a menu item's typed destination (the write half of

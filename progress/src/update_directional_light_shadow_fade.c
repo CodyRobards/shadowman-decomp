@@ -8,7 +8,7 @@ extern u8 gCamera[];
 extern f32 D_8007BDE0;
 extern u8 gBaseDirectionalLightColor[];
 extern u8 D_8007BE80[];
-extern u8 D_8007BD98[];
+extern u8 gCameraLevelKind[];
 extern f32 gDirectionalShadowFade;
 extern f32 gFrameDelta;
 

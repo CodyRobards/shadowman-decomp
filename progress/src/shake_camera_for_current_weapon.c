@@ -1,24 +1,32 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* One entry (0x6C bytes) of the weapon-info table gWeaponInfo. Only the
+ * shake range at +0x10 is read here: apply_weapon_camera_shake forwards it
+ * to get_actor_range_or_sentinel, which lets the shake happen only for a
+ * target within that range (the entry's shake strength byte is at +0x24,
+ * read by apply_weapon_camera_shake itself). */
+typedef struct {
+    u8 pad00[0x10];
+    f32 shakeRange;
+    u8 pad14[0x6C - 0x14];
+} WeaponInfoEntry;
 
-s32 apply_weapon_camera_shake(f32);
-extern u8 gWeaponInfo[];
-extern void *gActor;
+extern WeaponInfoEntry gWeaponInfo[];
+/* The current actor (ShadowmanActorNode in context.h); its weaponIndex
+ * byte at +0x40 selects the weapon-info entry. */
+extern ShadowmanActorNode *gActor;
 
+s32 apply_weapon_camera_shake(f32 shakeRange);
+
+/**
+ * Applies the current weapon's camera shake: loads the shake-range float
+ * (+0x10) of the weapon-info entry for the actor's current weapon
+ * (gActor->weaponIndex, 0x6C-byte stride) and hands it to
+ * apply_weapon_camera_shake, which adds the shake (scaled by the entry's
+ * strength byte at +0x24) when the target is in range. Reached through a
+ * function table rather than called directly; identical copies of this
+ * thunk appear in several overlays.
+ */
 void shake_camera_for_current_weapon(void) {
-    u8 *__base_D_212078;
-    __base_D_212078 = gWeaponInfo;
-    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
-}
+    WeaponInfoEntry *weaponInfo = gWeaponInfo;
 
+    apply_weapon_camera_shake(weaponInfo[gActor->weaponIndex].shakeRange);
+}

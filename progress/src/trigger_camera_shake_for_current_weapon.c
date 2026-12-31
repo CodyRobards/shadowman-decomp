@@ -1,5 +1,3 @@
-/* draft from the matched look-alike func_8028C448 (100% similar), tried by autopilot */
-/* identical to shake_camera_for_current_weapon (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,14 +10,21 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 apply_weapon_camera_shake(f32);
 extern u8 gWeaponInfo[];
-extern void *gActor;
+extern u8 *gActor;
 
+/**
+ * Fire the current weapon's camera shake: passes the f32 at +0x10 of
+ * the current weapon's entry in gWeaponInfo (entry selected by the
+ * byte at gActor+0x40, stride 0x6C) to apply_weapon_camera_shake,
+ * which applies the shake strength from the same entry. This copy
+ * has no direct callers and is reached through a pointer/table;
+ * shake_camera_for_current_weapon is an identical copy elsewhere.
+ */
 void trigger_camera_shake_for_current_weapon(void) {
-    u8 *__base_D_212078;
-    __base_D_212078 = gWeaponInfo;
-    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
+    u8 *weaponInfoBase;
+    weaponInfoBase = gWeaponInfo;
+    apply_weapon_camera_shake(*(f32 *)((gActor[0x40] * 0x6C) + weaponInfoBase + 0x10));
 }

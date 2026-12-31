@@ -2,7 +2,7 @@ typedef struct { u8 pad[0x28]; u8 *rows; u8 pad2[0xE]; u16 count; } Obj8022F17C;
 typedef struct { u8 pad[0x64]; Obj8022F17C *obj; u8 pad2[0x18]; void *buf; } S80075568;
 typedef struct { u8 pad[0x30]; u32 flags; } S80075F20;
 extern u8 gGameMode;
-extern u8 D_8007BD98;
+extern u8 gCameraLevelKind;
 extern s32 gLevelId;
 extern s32 gCameraViewIndex;
 extern s32 gCameraObjectLoaded;
@@ -43,7 +43,7 @@ void setup_camera_object_and_textures(u8 requestKind)
       case 1:
         if (gCameraViewIndex < 2 && gCameraObjectLoaded == 0) {
           gCameraObjectLoaded = 1;
-          if (D_8007BD98 == 0) {
+          if (gCameraLevelKind == 0) {
             modelId = 0x84; textureBank = 0x17; auxId = 0x85;
           } else {
             modelId = 0x86; textureBank = 0x18; auxId = 0x87;

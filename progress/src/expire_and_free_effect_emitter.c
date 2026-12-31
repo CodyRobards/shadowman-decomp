@@ -14,10 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 
-void func_802991FC(void *arg0) {
-    if ((M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x50) >= 0.0f)) {
-        M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
+/**
+ * If the effect emitter's life timer (+0x54) has run down while its duration timer (+0x50) is still
+ * non-negative, zeroes both timers and retires the emitter via free_effect_emitter_if_expired.
+ */
+void expire_and_free_effect_emitter(void *emitter) {
+    if ((M2C_FIELD(emitter, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(emitter, f32 *, 0x50) >= 0.0f)) {
+        M2C_FIELD(emitter, f32 *, 0x50) = 0.0f;
+        M2C_FIELD(emitter, f32 *, 0x54) = 0.0f;
         free_effect_emitter_if_expired();
     }
 }

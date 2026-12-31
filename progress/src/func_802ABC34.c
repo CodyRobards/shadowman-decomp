@@ -11,7 +11,7 @@ void spawn_particle_with_rotation(s32, f32 *, f32 *, f32);
 void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void play_sound_by_index(void *, s32);
 void run_contact_callback(void *, void *);
-s32 func_802B6E08(void);
+s32 level8_current_actor_fx_suppressed(void);
 s32 lookup_actor_table_value(u8, s32);
 void record_contact_hit(void *, void *, void *);
 extern s32 gParticleVelBase;
@@ -67,7 +67,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             s5 = ((void **)arg2)[2];
             s4 = *(void **)((u8 *)s5 + 0x6C);
             record_contact_hit(s4, s5, obj);
-            if (!(func_802B6E08() & 0xFF)) {
+            if (!(level8_current_actor_fx_suppressed() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
                     pt.x = gEffectContactPos.x + randomOffset(30.0f);
                     pt.y = gEffectContactPos.y + randomOffset(30.0f);
@@ -163,7 +163,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 obj->f30 = obj->f2C = 80.0f;
             }
             obj->flags |= 4;
-            if (!(func_802B6E08() & 0xFF)) {
+            if (!(level8_current_actor_fx_suppressed() & 0xFF)) {
                 spawn_effect(0, obj->f54, &gParticleVelBase, 4.0f, 0.3f, 3);
             }
         }
@@ -171,7 +171,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         if (arg1 == 2) {
             s3 = arg2[2];
             run_contact_callback(obj, arg2);
-            if (!(func_802B6E08() & 0xFF)) {
+            if (!(level8_current_actor_fx_suppressed() & 0xFF)) {
                 vtx = (f32 *)(*(u8 **)((u8 *)gSweepState.mesh + 0x1C) + *(u16 *)((u8 *)gSweepState.selection + 8) * 0x10);
                 m = (f32 *)((u8 *)s3 + 0x34);
                 x = vtx[0];
@@ -194,7 +194,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         }
         obj->f30 = 0.0f;
     }
-    if (!(obj->flags & 4) && arg1 == 0 && !(func_802B6E08() & 0xFF)) {
+    if (!(obj->flags & 4) && arg1 == 0 && !(level8_current_actor_fx_suppressed() & 0xFF)) {
         vtx = (f32 *)(*(u8 **)((u8 *)arg2[0] + 0x1C) + *(u16 *)((u8 *)arg2[1] + 8) * 0x10);
         rot[0] = func_8011B7E0(sqrtf(vtx[0] * vtx[0] + vtx[2] * vtx[2]), -vtx[1]);
         rot[1] = func_8011B7E0(-vtx[0], -vtx[2]);

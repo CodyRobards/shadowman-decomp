@@ -16,14 +16,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void set_current_actor(char *); /* matched callee */
-void restore_current_actor(void); /* matched callee */
-s32 force_play_actor_anim(s32, s32); /* matched callee */
-extern void *gActor;
+/* Actor entry passed to set_current_actor: its actor node (+0x6C) becomes
+ * gActor, and the entry itself becomes gBody. */
+typedef struct {
+    u8 pad00[0x6C];
+    ShadowmanActorNode *actor;
+} CurrentActorEntry;
 
-void func_80289624(s8 *arg0) {
-    set_current_actor(arg0);
-    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x22088);
+void set_current_actor(char *actorEntry); /* matched callee */
+void restore_current_actor(void); /* matched callee */
+s32 force_play_actor_anim(s32 animId, s32 animArg); /* matched callee */
+extern ShadowmanActorNode *gActor;
+
+/**
+ * Temporarily make the given entry's actor the current actor, set bits
+ * 0x22088 in its flags44 word, force-play animation 0 on it (with the
+ * usual 0x4B argument), then restore the previously current actor.
+ */
+void switch_to_actor_and_force_play_anim0(CurrentActorEntry *actorEntry) {
+    set_current_actor((char *)actorEntry);
+    gActor->flags44 |= 0x22088;
     force_play_actor_anim(0, 0x4B);
     restore_current_actor();
 }

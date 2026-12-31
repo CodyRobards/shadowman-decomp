@@ -1,4 +1,4 @@
-/* draft from the matched look-alike func_8028C448 (100% similar), tried by autopilot */
+/* draft from the matched look-alike shake_camera_for_current_weapon_8028C448 (100% similar), tried by autopilot */
 /* identical to shake_camera_for_current_weapon (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,8 +18,14 @@ s32 apply_weapon_camera_shake(f32);
 extern u8 gWeaponInfo[];
 extern void *gActor;
 
+/**
+ * Shakes the camera for the current weapon: reads the weapon index byte at gActor+0x40, selects that
+ * stride-0x6C entry in gWeaponInfo, and passes its float at +0x10 to apply_weapon_camera_shake. One of
+ * several byte-identical entries reached through a table rather than a direct call; compare
+ * shake_camera_for_current_weapon.
+ */
 void shake_camera_for_current_weapon_2(void) {
-    u8 *__base_D_212078;
-    __base_D_212078 = gWeaponInfo;
-    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
+    u8 *weaponInfoBase;
+    weaponInfoBase = gWeaponInfo;
+    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + weaponInfoBase), f32 *, 0x10));
 }
