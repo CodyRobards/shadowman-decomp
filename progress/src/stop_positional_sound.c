@@ -2,7 +2,7 @@ void stop_sound_voice(s8);
 void move_node_to_list_tail(s32, s32);
 extern s32 gObjectListHeads;
 
-void func_80109620(s32 arg0) {
+void stop_positional_sound(s32 arg0) {
     s32 *p = (s32 *)(arg0 + 8);
     s32 v;
 

@@ -7,5 +7,36 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void **memBlockAllocZeroed(M2C_UNK,M2C_UNK,M2C_UNK); extern void **D_8007BD40; extern s32 gCappedEffectCount; extern void **gFreeSpawnNodes; extern s32 gActiveSpawnNodes;
-void init_spawn_node_pool(void){s32 a0,a1;void **a2,*v1,*tmp;gActiveSpawnNodes=0;gCappedEffectCount=0;tmp=memBlockAllocZeroed(0x1E78,2,0);a0=0;v1=tmp;a2=v1;a1=0x9C;D_8007BD40=v1;gFreeSpawnNodes=v1;__repair_rows:{*(s32*)v1=(s32)a2+a1;v1=(void**)((s32)v1+156);a0++;a1+=0x9C;}if(a0<49){ do { goto __repair_rows; } while (0); }*((s32*)((s32)D_8007BD40+a0*156))=0;}
+void **memBlockAllocZeroed(M2C_UNK,M2C_UNK,M2C_UNK); extern void **gSpawnNodePoolBase; extern s32 gCappedEffectCount; extern void **gFreeSpawnNodes; extern s32 gActiveSpawnNodes;
+
+/**
+ * Initialises the spawn-node pool used by the effect spawners (called from
+ * init_effect_pools_and_colors): zeroes the active-node and capped-effect
+ * counts, allocates 0x1E78 bytes (50 nodes of 0x9C bytes) and threads them
+ * into the free list headed by gFreeSpawnNodes by storing each node's
+ * successor pointer in its first word, with a zero word terminating the
+ * list after the 49th node. gSpawnNodePoolBase keeps the pool start.
+ */
+void init_spawn_node_pool(void) {
+    s32 index, nextOffset;
+    void **poolBase, *node, *pool;
+    gActiveSpawnNodes = 0;
+    gCappedEffectCount = 0;
+    pool = memBlockAllocZeroed(0x1E78, 2, 0);
+    index = 0;
+    node = pool;
+    poolBase = node;
+    nextOffset = 0x9C;
+    gSpawnNodePoolBase = node;
+    gFreeSpawnNodes = node;
+__repair_rows: {
+        *(s32 *)node = (uintptr_t)poolBase + nextOffset;
+        node = (void **)((uintptr_t)node + 156);
+        index++;
+        nextOffset += 0x9C;
+    }
+    if (index < 49) {
+        do { goto __repair_rows; } while (0);
+    }
+    *((s32 *)((uintptr_t)gSpawnNodePoolBase + index * 156)) = 0;
+}

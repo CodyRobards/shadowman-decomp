@@ -14,7 +14,7 @@ extern void draw_text(void *, void *, s32, s16, s32, GaugeColor, f32, f32);
  * (texture offset from textureInfo->fC, plus the 0x200 page offset) and,
  * below it at x=0x62, the +0x90 gauge value formatted with
  * gLevelGaugeValueFormat. The colour is mid-grey with alpha taken from
- * the gauge state's +0x6B byte. Returns 1; called by func_8026A4B4
+ * the gauge state's +0x6B byte. Returns 1; called by update_fourth_level_gauge
  * (the gauge timer) while the gauge is visible and its selector is 1.
  */
 s32 draw_fourth_level_gauge_value(void) {

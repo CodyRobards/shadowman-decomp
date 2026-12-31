@@ -44,7 +44,7 @@ extern ActorState *gActor;
 extern ActorTuning D_00212078[];
 extern u8 D_80035400[], D_80035408[];
 
-void func_80273BCC(void);
+void update_actor_airborne_flag(void);
 void apply_actor_damage(void);
 s32 try_enter_actor_state_when_facing_camera_motion(s32);
 s32 refresh_actor_line_of_sight_if_due(void);
@@ -86,7 +86,7 @@ void func_80288F70(void) {
     f32 speed;
     s32 actionId, actionFrames;
 
-    func_80273BCC();
+    update_actor_airborne_flag();
     apply_actor_damage();
     if (gActor->unk3B != 0x17) {
         try_enter_actor_state_when_facing_camera_motion(0x17);

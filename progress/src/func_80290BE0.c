@@ -68,7 +68,7 @@ u8 refresh_actor_line_of_sight_if_due(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
 void get_actor_yaw_difference(void);
-void func_80273BCC(void);
+void update_actor_airborne_flag(void);
 void accumulate_actor_velocity_and_move(void);
 s32 find_area_entry_at_body_by_kind(s32);
 void update_weapon_model_blink(s32, s32);
@@ -127,7 +127,7 @@ void func_80290BE0(void) {
         } while (0);
         return;
     }
-    func_80273BCC();
+    update_actor_airborne_flag();
     if (!refresh_actor_line_of_sight_if_due()) return;
     apply_actor_damage();
     get_actor_yaw_difference();

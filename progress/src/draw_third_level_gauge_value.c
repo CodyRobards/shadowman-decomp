@@ -14,7 +14,7 @@ extern void draw_text(void *, void *, s32, s16, s32, GaugeColor, f32, f32);
  * offset from textureInfo->f8, plus the 0x200 page offset) and, below
  * it, gaugeValue formatted with the ROM format at D_20E22C. The colour
  * is mid-grey with alpha taken from the gauge state's +0x6B byte.
- * Returns 1; called by func_8026A420 while the gauge is visible.
+ * Returns 1; called by update_third_level_gauge while the gauge is visible.
  */
 s32 draw_third_level_gauge_value(void) {
     u8 textBuffer[0x18];

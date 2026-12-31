@@ -4,7 +4,7 @@ s32 lookup_texture_entry(s32 *, s32);              /* extern */
 extern s32 D_8002C2A0;
 extern s8 D_8002C4DC;
 extern s32 gEffectArchive;
-extern s32 D_8007BAA0;
+extern s32 gDefaultEffectArchiveEntry;
 
 void func_80296640(void) {
     s32 *var_v1;
@@ -18,6 +18,6 @@ void func_80296640(void) {
         var_v1 += 3;
     } while (var_a0 < 0x4DU);
     D_8002C4DC = 1;
-    D_8007BAA0 = lookup_texture_entry(&gEffectArchive, 0xA5);
+    gDefaultEffectArchiveEntry = lookup_texture_entry(&gEffectArchive, 0xA5);
 }
 

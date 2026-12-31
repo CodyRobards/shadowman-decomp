@@ -14,15 +14,21 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext(void);                          /* extern */
 M2C_UNK start_motion(s32, void *, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_80273BCC();                            /* extern */
+M2C_UNK update_actor_airborne_flag();                            /* extern */
 extern M2C_UNK D_80034660;
 extern s32 gBody;
 extern void *gActor;
 
-void func_80286578(void) {
-    void **__base_D_8007AFF8;
-    func_80273BCC();
-    __base_D_8007AFF8 = &gActor;
+/**
+ * Updates the current actor's airborne flag, then resets its motion state (at actor+0x10C): points
+ * motionData (+0x34) at D_80034660 and clears the three motion-slot s16s at +0/+2/+4 to -1. Finally
+ * starts motion 9 on gBody with a random duration of ((randomNext() & 7) + 1) * 10 frames. Called from
+ * actor_play_forced_anim_and_maybe_random_motion.
+ */
+void start_actor_random_motion(void) {
+    void **actorSlot;
+    update_actor_airborne_flag();
+    actorSlot = &gActor;
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), M2C_UNK **, 0x34) = &D_80034660;
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 4) = -1;
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 2) = -1;

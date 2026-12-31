@@ -18,16 +18,21 @@ s32 request_buffer_allocation();
 s32 stream_set_offset();
 s32 invalidate_dcache();
 
-s32 load_archive_entry(s32 *arg0, s16 arg1) {
-    s32 temp_s1;
-    s32 temp_s2;
-    s32 temp_v0;
+/**
+ * Loads one archive entry into a freshly allocated buffer and returns that buffer. The entry's length
+ * word (at entry offset +4) sizes the allocation, which is cache-invalidated before the buffer is
+ * registered as the stream source for the entry's data (its offset word +8) in the archive blob.
+ */
+s32 load_archive_entry(s32 *archive, s16 entryId) {
+    s32 entryDataAddress;
+    s32 entryLength;
+    s32 buffer;
 
-    temp_s2 = asset_length(arg0, arg1);
-    temp_s1 = read_word(*arg0 + (arg1 * 0xC)) + *arg0;
-    temp_v0 = request_buffer_allocation(temp_s2, 0);
-    invalidate_dcache(temp_v0, temp_s2);
-    stream_set_offset(temp_v0, temp_s1 + 8);
-    return temp_v0;
+    entryLength = asset_length(archive, entryId);
+    entryDataAddress = read_word(*archive + (entryId * 0xC)) + *archive;
+    buffer = request_buffer_allocation(entryLength, 0);
+    invalidate_dcache(buffer, entryLength);
+    stream_set_offset(buffer, entryDataAddress + 8);
+    return buffer;
 }
 

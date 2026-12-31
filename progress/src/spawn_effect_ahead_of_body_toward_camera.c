@@ -4,7 +4,7 @@ typedef struct { u8 pad00[0x40]; u8 effectId; u8 pad41[0x57]; u16 effectVariant;
 extern ActorBodyForEffect *gBody;
 extern CameraForEffect gCamera;
 extern ActorForEffect *gActor;
-extern u8 D_217BEC[];
+extern u8 gTargetEffectSpawnDef[];
 extern u8 D_217C4C[];
 void transformVector(f32, f32, f32, EffectVec *, void *);
 void spawn_effect_at(EffectVec *, EffectVec *, void *, s32, s32, s32);
@@ -47,7 +47,7 @@ void spawn_effect_ahead_of_body_toward_camera(void) {
     effectDirection.y += gCamera.velocity.y * cameraLead;
     effectDirection.z += gCamera.velocity.z * cameraLead;
     if (gActor->effectVariant == 0) {
-        spawn_effect_at(&spawnPosition, &effectDirection, D_217BEC, 0, 1, gActor->effectId);
+        spawn_effect_at(&spawnPosition, &effectDirection, gTargetEffectSpawnDef, 0, 1, gActor->effectId);
     } else {
         spawn_effect_at(&spawnPosition, &effectDirection, D_217C4C, 0, 1, gActor->effectId);
     }

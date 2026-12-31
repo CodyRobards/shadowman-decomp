@@ -52,7 +52,7 @@ s32 flag_is_set(s32);
 void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void move_node_to_team_list(void *, s32);
-void func_80273BCC(void);
+void update_actor_airborne_flag(void);
 
 extern Vec3 D_2142E8;
 extern Vec3 D_2142F4;
@@ -67,7 +67,7 @@ extern BodyObject *gCurrentBodyObject;
  * reaches 3 (and flag 0x8A is clear). The actor's motion state has all
  * three slots cleared (-1), its flags bit 1 cleared, and start_motion is
  * called on the current body (mode 0: transform copied from the child,
- * f9A = 1, then func_80273BCC; mode 1: fixed spawn transform from
+ * f9A = 1, then update_actor_airborne_flag; mode 1: fixed spawn transform from
  * 0x2142E8/0x2142F4, f9A = 2, body node moved to team list 8 if needed).
  * The body's sub-object fields are zeroed, its matrix rebuilt, gBody and
  * gActor are set to the current pair, actor stateA6 becomes 0x8C, and the
@@ -106,7 +106,7 @@ void start_current_body_motion(MotionEntry *entry) {
         update_object_rotation_matrix(gCurrentBodyObject);
         gBody = gCurrentBodyObject;
         gActor = gCurrentBodyActor;
-        func_80273BCC();
+        update_actor_airborne_flag();
         body = gCurrentBodyObject;
         body->subObj->fC = 0;
         body->subObj->fE = 0;

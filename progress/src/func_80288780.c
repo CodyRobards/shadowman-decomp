@@ -72,7 +72,7 @@ void func_80271370(void);
 u8 func_80271F04(s32, s32, s32);
 s32 play_actor_anim(s32, s32);
 s32 actor_try_start_attack(s32, f32);
-void func_80273BCC(void);
+void update_actor_airborne_flag(void);
 void accumulate_actor_velocity_and_move(void);
 s32 commit_attack_if_in_facing_range(f32, f32, s32);
 void try_enter_actor_state16_when_in_range(f32, s32);
@@ -109,7 +109,7 @@ void func_80288780(void) {
     static void *const keepAlive[] = { &&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7, &&Lcase8, &&Lcase9, &&Lcase10, &&Lcase11, &&Lcase12, &&Lcase13, &&Lcase14, &&Lcase15, &&Lcase16, &&Lcase17, &&Lcase21 };
 
     (void)keepAlive;
-    func_80273BCC();
+    update_actor_airborne_flag();
     actor = gActor;
     if (actor->unk90 == 0) {
         apply_actor_damage();

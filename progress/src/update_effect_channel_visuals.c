@@ -62,7 +62,7 @@ extern s32 gCameraSnapFrames;
 extern u8 gCamera[];
 extern s16 D_216C56;
 
-void *func_8029BF00();
+void *spawn_effect_emitter();
 s32 randomNext();
 void setMem();
 void transform_motion_point();
@@ -113,7 +113,7 @@ void update_effect_channel_visuals(s32 arg0) {
     switch (gActorSlots[arg0].unk4) {
     case 11:
         if (gEffectState.unk48[arg0] == 0 && gEffectState.unk38[arg0] == NULL) {
-            gEffectState.unk38[arg0] = func_8029BF00(arg0);
+            gEffectState.unk38[arg0] = spawn_effect_emitter(arg0);
         } else if (gEffectState.unk48[arg0] == 1 && gEffectState.unk40[arg0] == 0.0f) {
             Obj38 *p = gEffectState.unk38[arg0];
             if (p != NULL && p->unk73 == 0) {

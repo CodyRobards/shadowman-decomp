@@ -3,23 +3,29 @@ s32 start_screen_fade(s32, s32, s32, s32);
 s32 func_8026E9E0();
 extern s32 D_80030E34;
 extern s32 gAmbientFx;
-s32 start_ambient_effect(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4)
+/**
+ * Queues an ambient screen effect for a camera impact: fills the 8-word gAmbientFx record with the
+ * given flag, impact kind, impact position, focus index, zero, and the previous value of D_80030E34,
+ * then starts a screen fade in mode 4 or 0 (depending on func_8026E9E0) with the given duration.
+ * Finally sets D_80030E34 to 7 and returns 7.
+ */
+s32 start_ambient_effect(s32 kind, const void *impactPos, s32 focusIndex, s32 flag, s32 fadeDuration)
 {
   s32 pad[2];
-  s32 *rec = &gAmbientFx;
-  s32 v = D_80030E34;
-  rec[0] = arg3;
-  rec[1] = arg0;
-  *(Words3 *)(rec + 2) = *(Words3 *)arg1;
-  rec[5] = arg2;
-  rec[6] = 0;
-  rec[7] = v;
+  s32 *ambientRecord = &gAmbientFx;
+  s32 previousAmbientMode = D_80030E34;
+  ambientRecord[0] = flag;
+  ambientRecord[1] = kind;
+  *(Words3 *)(ambientRecord + 2) = *(Words3 *)impactPos;
+  ambientRecord[5] = focusIndex;
+  ambientRecord[6] = 0;
+  ambientRecord[7] = previousAmbientMode;
   if (func_8026E9E0() != 0) {
     pad[0] = 0;
-    start_screen_fade(4, arg4, 0, 0);
+    start_screen_fade(4, fadeDuration, 0, 0);
   } else {
     pad[0] = 0;
-    start_screen_fade(0, arg4, 0, 0);
+    start_screen_fade(0, fadeDuration, 0, 0);
   }
   D_80030E34 = 7;
   return 7;

@@ -39,7 +39,7 @@ extern u8 D_80052777;
 extern f32 gCamera[];
 extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
-void func_80273BCC(void); void accumulate_actor_velocity_and_move(void); void apply_actor_damage(void);
+void update_actor_airborne_flag(void); void accumulate_actor_velocity_and_move(void); void apply_actor_damage(void);
 u8 refresh_actor_line_of_sight_if_due(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
 void play_actor_action_sound_if_still(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
@@ -60,14 +60,14 @@ void update_actor_ai(void) {
     f32 dir[3];
 
     if (D_800458F0 != 0 && gGameMode != 5) {
-        func_80273BCC();
+        update_actor_airborne_flag();
         accumulate_actor_velocity_and_move();
         if (gBody->z < -9800.0f) {
             gBody->z = -6900.0f;
         }
         return;
     }
-    func_80273BCC();
+    update_actor_airborne_flag();
     apply_actor_damage();
     if (!refresh_actor_line_of_sight_if_due()) {
         return;

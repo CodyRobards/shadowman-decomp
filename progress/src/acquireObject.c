@@ -1,25 +1,36 @@
-typedef struct { s32 w0; s32 w4; s16 h8; s16 h10; } Ent;
-extern Ent D_8002C2A0[];
-extern s32 D_8007BAA0;
-s32 func_80230834(s16);
-s32 func_802967CC(s32, Ent *);
-s32 acquireObject(s32 arg0)
+typedef struct { s32 object; s32 asset; s16 loadedFlag; s16 assetId; } AcquiredObjectEntry;
+extern AcquiredObjectEntry D_8002C2A0[];
+extern s32 gDefaultEffectArchiveEntry;
+s32 touch_model_cache_entry(s16);
+s32 load_entry_asset_if_needed(s32, AcquiredObjectEntry *);
+
+/**
+ * Returns the acquired object word for a slot of the 77-entry acquire table
+ * at D_8002C2A0 (12-byte entries: acquired object at +0, loaded asset at +4,
+ * loaded flag byte at +8, asset id at +0xA). Slot 0x2F is special: it returns
+ * the default effect-archive entry instead of a table slot. For a normal slot
+ * whose object word is still zero, the slot's asset is loaded first; for an
+ * already-acquired slot, its model-cache entry is touched (loaded if invalid,
+ * otherwise restamped with the frame counter). Used by the effect spawners,
+ * model drawing and particle updates to get a ready-to-use object by slot.
+ */
+s32 acquireObject(s32 index)
 {
-  Ent *base;
-  Ent *e;
-  if (arg0 == 0x2F)
+  AcquiredObjectEntry *table;
+  AcquiredObjectEntry *entry;
+  if (index == 0x2F)
   {
-    return D_8007BAA0;
+    return gDefaultEffectArchiveEntry;
   }
-  base = D_8002C2A0;
-  e = &base[arg0];
-  if (e->w0 == 0)
+  table = D_8002C2A0;
+  entry = &table[index];
+  if (entry->object == 0)
   {
-    func_802967CC(arg0, e);
+    load_entry_asset_if_needed(index, entry);
   }
   else
   {
-    func_80230834(e->h10);
+    touch_model_cache_entry(entry->assetId);
   }
-  return D_8002C2A0[arg0].w0;
+  return D_8002C2A0[index].object;
 }

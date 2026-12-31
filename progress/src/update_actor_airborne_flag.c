@@ -16,7 +16,7 @@ f32 trace_floor_height(s32, s32, s32);                   /* extern */
 extern void *gBody;
 extern void *gActor;
 
-void func_80273BCC(void) {
+void update_actor_airborne_flag(void) {
     void **__base_D_8007AFF8;
     __base_D_8007AFF8 = &gActor;
     if (!(M2C_FIELD(M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C), u16 *, 0x1C) & 0x40) && !(M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & 0x40000) && (trace_floor_height(M2C_FIELD(gBody, s32 *, 0x24), M2C_FIELD(gBody, s32 *, 0x28), M2C_FIELD(gBody, s32 *, 0x2C)) != *(f32 *)0x214140)) {

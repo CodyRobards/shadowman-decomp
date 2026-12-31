@@ -3,7 +3,7 @@ extern s32 D_80075AA4;
 extern s32 D_80075B3C;
 extern u8 gLevelGaugePart1DefaultOn;
 
-void func_80269CE4(void) {
+void update_level_gauge_flags(void) {
     if (D_80075B3C > 0) {
         set_level_gauge_flag(1, 0);
     } else {

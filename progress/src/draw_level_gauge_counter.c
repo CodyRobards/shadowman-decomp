@@ -29,7 +29,7 @@ extern void draw_text(void *, void *, s32, s16, s32, LevelGaugeTint, f32, f32);
  * fading alpha byte (+0x6B). Icon/text positions come from the gauge's
  * baseY plus float constants stored in the overlay data segment at
  * 0x20E21C (y offset), 0x20E220 (icon x), 0x20E224 (extra text y) and
- * 0x20E228 (text scale, x and y). Called by func_8026A38C when its
+ * 0x20E228 (text scale, x and y). Called by update_second_level_gauge when its
  * gauge mode is 1; always returns 1.
  */
 s32 draw_level_gauge_counter(void) {

@@ -54,7 +54,7 @@ void spawn_single_muzzle_effect_at_camera(void);
 void spawn_muzzle_effects_at_camera(void);
 void restore_current_actor(void);
 void spawn_actor(f32 *, f32 *, s32, s32, s32, s32);
-void func_802A47D8(void);
+void spawn_target_effect_and_screen_fade(void);
 void set_slot_actor(s32, s32);
 void control_camera_particle_effect(s32);
 void control_second_camera_particle_effect(s32);
@@ -201,7 +201,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         D_8007C2E1 = 0;
         break;
     case 23:
-        func_802A47D8();
+        spawn_target_effect_and_screen_fade();
         return cmd->next;
     case 9: case 24:
         set_slot_actor(7, 1);

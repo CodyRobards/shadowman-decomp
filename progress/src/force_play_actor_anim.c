@@ -12,32 +12,51 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK stop_sound(s32);                         /* extern */
-M2C_UNK start_motion(s32, void *, s32, M2C_UNK, s32, s32); /* extern */
-extern s32 gBody;
-extern void *gActor;
+typedef struct MotionState {
+    u8 pad00[4];
+    s16 currentMotionId;
+    u8 pad06[0x16];
+    u16 slot2Word;
+} MotionState;
+typedef struct Actor {
+    u8 pad00[0x40];
+    u8 actorIndex;
+    u8 pad41[3];
+    s32 flags;
+    s32 flags2;
+    u8 pad4C[9];
+    s8 unk55;
+    s8 animState;
+    u8 pad57[0xB1];
+    s32 soundHandle;
+    MotionState *motionState;
+} Actor;
 
-s32 force_play_actor_anim(s32 arg0, s32 arg1) {
-    void **__base_D_8007AFF8;
-    s32 temp_a0;
-    u8 temp_v1_2;
-    void *temp_v1;
+extern void *gBody;
+extern Actor *gActor;
+void start_motion(void *, void *, s32, s32, s32, s32);
+s32 stop_sound(s32);
 
-    __base_D_8007AFF8 = &gActor;
-    start_motion(gBody, M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C), arg0, 0xA, arg1, 2);
-    temp_v1 = M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C);
-    M2C_FIELD(temp_v1, u16 *, 0x1C) = (u16) (M2C_FIELD(temp_v1, u16 *, 0x1C) & 0xFFFD);
-    temp_v1_2 = M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40);
-    switch (temp_v1_2) {
-        case 0x20:
-        case 0x23:
-            return 1;
+/**
+ * Force-start animation animId on the current actor: start_motion runs it
+ * in slot 2 at frame 0xA (animArg passed through), then bit 1 of the
+ * slot-2 motion word is cleared. Unless the actor index is 0x20 or 0x23,
+ * the actor's current sound handle (+0x108) is stopped and cleared.
+ * Always returns 1.
+ */
+s32 force_play_actor_anim(s32 animId, s32 animArg) {
+    MotionState *motionState;
+    start_motion(gBody, gActor->motionState, animId, 0xA, animArg, 2);
+    motionState = gActor->motionState;
+    motionState->slot2Word = (u16)(motionState->slot2Word & 0xFFFD);
+    switch (gActor->actorIndex) {
+    case 0x20:
+    case 0x23:
+        return 1;
     }
-    temp_a0 = M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108);
-    if (temp_a0 != 0) {
-        stop_sound(temp_a0);
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108) = 0;
+    if (gActor->soundHandle != 0) {
+        stop_sound(gActor->soundHandle);
+        gActor->soundHandle = 0;
     }
     return 1;
 }
-

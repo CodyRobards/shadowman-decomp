@@ -10,7 +10,7 @@ extern void func_80109D80(s32);
 extern void reset_level_entry_flags(void);
 extern void func_80251E40(void);
 extern void wait_for_pending_model_loads(void);
-extern void func_802D18FC(void);
+extern void reset_all_model_entries(void);
 extern void start_level_entry(s32);
 
 /**
@@ -37,7 +37,7 @@ void process_pending_level_transition(s32 pendingIndex)
                 func_80251E40();
             }
             wait_for_pending_model_loads();
-            func_802D18FC();
+            reset_all_model_entries();
             gPendingTransitionIndex = -1;
             start_level_entry(entry->areaId);
         } else {

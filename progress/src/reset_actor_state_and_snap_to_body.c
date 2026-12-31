@@ -21,7 +21,7 @@ typedef struct {
     s32 xBC;
 } Obj;
 s32 copy_body_position_to_actor(void);
-s32 func_80273BCC(void);
+s32 update_actor_airborne_flag(void);
 extern u8 *gBody;
 extern Obj *gActor;
 extern V3 gSavedBodyPos;
@@ -50,6 +50,6 @@ void reset_actor_state_and_snap_to_body(void) {
     gActor->x3C = 2;
     gActor->flags = ((((gActor->flags | flagsToSet) & flagsClearMask & ~0x10) | flagsToSet2 | 0x08000000) & 0xFEFFFFFF) | 4;
     gSavedBodyPos = *(V3 *)(gBody + 0x24);
-    func_80273BCC();
+    update_actor_airborne_flag();
     copy_body_position_to_actor();
 }

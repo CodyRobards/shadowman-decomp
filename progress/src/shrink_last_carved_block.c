@@ -1,7 +1,7 @@
 extern void *gCarvedFromBlock;
 extern void *gLastCarvedBlock;
 
-void func_80103A6C(s32 arg0, s32 arg1) {
+void shrink_last_carved_block(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_t1;

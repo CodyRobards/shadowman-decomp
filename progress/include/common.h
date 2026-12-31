@@ -207,7 +207,7 @@ typedef struct {
     s32 stage;
 } ParticleEffectState;
 
-/* Effect emitter record (0x78 bytes), spawned by func_8029BF00 and driven each
+/* Effect emitter record (0x78 bytes), spawned by spawn_effect_emitter and driven each
  * frame by update_effect_emitter:
  *   0x00 f32 pos[3]  world position, refreshed from the camera-motion anchor
  *   0x4C f32 strength  ramps up while the sound runs, decays while winding down

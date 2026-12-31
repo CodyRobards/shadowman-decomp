@@ -42,7 +42,7 @@ void *spawn_glow_particle(EffectEmitter *, f32, f32, u8, u8, u8);
 
 /**
  * Runs one frame of an effect emitter: the particle-and-sound object that
- * func_8029BF00 creates and keeps in gEffectState's per-slot emitter pointer.
+ * spawn_effect_emitter creates and keeps in gEffectState's per-slot emitter pointer.
  * Its position is re-seated on the camera-motion anchor for its slot, then mode 0
  * keeps a positional loop sound alive and sprays scatter particles plus a glow
  * while ramping strength up, and mode 1 fades strength, silences the sound and
