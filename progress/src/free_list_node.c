@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *D_800698B4;
 
-void free_list_node(void *arg0) {
+void func_80239454(void *arg0) {
     void *temp_v1;
 
     temp_v1 = D_800698B4;
