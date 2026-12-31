@@ -1,16 +1,19 @@
-inline static int inline_fn(s32 arg0)
+inline static int stack_entry_byte_offset(s32 index)
 {
-  return arg0 * 4;
+  return index * 4;
 }
 
-s32 func_8010D0CC(void *arg0)
+/**
+ * Pops one value from the script interpreter's value stack in the state block at scriptState: the
+ * stack-top index lives at +0x3C, entries (s32) start at +0x14, and the popped entry is returned
+ * after decrementing the top.
+ */
+s32 pop_script_stack_value(void *scriptState)
 {
-  s32 temp_v1;
-  s32 ret;
-  temp_v1 = *((s32 *) (((char *) arg0) + 0x3C));
-  ret = *((s32 *) ((((char *) arg0) + inline_fn(temp_v1)) + 0x14));
-  *((s32 *) (((char *) arg0) + 0x3C)) = temp_v1 - 1;
-  return ret;
+  s32 stackTopIndex;
+  s32 poppedValue;
+  stackTopIndex = *((s32 *) (((char *) scriptState) + 0x3C));
+  poppedValue = *((s32 *) ((((char *) scriptState) + stack_entry_byte_offset(stackTopIndex)) + 0x14));
+  *((s32 *) (((char *) scriptState) + 0x3C)) = stackTopIndex - 1;
+  return poppedValue;
 }
-
-

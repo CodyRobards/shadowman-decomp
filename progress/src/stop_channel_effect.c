@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK build_gamma_lut();                            /* extern */
+M2C_UNK send_channel_stop_message();                            /* extern */
 
-void func_80227B30(void) {
-    build_gamma_lut();
+void stop_channel_effect(void) {
+    send_channel_stop_message();
 }
 

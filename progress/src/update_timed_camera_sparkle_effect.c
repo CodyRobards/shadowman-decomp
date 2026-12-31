@@ -110,7 +110,14 @@ extern char D_8007BA28[];
 #define spF8 vF8.x
 #define spFC vF8.y
 #define sp100 vF8.z
-void func_80293208(void *arg0) {
+/**
+ * Drives a timed camera-event sparkle effect, dispatched on the event object's mode at +8. Mode 1
+ * finds the nearest object of the expected type near the event, builds sine tables and randomised
+ * ribbon strand state around it and starts a looping sound; mode 2 advances the strand angles and
+ * draws B-spline ribbon quads, white sprites and rising sparkle particles (strand count from the
+ * event's timed state value); mode 999 stops the sound.
+ */
+void update_timed_camera_sparkle_effect(void *arg0) {
     Vec93208 pts[8];
     Vec93208 end;
     Vec93208 tri[3];

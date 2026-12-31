@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK send_channel_stop_message();                            /* extern */
+M2C_UNK find_area_entry_at_camera();                            /* extern */
 
-void func_80228434(void) {
-    send_channel_stop_message();
+/**
+ * Per-frame shim (called from update_frame_phase1): refreshes the area entry containing the camera;
+ * the returned entry value is discarded.
+ */
+void update_area_entry_at_camera(void) {
+    find_area_entry_at_camera();
 }
 

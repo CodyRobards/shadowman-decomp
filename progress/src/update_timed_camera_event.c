@@ -74,7 +74,7 @@ void call_effect_channel_handler(s32, s32);
 void set_flag(s32);
 s32 flag_is_set(s32);
 void register_actor_spawn(EventActor *, s32);
-void func_80293208(EventState *);
+void update_timed_camera_sparkle_effect(EventState *);
 void *spawn_debris_particle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void clear_slot_actors(s32);
 
@@ -110,7 +110,7 @@ s32 update_timed_camera_event(EventState *event)
         if (tick_countdown_timer(event)) {
             D_8006A9C8 = playSound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
-            func_80293208(event);
+            update_timed_camera_sparkle_effect(event);
             gTimedCameraOverrideState = 1;
             call_effect_channel_handler(4, -10100);
             clear_slot_actors(1);
@@ -136,7 +136,7 @@ s32 update_timed_camera_event(EventState *event)
         D_8006A9D0 = elapsed;
         if (threshold < elapsed) {
         if (D_8006A9C4 == 255) {
-            func_80293208(event);
+            update_timed_camera_sparkle_effect(event);
             event->ticks -= gFrameTicks;
             if (event->ticks < event->nextTick) {
                 s32 nextTick = event->nextTick - timing->span;
@@ -230,7 +230,7 @@ s32 update_timed_camera_event(EventState *event)
             D_8006A9C4 -= (gFrameTicks + 1) * 2;
             if (D_8006A9C4 <= 0) {
                 event->state = 999;
-                func_80293208(event);
+                update_timed_camera_sparkle_effect(event);
                 event->state = 4;
                 gTimedCameraOverrideState = 0;
                 D_80075510->state = 2;

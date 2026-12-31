@@ -12,12 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void init_filter(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/**
+ * Initialises an audio filter node: clears its input pointer and two 16-bit fields, then stores the
+ * upstream source filter, the filter handler table, and the filter-type id (1-7 in the libultra audio
+ * constructors that call this).
+ */
+void init_filter(void *filter, s32 source, s32 handler, s32 filterType) {
+    M2C_FIELD(filter, s32 *, 0) = 0;
+    M2C_FIELD(filter, s32 *, 4) = source;
+    M2C_FIELD(filter, s32 *, 8) = handler;
+    M2C_FIELD(filter, s16 *, 0xC) = 0;
+    M2C_FIELD(filter, s16 *, 0xE) = 0;
+    M2C_FIELD(filter, s32 *, 0x10) = filterType;
 }
 

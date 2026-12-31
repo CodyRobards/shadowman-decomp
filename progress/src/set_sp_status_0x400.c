@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sp_write_status(M2C_UNK);                     /* extern */
 
+/**
+ * Writes 0x400 to the RSP SP_STATUS register (sets SP signal bit 10), used by rsp_task_on_tick_message
+ * to signal the RSP task.
+ */
 void set_sp_status_0x400(void) {
     sp_write_status(0x400);
 }

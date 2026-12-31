@@ -1,16 +1,20 @@
 /* identical to func_800276A4 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 count_list_nodes(s32 *arg0) {
-    s32 *var_a0;
-    s32 var_v0;
+/**
+ * Counts the nodes in a singly linked list whose next pointer is its first word, returning 0 for an
+ * empty (NULL) list. Called with the heap block list head to count heap blocks.
+ */
+s32 count_list_nodes(s32 *head) {
+    s32 *node;
+    s32 count;
 
-    var_a0 = arg0;
-    var_v0 = 0;
-    if (var_a0 != NULL) {
+    node = head;
+    count = 0;
+    if (node != NULL) {
         do {
-            var_a0 = (s32 *) *var_a0;
-            var_v0 += 1;
-        } while (var_a0 != NULL);
+            node = (s32 *) *node;
+            count += 1;
+        } while (node != NULL);
     }
-    return var_v0;
+    return count;
 }

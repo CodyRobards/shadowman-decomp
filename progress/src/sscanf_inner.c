@@ -1,7 +1,7 @@
 #define READ_INPUT() { ch = *input++; if (ch != 0) charsRead++; else ch = 0; }
 #define READ_T() ch = *input++; do { ch = ch ? (charsRead++, ch) : 0; } while (0)
 #define NEXT_ARG(type) ((type *)(++*args)[-1])
-s32 func_80226F38(s32);
+s32 digit_char_or_zero(s32);
 s32 text_delimiter_code(s32);
 s32 func_80226FC8(s32);
 s32 hex_digit_or_zero(s32);
@@ -97,7 +97,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
       assign = 1;
     }
     width = 0;
-    while (func_80226F38(*format))
+    while (digit_char_or_zero(*format))
     {
       width *= 10;
       width += (*(format++)) - '0';
@@ -351,7 +351,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
           }
         }
         else
-          if ((!func_80226F38(ch)) || ((ch - '0') >= base))
+          if ((!digit_char_or_zero(ch)) || ((ch - '0') >= base))
         {
           break;
         }
@@ -454,7 +454,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
         seenPoint = 0;
         do
       {
-        if (func_80226F38(ch))
+        if (digit_char_or_zero(ch))
         {
           *(end++) = ch;
         }

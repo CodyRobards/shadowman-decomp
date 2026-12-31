@@ -14,13 +14,17 @@ typedef s32 M2C_UNK32;
 
 extern void *gRunningThread;
 
-s32 get_thread_priority(void *arg0) {
-    void *var_a0;
+/**
+ * Returns a thread's priority (the word at offset 4); a NULL thread means the currently running thread
+ * (gRunningThread).
+ */
+s32 get_thread_priority(void *thread) {
+    void *t;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = gRunningThread;
+    t = thread;
+    if (t == NULL) {
+        t = gRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(t, s32 *, 4);
 }
 

@@ -265,21 +265,21 @@ typedef struct {
     f32 m2C;
 } Rec_func_802BE3D8_temp_s0;
 
-void update_camera_main(void) {
-    FrameVec sp20;
+/** * Main per-frame camera update, called from step_camera_state. * Advances node motions and the camera motion (interpolating the camera * position between frames for room/collision queries), sweeps the camera * with collision response, decays damping values and the camera offset, * and updates aim targets. In the render phase (update flag 2) it draws * aim markers, builds the view matrix and queues surface decals. */ void update_camera_main(void) {
+    FrameVec previousCameraPos;
     union {
         FrameVec step;
         u8 colors[16];
         Rec_func_802BE3D8_var_v1_2 rgba[4];
-    } sp30;
-    FrameVec sp40;
-    f32 sp50[3];
-    M2C_UNK (*temp_a1)(void *, M2C_UNK);
+    } stepAndColors;
+    FrameVec interpolatedPos;
+    f32 projectedPos[3];
+    M2C_UNK (*approachCallback)(void *, M2C_UNK);
     M2C_UNK *var_s0_2;
     s32 *temp_a1_p;
     s32 *temp_a1_q;
     f32 *temp_s2;
-    f32 *zp;
+    f32 *motionAccumPtr;
     f32 *mtx1;
     f32 *mtx2;
     u8 *var_s0_3;
@@ -329,13 +329,13 @@ void update_camera_main(void) {
     f32 temp_f7;
     f32 temp_f8;
     f32 temp_f8_2;
-    s32 temp_s6;
-    s32 temp_s7;
+    s32 savedHeldInput;
+    s32 savedPressedInput;
     s32 temp_v0;
     s32 temp_v1;
-    s32 var_s0;
+    s32 interpStep;
     s32 var_s1;
-    s32 var_v1;
+    s32 dampingIter;
     s32 dampingCount;
     s32 ix;
     s32 iy;
@@ -384,8 +384,8 @@ void update_camera_main(void) {
             }
             temp_a1_q = (s32 *)&D_8006A4F0;
             temp_a1_q[0] = temp_a1_q[1] = temp_a1_q[2] = D_8006A504 + 5;
-            temp_s6 = ((struct { s32 a; } *)&gInputHeld)->a;
-            temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
+            savedHeldInput = ((struct { s32 a; } *)&gInputHeld)->a;
+            savedPressedInput = ((struct { s32 a; } *)&gInputPressed)->a;
             check_camera_transition_entries();
             if (gTransitionRadiusSq != *(f32 *)0x218180) {
                 gPrevInputHeld = 0;
@@ -412,7 +412,7 @@ block_19:
             }
             update_node_motions((M2C_UNK *)&gCamera, gCamera.state);
             D_8007BDA8 = gCamera.previous;
-            sp20 = gPrevCameraPos;
+            previousCameraPos = gPrevCameraPos;
             gPrevCameraPos = gCamera.position;
             D_8007BDC8 = gCamera.rotation;
             if (M2C_FIELD(&gFrameCounters, s32 *, 4) != 0) {
@@ -441,15 +441,15 @@ block_19:
             set_active_model(gObjectList, gCamera.slot, 0);
             if (M2C_FIELD(&gFrameCounters, s32 *, 4) > 0) {
                 temp_f3 = (f32) M2C_FIELD(&gFrameCounters, s32 *, 4);
-                sp30.step.x = (gCamera.position.x - sp20.x) / temp_f3;
-                sp30.step.y = (gCamera.position.y - sp20.y) / temp_f3;
-                sp30.step.z = (gCamera.position.z - sp20.z) / temp_f3;
-                sp40 = sp20;
-                for (var_s0 = 0; var_s0 < M2C_FIELD(&gFrameCounters, s32 *, 4); var_s0++) {
-                    sp40.x += sp30.step.x;
-                    sp40.y += sp30.step.y;
-                    sp40.z += sp30.step.z;
-                    update_camera_room_at_position(sp40.x, sp40.y, sp40.z);
+                stepAndColors.step.x = (gCamera.position.x - previousCameraPos.x) / temp_f3;
+                stepAndColors.step.y = (gCamera.position.y - previousCameraPos.y) / temp_f3;
+                stepAndColors.step.z = (gCamera.position.z - previousCameraPos.z) / temp_f3;
+                interpolatedPos = previousCameraPos;
+                for (interpStep = 0; interpStep < M2C_FIELD(&gFrameCounters, s32 *, 4); interpStep++) {
+                    interpolatedPos.x += stepAndColors.step.x;
+                    interpolatedPos.y += stepAndColors.step.y;
+                    interpolatedPos.z += stepAndColors.step.z;
+                    update_camera_room_at_position(interpolatedPos.x, interpolatedPos.y, interpolatedPos.z);
                 }
             } else {
                 update_camera_room_at_position(gCamera.position.x, gCamera.position.y, gCamera.position.z);
@@ -467,10 +467,10 @@ block_19:
             update_camera_contact_yaw();
             try_player_approach();
             react_to_contact_category();
-            zp = (f32 *)&gMotionAccum;
-            zp[1] = temp_f20;
-            zp[2] = temp_f20;
-            zp[3] = temp_f20;
+            motionAccumPtr = (f32 *)&gMotionAccum;
+            motionAccumPtr[1] = temp_f20;
+            motionAccumPtr[2] = temp_f20;
+            motionAccumPtr[3] = temp_f20;
             M2C_FIELD(&gCameraOffset, f32 *, 0) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 0) - (M2C_FIELD(&gCameraOffset, f32 *, 0) * *(f32 *)0x218184));
             M2C_FIELD(&gCameraOffset, f32 *, 4) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 4) - (M2C_FIELD(&gCameraOffset, f32 *, 4) * *(f32 *)0x218184));
             M2C_FIELD(&gCameraOffset, f32 *, 8) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 8) - (M2C_FIELD(&gCameraOffset, f32 *, 8) * *(f32 *)0x218184));
@@ -481,10 +481,10 @@ block_19:
                 if (gApproachActor != NULL) {
                     temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88);
                     if (temp_v0_2 != NULL) {
-                        temp_a1 = M2C_FIELD((((Rec_func_802BE3D8_temp_v0_2 *) temp_v0_2)->mC), M2C_UNK (**)(void *, M2C_UNK), 0x24);
+                        approachCallback = M2C_FIELD((((Rec_func_802BE3D8_temp_v0_2 *) temp_v0_2)->mC), M2C_UNK (**)(void *, M2C_UNK), 0x24);
                         D_8007BE5C = 3;
-                        if (temp_a1 != NULL) {
-                            ((void (*)(void *))temp_a1)((((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88));
+                        if (approachCallback != NULL) {
+                            ((void (*)(void *))approachCallback)((((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88));
                         }
                     }
                 }
@@ -521,10 +521,10 @@ block_19:
             while (gCamera.rotation.y < *(f32 *)0x218190) {
                 gCamera.rotation.y += *(f32 *)0x218194;
             }
-            gInputHeld = temp_s6;
-            gInputPressed = temp_s7;
+            gInputHeld = savedHeldInput;
+            gInputPressed = savedPressedInput;
             tick_motion_events((M2C_UNK *)&gCameraMotion, (M2C_UNK *)&gCamera);
-            var_v1 = 0;
+            dampingIter = 0;
             if (M2C_FIELD(&gFrameCounters, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;
                 temp_f2 = *(f32 *)0x21819C;
@@ -556,8 +556,8 @@ block_19:
                             gCameraMotion.damping->f48 = 0.0f;
                         }
                     }
-                    var_v1 += 1;
-                } while (var_v1 < M2C_FIELD(&gFrameCounters, s32 *, 4));
+                    dampingIter += 1;
+                } while (dampingIter < M2C_FIELD(&gFrameCounters, s32 *, 4));
             }
             update_camera_motion_slots();
             gActiveRisingPlatform = 0;
@@ -584,10 +584,10 @@ block_19:
                     if (gAimTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {
-                                sp30.rgba[var_a0].m0 = 0xFF;
-                                sp30.rgba[var_a0].m1 = 0x32;
-                                sp30.rgba[var_a0].m2 = 0x37;
-                                sp30.rgba[var_a0].m3 = 0x80;
+                                stepAndColors.rgba[var_a0].m0 = 0xFF;
+                                stepAndColors.rgba[var_a0].m1 = 0x32;
+                                stepAndColors.rgba[var_a0].m2 = 0x37;
+                                stepAndColors.rgba[var_a0].m3 = 0x80;
                             }
                             temp_f3_3 = ((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m0;
                             mtx1 = (f32 *)((u8 *)gView + 0x3C);
@@ -595,24 +595,24 @@ block_19:
                             temp_f5 = ((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m8;
                             temp_f4 = temp_f3_3 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->m3C + temp_f6 * mtx1[1] + temp_f5 * mtx1[2] + mtx1[9];
                             temp_f8 = temp_f3_3 * mtx1[3] + temp_f6 * mtx1[4] + temp_f5 * mtx1[5] + mtx1[10];
-                            sp50[1] = temp_f8;
+                            projectedPos[1] = temp_f8;
                             temp_f3_4 = temp_f3_3 * mtx1[6] + temp_f6 * mtx1[7] + temp_f5 * mtx1[8] + mtx1[11];
-                            sp50[0] = temp_f4;
-                            sp50[2] = temp_f3_4;
+                            projectedPos[0] = temp_f4;
+                            projectedPos[2] = temp_f3_4;
                             if (temp_f3_4 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A0 / temp_f3_4;
                                 temp_f2_3 = *(f32 *)0x2181A4;
-                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, stepAndColors.colors);
                             }
                         }
                     }
                     if (D_8007BDEC != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m88), s32 *, 0x18) == 1) {
                             for (var_a0_2 = 0; var_a0_2 < 4; var_a0_2++) {
-                                sp30.rgba[var_a0_2].m0 = 0x37;
-                                sp30.rgba[var_a0_2].m1 = 0x32;
-                                sp30.rgba[var_a0_2].m2 = 0xFF;
-                                sp30.rgba[var_a0_2].m3 = 0x80;
+                                stepAndColors.rgba[var_a0_2].m0 = 0x37;
+                                stepAndColors.rgba[var_a0_2].m1 = 0x32;
+                                stepAndColors.rgba[var_a0_2].m2 = 0xFF;
+                                stepAndColors.rgba[var_a0_2].m3 = 0x80;
                             }
                             temp_f3_5 = ((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m0;
                             mtx2 = (f32 *)((u8 *)gView + 0x3C);
@@ -620,14 +620,14 @@ block_19:
                             temp_f5_2 = ((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m8;
                             temp_f4_2 = temp_f3_5 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->m3C + temp_f6_2 * mtx2[1] + temp_f5_2 * mtx2[2] + mtx2[9];
                             temp_f8_2 = temp_f3_5 * mtx2[3] + temp_f6_2 * mtx2[4] + temp_f5_2 * mtx2[5] + mtx2[10];
-                            sp50[1] = temp_f8_2;
+                            projectedPos[1] = temp_f8_2;
                             temp_f3_6 = temp_f3_5 * mtx2[6] + temp_f6_2 * mtx2[7] + temp_f5_2 * mtx2[8] + mtx2[11];
-                            sp50[0] = temp_f4_2;
-                            sp50[2] = temp_f3_6;
+                            projectedPos[0] = temp_f4_2;
+                            projectedPos[2] = temp_f3_6;
                             if (temp_f3_6 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A8 / temp_f3_6;
                                 temp_f2_5 = *(f32 *)0x2181AC;
-                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, stepAndColors.colors);
                             }
                         }
                     }

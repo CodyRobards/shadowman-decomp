@@ -48,10 +48,15 @@ static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
     xform(&in, &out, obj->mtx); \
     obj->pos.x = door->pos.x + out.x; obj->pos.y = door->pos.y + out.y; obj->pos.z = door->pos.z + out.z; }
 
-void func_802548FC(Actor *arg0) {
+/**
+ * Door actor state machine: for animated doors it steps animation frames and plays sounds by state,
+ * and for sliding doors it interpolates the door position, both reacting to spawn-arg commands,
+ * proximity triggers and level flags to open, close or retire the door.
+ */
+void update_door_actor_state(Actor *actor) {
     Vec3f in, out;
-    Obj *obj = arg0->obj;
-    Kind *kind = arg0->kind;
+    Obj *obj = actor->obj;
+    Kind *kind = actor->kind;
     Door *door = obj->door;
     Anim *anim = obj->anim;
     AnimHdr *hdr;
@@ -63,8 +68,8 @@ void func_802548FC(Actor *arg0) {
     if (distance_sq_between_points(&gCameraPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
         D_8002DC40 = 1;
     }
-    if (arg0->id == 0x12A && door->state == 3) {
-        retire_actor(arg0);
+    if (actor->id == 0x12A && door->state == 3) {
+        retire_actor(actor);
         return;
     }
     near = 0;
@@ -90,7 +95,7 @@ void func_802548FC(Actor *arg0) {
         }
         switch (door->state) {
         case 0:
-            if (arg0->id == 0x31) {
+            if (actor->id == 0x31) {
                 if (flag_is_set(get_level_flag_id(gLevelId)) != 0) {
                     obj->m7A |= 2;
                 }
@@ -104,7 +109,7 @@ void func_802548FC(Actor *arg0) {
             door->flags = obj->m7A;
             door->flags ^= 0xC;
             for (i = 0; D_8002DDAC[i].id >= 0; i++) {
-                if (D_8002DDAC[i].id == arg0->id) {
+                if (D_8002DDAC[i].id == actor->id) {
                     door->def = &D_8002DDAC[i];
                 }
             }
@@ -145,7 +150,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     case 5:
                     case 8:
-                        SOUND(arg0->id != 0x31 ? ADEF->m16 : ADEF->m1A);
+                        SOUND(actor->id != 0x31 ? ADEF->m16 : ADEF->m1A);
                         door->state = 2;
                         set_object_spawn_arg(obj, 2);
                         break;
@@ -228,7 +233,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             if (anim->frame < ADEF->mC) {
                 FORWARD();
             } else {
-                if (arg0->id == 0x31) {
+                if (actor->id == 0x31) {
                     SOUND(ADEF->m16);
                 }
                 door->state = 3;
@@ -399,7 +404,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             door->def = D_8002DF18;
             for (d = D_8002DF18; d->id >= 0; d++) {
-                if (d->id == arg0->id) {
+                if (d->id == actor->id) {
                     door->def = d;
                 }
             }
@@ -468,7 +473,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             if (door->t >= 1.0f) {
                 door->t = 1.0f;
                 door->state = 3;
-                if (arg0->id == 0x128) {
+                if (actor->id == 0x128) {
                     SOUND(SDEF->mA);
                 }
             }
