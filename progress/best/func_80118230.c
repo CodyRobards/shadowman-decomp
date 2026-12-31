@@ -1,33 +1,26 @@
-typedef struct T18230 {
-    struct T18230 *next;
-    s32 priority;
-    struct T18230 **queue;
-    struct T18230 *tlnext;
-    u16 state;
-} T18230;
-
-s32 __osDisableInt(void);
+typedef struct T { struct T *next; s32 priority; struct T **queue; struct T *tlnext; u16 state; } T;
+s32 __osDisableInt();
 void __osRestoreInt(s32);
-void unlink_thread_from_queue(T18230 **, T18230 *);
+void unlink_thread_from_queue(T **, T *);
 void func_80118020(void);
-extern T18230 *D_800285DC;
-extern T18230 *gRunningThread;
+extern T *D_800285DC;
+extern T *gRunningThread;
 
-void func_80118230(T18230 *t)
-{
-    s32 mask;
-    T18230 *pred;
-
-    mask = __osDisableInt();
+void func_80118230(T *t) {
+    s32 mask = __osDisableInt();
+    T *pred;
+    T **head;
     if (t == 0) {
         t = gRunningThread;
+        goto check;
     } else if (t->state != 1) {
         unlink_thread_from_queue(t->queue, t);
     }
-    pred = D_800285DC;
-    if (pred == t) {
-        D_800285DC = t->tlnext;
+    head = (T **)(s32)0x800285DC;
+    if (*head == t) {
+        *head = t->tlnext;
     } else {
+        pred = *head;
         while (pred->priority != -1) {
             if (pred->tlnext == t) {
                 pred->tlnext = t->tlnext;
@@ -36,6 +29,7 @@ void func_80118230(T18230 *t)
             pred = pred->tlnext;
         }
     }
+check:
     if (t == gRunningThread) {
         func_80118020();
     }

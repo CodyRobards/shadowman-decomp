@@ -26,7 +26,7 @@ extern u8 D_103298[];
 extern s32 D_80075B10;
 extern u8 D_8004DF48;
 extern BootState gEffectState;
-void func_80116920(void);
+void osInitialize(void);
 void __osGetSR(void);
 void init_main_heap(void);
 void create_thread(void *, s32, s32, s32);
@@ -44,7 +44,7 @@ void boot_game(void) {
     for (offset = 0; offset < (u32)D_34280; offset += 4) {
         *bss++ = 0;
     }
-    func_80116920();
+    osInitialize();
     __osGetSR();
     gEffectState.unk90 = 0;
     gEffectState.unk8E = 0;

@@ -1,11 +1,11 @@
+/* adapted from similar verified C in divide64 in Shadowman (matched), with its names changed by decompdecomp */
 extern unsigned char D_00102C00[];
 
 #define CLZ(count, x) do { \
     u32 __xr = (u32)(x); \
     u32 __a; \
     if (!(0xffffU < __xr)) { \
-        if (0x100U <= __xr) __a = 8; \
-        else __a = 0; \
+        __a = (__xr >= 0x100U) << 3; \
     } else { \
         if (!(0xffffffU < __xr)) __a = 16; \
         else __a = 24; \
@@ -45,28 +45,26 @@ extern unsigned char D_00102C00[];
 
 typedef union { u64 ll; struct { u32 high; u32 low; } s; } DIu;
 
-s64 func_8011CA50(s64 n, s64 d) {
+/**
+ * Software 64-bit division (the compiler's divdi3 runtime helper): normalises the divisor with a
+ * leading-zero count from D_00102C00, runs two 32-bit divisions through UDIV, and corrects the high
+ * quotient with a 64-bit multiply.
+ */
+s64 signed_divide64(u64 n, u64 d) {
     DIu nn, dd;
     u32 d1, d0, n1, n0;
     u32 q0, q1, b, bm;
     DIu ww;
     u32 temp;
-    s32 negate = 0;
+    u32 n2;
+    u32 n2_b2;
 
-    if (n < 0) {
-        negate = -1;
-        n = -n;
-    }
-    if (d < 0) {
-        negate = ~negate;
-        d = -d;
-    }
     nn.ll = n;
     dd.ll = d;
     d0 = dd.s.low;
+    n0 = nn.s.low;
     n1 = nn.s.high;
     d1 = dd.s.high;
-    n0 = nn.s.low;
 
     if (d1 == 0) {
         if (d0 > n1) {
@@ -76,7 +74,7 @@ s64 func_8011CA50(s64 n, s64 d) {
                 n1 = (n1 << bm) | (n0 >> (32 - bm));
                 n0 = n0 << bm;
             }
-            UDIV(q0, n0, n1, n0, d0);
+            do { UDIV(q0, n0, n1, n0, d0); } while (0);
             q1 = 0;
         } else {
             if (d0 == 0) d0 = 1 / d0;
@@ -85,22 +83,22 @@ s64 func_8011CA50(s64 n, s64 d) {
                 n1 -= d0;
                 q1 = 1;
             } else {
-                u32 n2;
                 b = 32 - bm;
                 d0 = d0 << bm;
-                n2 = n1 >> b;
                 temp = (n1 << bm) | (n0 >> b);
+                n2 = n1 >> b;
                 n1 = temp;
                 n0 = n0 << bm;
                 do { UDIV(q1, n1, n2, n1, d0); } while (0);
             }
-            UDIV(q0, n0, n1, n0, d0);
+            do { UDIV(q0, n0, n1, n0, d0); } while (0);
         }
+        do { ww.s.low = q0; } while (0);
     } else {
         if (d1 > n1) {
             q0 = 0;
-            q1 = 0;
-        } else {
+    q1 = 0;
+    } else {
             CLZ(bm, d1);
             if (bm == 0) {
                 if (n1 > d1 || n0 >= d0) {
@@ -110,9 +108,7 @@ s64 func_8011CA50(s64 n, s64 d) {
                 } else {
                     q0 = 0;
                 }
-                q1 = 0;
             } else {
-                u32 m1, m0, n2;
                 u64 prod;
                 b = 32 - bm;
                 d1 = (d1 << bm) | (d0 >> b);
@@ -120,23 +116,23 @@ s64 func_8011CA50(s64 n, s64 d) {
                 n2 = n1 >> b;
                 n1 = (n1 << bm) | (n0 >> b);
                 n0 = n0 << bm;
-                UDIV(q0, n1, n2, n1, d1);
-                prod = (u64)q0 * (u64)d0;
-                m1 = (u32)(prod >> 32);
-                m0 = (u32)prod;
-                if (m1 > n1 || (m1 == n1 && m0 > n0)) {
-                    m0 -= d0;
-                    q0--;
-                    m1 -= d1;
+                do { UDIV(q0, n1, n2, n1, d1); } while (0);
+                {
+                    DIu product;
+                    do { do { product.ll = (u64)q0 * (u64)d0; } while (0); } while (0);
+                    n2_b2 = product.s.high;
+                    d1 = product.s.low;
                 }
-                q1 = 0;
+                if (n2_b2 > n1 || (n2_b2 == n1 && d1 > n0)) {
+                    q0--;
+                }
             }
-        }
+    q1 = 0;
     }
-    ww.s.low = q0;
+        do { ww.s.low = q0; } while (0);
+    }
     ww.s.high = q1;
-    if (negate) {
-        return -ww.ll;
-    }
-    return ww.ll;
+    return (s64)ww.ll;
 }
+
+

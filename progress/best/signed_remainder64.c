@@ -4,8 +4,7 @@ extern unsigned char D_102D00[];
     u32 __xr = (u32)(x); \
     u32 __a; \
     if (!(0xffffU < __xr)) { \
-        if (0x100U <= __xr) __a = 8; \
-        else __a = 0; \
+        __a = (__xr >= 0x100U) << 3; \
     } else { \
         if (!(0xffffffU < __xr)) __a = 16; \
         else __a = 24; \
@@ -45,11 +44,38 @@ extern unsigned char D_102D00[];
 
 typedef union { u64 ll; struct { u32 high; u32 low; } s; } DIu;
 
-static inline void remainderWords(DIu *r, u32 n1, u32 n0, u32 d1, u32 d0)
+s64 signed_remainder64(s64 n, s64 d)
 {
-    u32 bm, b, q, high, low;
-    u32 m1, m0, n2;
-    u64 product;
+    DIu nn, dd, result;
+    DIu *r;
+    u32 d1, d0, n1, n0;
+    u32 q, b, bm;
+    u32 n2;
+    u32 m1, m0;
+    DIu product;
+    u32 hi, lo;
+    s32 negate = 0;
+
+    nn.ll = n;
+    dd.ll = d;
+    if ((s32)nn.s.high < 0) {
+        negate = -1;
+        lo = -nn.s.low;
+        hi = -nn.s.high - (lo != 0);
+        nn.s.high = hi;
+        nn.s.low = lo;
+    }
+    if ((s32)dd.s.high < 0) {
+        lo = -dd.s.low;
+        hi = -dd.s.high - (lo != 0);
+        dd.s.high = hi;
+        dd.s.low = lo;
+    }
+    d0 = dd.s.low;
+    n0 = nn.s.low;
+    n1 = nn.s.high;
+    d1 = dd.s.high;
+    r = &result;
 
     if (d1 == 0) {
         if (n1 < d0) {
@@ -60,9 +86,7 @@ static inline void remainderWords(DIu *r, u32 n1, u32 n0, u32 d1, u32 d0)
                 n0 <<= bm;
             }
         } else {
-            if (d0 == 0) {
-                d0 = 1U / d1;
-            }
+            if (d0 == 0) d0 = 1 / d1;
             CLZ(bm, d0);
             b = 32 - bm;
             if (bm == 0) {
@@ -72,14 +96,13 @@ static inline void remainderWords(DIu *r, u32 n1, u32 n0, u32 d1, u32 d0)
                 n2 = n1 >> b;
                 n1 = (n1 << bm) | (n0 >> b);
                 n0 <<= bm;
-                UDIV(q, n1, n2, n1, d0);
+                do { UDIV(q, n1, n2, n1, d0); } while (0);
             }
         }
-        UDIV(q, n0, n1, n0, d0);
+        do { UDIV(q, n0, n1, n0, d0); } while (0);
         if (r != NULL) {
-            high = 0;
-            low = n0 >> bm;
-            goto commit;
+            r->s.high = 0;
+            r->s.low = n0 >> bm;
         }
     } else if (n1 < d1) {
         if (r != NULL) {
@@ -91,14 +114,13 @@ static inline void remainderWords(DIu *r, u32 n1, u32 n0, u32 d1, u32 d0)
         b = 32 - bm;
         if (bm == 0) {
             if (n1 > d1 || n0 >= d0) {
-                u32 lo = n0 - d0;
-                n1 = n1 - d1 - (n0 < lo);
-                n0 = lo;
+                u32 lo2 = n0 - d0;
+                n1 = n1 - d1 - (n0 < lo2);
+                n0 = lo2;
             }
             if (r != NULL) {
-                high = n1;
-                low = n0;
-                goto commit;
+                r->s.high = n1;
+                r->s.low = n0;
             }
         } else {
             d1 = (d1 << bm) | (d0 >> b);
@@ -106,55 +128,25 @@ static inline void remainderWords(DIu *r, u32 n1, u32 n0, u32 d1, u32 d0)
             n2 = n1 >> b;
             n1 = (n1 << bm) | (n0 >> b);
             n0 <<= bm;
-            UDIV(q, n1, n2, n1, d1);
-            product = (u64)q * d0;
-            m1 = product >> 32;
-            m0 = product;
+            do { UDIV(q, n1, n2, n1, d1); } while (0);
+            product.ll = (u64)q * d0;
+            m1 = product.s.high;
+            m0 = product.s.low;
             if (m1 > n1 || (m1 == n1 && m0 > n0)) {
-                u32 lo = m0 - d0;
-                m1 = m1 - d1 - (m0 < lo);
-                m0 = lo;
+                u32 lo3 = m0 - d0;
+                m1 = m1 - d1 - (m0 < lo3);
+                m0 = lo3;
             }
             if (r != NULL) {
-                u32 lo = n0 - m0;
-                n1 = n1 - m1 - (n0 < lo);
-                high = n1 >> bm;
-                low = (n1 << b) | (lo >> bm);
-commit:
-                r->s.high = high;
-                r->s.low = low;
+                u32 lo4 = n0 - m0;
+                n1 = n1 - m1 - (n0 < lo4);
+                r->s.high = n1 >> bm;
+                r->s.low = (n1 << b) | (lo4 >> bm);
             }
         }
     }
-}
-
-s64 func_8011D040(s64 n, s64 d)
-{
-    DIu numerator, divisor, result;
-    u32 hi, lo;
-    s32 negate = 0;
-
-    numerator.ll = n;
-    divisor.ll = d;
-    if ((s32)numerator.s.high < 0) {
-        negate = -1;
-        lo = -numerator.s.low;
-        hi = -numerator.s.high - (lo != 0);
-        numerator.s.high = hi;
-        numerator.s.low = lo;
-    }
-    if ((s32)divisor.s.high < 0) {
-        lo = -divisor.s.low;
-        hi = -divisor.s.high - (lo != 0);
-        divisor.s.high = hi;
-        divisor.s.low = lo;
-    }
-    remainderWords(&result, numerator.s.high, numerator.s.low, divisor.s.high, divisor.s.low);
     if (negate != 0) {
-        lo = -result.s.low;
-        hi = -result.s.high - (lo != 0);
-        result.s.high = hi;
-        result.s.low = lo;
+        result.ll = -result.ll;
     }
     return result.ll;
 }

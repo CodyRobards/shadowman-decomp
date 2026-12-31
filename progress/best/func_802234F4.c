@@ -194,8 +194,8 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
 
     for (i = 0; i < n; i++, idx++, v++) {
         p = &gTransitionPoints[idx->pos];
-        v->x = (s32)p->x;
-        v->y = (s32)p->y;
+        __builtin_sn_round_w_s_to(v->x, p->x);
+        __builtin_sn_round_w_s_to(v->y, p->y);
         v->z = (s32)p->z;
         v->flag = 0;
         v->s = uvs[idx->uv].s;

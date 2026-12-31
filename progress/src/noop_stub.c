@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 /** Empty stub: returns immediately. Its only caller, the boot routine
- *  func_80116920, calls it between invalidate_icache and a cartridge
+ *  osInitialize, calls it between invalidate_icache and a cartridge
  *  ROM header read; in this build it has no effect (placeholder/hook). */
 void noop_stub(void) {
 }
