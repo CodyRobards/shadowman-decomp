@@ -104,6 +104,18 @@ objects live under `generated/` and are ignored by Git.
   `MenuList`, and `MenuOwner` (`func_802D9924`), fixing deep
   Save/Restore-screen traversal crashes; the option/controller-config pages and
   submenus were exercised with longer left/right/up/down sequences.
+- DD polish retrofit: the decomp was polished (all 2,609 matched functions
+  renamed semantically; 52 remaining camelCase game functions renamed to
+  snake_case in the DB and `progress/`). The harness is rename-proof:
+  `build_game_objects.py` canonicalizes each polished source back to
+  `func_<VRAM>` symbols and pre-polish identifiers before the transform
+  gates run — function and global names via the DB (`functions.vram`,
+  `symbols`), locals/fields/types via a conservative line-aligned diff
+  against `unpolished_source` (conflict-filtered, Jaccard-guarded, no
+  field/header-type/function-name collisions, hex-suffix safe). Gates
+  whose anchors reference polished locals carry canonical-local variants.
+  `sqrtf`/`memcpy` keep their semantic names (host-libc collisions are
+  handled by the existing transforms/SKIP list).
 - A static N64-vs-LP64 struct-layout audit (offsets computed with 4-byte vs
   8-byte pointers) now tracks structs whose generated layout drifts from the
   N64 layout; the first fixes from it preserve 32-bit pointer fields in raw

@@ -103,11 +103,14 @@ alias_lines=['#include <stdint.h>','typedef struct { unsigned int n64; void *hos
 entries=[]
 for (nm,vram) in db2.execute("select name,vram from functions where project_id=7 and status='matched' and gone_mark is null order by vram"):
     if not re.match(r'^[A-Za-z_]\w*$', nm) or nm in ('sqrtf','memcpy','str_len'): continue
-    if not (OUT/'obj'/(nm+'.o')).exists(): continue
-    alias_lines.append(f'extern void {nm}(void);')
+    # objects are built under canonical func_<VRAM> names (SDK names excluded)
+    if re.match(r'^(__os|os|al|gu)[A-Z]', nm): continue
+    cn = ('func_%08X' % vram) if vram else nm
+    if not (OUT/'obj'/(cn+'.o')).exists(): continue
+    alias_lines.append(f'extern void {cn}(void);')
     phys=vram & 0x7fffffff
-    entries.append((vram,nm))
-    if phys != vram: entries.append((phys,nm))
+    entries.append((vram,cn))
+    if phys != vram: entries.append((phys,cn))
 _seen_extra=set()
 for _p in sorted((REPO/'pc-port'/'extra').glob('func_*.c')):
     _nm=_p.stem
