@@ -134,7 +134,7 @@ extern Player *gActor;
 extern Ent *D_8007B1A0;
 extern s16 D_8004EC26;
 extern u16 D_800273F0;
-extern u16 D_800273F4;
+extern u16 gType3SecondTableCount;
 extern Flags D_8004EC80;
 extern Pair D_8004EC88;
 extern s32 D_800331B8;
@@ -219,7 +219,7 @@ void func_80282AB0(void) {
     update_object_rotation_matrix(gBody);
     t = (Ent *) make_pointer_from_halves(gActor->m94, gActor->m92);
     t->m40 = D_800273F0;
-    t->m48 = D_800273F4;
+    t->m48 = gType3SecondTableCount;
     t->m20 = *(f32 *) 0x214C68;
     D_8007B1A0 = t;
     if (D_8004EC80.m3 == 0) {

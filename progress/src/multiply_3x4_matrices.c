@@ -1,39 +1,44 @@
-void multiply_3x4_matrices(f32 *arg0, f32 *arg1, f32 *arg2) {
+/**
+ * Multiplies two 3x4 matrices (12 floats each) into outMatrix: for each of the three rows it dots the
+ * left row's first three elements with the right matrix's columns, and writes the fourth output
+ * element from the right matrix's last row plus the left matrix's translation element (left[9..11]).
+ */
+void multiply_3x4_matrices(f32 *leftMatrix, f32 *rightMatrix, f32 *outMatrix) {
     u32 j;
-    u32 base;
-    f32 a0;
-    f32 a1;
-    f32 a2;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 *dst;
-    f32 *src;
+    u32 rowBase;
+    f32 rowElem0;
+    f32 rowElem1;
+    f32 rowElem2;
+    f32 colElem0;
+    f32 colElem1;
+    f32 colElem2;
+    f32 *outRow;
+    f32 *leftRow;
 
-    base = 0;
-    src = arg0;
-    dst = arg2;
+    rowBase = 0;
+    leftRow = leftMatrix;
+    outRow = outMatrix;
 rows: {
-        a0 = arg0[0];
-        a1 = arg0[1];
-        a2 = arg0[2];
+        rowElem0 = leftMatrix[0];
+        rowElem1 = leftMatrix[1];
+        rowElem2 = leftMatrix[2];
         j = 0;
         do {
-            x = arg1[j];
-            y = arg1[j + 3];
-            z = arg1[j + 6];
-            arg2[j + base] = a0 * x + a1 * y + a2 * z;
+            colElem0 = rightMatrix[j];
+            colElem1 = rightMatrix[j + 3];
+            colElem2 = rightMatrix[j + 6];
+            outMatrix[j + rowBase] = rowElem0 * colElem0 + rowElem1 * colElem1 + rowElem2 * colElem2;
             j++;
         } while (j < 3);
-        arg0 += 3;
-        base += 3;
-        x = arg1[9];
-        y = arg1[10];
-        z = arg1[11];
-        dst[9] = a0 * x + a1 * y + a2 * z + src[9];
-        src++;
-        dst++;
+        leftMatrix += 3;
+        rowBase += 3;
+        colElem0 = rightMatrix[9];
+        colElem1 = rightMatrix[10];
+        colElem2 = rightMatrix[11];
+        outRow[9] = rowElem0 * colElem0 + rowElem1 * colElem1 + rowElem2 * colElem2 + leftRow[9];
+        leftRow++;
+        outRow++;
     }
-    if (base < 9) goto rows;
+    if (rowBase < 9) goto rows;
 }
 

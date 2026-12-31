@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gMarkCount;
 
-void func_8026D244(void) {
+void reset_mark_count(void) {
     gMarkCount = 0;
 }
 

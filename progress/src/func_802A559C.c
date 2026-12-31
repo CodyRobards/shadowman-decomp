@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80297254();
+s32 free_effect_emitter_if_expired();
 extern char gOneShotEffectFlags[];
 
 void func_802A559C(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
         *(M2C_FIELD(arg0, s32 *, 0x6C) + gOneShotEffectFlags) = 0;
-        func_80297254();
+        free_effect_emitter_if_expired();
     }
 }
 

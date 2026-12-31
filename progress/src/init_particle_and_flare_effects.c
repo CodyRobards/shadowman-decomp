@@ -16,7 +16,7 @@ extern EffectColor gParticleColorGrey;
 extern s32 gAmbientFx;
 extern EffectColor D_8007BAD8;
 extern s32 gCappedParticleCount;
-extern s32 D_8007BAE4;
+extern s32 gCollectParticle;
 extern s32 gActiveParticles;
 extern void *gFlareEntries;
 extern EffectColor gEffectColors[];
@@ -63,7 +63,7 @@ void init_particle_and_flare_effects(void) {
     gEmitterSounds.second = 0;
     gEmitterSoundActive = 0;
     gEmitterSounds.first = 0;
-    D_8007BAE4 = 0;
+    gCollectParticle = 0;
     gParticleColorGrey.b = 0x9D;
     gParticleColorGrey.r = 0x9D;
     gParticleColorGrey.g = 0x9D;

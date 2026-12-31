@@ -20,7 +20,7 @@ void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
 s32 randomNext(void);
 void set_actor_state(s32);
-void func_802700F8(f32, f32, f32, s32, s32);
+void spawn_actor_at_body(f32, f32, f32, s32, s32);
 void restore_current_actor(void);
 
 /* Initialize the current actor: play anim 0, give it a random facing angle
@@ -28,7 +28,7 @@ void restore_current_actor(void);
  * flags, switch to state 2, then spawn type-1 children at the body position
  * (count+1 of them) and reset the child count to 1. The current actor/body
  * pointers are saved and restored around the spawn loop. The callee
- * func_802700F8 (spawn_actor_at_body) spawns an actor at the body position. */
+ * spawn_actor_at_body (spawn_actor_at_body) spawns an actor at the body position. */
 void init_actor_and_spawn_children(void) {
     State0700 *savedActor;
     Obj0700 *savedBody;
@@ -56,7 +56,7 @@ void init_actor_and_spawn_children(void) {
         savedBody = gBody;
         childIndex = 0;
         do {
-            func_802700F8(0.0f, 0.0f, 0.0f, 1, 0);
+            spawn_actor_at_body(0.0f, 0.0f, 0.0f, 1, 0);
             childIndex++;
         } while (gActor->count >= childIndex);
         gActor->count = 1;

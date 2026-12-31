@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK memBlockFree(s32);                         /* extern */
 M2C_UNK func_80296C80(void *);                      /* extern */
 
-void func_80297254(void *arg0) {
+void free_effect_emitter_if_expired(void *arg0) {
     s32 temp_a0;
 
     if ((M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x50) >= 0.0f)) {

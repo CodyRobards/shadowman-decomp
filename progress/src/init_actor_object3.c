@@ -18,7 +18,7 @@ extern char D_80033840[];
 extern char D_8004EC30[];
 extern s16 D_8004EC26;
 extern s8 D_8004EC83;
-extern char D_8004ED10[];
+extern char gType3SecondTable[];
 extern CurrentActor *gActor;
 extern s8 gAimYawLimits;
 extern s32 D_8007B018[];
@@ -81,7 +81,7 @@ void init_actor_object3(s32 body) {
     obj->unk70 = D_800337F4;
     obj->unk130 = -1;
     obj->unk3C = D_8004EC30;
-    obj->unk44 = D_8004ED10;
+    obj->unk44 = gType3SecondTable;
     obj->unk120 = D_80033840;
     obj->unk4A = 8;
     obj->unk4B = 0x1E;

@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80297254();                            /* extern */
-extern s32 D_8007BAE4;
+M2C_UNK free_effect_emitter_if_expired();                            /* extern */
+extern s32 gCollectParticle;
 
 void func_802A381C(void *arg0) {
     s32 *__base_D_8007BAE4;
-    __base_D_8007BAE4 = &D_8007BAE4;
+    __base_D_8007BAE4 = &gCollectParticle;
     if (((*__base_D_8007BAE4) != 0) && (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f)) {
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
-        func_80297254();
+        free_effect_emitter_if_expired();
         (*__base_D_8007BAE4) = 0;
     }
 }

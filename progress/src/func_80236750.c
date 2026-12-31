@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80236570();                            /* extern */
 M2C_UNK func_80236820();                            /* extern */
-M2C_UNK func_80241EAC();                            /* extern */
+M2C_UNK reset_palette_cycle_slots();                            /* extern */
 M2C_UNK func_80242330(M2C_UNK);                     /* extern */
 M2C_UNK func_80242340();                            /* extern */
 extern s32 gCurrentLevel;
@@ -30,7 +30,7 @@ void func_80236750(void) {
     gTransitionPoints = 0;
     gTransitionPositions = 0;
     func_80236570();
-    func_80241EAC();
+    reset_palette_cycle_slots();
     func_80236820();
     func_80242330(0);
     func_80242340();

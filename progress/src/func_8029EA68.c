@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80297254();
+s32 free_effect_emitter_if_expired();
 s32 func_80299D2C();
 
 void func_8029EA68(void *arg0) {
@@ -34,7 +34,7 @@ void func_8029EA68(void *arg0) {
                 } while (var_s0 < (u32) M2C_FIELD(temp_s1, u32 *, 0));
             }
         }
-        func_80297254(arg0);
+        free_effect_emitter_if_expired(arg0);
     }
 }
 

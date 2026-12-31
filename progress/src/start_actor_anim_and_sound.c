@@ -39,7 +39,7 @@ typedef struct {
     s32 m108;
 } Rec_func_80288E2C_D_8007AFF8;
 
-void func_80288E2C(s8 *arg0) {
+void start_actor_anim_and_sound(s8 *arg0) {
     set_current_actor(arg0);
     force_play_actor_anim(0xE, 0x64);
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 0;

@@ -107,7 +107,7 @@ extern s32 D_800458F0;
 extern void *gCurrentLevel;
 extern void *gBody;
 extern u16 D_800273F2;
-extern u16 D_800273F6;
+extern u16 gType4SecondTableCount;
 extern u8 D_8004EC80[];
 extern s16 D_8004EC28;
 extern void *D_8004EC88[];
@@ -166,7 +166,7 @@ void func_80278130(void)
         update_object_rotation_matrix(gBody);
         temp_v0 = (void *)make_pointer_from_halves(gActor->field94, gActor->field92);
         ((ActorObj *)temp_v0)->field40 = D_800273F2;
-        ((ActorObj *)temp_v0)->field48 = D_800273F6;
+        ((ActorObj *)temp_v0)->field48 = gType4SecondTableCount;
         *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
         D_8007B0C0 = temp_v0;
         if (D_8004EC80[4] == 0) {

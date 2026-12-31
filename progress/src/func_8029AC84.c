@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80297254();                            /* extern */
+M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 extern M2C_UNK gEffectState;
 
 void func_8029AC84(void *arg0) {
@@ -23,7 +23,7 @@ void func_8029AC84(void *arg0) {
         M2C_FIELD(__base_D_8007DB78, s8 *, 0x21) = 0;
         M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
-        func_80297254();
+        free_effect_emitter_if_expired();
     }
 }
 

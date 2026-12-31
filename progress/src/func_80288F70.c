@@ -49,7 +49,7 @@ void apply_actor_damage(void);
 s32 try_enter_actor_state_when_facing_camera_motion(s32);
 s32 refresh_actor_line_of_sight_if_due(void);
 f32 get_actor_yaw_difference(void);
-void func_80275B84(s32, f32);
+void play_actor_action_sound_if_still(s32, f32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void set_actor_state(u8);
 s32 play_actor_anim(s32, s32);
@@ -96,7 +96,7 @@ void func_80288F70(void) {
     }
     get_actor_yaw_difference();
     speed = gActor->unk6C;
-    func_80275B84(0x12, speed);
+    play_actor_action_sound_if_still(0x12, speed);
 
     switch (gActor->unk3B) {
     case 0:

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8010BBA8(f32 *, u16, s32, s16, f32);       /* extern */
+s32 spawn_queued_object_task(f32 *, u16, s32, s16, f32);       /* extern */
 M2C_UNK set_active_model(s32, s16, M2C_UNK);           /* extern */
 extern s32 gObjectList;
 
@@ -23,6 +23,6 @@ s32 func_802618CC(void *arg0, s32 arg1) {
     sp18[1] = M2C_FIELD(arg0, f32 *, 8);
     sp18[2] = M2C_FIELD(arg0, f32 *, 0xC);
     set_active_model(gObjectList, M2C_FIELD(arg0, s16 *, 0x24), 1);
-    return (func_8010BBA8(sp18, M2C_FIELD(arg0, u16 *, 0x1A), arg1 & 0xFFFF, M2C_FIELD(arg0, s16 *, 0x24), (f32) M2C_FIELD(arg0, s32 *, 0x14)) & 0xFF) != 0;
+    return (spawn_queued_object_task(sp18, M2C_FIELD(arg0, u16 *, 0x1A), arg1 & 0xFFFF, M2C_FIELD(arg0, s16 *, 0x24), (f32) M2C_FIELD(arg0, s32 *, 0x14)) & 0xFF) != 0;
 }
 

@@ -57,7 +57,7 @@ void func_80236750(void);
 void init_viewports_and_camera_ranges(void);
 void func_80268E9C(void);
 void func_80296640(void);
-void func_802DA500(void);
+void open_menu_or_save_menu(void);
 void init_menu_wave_tables(void);
 typedef struct 
 {
@@ -70,7 +70,7 @@ extern s32 D_2D8010;
 extern u32 gRamSize;
 extern u16 D_80000320;
 extern u16 D_80000322;
-extern s8 D_8001E400;
+extern s8 gPendingMenuOpen;
 extern s8 gCurrentViewChanged;
 extern s32 D_8002D18C;
 extern s32 gEffectTableIndex;
@@ -152,13 +152,13 @@ void init_game_mode(void)
       gEffectState.f8C = 5;
       if (func_8022D430() == 0)
     {
-      D_8001E400 = 0;
+      gPendingMenuOpen = 0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x140;
     }
     else
       if (!(D_80059084 & 1))
     {
-      D_8001E400 = 0;
+      gPendingMenuOpen = 0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x3C0;
     }
     else
@@ -207,7 +207,7 @@ void init_game_mode(void)
     set_video_mode(D_80000322);
   }
   open_menu_screen(D_8007DB68.ptr->unk4);
-  func_802DA500();
+  open_menu_or_save_menu();
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;
 }

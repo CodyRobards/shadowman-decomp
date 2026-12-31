@@ -514,7 +514,9 @@ typedef struct {
     u8 pad41[3];
     s32 flags44;
     s32 flags48;
-    u8 pad4C[0x70 - 0x4C];
+    u8 pad4C[0xE];
+    u16 field5A;
+    u8 pad5C[0x70 - 0x5C];
     f32 position[3];
     u8 pad7C[0x90 - 0x7C];
     u16 teleportHome;
@@ -527,13 +529,15 @@ typedef struct {
     s16 teleportRange;
     s16 teleportTimer;
     s16 fieldA2;
-    u8 padA4[2];
+    u16 fieldA4;
     s16 fieldA6;
     u8 padA8[8];
     f32 savedPosition[3];
     f32 basePosition[3];
     u8 padC8[0xC];
     f32 fieldD4;
+    u8 padD8[0x108 - 0xD8];
+    s32 soundHandle;
 } ShadowmanActorNode;
 
 /* ---- actor vertical-advance behaviour (advance_actor_to_target) --- */
@@ -932,3 +936,47 @@ typedef struct BitReaderState {
     u8 distanceTable[0x100];
     u8 matchLengthTable[0x100];
 } BitReaderState;
+
+/* Effect owner ticked by tick_effect_owner (the object update_effect and
+ * finish_expired_effect step): type at +8, lifeRemaining at +0x30 counted
+ * down by the frame delta and clamped at 0 (finish_expired_effect stops the
+ * looped sound when it expires), state index at +0x44 into the type's state
+ * table, world velocity at +0x6C (velocity.y is the field gravity decays). */
+typedef struct EffectTickState EffectTickState;
+struct EffectTickState {
+    u8 pad00[0x33];
+    u8 moveFlags;
+    u8 pad34[0x1C];
+};
+typedef struct EffectTickClass EffectTickClass;
+struct EffectTickClass {
+    u8 pad00[8];
+    EffectTickState *states;
+};
+typedef struct EffectTickOwner EffectTickOwner;
+struct EffectTickOwner {
+    u8 pad00[8];
+    EffectTickClass *type;
+    u8 pad0C[0x24];
+    f32 lifeRemaining;
+    u8 pad34[0x10];
+    s32 state;
+    u8 pad48[0x24];
+    EffectVec velocity;
+};
+
+/* One palette-cycle slot (12 bytes, 8 slots at gPaletteCycleSlots): four
+ * bytes and a doubled s16 are loaded from the level stream by
+ * load_palette_cycle_slots; reset_palette_cycle_slots zeroes byte0/+6/+0xA
+ * and sets +8 to 1 before the load (runtime fields keep those defaults). */
+typedef struct PaletteCycleSlot PaletteCycleSlot;
+struct PaletteCycleSlot {
+    s8 byte0;
+    s8 byte1;
+    s8 byte2;
+    s8 byte3;
+    s16 streamValue;
+    s16 field06;
+    s16 field08;
+    s16 field0A;
+};

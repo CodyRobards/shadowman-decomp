@@ -14,6 +14,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK copy_memory_bytes(s32, s32, u32);               /* extern */
 extern s32 gTextureRollScratch;
 
+/**
+ * Mirrors an indexed (4bpp) texture vertically: the pixel data at entry+0xC is copied to
+ * gTextureRollScratch, then each row (width>>1 bytes from the entry's width byte at +4, height rows
+ * from +5) is copied back from the scratch in reverse order, so the image flips top-to-bottom. Called
+ * by load_texture_bank for entry types 10/27, right after the horizontal mirror for 9/26.
+ */
 void mirror_indexed_texture_vertically(void *arg0) {
     u32 temp_lo;
     u32 temp_s1;

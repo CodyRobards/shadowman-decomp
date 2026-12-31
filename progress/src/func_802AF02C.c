@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
-s32 func_80297834(void *);                          /* extern */
+s32 spawn_randomized_particle(void *);                          /* extern */
 M2C_UNK play_sound_by_index(void *, M2C_UNK);             /* extern */
 
 void func_802AF02C(void *arg0) {
@@ -32,7 +32,7 @@ void func_802AF02C(void *arg0) {
         do {
             temp_v1 = var_s0 * 4;
             var_s0 += 1;
-            M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xC) + temp_v1), s32 *, 0x30) = func_80297834(arg0 + 0x54);
+            M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xC) + temp_v1), s32 *, 0x30) = spawn_randomized_particle(arg0 + 0x54);
         } while (var_s0 < 0xAU);
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         M2C_FIELD(arg0, s32 *, 0x88) = 0;

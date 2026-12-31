@@ -88,7 +88,7 @@ void try_play_actor_attack_anim(s32, s32, s32);
 s32 func_80275468(s16);
 void start_attack_turn_if_yaw_off_target(void);
 void func_80275B40(s32, s32, s32, s32);
-void func_80275B84(s32, f32);
+void play_actor_action_sound_if_still(s32, f32);
 void turn_body_toward_actor_yaw(s32);
 void actor_attack_nearest_visible_node(s32);
 s32 set_state_if_anim_done(s32);
@@ -133,7 +133,7 @@ void func_80288780(void) {
 
     speed = gActor->unk6C;
     get_actor_yaw_difference();
-    func_80275B84(0xF, speed);
+    play_actor_action_sound_if_still(0xF, speed);
 
     state = gActor->unk3B;
     if (state >= 0x16) {

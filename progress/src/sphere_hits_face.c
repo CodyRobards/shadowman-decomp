@@ -1,22 +1,29 @@
 s32 func_80241114();
 s32 sphere_hits_tri();
 
-s32 sphere_hits_face(u8 *arg0, f32 *arg1, f32 arg2) {
-    f32 d[3];
-    f32 e[2];
-    f32 t;
-    s16 *p;
+/**
+ * Broad-phase sphere-vs-face test for the contact sweep: if the sphere centre is farther from the
+ * face's bounding-sphere centre (the s16 triple at face+0xA) than the sum of the probe radius and the
+ * face's bounding radius (u16 at face+0x10), the face cannot be touched and it returns 0; otherwise it
+ * defers to the exact edge-slab test in sphere_hits_tri. Called by sweep_sphere_contacts and
+ * sweep_test_start with the swept sphere's centre and radius.
+ */
+s32 sphere_hits_face(u8 *face, f32 *sphereCentre, f32 radius) {
+    f32 centreOffset[3];
+    f32 distanceSq[2];
+    f32 combinedRadiusSq;
+    s16 *faceCentre;
 
-    t = (f32)*(u16 *)(arg0 + 0x10) + arg2;
-    t = t * t;
-    p = (s16 *)(arg0 + 0xA);
-    d[0] = (f32)p[0] - arg1[0];
-    d[1] = (f32)p[1] - arg1[1];
-    d[2] = (f32)p[2] - arg1[2];
-    e[0] = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
-    if (t < e[0]) {
+    combinedRadiusSq = (f32)*(u16 *)(face + 0x10) + radius;
+    combinedRadiusSq = combinedRadiusSq * combinedRadiusSq;
+    faceCentre = (s16 *)(face + 0xA);
+    centreOffset[0] = (f32)faceCentre[0] - sphereCentre[0];
+    centreOffset[1] = (f32)faceCentre[1] - sphereCentre[1];
+    centreOffset[2] = (f32)faceCentre[2] - sphereCentre[2];
+    distanceSq[0] = centreOffset[0] * centreOffset[0] + centreOffset[1] * centreOffset[1] + centreOffset[2] * centreOffset[2];
+    if (combinedRadiusSq < distanceSq[0]) {
         return 0;
     }
-    return sphere_hits_tri(arg0, arg1);
+    return sphere_hits_tri(face, sphereCentre);
 }
 

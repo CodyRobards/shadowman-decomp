@@ -7,7 +7,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 get_particle_frame_count(s32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
-void func_80299FB0(s32, f32 *, f32 *, f32);
+void spawn_particle_with_rotation(s32, f32 *, f32 *, f32);
 void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void play_sound_by_index(void *, s32);
 void run_contact_callback(void *, void *);
@@ -186,7 +186,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 at[0] = gSweepState.position.x;
                 at[1] = gSweepState.position.y;
                 at[2] = gSweepState.position.z;
-                func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
+                spawn_particle_with_rotation(0, at, rot, obj->f28 * 8.0f + 64.0f);
                 if (D_800458F0 == 0) {
                     play_sound_by_index(obj, 0x1C);
                 }
@@ -202,7 +202,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         at[0] = gSweepState.position.x;
         at[1] = gSweepState.position.y;
         at[2] = gSweepState.position.z;
-        func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
+        spawn_particle_with_rotation(0, at, rot, obj->f28 * 8.0f + 64.0f);
         if (D_800458F0 == 0) {
             play_sound_by_index(obj, 0x1C);
         }

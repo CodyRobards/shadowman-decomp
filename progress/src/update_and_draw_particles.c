@@ -21,7 +21,7 @@ struct Obj96D8C {
     s16 level;
 };
 extern s32 gActiveModelId;
-extern Type96D8C D_80036C00, gSwirlParticleType, D_80036C10, D_80036C20, gCenterFlashParticleType, D_80036D48, D_80036D50, D_80036D58;
+extern Type96D8C gCollectParticleType, gSwirlParticleType, D_80036C10, D_80036C20, gCenterFlashParticleType, D_80036D48, D_80036D50, D_80036D58;
 extern s32 gActiveObjectIds[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
@@ -62,7 +62,7 @@ void update_and_draw_particles(void) {
             }
             if (inCurrentLevel == 1 && gEffectState[0x23] == 0) {
                 if (gEffectState[0x20] == 1) {
-                    if (obj->type == &D_80036C00 || obj->type == &gSwirlParticleType || obj->type == &D_80036C20 ||
+                    if (obj->type == &gCollectParticleType || obj->type == &gSwirlParticleType || obj->type == &D_80036C20 ||
                         obj->type == &D_80036C10 || obj->type == &D_80036D50 || obj->type == &D_80036D48 ||
                         obj->type == &D_80036D58) {
                         obj->type->update(obj);

@@ -15,31 +15,43 @@ typedef s32 M2C_UNK32;
 void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 extern void *gFreeParticles;
 
-void allocate_particle_pool(s32 arg0) {
-    s32 var_a2;
-    u32 temp_a0;
-    u32 var_a1;
-    void *temp_a3;
-    void *var_v1;
+typedef struct Particle Particle;
+struct Particle {
+    u8 pad00[0x3C];
+    Particle *nextParticle;
+    u8 pad40[0x74 - 0x40];
+};
 
-    var_v1 = memBlockAllocZeroed(arg0 * 0x74, 2, 0);
-    gFreeParticles = var_v1;
-    if (arg0 != 1) {
-        temp_a0 = arg0 - 1;
-        var_a1 = 0;
-        if (temp_a0 != 0) {
-            var_a2 = 0x74;
-            temp_a3 = var_v1;
+/**
+ * Allocates count zeroed 0x74-byte particles and links them into the free
+ * list headed by gFreeParticles: each particle's nextParticle (+0x3C)
+ * points to the following particle, and the last one's is NULL. Spawners
+ * call this with 1 when the free pool runs dry and retry the spawn.
+ */
+void allocate_particle_pool(s32 count) {
+    s32 nextOffset;
+    u32 linkCount;
+    u32 index;
+    Particle *baseParticle;
+    Particle *particle;
+
+    particle = memBlockAllocZeroed(count * 0x74, 2, 0);
+    gFreeParticles = particle;
+    if (count != 1) {
+        linkCount = count - 1;
+        index = 0;
+        if (linkCount != 0) {
+            nextOffset = 0x74;
+            baseParticle = particle;
             do {
-                M2C_FIELD(var_v1, void **, 0x3C) = (void *) (temp_a3 + var_a2);
-                var_a2 += 0x74;
-                var_a1 += 1;
-                var_v1 += 0x74;
-            } while (var_a1 < temp_a0);
+                particle->nextParticle = (Particle *)((s8 *)baseParticle + nextOffset);
+                nextOffset += 0x74;
+                index += 1;
+                particle++;
+            } while (index < linkCount);
         }
-        M2C_FIELD(&((struct { u8 pad[0x74]; } *) gFreeParticles)[var_a1], s32 *, 0x3C) = 0;
+        ((Particle *)gFreeParticles)[index].nextParticle = NULL;
         return;
     }
-    M2C_FIELD(var_v1, s32 *, 0x3C) = 0;
+    particle->nextParticle = NULL;
 }
-

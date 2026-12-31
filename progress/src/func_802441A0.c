@@ -2,7 +2,7 @@ typedef struct { int pad0[4]; void *unk10; } Sub;
 typedef struct { int pad0[2]; unsigned int state; Sub *sub; } Obj;
 extern int tick_countdown_timer(Obj *);
 extern void complete_state_transition(Obj *);
-extern void func_80297254(void *);
+extern void free_effect_emitter_if_expired(void *);
 int func_802441A0(Obj *arg0) {
     Sub *s;
     switch (arg0->state) {
@@ -10,7 +10,7 @@ int func_802441A0(Obj *arg0) {
         if (tick_countdown_timer(arg0) != 0) {
             s = arg0->sub;
             if (s->unk10 != 0) {
-                func_80297254(s->unk10);
+                free_effect_emitter_if_expired(s->unk10);
                 s->unk10 = 0;
             }
             arg0->state = 3;

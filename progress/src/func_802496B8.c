@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80248210(void *);                      /* extern */
 M2C_UNK spawn_object(s32, void *, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
-M2C_UNK func_80297254(void *);                      /* extern */
+M2C_UNK free_effect_emitter_if_expired(void *);                      /* extern */
 extern M2C_UNK D_208608;
 
 void func_802496B8(void *arg0) {
@@ -31,7 +31,7 @@ void func_802496B8(void *arg0) {
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, s32 *, 0x54) = 0;
             M2C_FIELD(M2C_FIELD(temp_s0, void **, 4), s32 *, 0x50) = 0;
-            func_80297254(M2C_FIELD(temp_s0, void **, 4));
+            free_effect_emitter_if_expired(M2C_FIELD(temp_s0, void **, 4));
         }
         func_80248210(arg0);
     }

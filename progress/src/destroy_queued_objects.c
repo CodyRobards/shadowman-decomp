@@ -4,7 +4,7 @@ extern s32 gFrameCounters[];
 extern N *D_80074BA4;
 extern N *D_80074BA8;
 
-void func_8025D4C4(void) {
+void destroy_queued_objects(void) {
     N *node;
     N *cur;
     N *first;

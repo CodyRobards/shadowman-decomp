@@ -48,7 +48,7 @@ void queue_camera_command(s32, f32, f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void anglesToMatrix(Vec3 *, f32 *);
-void func_80297254(Part *);
+void free_effect_emitter_if_expired(Part *);
 void spawn_effect(s32, Vec3 *, s32 *, f32, f32, s32);
 void spawn_capped_particle(Vec3 *, f32 *, f32, Vec3 *);
 void finish_expired_effect(Obj *);
@@ -194,7 +194,7 @@ void func_802AF0B8(Obj *arg0) {
     if (arg0->timer <= 0.0f) {
         for (i = 0; i < 10; i++) {
             if (list->parts[i] != NULL) {
-                func_80297254(list->parts[i]);
+                free_effect_emitter_if_expired(list->parts[i]);
             }
         }
         if (vt->fn != NULL) {

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802A381C(void *);                      /* extern */
-extern void *D_8007BAE4;
+extern void *gCollectParticle;
 extern s8 gFreezeUpdates;
 
 void func_802A3868(void) {
-    if (D_8007BAE4 != NULL) {
+    if (gCollectParticle != NULL) {
         gFreezeUpdates = 0;
-        M2C_FIELD(D_8007BAE4, s32 *, 0x54) = 0;
-        func_802A381C(D_8007BAE4);
+        M2C_FIELD(gCollectParticle, s32 *, 0x54) = 0;
+        func_802A381C(gCollectParticle);
     }
 }
 
