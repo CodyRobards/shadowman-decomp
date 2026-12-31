@@ -12,6 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Returns nonzero while the RSP DMA engine is busy: tests bits 2-4 (0x1C) of the SP DMA status
+ * register at 0xA4040010. Callers spin on this before touching SP DMEM/IMEM.
+ */
 s32 sp_dma_busy(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }

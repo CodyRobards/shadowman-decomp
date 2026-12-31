@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
+M2C_UNK debug_trace_stub(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_20A144;
 
 /**
- * Calls the shared empty stub func_802D0850 (which only spills its arguments to the stack) with a
+ * Calls the shared empty stub debug_trace_stub (which only spills its arguments to the stack) with a
  * pointer to the unloaded global D_20A144. Invoked by reset_state_and_start_level between choosing the
  * area and resetting level transition state; neither the stub nor the pointer could be named
  * confidently.
  */
 void call_level_reset_hook(void) {
-    func_802D0850(&D_20A144);
+    debug_trace_stub(&D_20A144);
 }
 

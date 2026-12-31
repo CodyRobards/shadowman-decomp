@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK init_effect_lifetime();                            /* extern */
 
-void func_802B159C(void) {
+/**
+ * Initializes an effect's lifetime: a thin wrapper that forwards its effect pointer unchanged in $a0
+ * to init_effect_lifetime, which sets the effect's two lifetime fields (+0x2C/+0x30) from its linked
+ * object's record table or a default duration. Called through a pointer/table (no direct callers).
+ */
+void initialize_effect_lifetime(void) {
     init_effect_lifetime();
 }
 

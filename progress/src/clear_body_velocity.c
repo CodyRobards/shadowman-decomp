@@ -12,9 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK place_actor7_in_slot_if_present(M2C_UNK);                     /* extern */
+extern void *gBody;
 
-void func_802CE11C(void) {
-    place_actor7_in_slot_if_present(0);
+void clear_body_velocity(void) {
+    M2C_FIELD(gBody, s32 *, 0xC) = 0;
+    M2C_FIELD(gBody, s32 *, 0x10) = 0;
+    M2C_FIELD(gBody, s32 *, 0x14) = 0;
 }
 

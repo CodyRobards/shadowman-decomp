@@ -1,5 +1,5 @@
 typedef struct E { int a; int b; int c; int d; int e; } E;
-extern void func_802D0850(void *);
+extern void debug_trace_stub(void *);
 extern void reset_node_allocator(void);
 extern s32 create_list_head(void);
 extern char D_20A124[];
@@ -14,7 +14,7 @@ extern s32 gImmediateRetireListHead, gDestroyQueueCurrentHead, gDestroyQueueNext
  */
 void reset_actor_lists_and_object_types(void) {
     s32 objectTypeIndex;
-    func_802D0850(D_20A124);
+    debug_trace_stub(D_20A124);
     reset_node_allocator();
     gLevelObjectListHead = create_list_head();
     gDestroyQueueNextHead = create_list_head();

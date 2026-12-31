@@ -17,7 +17,7 @@ M2C_UNK start_fade_in_from_black();                            /* extern */
 M2C_UNK init_fragment_model();                            /* extern */
 M2C_UNK reset_slot_model_entries_and_aim_flags();                            /* extern */
 M2C_UNK init_model_table_entries();                            /* extern */
-M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
+M2C_UNK debug_trace_stub(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_209FF4;
 
 /**
@@ -27,7 +27,7 @@ extern M2C_UNK D_209FF4;
  * fragment-model buffers.
  */
 void reset_model_tables_and_start_fade_in(void) {
-    func_802D0850(&D_209FF4);
+    debug_trace_stub(&D_209FF4);
     reset_slot_model_entries_and_aim_flags();
     init_model_table_entries();
     cancel_screen_fade();

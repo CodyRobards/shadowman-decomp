@@ -14,7 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 
-void func_802D3370(void) {
+/**
+ * Sets global flag 0x1A (bit 26): a thin wrapper that calls set_flag(0x1A), which ORs that bit into
+ * the gFlags bit array used by level/stage trigger code to record which flags have fired. Called
+ * through a pointer/table (no direct callers). The gameplay meaning of flag 0x1A is not evident from
+ * this wrapper alone.
+ */
+void set_flag_0x1A(void) {
     set_flag(0x1A);
 }
 

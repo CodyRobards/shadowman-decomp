@@ -12,13 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 uppercase_ascii(s32 arg0) {
-    s32 var_a0;
+/**
+ * Uppercases one character: if ch is a lowercase ASCII letter ('a'..'z', tested as the unsigned range
+ * (ch - 'a') < 0x1A), subtracts 0x20 ('a'-'A') to convert it; otherwise returns ch unchanged. Used by
+ * the case-insensitive string compare and text-entry parsing.
+ */
+s32 uppercase_ascii(s32 ch) {
+    s32 result;
 
-    var_a0 = arg0;
-    if ((u32) (var_a0 - 0x61) < 0x1AU) {
-        var_a0 -= 0x20;
+    result = ch;
+    if ((u32) (result - 0x61) < 0x1AU) {
+        result -= 0x20;
     }
-    return var_a0;
+    return result;
 }
 

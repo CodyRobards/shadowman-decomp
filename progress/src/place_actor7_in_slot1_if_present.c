@@ -14,7 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK place_actor7_in_slot_if_present(M2C_UNK);                     /* extern */
 
-void func_802CE100(void) {
+/**
+ * Places actor 7 into menu slot 1 when a type-7 menu entry is present, delegating to
+ * place_actor7_in_slot_if_present(1). Called through a function table.
+ */
+void place_actor7_in_slot1_if_present(void) {
     place_actor7_in_slot_if_present(1);
 }
 

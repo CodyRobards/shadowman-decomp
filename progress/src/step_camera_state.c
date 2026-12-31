@@ -5,7 +5,7 @@ extern s32 D_800458F0;
 extern s32 D_80045C40;
 void update_camera_main(void);
 void init_camera(void);
-void func_802D0850(char *, ...);
+void debug_trace_stub(char *, ...);
 
 /**
  * Steps the camera on its state field (word 0xB of the holder):
@@ -19,7 +19,7 @@ void step_camera_state(s16 *stateHolder) {
     s32 savedHeld, savedPressed;
     switch (stateHolder[0xB]) {
     case 0:
-        func_802D0850(D_2181EC);
+        debug_trace_stub(D_2181EC);
         init_camera();
         stateHolder[0xB] = 2;
         break;

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gFreeListHead;
-extern s32 gFreeObjectList;
-
-void func_8023946C(void) {
-    gFreeListHead = 0;
-    gFreeObjectList = 0;
+/**
+ * Sets the float field at +0x0C of a record to the float at +0x08 plus the constant stored at
+ * 0x202964. Called by load_object_records in its second pass over records whose remapped type is 12.
+ */
+void update_record_field_from_previous_plus_constant(void *record) {
+    M2C_FIELD(record, f32 *, 0xC) = (f32) (M2C_FIELD(record, f32 *, 8) + *(f32 *)0x202964);
 }
 

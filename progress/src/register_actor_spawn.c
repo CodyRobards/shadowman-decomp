@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK register_spawn_at(s32);                         /* extern */
 
-void register_actor_spawn(s32 arg0) {
-    register_spawn_at(arg0 + 0x24);
+/**
+ * Registers an actor's position as a level spawn point: forwards actor+0x24, the actor's position
+ * floats (the x/y/z triplet at offset 0x24 in the spawn-reference layout), to register_spawn_at. The
+ * caller's second argument (the spawn arg in $a1) is passed through untouched in its register.
+ */
+void register_actor_spawn(s32 actor) {
+    register_spawn_at(actor + 0x24);
 }
 

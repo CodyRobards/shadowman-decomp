@@ -4,7 +4,7 @@ s32 alloc_transition_buffers(void);
 s32 reset_active_entities(void *);
 s32 call_linked_list_callbacks(s32);
 s32 update_active_camera(void);
-s32 func_802D0850(s32 *);
+s32 debug_trace_stub(s32 *);
 s32 set_active_model(s32, s8, s32);
 extern s32 D_20A068;
 extern s32 D_25D6EC;
@@ -33,7 +33,7 @@ extern u8 gGameMode;
 void activate_current_level(void) {
     s32 entityPool;
 
-    func_802D0850(&D_20A068);
+    debug_trace_stub(&D_20A068);
     func_80109D80();
     if (gGameMode != 5) {
         send_audio_sound_request(0, -1, 1, 0x7F);

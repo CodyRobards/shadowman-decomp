@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_motion_aim_effect(M2C_UNK);                     /* extern */
+void spawn_camera_motion_aim_effect(s32 slot);                     /* extern */
 
+/**
+ * Spawns the slot-1 camera-motion aim effect. Thin wrapper over
+ * spawn_camera_motion_aim_effect(1), called through a table/pointer (no
+ * direct callers); its sister at 802666E4 does the same for slot 0.
+ */
 void spawn_camera_motion_aim_effect_slot1(void) {
     spawn_camera_motion_aim_effect(1);
 }
-

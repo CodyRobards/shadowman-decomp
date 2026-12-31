@@ -7,7 +7,7 @@ s32 sweep_texture_slots(s32);
 void *alloc_zeroed_memory(s32);
 s32 dispatch_objects_by_type_id(s32, void *);
 s32 apply_stream_flag_bytes_to_objects(s32, s32, s32);
-void func_802D0850(s32 *, s32, s32);
+void debug_trace_stub(s32 *, s32, s32);
 extern s32 D_20DC40;
 extern s32 gEntryUnpackReplyQueue;
 /**
@@ -47,7 +47,7 @@ valid:
   for (i = 0; i < objectCount; i++)
   {
     if ((i & 4) != 0)
-      func_802D0850(&D_20DC40, i, objectCount);
+      debug_trace_stub(&D_20DC40, i, objectCount);
     objectRecord = (u8 *)cursor - 4;
     cursor = (u16 *)((u8 *)cursor + 0x24);
     if (*(s16 *)(objectRecord + 0x26) != 0)

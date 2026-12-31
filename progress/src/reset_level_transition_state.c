@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
+M2C_UNK debug_trace_stub(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_20A16C;
 extern s32 gCameraSnapFrames;
 extern s8 D_80030E58;
@@ -31,7 +31,7 @@ extern s8 D_8007DB7B;
  * and the first two words of the camera-effect sound state.
  */
 void reset_level_transition_state(void) {
-    func_802D0850(&D_20A16C);
+    debug_trace_stub(&D_20A16C);
     gOverlayEffectAngle = 1;
     gCameraSnapFrames = 5;
     gLevelTransitionDelayFrames = 0x20;

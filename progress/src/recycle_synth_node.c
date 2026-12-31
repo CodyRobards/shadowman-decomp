@@ -15,11 +15,17 @@ typedef s32 M2C_UNK32;
 
 extern void *gSynthDriver;
 
-void func_80110964(M2C_UNK *arg0) {
+/**
+ * Recycles a consumed synth node back onto the synth driver's node list: links `node` in at the head
+ * of the list stored at gSynthDriver+0x2C (node's first word is its next pointer, and the head becomes
+ * node). The caller (func_80111470) has just unlinked the node from a pending-event queue after
+ * consuming it, and the node type is the same one the synth allocator (__allocParam) hands out.
+ */
+void recycle_synth_node(M2C_UNK *node) {
     void *__repair_link_base;
 
     __repair_link_base = gSynthDriver;
-    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
-    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
+    *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
 

@@ -12,9 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_level_spawn_arg_at(s32);                         /* extern */
+void set_level_spawn_arg_at(f32 *pos, s32 spawnArg);                         /* extern */
 
-void set_object_spawn_arg(s32 arg0) {
-    set_level_spawn_arg_at(arg0 + 0x24);
+/**
+ * Sets the level spawn arg for the spawn record at the object's position.
+ * The object's world position (a float triple at +0x24) is the place the
+ * level spawn record is matched by; spawnArg is forwarded unchanged to
+ * set_level_spawn_arg_at.
+ */
+void set_object_spawn_arg(void *object, s32 spawnArg) {
+    set_level_spawn_arg_at((f32 *)((u8 *)object + 0x24), spawnArg);
 }
-

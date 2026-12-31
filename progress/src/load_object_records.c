@@ -44,7 +44,7 @@ void conditionally_activate_actor_flags(s32);
 Node *find_matching_zone_trigger(Scratch *);
 void create_record_task(Record *);
 void close_stream(s32);
-void func_80245D04(void *);
+void update_record_field_from_previous_plus_constant(void *);
 extern s32 gObjectRecordCount;
 extern s32 gRecordTypeRemap[];
 extern s32 gLevelId;
@@ -123,7 +123,7 @@ void load_object_records(Arg0 *desc) {
         for (index = 0; index < gObjectRecordCount; index++) {
             rec = &gObjectRecordTable[index];
             if (rec->type == gRecordTypeRemap[12]) {
-                func_80245D04(&rec->node[2]);
+                update_record_field_from_previous_plus_constant(&rec->node[2]);
                 if (rec->owner == NULL) {
                     rec->node->f4 = 0x7F;
                 }

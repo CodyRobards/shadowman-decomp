@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK finish_expired_effect();                            /* extern */
 
-void func_802B41FC(void) {
+/**
+ * Finishes an expired effect when called through a callback/table entry: a thin wrapper that forwards
+ * its effect pointer unchanged in $a0 to finish_expired_effect, which stops the effect's looped sound
+ * and moves its node to the free list once its remaining life (+0x30) has run out.
+ */
+void finish_expired_effect_entry(void) {
     finish_expired_effect();
 }
 

@@ -3,7 +3,7 @@
 #define NEXT_ARG(type) ((type *)(++*args)[-1])
 s32 digit_char_or_zero(s32);
 s32 text_delimiter_code(s32);
-s32 func_80226FC8(s32);
+s32 uppercase_ascii_down_by_0x20(s32);
 s32 hex_digit_or_zero(s32);
 u32 func_80227024(u32);
 u8 *str_chr(u8 *, s32);
@@ -312,7 +312,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
         {
           ++charsRead;
         }
-        if (func_80226FC8(ch) == 'x')
+        if (uppercase_ascii_down_by_0x20(ch) == 'x')
         {
           if (base == 0)
           {
@@ -464,7 +464,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
           *(end++) = ch;
         }
         else
-          if ((!((u8) isShort_1)) && (func_80226FC8(ch) == 'e'))
+          if ((!((u8) isShort_1)) && (uppercase_ascii_down_by_0x20(ch) == 'e'))
         {
           isShort_1 = (seenPoint = 1);
           *(end++) = 'e';

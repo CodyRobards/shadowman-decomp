@@ -14,6 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK fire_effect_from_camera(M2C_UNK);                     /* extern */
 
+/**
+ * Channel-0 wrapper: fires the camera effect projectile for channel 0 by calling
+ * fire_effect_from_camera(0), which transforms the channel's muzzle offset through the camera motion,
+ * picks a velocity toward the aim target / along the aim direction / straight ahead, sweep-snaps the
+ * spawn point, and starts the effect channel.
+ */
 void fire_effect_from_camera_0(void) {
     fire_effect_from_camera(0);
 }

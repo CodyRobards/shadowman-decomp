@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK fire_effect_from_camera(M2C_UNK);                     /* extern */
+M2C_UNK place_actor7_in_slot_if_present(M2C_UNK);                     /* extern */
 
-void func_802668A0(void) {
-    fire_effect_from_camera(1);
+/**
+ * Places actor 7 into actor slot 0 if a type-7 menu entry exists, by calling
+ * place_actor7_in_slot_if_present(0); if slot 1 already holds actor 7 it starts camera motion instead.
+ */
+void place_actor7_in_slot0_if_present(void) {
+    place_actor7_in_slot_if_present(0);
 }
 

@@ -3,7 +3,7 @@ extern s32 gPendingNextMenuPage;
 void queue_next_menu_if_not_transitioning(void);
 void request_menu_stack_pop_or_finish(void);
 
-void func_802DAEE8(void) {
+void set_game_mode_0_and_set_flag_gated(void) {
     gEffectState.a = 0;
     gEffectState.b = 1;
 }

@@ -12,7 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80245D04(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 8) + *(f32 *)0x202964);
+M2C_UNK fire_effect_from_camera(M2C_UNK);                     /* extern */
+
+/**
+ * Fires the camera effect projectile for channel 1 by calling fire_effect_from_camera(1). Reached
+ * through a pointer/table rather than a direct call.
+ */
+void fire_effect_from_camera_channel_1(void) {
+    fire_effect_from_camera(1);
 }
 

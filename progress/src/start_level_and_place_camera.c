@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x18]; f32 vx, vy, vz; LevelVec3 pos; u8 pad30[0x41]; u
 typedef struct { u8 pad0[2]; u8 enabled; u8 modelId; s16 x, y, z; u8 padA[2]; f32 vy; } SpawnOverride;
 typedef struct { u8 pad0[0x24]; LevelVec3 pos; f32 vy; } LevelSpawnPoint;
 typedef struct { u8 pad0[7]; u8 modelId; u8 pad8[0x2C]; } LevelRecord;
-void func_802D0850(void *);
+void debug_trace_stub(void *);
 s32 flag_is_set(s32);
 void set_flag(s32);
 u8 task_is_active(s32);
@@ -36,7 +36,7 @@ extern LevelVec3 gMode1Camera;
  * gMode1Camera.
  */
 void start_level_and_place_camera(void) {
-    func_802D0850(D_20A0B0);
+    debug_trace_stub(D_20A0B0);
     gLevelId = gEffectState;
     if (flag_is_set(0x20) != 0) {
         switch (gLevelId) {

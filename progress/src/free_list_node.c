@@ -14,12 +14,18 @@ typedef s32 M2C_UNK32;
 
 extern void *gFreeListHead;
 
-void free_list_node(void *arg0) {
-    void *temp_v1;
+/**
+ * Pushes a node onto the free list: saves the current gFreeListHead, clears the node's +4 word (its
+ * prevSlot link, reused as the back-link), makes the node the new free-list head, and stores the saved
+ * head in the node's +0 word (its next link). Callers such as unlink_and_free_list_node use it after
+ * unlinking a node from its doubly-linked list so the node can be recycled.
+ */
+void free_list_node(void *node) {
+    void *previousHead;
 
-    temp_v1 = gFreeListHead;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    gFreeListHead = arg0;
-    M2C_FIELD(arg0, void **, 0) = temp_v1;
+    previousHead = gFreeListHead;
+    M2C_FIELD(node, s32 *, 4) = 0;
+    gFreeListHead = node;
+    M2C_FIELD(node, void **, 0) = previousHead;
 }
 

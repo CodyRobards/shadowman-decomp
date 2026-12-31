@@ -1,7 +1,11 @@
 extern char gModelTable[];
 
-s32 get_model_frame_count(s32 arg0) {
-    char *p = gModelTable;
-    return *(s32 *)(p + (arg0 * 0x10) + 4);
+/**
+ * Returns the frame count stored at offset 4 of model-table entry modelIndex (0x10-byte entries in
+ * gModelTable); particle and spirit code uses it to set animation/lifetime lengths.
+ */
+s32 get_model_frame_count(s32 modelIndex) {
+    char *modelTable = gModelTable;
+    return *(s32 *)(modelTable + (modelIndex * 0x10) + 4);
 }
 

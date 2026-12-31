@@ -12,6 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Returns whether the N64 Serial Interface is busy, by testing bits 0-1 (DMA/IO busy) of the SI status
+ * register at 0xA4800018. Polled by SI DMA/read/write helpers before starting transfers.
+ */
 s32 si_is_busy(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }

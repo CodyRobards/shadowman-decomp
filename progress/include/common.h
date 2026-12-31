@@ -473,7 +473,8 @@ typedef struct {
  *             the teleport helpers set yaw to a random 0..359 value
  *   position  world position at +0x24, fed to build_rotation_matrix */
 typedef struct {
-    u8 pad00[0x18];
+    u8 pad00[0xC];
+    f32 velocity[3];
     f32 rotation[3];
     f32 position[3];
 } ShadowmanActorBody;

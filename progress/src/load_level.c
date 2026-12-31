@@ -18,7 +18,7 @@ s32 set_level_spawn_data();
 s32 flag_is_set();
 s32 reset_level_globals();
 s32 init_level_node_graph();
-s32 func_802D0850();
+s32 debug_trace_stub();
 s32 set_active_model();
 s32 func_802D1F54();
 s32 load_level_events();
@@ -92,7 +92,7 @@ void load_level(s32 levelId) {
     if (gLevels[levelId].unk1A != -1 && (gSystemFlags & 0x20)) {
         load_level_object_records(gLevels[levelId].unkC, gLevels[levelId].unk1A);
     }
-    func_802D0850(D_209F38);
+    debug_trace_stub(D_209F38);
     if (gLevels[levelId].unk1C != -1) {
         link_zone_triggers_to_objects(gLevels[levelId].unkC, gLevels[levelId].unk1C, gLevels[levelId].unk1E);
     }

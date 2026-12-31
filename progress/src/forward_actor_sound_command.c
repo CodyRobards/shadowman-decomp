@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK manage_actor_sound_node();                            /* extern */
 
+/**
+ * Forwards its caller's sound command unchanged to manage_actor_sound_node: callers set command type
+ * in $a0, actor in $a1 and sound parameter in $a2, and this wrapper passes those registers straight
+ * through to find/create the actor's sound node and apply the command.
+ */
 void forward_actor_sound_command(void) {
     manage_actor_sound_node();
 }

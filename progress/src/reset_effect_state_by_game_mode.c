@@ -1,5 +1,5 @@
 typedef s8 s8_t;
-extern void func_802D0850(s32, ...);
+extern void debug_trace_stub(s32, ...);
 extern void set_entry_totals_from_table_entry(s32);
 extern void set_entry_totals_from_timed_table(void);
 extern void set_default_entry_totals(void);
@@ -17,7 +17,7 @@ extern u8 D_80000321;
 extern u8 D_20A020[];
 
 /* Level-load reset step (run from the reset_state_and_start_level reset sequence):
- * passes the ROM table D_20A020 to the empty variadic stub func_802D0850,
+ * passes the ROM table D_20A020 to the empty variadic stub debug_trace_stub,
  * clears gLastEffectChangeTrigger, then resets the effect/entry state for
  * the current gGameMode: mode 0 clears the entry totals (keeping effect
  * state byte 0x8D as the clear argument), applies the default totals,
@@ -31,7 +31,7 @@ extern u8 D_20A020[];
  * byte 0 as a 16-bit value at 0x80000320. */
 void reset_effect_state_by_game_mode(void) {
     u32 gameMode;
-    func_802D0850(D_20A020);
+    debug_trace_stub(D_20A020);
     gLastEffectChangeTrigger = -1;
     gameMode = gGameMode;
     switch (gameMode) {

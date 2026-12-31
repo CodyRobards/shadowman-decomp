@@ -12,13 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80226FC8(s32 arg0) {
-    s32 var_a0;
+extern s32 gFreeListHead;
+extern s32 gFreeObjectList;
 
-    var_a0 = arg0;
-    if ((u32) (var_a0 - 0x41) < 0x1AU) {
-        var_a0 -= 0x20;
-    }
-    return var_a0;
+void clear_free_list_heads(void) {
+    gFreeListHead = 0;
+    gFreeObjectList = 0;
 }
 

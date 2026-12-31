@@ -12,9 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK find_level_spawn_arg(s32);                         /* extern */
+s32 find_level_spawn_arg(f32 *pos);                         /* extern */
 
-void find_object_spawn_arg(s32 arg0) {
-    find_level_spawn_arg(arg0 + 0x24);
+/**
+ * Looks up the spawn argument for an object by its position: passes the object's position field
+ * (object+0x24, where the float position triple lives) to find_level_spawn_arg, which scans this
+ * level's spawn records for a record of the level's remapped type whose object position plus record
+ * offset equals that position, and returns its arg byte, or -1 if none matches. Callers use the result
+ * to decide how to spawn/retire the object.
+ */
+s32 find_object_spawn_arg(char *object) {
+    return find_level_spawn_arg((f32 *)(object + 0x24));
 }
-
