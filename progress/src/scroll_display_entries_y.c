@@ -3,48 +3,41 @@ inline static int __repair_inline(s32 a, s32 b)
   return a > b;
 }
 
-extern float screenScaleY;
-extern char gDisplayEntries[];
-extern s32 gDisplayEntryCount;
-/**
- * Scrolls this frame's display entries vertically: for each of the gDisplayEntryCount 0x18-byte
- * entries in gDisplayEntries whose type byte at +0 is 0 (textured-rectangle entries, as
- * emit_textured_rect uses), subtracts (yOffset*2)*screenScaleY, truncated to s32, from the y
- * coordinate at +6. Called from render_frame_sprites_and_effect_overlay in camera mode 4 with offset
- * 15.
- */
-void scroll_display_entries_y(s32 yOffset)
+extern float D_8002D204;
+extern char D_80056A00[];
+extern s32 D_80058E08;
+void func_8021F16C(s32 arg0)
 {
-  s32 index;
-  char *entry;
-  u16 *entryY;
+  s32 var_a1;
+  char *var_a0;
+  u16 *var_v1;
   s32 delta;
-  s32 entryCount;
-  s32 countCopy;
-  f32 doubledOffset;
-  doubledOffset = (f32) (((s32) (yOffset << 0x10)) >> 0xF);
-  delta = (s32) (doubledOffset * screenScaleY);
-  entryCount = gDisplayEntryCount;
-  entry = gDisplayEntries;
-  index = 0;
-  if (__repair_inline(entryCount, 0))
+  s32 n;
+  s32 key;
+  f32 temp;
+  temp = (f32) (((s32) (arg0 << 0x10)) >> 0xF);
+  delta = (s32) (temp * D_8002D204);
+  n = D_80058E08;
+  var_a0 = D_80056A00;
+  var_a1 = 0;
+  if (__repair_inline(n, 0))
   {
-    countCopy = entryCount;
-    entryY = (u16 *) (gDisplayEntries + 6);
+    key = n;
+    var_v1 = (u16 *) (D_80056A00 + 6);
     do
     {
       {
         s32 __repair_value;
-        __repair_value = index + 1; index = __repair_value;
+        __repair_value = var_a1 + 1; var_a1 = __repair_value;
       }
-      if ((*entry) == 0)
+      if ((*var_a0) == 0)
       {
-        *entryY = (u16) ((*entryY) - delta);
+        *var_v1 = (u16) ((*var_v1) - delta);
       }
-      entryY = (u16 *) (((char *) entryY) + 0x18);
-      entry += 0x18;
+      var_v1 = (u16 *) (((char *) var_v1) + 0x18);
+      var_a0 += 0x18;
     }
-    while (index < countCopy);
+    while (var_a1 < key);
   }
 }
 
