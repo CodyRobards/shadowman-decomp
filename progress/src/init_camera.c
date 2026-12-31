@@ -95,6 +95,11 @@ void load_camera_model(void);
 void update_underwater_effect_channel(void);
 void set_active_model(s32, s32, s32);
 
+/**
+ * Initialises the camera for the current level: picks its model/texture bank and starting view,
+ * allocates its motion buffers and camera joint table, resets aim/motion/contact state, and spawns
+ * attached objects. Called from step_camera_state when a level (or view) is set up.
+ */
 void init_camera(void)
 {
     s32 i, j;

@@ -12,7 +12,7 @@ extern void commit_actor_attack(s32);
  * be below the limit at 0x213EB8. On success it sets flag 0x40 (which
  * makes commit_actor_attack use the alternate yaw tolerance) and
  * commits attack 5, returning 1; otherwise it returns 0. Called at
- * the end of the actor attack dispatch in func_802705B8.
+ * the end of the actor attack dispatch in update_actor_attack_or_move_to_goal_node.
  */
 s32 try_commit_attack_5_if_off_target(void) {
     f32 yawDiff;

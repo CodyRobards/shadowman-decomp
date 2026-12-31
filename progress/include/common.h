@@ -504,7 +504,7 @@ typedef struct {
  *   fieldD4       +0xD4 float, set to a random 127..637 there */
 typedef struct {
     u8 pad00[0x20];
-    /* Pending goal node (+0x20): func_802705B8 copies it into the
+    /* Pending goal node (+0x20): update_actor_attack_or_move_to_goal_node copies it into the
      * actor's target-node slots when it is not -1. */
     s16 pendingGoalNode;
     u8 pad22[0x2C - 0x22];

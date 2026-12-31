@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern signed char gAimYawLimits;
 extern signed char D_8007AFE1;
 extern signed char D_8007AFE0;
-extern float D_8007B00C;
+extern float gAimYawNearLimit;
 extern s32 D_800311F4;
 extern s16 D_800311F8;
 extern s16 D_800311FA;
@@ -73,7 +73,7 @@ void reset_level_globals(void) {
     D_800311F8 = 0;
     D_8007B0A0 = 0;
     D_80031208 = 0x64;
-    D_8007B00C = (f32) *(f32 *)0x214268;
+    gAimYawNearLimit = (f32) *(f32 *)0x214268;
     gAimYawFarLimit = *(f32 *)0x21426C;
     gStepHeight = *(f32 *)0x214270;
     D_8007AF80 = *(f32 *)0x214274;

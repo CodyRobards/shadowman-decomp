@@ -54,6 +54,12 @@ static inline u32 divide(f32 a, f32 b) {
     return a;
 }
 
+/**
+ * Draws one effect: unless actor FX is suppressed on level 8, it selects the head model by animation
+ * frame, scales it by remaining life and fades its alpha in over the first 40% of life (or linearly
+ * when flag 4 is set), then draws each of up to five recorded trails as a width-5 textured strip whose
+ * alpha fades along the trail (purple when suppressed, cyan otherwise).
+ */
 void draw_effect_head_and_trails(Effect *effect) {
     Trails *trails = effect->trails;
     Render render;

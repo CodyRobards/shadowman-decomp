@@ -56,9 +56,16 @@ typedef struct {
 } UpdateActor;
 
 extern UpdateActor *gActor;
-extern void *gVerticalSpeedMode;
+extern void *gActorTarget;
 
-void func_8027FCC0(void) {
+/**
+ * Per-frame behaviour for a scanning/chasing actor (dispatched through its actor entry). It applies
+ * damage, refreshes the current target actor, and when there is no target and the scan timer expires
+ * it tests the body in the trigger volume and sets the ceiling the body height is clamped to. The
+ * state machine then wanders, pauses, randomly turns back and forth, or moves to the target's position
+ * and commits an attack; it finishes by flagging the animation and accumulating velocity/movement.
+ */
+void update_scanning_actor_behaviour(void) {
     UpdateActor *p8007AFF8;
     UpdateActor *actor;
     UpdateActor *actor_1;
@@ -77,8 +84,8 @@ void func_8027FCC0(void) {
 s32 __repair_result_mode;
 
     apply_actor_damage();
-    gVerticalSpeedMode = get_valid_actor_target();
-    if (gVerticalSpeedMode == NULL && gActor->scanTicks-- <= 0) {
+    gActorTarget = get_valid_actor_target();
+    if (gActorTarget == NULL && gActor->scanTicks-- <= 0) {
         p8007AFF8 = gActor;
         p8007AFF8->scanTicks = 20;
         player_1 = gBody;
@@ -101,12 +108,12 @@ s32 __repair_result_mode;
         return;
     case 2:
         gActor->cooldown = (f32)((randomNext() & 3) + 3);
-        if (gVerticalSpeedMode == NULL) {
+        if (gActorTarget == NULL) {
             play_actor_anim(0, 0);
         } else if (gActor->chaseTicks-- <= 0) {
             gActor->chaseTicks = randomNext() % 10 + 10;
             actor_1 = gActor;
-            player_2 = gVerticalSpeedMode;
+            player_2 = gActorTarget;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
             actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
             actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);

@@ -189,7 +189,7 @@ u8 is_actor_wait_condition_met(void);
 void turn_actor_body_yaw_clamped(Ent *, void *);
 void advance_actor_body_along_vector(Player *, Ent *);
 
-void func_80282AB0(void) {
+void update_type3_actor_state(void) {
     Vec3 buf;
     Ent *t;
     s16 s;

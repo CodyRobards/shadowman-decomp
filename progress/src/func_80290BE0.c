@@ -88,7 +88,7 @@ void commit_actor_attack(s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
 u8 attempt_actor_attack(s32);
 u8 set_state_if_anim_done(s32);
-void func_802705B8(s32);
+void update_actor_attack_or_move_to_goal_node(s32);
 void actor_attack_nearest_visible_node(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void play_actor_anim_if_not_playing(s32, s32, s32, s32);
@@ -221,7 +221,7 @@ void func_80290BE0(void) {
         set_state_if_anim_done(7);
         break;
     case 4:
-        func_802705B8(5);
+        update_actor_attack_or_move_to_goal_node(5);
         if (gActor->f3B == 5) {
             if (gActor->f3C == 4) {
                 if (x == 1) goto L27C;

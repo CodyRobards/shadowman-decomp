@@ -38,6 +38,12 @@ static void *const jtbl_100730[20] = {
     (void *)0x0010A5CC, (void *)0x0010A3C0, (void *)0x0010A1C0, (void *)0x0010A160
 };
 
+/**
+ * Each frame, starts or stops the looping underwater sound as the player submerges or surfaces, then
+ * dispatches on the current level to advance music transitions: queueing the level's music (or a short
+ * jingle) once conditions are met, counting a delay before switching tracks, and requesting
+ * replacement tracks when position, area, or flag conditions change.
+ */
 void update_level_music(void)
 {
     static void *keep[] = { &&L0, &&L1, &&L2, &&L3, &&L4, &&L5, &&L6, &&L7, &&L8, &&L19 };

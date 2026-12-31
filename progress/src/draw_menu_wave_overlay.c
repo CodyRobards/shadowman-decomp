@@ -20,38 +20,44 @@ extern f32 gMenuWaveHeights[4][32];
 extern f32 gMenuWavePhases[4][32];
 extern f32 gMenuWaveSpeeds[4][32];
 
+/**
+ * Draws the animated wave overlay behind the menu screen: for each of the four rows it advances the
+ * wave heights (sine of each point's phase, smoothed with its neighbours) and phases, then emits three
+ * textured strips (left edge cap, wave body, right edge cap) whose brightness steps per row from the
+ * given alpha. Stops early if a vertex allocation fails, and restores the view matrix afterwards.
+ */
 void draw_menu_wave_overlay(u8 alpha)
 {
-    Vec3 top0;
-    Vec3 bot0;
-    Vec3 top1;
-    Vec3 bot1;
-    Vec3 cur;
-    Vec3 next;
+    Vec3 leftTop;
+    Vec3 leftBottom;
+    Vec3 rightTop;
+    Vec3 rightBottom;
+    Vec3 wavePoint;
+    Vec3 nextWavePoint;
     Vec3 origin;
     s32 row;
     s32 i;
-    s32 nv;
-    s32 n = 32;
-    u8 shade;
-    u8 shadeStep;
-    f32 last;
-    f32 width;
-    f32 v;
-    f32 v1;
-    VtxB808 *verts;
-    f32 step = 0.125f;
-    f32 span = 255.0f;
-    f32 h = 24.0f;
+    s32 vertexCount;
+    s32 pointCount = 32;
+    u8 rowShade;
+    u8 shadeStepPerRow;
+    f32 lastX;
+    f32 segmentWidth;
+    f32 texV;
+    f32 nextTexV;
+    VtxB808 *stripVerts;
+    f32 texVStep = 0.125f;
+    f32 totalWidth = 255.0f;
+    f32 halfHeight = 24.0f;
 
     gLoadedObject = acquireObject(0x4A);
     push_view_matrix(gView->mtx);
     copy_matrix_3x4(D_8002D330, gView->mtx);
-    shade = shadeStep = alpha >> 2;
+    rowShade = shadeStepPerRow = alpha >> 2;
     origin.x = -177.5f;
     origin.y = 240.0f;
     origin.z = 500.0f;
-    for (row = 3; row >= 0; row--, shade += shadeStep) {
+    for (row = 3; row >= 0; row--, rowShade += shadeStepPerRow) {
         for (i = 0; i < 32; i++) {
             f32 old = gMenuWaveHeights[row][i];
 
@@ -64,109 +70,109 @@ void draw_menu_wave_overlay(u8 alpha)
             }
             gMenuWavePhases[row][i] += gMenuWaveSpeeds[row][i] * gEffectState.unk14;
         }
-        width = span / n * 1.45f;
-        v = 0.0f;
-        verts = alloc_vertices(4);
-        if (verts == NULL) {
+        segmentWidth = totalWidth / pointCount * 1.45f;
+        texV = 0.0f;
+        stripVerts = alloc_vertices(4);
+        if (stripVerts == NULL) {
             break;
         }
-        cur.x = -40.0f;
-        cur.y = 0.0f;
-        cur.z = 0.0f;
-        next.x = cur.x + width + 40.0f;
-        next.y = gMenuWaveHeights[row][0];
-        next.z = 0.0f;
-        top0.x = cur.x;
-        top0.y = h;
-        top0.z = cur.z;
-        bot0.x = cur.x;
-        bot0.y = -h;
-        bot0.z = cur.z;
-        top1.x = next.x;
-        top1.y = next.y + h;
-        top1.z = next.z;
-        bot1.x = next.x;
-        bot1.y = next.y - h;
-        bot1.z = next.z;
-        fill_vertex_record(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
-        emit_textured_strip(verts, 4, 4, gLoadedObject + 4, &origin);
+        wavePoint.x = -40.0f;
+        wavePoint.y = 0.0f;
+        wavePoint.z = 0.0f;
+        nextWavePoint.x = wavePoint.x + segmentWidth + 40.0f;
+        nextWavePoint.y = gMenuWaveHeights[row][0];
+        nextWavePoint.z = 0.0f;
+        leftTop.x = wavePoint.x;
+        leftTop.y = halfHeight;
+        leftTop.z = wavePoint.z;
+        leftBottom.x = wavePoint.x;
+        leftBottom.y = -halfHeight;
+        leftBottom.z = wavePoint.z;
+        rightTop.x = nextWavePoint.x;
+        rightTop.y = nextWavePoint.y + halfHeight;
+        rightTop.z = nextWavePoint.z;
+        rightBottom.x = nextWavePoint.x;
+        rightBottom.y = nextWavePoint.y - halfHeight;
+        rightBottom.z = nextWavePoint.z;
+        fill_vertex_record(&stripVerts[0], leftTop.x, leftTop.y, leftTop.z, 0, 0.0f, 0.9375f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[1], leftBottom.x, leftBottom.y, leftBottom.z, 0, 1.0f, 0.9375f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[2], rightBottom.x, rightBottom.y, rightBottom.z, 0, 1.0f, 0.1f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[3], rightTop.x, rightTop.y, rightTop.z, 0, 0.0f, 0.1f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        emit_textured_strip(stripVerts, 4, 4, gLoadedObject + 4, &origin);
 
-        nv = 0;
-        last = next.x;
-        verts = alloc_vertices((n - 2) * 4);
-        if (verts == NULL) {
+        vertexCount = 0;
+        lastX = nextWavePoint.x;
+        stripVerts = alloc_vertices((pointCount - 2) * 4);
+        if (stripVerts == NULL) {
             break;
         }
-        for (i = 1; i < n - 2; i++) {
+        for (i = 1; i < pointCount - 2; i++) {
             f32 y = gMenuWaveHeights[row][i];
 
             if (i == 1) {
-                cur.x = last;
-                cur.y = next.y;
-                cur.z = 0.0f;
+                wavePoint.x = lastX;
+                wavePoint.y = nextWavePoint.y;
+                wavePoint.z = 0.0f;
             }
-            next.x = cur.x + width;
-            next.y = y;
-            next.z = 0.0f;
-            if (i == n - 1) {
-                next.y = 0.0f;
+            nextWavePoint.x = wavePoint.x + segmentWidth;
+            nextWavePoint.y = y;
+            nextWavePoint.z = 0.0f;
+            if (i == pointCount - 1) {
+                nextWavePoint.y = 0.0f;
             }
-            top0.x = cur.x;
-            top0.y = cur.y + h;
-            top0.z = cur.z;
-            bot0.x = cur.x;
-            bot0.y = cur.y - h;
-            bot0.z = cur.z;
-            top1.x = next.x;
-            top1.y = next.y + h;
-            top1.z = next.z;
-            bot1.x = next.x;
-            bot1.y = next.y - h;
-            bot1.z = next.z;
+            leftTop.x = wavePoint.x;
+            leftTop.y = wavePoint.y + halfHeight;
+            leftTop.z = wavePoint.z;
+            leftBottom.x = wavePoint.x;
+            leftBottom.y = wavePoint.y - halfHeight;
+            leftBottom.z = wavePoint.z;
+            rightTop.x = nextWavePoint.x;
+            rightTop.y = nextWavePoint.y + halfHeight;
+            rightTop.z = nextWavePoint.z;
+            rightBottom.x = nextWavePoint.x;
+            rightBottom.y = nextWavePoint.y - halfHeight;
+            rightBottom.z = nextWavePoint.z;
             if (i != 0) {
-                cur = next;
+                wavePoint = nextWavePoint;
             } else {
-                cur.x = next.x;
+                wavePoint.x = nextWavePoint.x;
             }
-            v1 = v + step;
-            fill_vertex_record(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
-            fill_vertex_record(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
-            v = v1;
-            fill_vertex_record(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
-            fill_vertex_record(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            nextTexV = texV + texVStep;
+            fill_vertex_record(&stripVerts[vertexCount++], leftTop.x, leftTop.y, leftTop.z, 0, 0.0f, texV, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 3);
+            fill_vertex_record(&stripVerts[vertexCount++], leftBottom.x, leftBottom.y, leftBottom.z, 0, 1.0f, texV, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 3);
+            texV = nextTexV;
+            fill_vertex_record(&stripVerts[vertexCount++], rightBottom.x, rightBottom.y, rightBottom.z, 0, 1.0f, texV, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 3);
+            fill_vertex_record(&stripVerts[vertexCount++], rightTop.x, rightTop.y, rightTop.z, 0, 0.0f, texV, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 3);
         }
-        emit_textured_strip(verts, nv, 4, gLoadedObject + 3, &origin);
+        emit_textured_strip(stripVerts, vertexCount, 4, gLoadedObject + 3, &origin);
 
-        verts = alloc_vertices(4);
-        if (verts == NULL) {
+        stripVerts = alloc_vertices(4);
+        if (stripVerts == NULL) {
             break;
         }
-        cur.x = next.x;
-        cur.y = next.y;
-        cur.z = 0.0f;
-        next.x = cur.x + width + 40.0f;
-        next.y = 0.0f;
-        next.z = 0.0f;
-        top0.x = cur.x;
-        top0.y = cur.y + h;
-        top0.z = cur.z;
-        bot0.x = cur.x;
-        bot0.y = cur.y - h;
-        bot0.z = cur.z;
-        top1.x = next.x;
-        top1.y = h;
-        top1.z = next.z;
-        bot1.x = next.x;
-        bot1.y = -h;
-        bot1.z = next.z;
-        fill_vertex_record(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
-        fill_vertex_record(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
-        emit_textured_strip(verts, 4, 4, gLoadedObject + 4, &origin);
+        wavePoint.x = nextWavePoint.x;
+        wavePoint.y = nextWavePoint.y;
+        wavePoint.z = 0.0f;
+        nextWavePoint.x = wavePoint.x + segmentWidth + 40.0f;
+        nextWavePoint.y = 0.0f;
+        nextWavePoint.z = 0.0f;
+        leftTop.x = wavePoint.x;
+        leftTop.y = wavePoint.y + halfHeight;
+        leftTop.z = wavePoint.z;
+        leftBottom.x = wavePoint.x;
+        leftBottom.y = wavePoint.y - halfHeight;
+        leftBottom.z = wavePoint.z;
+        rightTop.x = nextWavePoint.x;
+        rightTop.y = halfHeight;
+        rightTop.z = nextWavePoint.z;
+        rightBottom.x = nextWavePoint.x;
+        rightBottom.y = -halfHeight;
+        rightBottom.z = nextWavePoint.z;
+        fill_vertex_record(&stripVerts[0], leftTop.x, leftTop.y, leftTop.z, 0, 1.0f, 0.09375f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[1], leftBottom.x, leftBottom.y, leftBottom.z, 0, 0.0f, 0.09375f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[2], rightBottom.x, rightBottom.y, rightBottom.z, 0, 0.0f, 0.9f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        fill_vertex_record(&stripVerts[3], rightTop.x, rightTop.y, rightTop.z, 0, 1.0f, 0.9f, rowShade, rowShade, rowShade, rowShade, gLoadedObject + 4);
+        emit_textured_strip(stripVerts, 4, 4, gLoadedObject + 4, &origin);
     }
     pop_view_matrix(gView->mtx);
 }

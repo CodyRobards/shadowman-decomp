@@ -56,7 +56,7 @@ f32 span = * ( f32 * ) 0x215854 ;
 s32 emitter = 17 ;
 EffectVertex947 * vertex ;
 EffectTexture947 * spriteTex ;
-EffectTexture947 * texture_2 ;
+EffectTexture947 * quadTex ;
 f32 zero = 0.0f ;
 volatile f32 framePad ;
 s32 count ;
@@ -121,13 +121,13 @@ end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
 end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
 z = rotated . z ;
 camera_z = camera -> z ;
-texture_2 = gLoadedObject [ 0 ] ;
+quadTex = gLoadedObject [ 0 ] ;
 z -= camera_z ;
 end -> z = ( s32 ) z ;
 }
 end [ - 3 ] . flag = 0 ;
 {
-s32 width = texture_2 -> width ;
+s32 width = quadTex -> width ;
 end [ - 3 ] . t = 0 ;
 end [ - 3 ] . color = 0xFFFFFF80 ;
 do {
@@ -144,17 +144,17 @@ end [ - 1 ] . s = 0 ;
 while ( 0 ) ;
 end [ - 3 ] . s = width << 6 ;
 }
-end [ - 1 ] . t = texture_2 -> height << 6 ;
+end [ - 1 ] . t = quadTex -> height << 6 ;
 end [ - 1 ] . color = 0xFFFFFF80 ;
 do {
 end [ 0 ] . flag = 0 ;
 }
 while ( 0 ) ;
-end [ 0 ] . s = texture_2 -> width << 6 ;
-end [ 0 ] . t = texture_2 -> height << 6 ;
+end [ 0 ] . s = quadTex -> width << 6 ;
+end [ 0 ] . t = quadTex -> height << 6 ;
 end [ 0 ] . color = 0xFFFFFF80 ;
-if ( texture_2 != NULL ) {
-queue_primitive ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
+if ( quadTex != NULL ) {
+queue_primitive ( vertex , 0 , 0 , 4 , 0 , quadTex -> image ) ;
 }
 count -- ;
 vertex += 4 ;

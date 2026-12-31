@@ -42,7 +42,14 @@ static inline void swingOffset(SwingVec *out, SwingActor *actor) {
     out->z += actor->position.z;
 }
 
-void func_802C5D04(void) {
+/**
+ * Camera input handler: zeroes camera velocity, then for each held input bit traces ahead of (bit 0,
+ * up 86 units), to the left (bit 2) or right (bit 3) of the camera; when the trace hits an active
+ * swing-flagged target it starts the matching camera motion (0x34/0x9F/0xA0, yaw-snapping to the
+ * target's longest edge), bit 1 starts motion 0xA1 directly, and with no forward target it falls back
+ * to motion 0x12 before spawning camera event effects.
+ */
+void update_camera_traced_input_motion(void) {
     SwingVec v;
     SwingVec start;
     SwingVec end;

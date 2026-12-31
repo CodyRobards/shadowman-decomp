@@ -41,7 +41,7 @@ extern KindInfo gWeaponInfo[];
 extern WeaponInfo gLevels[];
 extern s16 gCameraGoalNode;
 extern f32 gSavedActorTimer;
-extern f32 D_8007B00C;
+extern f32 gAimYawNearLimit;
 extern f32 gAimYawFarLimit;
 
 s32 randomNext(void);
@@ -66,7 +66,7 @@ static inline void setDest(s16 node) {
     gActor->dest.z = gNodes[index].pos.z;
 }
 
-void func_802705B8(s32 arg0) {
+void update_actor_attack_or_move_to_goal_node(s32 arg0) {
     Vec from;
     Vec to;
     s16 node;
@@ -214,14 +214,14 @@ void func_802705B8(s32 arg0) {
     gActor->unk3C = 4;
     if (get_actor_weapon_stat_decile() == 1) {
         angle = get_actor_yaw_difference();
-        if (get_actor_range_or_sentinel(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
+        if (get_actor_range_or_sentinel(1000.0f) == -1.0f || angle < gAimYawNearLimit || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
     if (get_actor_weapon_stat_decile() == 2) {
         angle = get_actor_yaw_difference();
-        if (get_actor_range_or_sentinel(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
+        if (get_actor_range_or_sentinel(1500.0f) == -1.0f || angle < gAimYawNearLimit || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }

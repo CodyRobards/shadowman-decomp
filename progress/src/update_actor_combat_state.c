@@ -61,7 +61,7 @@ s32 try_play_actor_anim_and_clear_goal_node(s32, s32);
 void advance_actor_to_target_node(s32);
 void try_record_aim_or_commit_attack(s32, f32);
 void commit_attack_if_in_facing_range(f32, f32, s32);
-void func_802705B8(s32);
+void update_actor_attack_or_move_to_goal_node(s32);
 void actor_attack_nearest_visible_node(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void play_actor_anim_if_not_playing(s32, s32, s32, s32);
@@ -166,7 +166,7 @@ void update_actor_combat_state(void) {
         break;
     }
     case 4:
-        func_802705B8(5);
+        update_actor_attack_or_move_to_goal_node(5);
         break;
     case 11:
         actor_attack_nearest_visible_node(5);

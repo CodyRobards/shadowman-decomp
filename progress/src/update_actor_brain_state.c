@@ -66,7 +66,7 @@ s32 refresh_actor_line_of_sight_if_due(void);
 s32 try_start_actor_attack(f32, s32);
 void set_actor_state(u8);
 s32 advance_actor_to_target_node(s32);
-void func_802705B8(s32);
+void update_actor_attack_or_move_to_goal_node(s32);
 void apply_actor_damage(void);
 void func_80271370(void);
 u8 try_play_actor_anim_pair(s32, s32, s32);
@@ -226,7 +226,7 @@ Lcase5:
     start_attack_turn_if_yaw_off_target();
     goto Ldone;
 Lcase6:
-    func_802705B8(5);
+    update_actor_attack_or_move_to_goal_node(5);
     goto Ldone;
 Lcase7:
     actor_attack_nearest_visible_node(5);

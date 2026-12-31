@@ -68,6 +68,13 @@ void set_mode2_camera_position_and_target(Vec5724C *, Vec5724C *, Vec5724C *);
 #define F5724C(addr) (*(f32 *)(addr))
 #define D5724C(addr) (*(f64 *)(addr))
 
+/**
+ * State machine for a pair of linked moving platforms (this object and a nearby kind-0x126 partner):
+ * phase 1 finds the partner and snaps both to the start stop, phases 2/3 take travel commands
+ * (direction, room change, sound) and ease both instances along Z to the target stop, phase 4 returns
+ * to travel when the camera moves away. Locals: stops holds the three Z stop offsets, rooms the room
+ * list for camera retargeting.
+ */
 void update_linked_platform_movement(Node5724C *self)
 {
     Instance5724C *obj;

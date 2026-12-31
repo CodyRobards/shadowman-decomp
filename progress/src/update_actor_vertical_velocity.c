@@ -2,13 +2,13 @@ typedef struct { u8 pad0[0x3B]; u8 unk3B; u8 pad3C[0x38]; f32 unk74; u8 pad78[0x
 typedef struct { u8 pad0[0x10]; f32 unk10; u8 pad14[0x14]; f32 unk28; } C80;
 extern C80 *gBody;
 extern P80 *gActor;
-extern s32 gVerticalSpeedMode;
+extern s32 gActorTarget;
 extern f32 gLastBodyY;
 s32 randomNext();
 f32 cast_downward_ray_from_body(f32, u8);
 
 /**
- * Updates the actor's vertical speed: saves the body Y to gLastBodyY, and if gVerticalSpeedMode is set
+ * Updates the actor's vertical speed: saves the body Y to gLastBodyY, and if gActorTarget is set
  * and the body Y differs from the actor's reference Y (field +0x74) by more than the pool threshold,
  * picks a constant speed depending on whether the body is above or below it. Otherwise, when the speed
  * timer (field +0xA2, post-decremented) expires, mode 0 picks the default pool speed (50% chance of an
@@ -19,13 +19,13 @@ void update_actor_vertical_velocity(void) {
     f32 bodyY = gBody->unk28;
 
     gLastBodyY = bodyY;
-    if (gVerticalSpeedMode != 0 && *(f64 *)0x214A08 < __builtin_fabs(gActor->unk74 - bodyY)) {
+    if (gActorTarget != 0 && *(f64 *)0x214A08 < __builtin_fabs(gActor->unk74 - bodyY)) {
         gActor->speed = *(f32 *)0x214A10;
         if (bodyY < gActor->unk74) {
             gActor->speed = *(f32 *)0x214A28;
         }
     } else if (gActor->timer-- < 0) {
-        if (gVerticalSpeedMode == 0) {
+        if (gActorTarget == 0) {
             f32 defaultSpeed = *(f32 *)0x214A14;
             f32 probeLength;
             f32 probeResult;

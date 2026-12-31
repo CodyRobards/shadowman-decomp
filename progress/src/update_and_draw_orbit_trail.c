@@ -27,7 +27,14 @@ extern u8 *gLoadedObject;
 extern State gEffectState;
 #define TEX ((Tex *) gLoadedObject)
 
-void func_802A3CDC(Obj *arg0)
+/**
+ * Updates and draws a spiralling trail effect: advances the position by velocity, steers velocity
+ * toward a target point orbiting 'prev' (angle unk28 rotates by frame delta, radius unk4C grows, prev
+ * rises), decays the life counter, records the position in the circular 12-point trail, and emits a
+ * textured ribbon strip whose alpha/colour scale with remaining life (red or green by unk72). Locals:
+ * top/bot are ribbon edges (offset ±64 in Y), f/step the texture V sweep.
+ */
+void update_and_draw_orbit_trail(Obj *arg0)
 {
     f32 pos[3];
     f32 top[3];

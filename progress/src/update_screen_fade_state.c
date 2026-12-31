@@ -18,6 +18,12 @@ void send_channel_stop_message(void);
 void free_texture_heap_slots_for_owner(void *);
 #define FADE_U8(value, addr) ({ f32 fadeValue = (value); u32 fadeResult; if (!(*(f32 *)(addr) <= fadeValue)) { fadeResult = (s32)fadeValue; } else { fadeResult = (s32)(fadeValue - *(f32 *)(addr)); fadeResult |= 0x80000000; } (u8)fadeResult; })
 #define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; receive_reply_is_zero((s32)gSaveMenuState); send_channel_stop_message(); }
+/**
+ * Advances the fullscreen screen fade/transition each frame: counts remaining ticks down by the frame
+ * tick count, holds at the end state, then settles in mode 2. Modes 0-5 queue a full-screen coloured
+ * or image sprite whose alpha follows the fade progress (with a mid-fade channel-stop trigger), while
+ * mode 6 instead rebuilds the gamma lookup table.
+ */
 void update_screen_fade_state(void)
 {
     f32 opacity;

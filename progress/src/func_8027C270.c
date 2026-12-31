@@ -69,7 +69,7 @@ void apply_actor_damage(void);
 void accumulate_actor_velocity_and_move(void);
 void update_actor_body_pitch(void);
 void play_actor_state_animation(s32, s32, s32, s32);
-void func_802705B8(s32);
+void update_actor_attack_or_move_to_goal_node(s32);
 void turn_body_toward_actor_yaw(s32);
 f64 fabs(f64);
 
@@ -141,7 +141,7 @@ void func_8027C270(void) {
         }
         break;
     case 4:
-        func_802705B8(5);
+        update_actor_attack_or_move_to_goal_node(5);
         gActor->m54 = 10;
         break;
     case 5:

@@ -49,19 +49,25 @@ static inline void rotate(LVec *out, f32 *m, LVec *in)
     out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
+/**
+ * Builds and queues a display list that draws a textured strip of quads/polygons from a vertex buffer:
+ * converts an optional world offset into a fixed-point view matrix, emits the texture load commands
+ * for the texture type (8-bit or 4-bit with palette), then SPVERTEX/TRI commands in batches of up to
+ * 32/sides vertices, and finally branches to the list on the render layer matching the texture type.
+ */
 void emit_textured_strip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
 {
-    f32 mf[4][4];
+    f32 viewMatrix[4][4];
     LVec delta;
     LVec saved;
-    LGfx *dl;
-    LGfx *gfx;
+    LGfx *dlStart;
+    LGfx *dlPos;
     void *mtx;
     s32 polys;
     u16 perLoad;
     u16 idx;
     u16 j;
-    u16 cmds;
+    u16 cmdCount;
     s32 n;
 
     if (count == 0) {
@@ -71,21 +77,21 @@ void emit_textured_strip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offse
     n = (tex->type == 1) ? 10 : 16;
     perLoad = 32 / sides;
     perLoad *= sides;
-    cmds = n + (count + perLoad - 1) / perLoad;
+    cmdCount = n + (count + perLoad - 1) / perLoad;
     if (sides >= 4) {
-        cmds += polys * ((sides - 4) / 2 + 1);
+        cmdCount += polys * ((sides - 4) / 2 + 1);
     }
     if (sides & 1) {
-        cmds += polys;
+        cmdCount += polys;
     }
-    gfx = alloc_display_list((u16) cmds);
-    dl = gfx;
-    if (gfx == NULL) {
+    dlPos = alloc_display_list((u16) cmdCount);
+    dlStart = dlPos;
+    if (dlPos == NULL) {
         return;
     }
     mtx = alloc_fixed_matrix();
     if (mtx == NULL) {
-        freeBuffer(dl);
+        freeBuffer(dlStart);
         return;
     }
     if (offset != NULL) {
@@ -96,71 +102,71 @@ void emit_textured_strip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offse
         gView->pos.x += delta.x;
         gView->pos.y += delta.y;
         gView->pos.z += delta.z;
-        if (build_view_matrix(gView->rot, mf) == 0) {
+        if (build_view_matrix(gView->rot, viewMatrix) == 0) {
             return;
         }
         gView->pos.x = saved.x;
         gView->pos.y = saved.y;
         gView->pos.z = saved.z;
-        convert_float_matrix_to_fixed(mf, mtx);
+        convert_float_matrix_to_fixed(viewMatrix, mtx);
     } else {
         convert_float_matrix_to_fixed(D_80058EA8, mtx);
     }
-    PKT(gfx++, 0xDA380000, mtx);
+    PKT(dlPos++, 0xDA380000, mtx);
     if (tex->type == 1) {
-        SETTILE(gfx++, 0, 3, 0, 0, 7, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
-        SETTILE(gfx++, 0, 3, ((tex->w * 2) + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
-        TILESIZE(gfx++, 0, (tex->w - 1) << 2, (tex->h - 1) << 2);
-        SETIMG(gfx++, 0, 3, 1, tex->image);
-        SYNC(gfx++, 0xE6);
-        LOADBLOCK(gfx++, 7, tex->w * tex->h - 1, CALC_DXT(tex->w, 4));
+        SETTILE(dlPos++, 0, 3, 0, 0, 7, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
+        SETTILE(dlPos++, 0, 3, ((tex->w * 2) + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
+        TILESIZE(dlPos++, 0, (tex->w - 1) << 2, (tex->h - 1) << 2);
+        SETIMG(dlPos++, 0, 3, 1, tex->image);
+        SYNC(dlPos++, 0xE6);
+        LOADBLOCK(dlPos++, 7, tex->w * tex->h - 1, CALC_DXT(tex->w, 4));
     } else {
-        SETTILE(gfx++, 0, 2, 0, 0, 7, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
-        SETTILE(gfx++, 0, 0, ((tex->w >> 1) + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
-        TILESIZE(gfx++, 0, (tex->w - 1) << 2, (tex->h - 1) << 2);
-        SETTILE(gfx++, 0, 0, 0, 256, 6, 0, 0, 0, 0, 0, 0, 0);
-        SETIMG(gfx++, 0, 2, 1, tex->image);
-        SYNC(gfx++, 0xE6);
-        LOADBLOCK(gfx++, 7, ((tex->w * tex->h + 3) >> 2) - 1, CALC_DXT_4b(tex->w));
-        SYNC(gfx++, 0xE7);
-        SETIMG(gfx++, 0, 2, 1, tex->pal);
-        SYNC(gfx++, 0xE6);
-        LOADTLUT(gfx++, 6, 15);
+        SETTILE(dlPos++, 0, 2, 0, 0, 7, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
+        SETTILE(dlPos++, 0, 0, ((tex->w >> 1) + 7) >> 3, 0, 0, 0, 0, tex->maskt, 0, 0, tex->masks, 0);
+        TILESIZE(dlPos++, 0, (tex->w - 1) << 2, (tex->h - 1) << 2);
+        SETTILE(dlPos++, 0, 0, 0, 256, 6, 0, 0, 0, 0, 0, 0, 0);
+        SETIMG(dlPos++, 0, 2, 1, tex->image);
+        SYNC(dlPos++, 0xE6);
+        LOADBLOCK(dlPos++, 7, ((tex->w * tex->h + 3) >> 2) - 1, CALC_DXT_4b(tex->w));
+        SYNC(dlPos++, 0xE7);
+        SETIMG(dlPos++, 0, 2, 1, tex->pal);
+        SYNC(dlPos++, 0xE6);
+        LOADTLUT(dlPos++, 6, 15);
     }
     idx = perLoad;
     while (polys--) {
         if (idx >= perLoad) {
             if (count < perLoad) {
-                SPVERTEX(gfx++, vtx, count, 0);
+                SPVERTEX(dlPos++, vtx, count, 0);
             } else {
-                SPVERTEX(gfx++, vtx, perLoad, 0);
+                SPVERTEX(dlPos++, vtx, perLoad, 0);
             }
             idx = 0;
         }
         for (j = 1; j <= sides - 3; j += 2) {
-            TRI2(gfx++, idx, idx + j, idx + j + 1, idx, idx + j + 1, idx + j + 2);
+            TRI2(dlPos++, idx, idx + j, idx + j + 1, idx, idx + j + 1, idx + j + 2);
         }
         if (sides & 1) {
-            TRI1(gfx++, idx, idx + j, idx + j + 1);
+            TRI1(dlPos++, idx, idx + j, idx + j + 1);
         }
         count -= sides;
         idx += sides;
         vtx += sides;
     }
-    PKT(gfx++, 0xD8380002, 0x40);
-    PKT(gfx++, 0xDF000000, 0);
+    PKT(dlPos++, 0xD8380002, 0x40);
+    PKT(dlPos++, 0xDF000000, 0);
     switch (tex->type) {
     case 0:
         emit_othermode_layer0(9);
-        PKT(gDisplayListPosLayer0++, 0xDE000000, dl);
+        PKT(gDisplayListPosLayer0++, 0xDE000000, dlStart);
         break;
     case 1:
         emit_othermode_layer1(0x12);
-        PKT(gDisplayListPos++, 0xDE000000, dl);
+        PKT(gDisplayListPos++, 0xDE000000, dlStart);
         break;
     case 2:
         emit_othermode_layer2(0x24);
-        PKT(gDisplayListPosLayer2++, 0xDE000000, dl);
+        PKT(gDisplayListPosLayer2++, 0xDE000000, dlStart);
         break;
     }
 }
