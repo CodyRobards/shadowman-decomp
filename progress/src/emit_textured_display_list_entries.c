@@ -15,21 +15,26 @@ typedef s32 M2C_UNK32;
 s32 emit_textured_rect(void *, s32, f32, f32);           /* extern */
 extern u8 gDisplayEntries[];
 
-s32 emit_textured_display_list_entries(s32 arg0, void *arg1) {
-    s32 var_a2;
+/**
+ * Walks the node's display entries (starting at gDisplayEntries + node+2 index * 0x18, linked via
+ * +0x14) and emits a textured rectangle for each type-0 entry, using the node's bytes at +4/+5 as the
+ * texture width/height; returns the advanced display-list cursor.
+ */
+s32 emit_textured_display_list_entries(s32 gdl, void *node) {
+    s32 gdlStart;
 
-    void *var_s0;
+    void *entry;
 
-    var_s0 = (M2C_FIELD(arg1, u16 *, 2) * 0x18) + gDisplayEntries;
-    var_a2 = arg0;
-    if (var_s0 != NULL) {
+    entry = (M2C_FIELD(node, u16 *, 2) * 0x18) + gDisplayEntries;
+    gdlStart = gdl;
+    if (entry != NULL) {
         do {
-            if (M2C_FIELD(var_s0, u8 *, 0) == 0) {
-                arg0 = emit_textured_rect(var_s0, arg0, (f32) M2C_FIELD(arg1, u8 *, 4), (f32) M2C_FIELD(arg1, u8 *, 5));
+            if (M2C_FIELD(entry, u8 *, 0) == 0) {
+                gdl = emit_textured_rect(entry, gdl, (f32) M2C_FIELD(node, u8 *, 4), (f32) M2C_FIELD(node, u8 *, 5));
             }
-            var_s0 = M2C_FIELD(var_s0, void **, 0x14);
-        } while (var_s0 != NULL);
+            entry = M2C_FIELD(entry, void **, 0x14);
+        } while (entry != NULL);
     }
-    return arg0;
+    return gdl;
 }
 

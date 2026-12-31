@@ -12,16 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transform_point_to_local(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
+/**
+ * Convert a world-space xyz point into transform-local space: subtract the transform's translation (at
+ * +0x24, see MotionTransform in context.h), then multiply the delta by the transform's 3x3 matrix
+ * (rows at +0x00/+0x0C/+0x18) into localPoint. Used by mesh visibility, sphere/model contact sweeps
+ * and spot-light setup to test points in an instance's local frame.
+ */
+void transform_point_to_local(void *worldPoint, void *localPoint, void *transform) {
+    f32 deltaZ;
+    f32 deltaY;
+    f32 deltaX;
 
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0x24);
-    temp_ft0f = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg2, f32 *, 0x28);
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg2, f32 *, 0x2C);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0xC)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x18)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 4)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x1C)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 8)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x14)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x20)));
+    deltaX = M2C_FIELD(worldPoint, f32 *, 0) - M2C_FIELD(transform, f32 *, 0x24);
+    deltaY = M2C_FIELD(worldPoint, f32 *, 4) - M2C_FIELD(transform, f32 *, 0x28);
+    deltaZ = M2C_FIELD(worldPoint, f32 *, 8) - M2C_FIELD(transform, f32 *, 0x2C);
+    M2C_FIELD(localPoint, f32 *, 0) = (f32) ((deltaX * M2C_FIELD(transform, f32 *, 0)) + (deltaY * M2C_FIELD(transform, f32 *, 0xC)) + (deltaZ * M2C_FIELD(transform, f32 *, 0x18)));
+    M2C_FIELD(localPoint, f32 *, 4) = (f32) ((deltaX * M2C_FIELD(transform, f32 *, 4)) + (deltaY * M2C_FIELD(transform, f32 *, 0x10)) + (deltaZ * M2C_FIELD(transform, f32 *, 0x1C)));
+    M2C_FIELD(localPoint, f32 *, 8) = (f32) ((deltaX * M2C_FIELD(transform, f32 *, 8)) + (deltaY * M2C_FIELD(transform, f32 *, 0x14)) + (deltaZ * M2C_FIELD(transform, f32 *, 0x20)));
 }
 

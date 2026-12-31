@@ -1000,6 +1000,17 @@ typedef struct {
     u8 pad30[0x10];
 } MotionTransform;
 
+/* Video viewport configuration at gViewportConfig (0x800597B0): the two
+ * heap ranges carved for the display buffers at startup
+ * (setup_framebuffers_and_video_mode), and the current video resolution
+ * index at +8 (the same word other code knows as gVideoResolutionIndex,
+ * reset to -1 before the video mode is re-applied). */
+typedef struct {
+    s32 firstCarvedRange;
+    s32 secondCarvedRange;
+    s16 resolutionIndex;
+} ViewportConfig;
+
 /* Object owning a motion-transform table, pointed to at +0x40 (the
  * camera-motion and actor-motion objects callers pass to
  * transform_motion_point). */
@@ -1007,3 +1018,29 @@ typedef struct {
     u8 pad00[0x40];
     MotionTransform *transforms;
 } MotionTransformOwner;
+
+/* ---- falling object behaviour (update_falling_object_yaw) ------- */
+
+/* Behaviour state for a falling object: savedYaw at +4 tracks the actor's
+ * yaw while the fall is inactive; while falling, the yaw advances until it
+ * passes savedYaw plus a ROM limit constant. */
+typedef struct {
+    s32 pad00;
+    f32 savedYaw;
+} FallingObjectState;
+
+/* Actor node driven by update_falling_object_yaw: yaw at +0x1C (the same
+ * slot the turn behaviours use), behaviour state pointer at +0x6C. */
+typedef struct FallingObjectActor FallingObjectActor;
+struct FallingObjectActor {
+    u8 pad00[0x1C];
+    f32 yaw;
+    u8 pad20[0x6C - 0x20];
+    FallingObjectState *state;
+};
+
+/* Entry handed to update_falling_object_yaw: actor node at +8. */
+typedef struct {
+    u8 pad00[8];
+    FallingObjectActor *actor;
+} FallingObjectEntry;

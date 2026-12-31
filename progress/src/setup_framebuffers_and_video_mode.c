@@ -20,17 +20,23 @@ extern u32 gRamSize;
 extern M2C_UNK gViewportConfig;
 extern s32 gCurrentVideoMode;
 
-void func_8022D5A0(void) {
-    s32 temp_v0;
-    s32 var_s0;
+/**
+ * Reserves the two display-buffer ranges from the heap at startup: a double-size range and a
+ * single-size range (sized up when more than 4 MiB of RAM is present), stored in gViewportConfig. It
+ * then resets the resolution index to -1, sets the current video mode to 2, and calls
+ * set_video_mode(0) so the mode change (2 to 0) forces the new VI mode to be applied.
+ */
+void setup_framebuffers_and_video_mode(void) {
+    s32 firstRangeStart;
+    s32 displayRangeUnitSize;
 
-    var_s0 = 0x25800;
+    displayRangeUnitSize = 0x25800;
     if ((u32) gRamSize > 0x400000U) {
-        var_s0 = 0x54600;
+        displayRangeUnitSize = 0x54600;
     }
-    temp_v0 = carve_range_at_ram_megabyte_boundary(var_s0 * 2, 0, &D_2020D8);
-    M2C_FIELD(&gViewportConfig, s32 *, 0) = temp_v0;
-    M2C_FIELD(&gViewportConfig, s32 *, 4) = carve_range_at_ram_megabyte_boundary(var_s0, temp_v0, &D_2020E8);
+    firstRangeStart = carve_range_at_ram_megabyte_boundary(displayRangeUnitSize * 2, 0, &D_2020D8);
+    M2C_FIELD(&gViewportConfig, s32 *, 0) = firstRangeStart;
+    M2C_FIELD(&gViewportConfig, s32 *, 4) = carve_range_at_ram_megabyte_boundary(displayRangeUnitSize, firstRangeStart, &D_2020E8);
     gCurrentVideoMode = 2;
     M2C_FIELD(&gViewportConfig, s16 *, 8) = -1;
     set_video_mode(0);

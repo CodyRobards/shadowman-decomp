@@ -43,7 +43,7 @@ extern void poll_controller_pads(void);
 extern void throttle_frame_rate(s32);
 extern void clear_screen_buffers(void);
 extern void flush_pending_other_mode_l(s32);
-extern void func_8022D5A0(void);
+extern void setup_framebuffers_and_video_mode(void);
 extern void cleanup_stale_texture_table_entries(void);
 extern void func_80230AA0(void);
 extern void emit_pending_effect_mode_commands(void);
@@ -86,7 +86,7 @@ void func_8021D5A0(void)
     gCurrentFadeValue = 20000.0f;
     gActionButtonMap = gActionButtonPresets[D_80000326];
     func_8021D53C();
-    func_8022D5A0();
+    setup_framebuffers_and_video_mode();
     snapshot_heap_block_lists();
 
     for (;;) {

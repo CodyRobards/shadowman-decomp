@@ -171,3 +171,20 @@ struct LevelHeader {
     u8 pad10[0x12];
     s16 boxCount;
 };
+
+/* Spawn-table record read by spawn_task_object_from_record (same layout
+ * spawn_actor_from_object reads as its Obj): position floats at +0x04,
+ * integer rotation pair at +0x10/+0x14 (passed to the spawner as floats
+ * with z = 0), two task words at +0x18/+0x1C, model/object id at +0x24
+ * passed to set_active_model. The word at +0x00 is not read by this
+ * spawner variant. */
+typedef struct {
+    s32 field00;
+    f32 position[3];
+    s32 rotationX;
+    s32 rotationY;
+    s32 field18;
+    s32 field1C;
+    u8 pad20[4];
+    s16 modelId;
+} ObjectSpawnTaskRecord;

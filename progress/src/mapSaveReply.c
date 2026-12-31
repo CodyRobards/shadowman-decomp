@@ -1,8 +1,14 @@
 extern char gSaveMenuState[];
 s32 receive_reply_is_zero(void *);
 
-s32 mapSaveReply(s32 arg0) {
-    switch (arg0) {
+/**
+ * Maps a raw save/load Pak reply status to a result code for the save menu:
+ * statuses 2 and 10 check for a nonzero follow-up reply on gSaveMenuState
+ * (result 7 if nonzero, else 3 or 5); 1 maps to 2, 5 to 6, statuses
+ * 3/4/6/11 to 4, and anything else to 0.
+ */
+s32 mapSaveReply(s32 replyStatus) {
+    switch (replyStatus) {
     case 2:
         if (receive_reply_is_zero(gSaveMenuState) != 0) {
             return 7;
@@ -25,4 +31,3 @@ s32 mapSaveReply(s32 arg0) {
     }
     return 0;
 }
-

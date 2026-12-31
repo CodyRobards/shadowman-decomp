@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80230BF4();
+s32 free_heap_blocks_for_key();
 s32 func_80230D5C();
 extern char gModelCacheEntries[];
 
@@ -26,7 +26,7 @@ void evict_model_cache_entry(s32 arg0) {
     temp_a0 = M2C_FIELD(temp_s0, u16 *, 0);
     if (temp_a0 & 1) {
         M2C_FIELD(temp_s0, u16 *, 0) = (u16) (temp_a0 & 0xFFFC);
-        func_80230BF4(*M2C_FIELD(temp_s0, s32 **, 8));
+        free_heap_blocks_for_key(*M2C_FIELD(temp_s0, s32 **, 8));
         func_80230D5C(temp_s0);
     }
 }

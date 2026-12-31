@@ -2,12 +2,17 @@ s32 func_80108B30(void);
 s32 randomNext(void);
 void queue_sound(s32, s32, s32);
 
+/**
+ * If sound/effect triggers are not suppressed (sound_effect_suppression_active() == 0), queue one of
+ * three sounds (ids 0x1A, 0x1B, 0x1C, chosen by randomNext() % 3) with queue_sound args 0x3F and
+ * 0x7FFF.
+ */
 void queue_random_sound(void) {
-    s32 r;
+    s32 choice;
     if (func_80108B30() == 0) {
-        s32 x = randomNext();
-        r = x - (x / 3) * 3;
-        switch (r) {
+        s32 randomValue = randomNext();
+        choice = randomValue - (randomValue / 3) * 3;
+        switch (choice) {
         case 0:
             queue_sound(0x1A, 0x3F, 0x7FFF);
             break;
