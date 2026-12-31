@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8025DF30();                            /* extern */
-M2C_UNK func_80268E9C();                            /* extern */
+M2C_UNK reset_menu_entry_flags_and_cursor();                            /* extern */
+M2C_UNK init_level_gauge_values();                            /* extern */
 extern M2C_UNK entryStats;
 extern M2C_UNK gEntryTotals;
 extern s8 gAreaId;
-extern M2C_UNK D_80075F68;
+extern M2C_UNK gCollectedEntryFlags;
 extern s16 gSpawnRecordTable;
 
 void clear_entry_totals(s32 arg0) {
@@ -26,7 +26,7 @@ void clear_entry_totals(s32 arg0) {
     s32 var_v1;
     void *var_v0;
 
-    func_8025DF30();
+    reset_menu_entry_flags_and_cursor();
     setMem(&gEntryTotals, 0, 0x34);
     var_v1 = 0xF;
     __base_D_80030610 = &entryStats;
@@ -36,10 +36,10 @@ void clear_entry_totals(s32 arg0) {
         var_v1 -= 1;
         var_v0 -= 2;
     } while (var_v1 >= 0);
-    setMem(&D_80075F68, 0, 0x11);
+    setMem(&gCollectedEntryFlags, 0, 0x11);
     gAreaId = -1;
     if (arg0 != 0) {
-        func_80268E9C();
+        init_level_gauge_values();
     }
     gSpawnRecordTable = 1;
 }

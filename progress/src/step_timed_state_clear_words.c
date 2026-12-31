@@ -1,27 +1,35 @@
-typedef struct A { char pad[8]; int state; struct { char pad[0x68]; int *p; } *c; } A;
-extern int tick_countdown_timer(A *);
-extern void complete_state_transition(A *);
-int step_timed_state_clear_words(A *arg0) {
-    int *p;
-    switch ((unsigned)arg0->state) {
+typedef struct TimedClearPartner { char pad[0x68]; int *targetWords; } TimedClearPartner;
+typedef struct TimedClearState { char pad[8]; int state; TimedClearPartner *partner; } TimedClearState;
+extern int tick_countdown_timer(TimedClearState *);
+extern void complete_state_transition(TimedClearState *);
+
+/**
+ * One tick of a table-dispatched timed state machine (always returns 1).
+ * State 1 waits for the countdown timer to expire; on expiry it clears
+ * words 0 and 3 of targetWords (the int* at partner+0x68, if non-NULL) and
+ * advances to state 3. State 3 calls complete_state_transition; states 0
+ * and 2 do nothing.
+ */
+int step_timed_state_clear_words(TimedClearState *step) {
+    int *targetWords;
+    switch ((unsigned)step->state) {
     case 0:
         break;
     case 1:
-        if (tick_countdown_timer(arg0)) {
-            p = arg0->c->p;
-            if (p) {
-                p[0] = 0;
-                p[3] = 0;
+        if (tick_countdown_timer(step)) {
+            targetWords = step->partner->targetWords;
+            if (targetWords) {
+                targetWords[0] = 0;
+                targetWords[3] = 0;
             }
-            arg0->state = 3;
+            step->state = 3;
         }
         break;
     case 2:
         break;
     case 3:
-        complete_state_transition(arg0);
+        complete_state_transition(step);
         break;
     }
     return 1;
 }
-

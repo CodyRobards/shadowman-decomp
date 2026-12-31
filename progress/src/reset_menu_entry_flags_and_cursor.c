@@ -6,7 +6,7 @@ extern signed char gMenuCursorRow;
 extern signed char gMenuCursorIndex;
 extern signed char D_80074C48[];
 
-void func_8025DF30(void) {
+void reset_menu_entry_flags_and_cursor(void) {
     int i;
     for (i = 0; i < 30; i++) {
         gMenuEntries[i].b3 &= 0xC7;

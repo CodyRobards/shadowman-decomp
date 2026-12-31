@@ -1,5 +1,5 @@
 extern int gLevelGaugeState[];
-void func_80268E9C(void) {
+void init_level_gauge_values(void) {
     gLevelGaugeState[0x6C/4] = 0x1388;
     gLevelGaugeState[0x70/4] = 0x1388;
     gLevelGaugeState[0x74/4] = 0x2710;

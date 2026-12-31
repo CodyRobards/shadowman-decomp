@@ -18,27 +18,33 @@ extern f32 m2c_fbits;
 
 void complete_state_transition(void *); /* matched callee */
 s32 tick_countdown_timer(void *); /* matched callee */
-s32 step_timed_actor_toggle_anim_flag(void *arg0) {
-    s32 *temp_v1_2;
-    u32 temp_v1;
+/**
+ * One tick of a table-dispatched timed actor state machine (always returns 1). State 1 waits for
+ * tick_countdown_timer to expire, then flips bit 0 of the first word of the object at actor+0x68 (if
+ * present) and moves to state 3; state 3 calls complete_state_transition; states 0, 2 and 4 do
+ * nothing.
+ */
+s32 step_timed_actor_toggle_anim_flag(void *step) {
+    s32 *animFlagWord;
+    u32 state;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 8);
-    switch (temp_v1) {
+    state = M2C_FIELD(step, u32 *, 8);
+    switch (state) {
     case 0:
     case 2:
     case 4:
         break;
     case 1:
-        if (tick_countdown_timer(arg0) != 0) {
-            temp_v1_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC), s32 **, 0x68);
-            if (temp_v1_2 != NULL) {
-                *temp_v1_2 = (*temp_v1_2 & 1) ^ 1;
+        if (tick_countdown_timer(step) != 0) {
+            animFlagWord = M2C_FIELD(M2C_FIELD(step, M2C_UNK **, 0xC), s32 **, 0x68);
+            if (animFlagWord != NULL) {
+                *animFlagWord = (*animFlagWord & 1) ^ 1;
             }
-            M2C_FIELD(arg0, u32 *, 8) = 3U;
+            M2C_FIELD(step, u32 *, 8) = 3U;
         }
         break;
     case 3:
-        complete_state_transition(arg0);
+        complete_state_transition(step);
         break;
     }
     return 1;

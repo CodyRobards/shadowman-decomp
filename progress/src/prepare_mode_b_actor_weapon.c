@@ -14,7 +14,7 @@ typedef struct {
 
 extern Obj8027 *gActor;
 
-void func_8027DA08(void) {
+void prepare_mode_b_actor_weapon(void) {
     Obj8027 *p = gActor;
     s32 v;
 

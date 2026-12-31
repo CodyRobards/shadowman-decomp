@@ -55,7 +55,7 @@ void start_screen_fade(s32, s32, s32, s32, s32);
 void reset_effect_and_node_state(void);
 void func_80236750(void);
 void init_viewports_and_camera_ranges(void);
-void func_80268E9C(void);
+void init_level_gauge_values(void);
 void func_80296640(void);
 void open_menu_or_save_menu(void);
 void init_menu_wave_tables(void);
@@ -115,7 +115,7 @@ void init_game_mode(void)
   reset_effect_and_node_state();
   if (gEffectState.f90 != 3)
   {
-    func_80268E9C();
+    init_level_gauge_values();
   }
   gEffectState.f4 = 1;
   gEffectState.f8C = 3;

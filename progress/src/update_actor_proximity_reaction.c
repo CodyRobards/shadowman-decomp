@@ -7,7 +7,7 @@ extern A gCamera;
 extern B *gBody;
 extern char *gActor;
 
-void func_8027F250(void) {
+void update_actor_proximity_reaction(void) {
     A *p = &gCamera;
     B *q = gBody;
     if (distance_within_radius(p->a, p->b, p->c, q->a, q->b, q->c, *(f32*)0x2148D4) != *(f32*)0x2148D8) {

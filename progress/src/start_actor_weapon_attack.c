@@ -16,7 +16,7 @@ M2C_UNK apply_weapon_model(u8);                          /* extern */
 M2C_UNK set_current_actor();                            /* extern */
 M2C_UNK restore_current_actor();                            /* extern */
 M2C_UNK force_play_actor_anim(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8027DA08();                            /* extern */
+M2C_UNK prepare_mode_b_actor_weapon();                            /* extern */
 extern s32 gLevelId;
 extern void *gActor;
 extern s8 gLevelActiveFlag;
@@ -42,7 +42,7 @@ void start_actor_weapon_attack(void) {
     M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) | 0x20080);
     M2C_FIELD((*actorSlot), s32 *, 0x48) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x48) & ~0x40);
     force_play_actor_anim(0x12, 0);
-    func_8027DA08();
+    prepare_mode_b_actor_weapon();
     if (M2C_FIELD((*actorSlot), u8 *, 0x38) == 0xB) {
         M2C_FIELD((*actorSlot), s32 *, 0x48) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x48) | 0x1000);
         M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) | 0x02000000);

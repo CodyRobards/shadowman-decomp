@@ -19,20 +19,26 @@ M2C_UNK dispatch_flagged_object_callbacks(M2C_UNK, M2C_UNK *);          /* exter
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 extern M2C_UNK D_248C7C;
 
-void func_802494AC(void *arg0) {
-    void *temp_s0;
-    void *temp_s1;
+/**
+ * One-shot actor trigger dispatched through a table: if the s16 at object+0x7A is 1, it advances the
+ * actor sequence (advance_actor_sequence), dispatches callback type 2 with D_00248C7C, queues sound
+ * 0x1D and plays sounds at object+0x24, sets flag 0xA7, then consumes the trigger by storing 0x7F to
+ * object+0x7A. No direct callers are known.
+ */
+void trigger_actor_sequence_sounds(void *step) {
+    void *objectPos;
+    void *triggerObject;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 8);
-    if (M2C_FIELD(temp_s1, s16 *, 0x7A) == 1) {
-        temp_s0 = temp_s1 + 0x24;
+    triggerObject = M2C_FIELD(step, void **, 8);
+    if (M2C_FIELD(triggerObject, s16 *, 0x7A) == 1) {
+        objectPos = triggerObject + 0x24;
         advance_actor_sequence();
         dispatch_flagged_object_callbacks(2, &D_248C7C);
         queue_sound(0x1D, 0x3F, 0x7FFF);
-        playSound(-1, temp_s0, 0);
-        playSound(0x165, temp_s0, 0);
+        playSound(-1, objectPos, 0);
+        playSound(0x165, objectPos, 0);
         set_flag(0xA7);
-        M2C_FIELD(temp_s1, s16 *, 0x7A) = 0x7F;
+        M2C_FIELD(triggerObject, s16 *, 0x7A) = 0x7F;
     }
 }
 

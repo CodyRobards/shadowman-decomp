@@ -7,7 +7,7 @@ extern u16 gActionButtonMap[];
 extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
 extern u8 gSpawnRecordTable[];
-extern u8 D_80075F68[];
+extern u8 gCollectedEntryFlags[];
 extern u8 gSlotActorSaveRecord[];
 extern u8 D_8004EC20[];
 extern u8 D_80074C48[];
@@ -126,7 +126,7 @@ void loadGameData(void *task, u8 *saveImage)
     itemRecord += 10;
   }
   while (i < 0x800);
-  memcpy(D_80075F68, saveImage, 0x11);
+  memcpy(gCollectedEntryFlags, saveImage, 0x11);
   saveImage += 0x11;
   memcpy(gSlotActorSaveRecord, saveImage, 0x10);
   memcpy(D_8004E050, saveImage + 0x10, 8);
