@@ -38,7 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
-extern f32 gFrameDelta;
+extern f32 D_80074BC0;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -74,10 +74,10 @@ typedef struct S_func_80118D24_arg0 {
     u8 pad_35[1];
     u16 unk_36;
 } S_func_80118D24_arg0;
-void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+void func_80118D24(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
-void format_number(S_func_80118D24_arg0 *, u8);
-void format_float_stub();
+void func_80119190(S_func_80118D24_arg0 *, u8);
+void func_80119470();
 
 extern void (*jtbl_218A50[])(void *);
 extern void *jtbl_1026B8[];
@@ -89,8 +89,8 @@ extern f32 D_202E94;
 
 typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
 
-extern s32 gTraceAnyHitOnly;
-void update_camera_mode0(void *);
+extern s32 D_8006A5B0;
+void func_802341E4(void *);
 
 extern f32 D_001020E0;
 extern f32 D_00102458;
@@ -122,11 +122,11 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
-f32 compute_slerp_sin_weight(f32, f32);
+f32 func_8023F2B0(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 
-/* Screen transition state at gScreenFadeState. */
+/* Screen transition state at D_80059848. */
 typedef struct {
     u8 mode, requestedMode;
     u8 red, green, blue;
@@ -148,71 +148,3 @@ typedef struct {
     u8 pad14[0x10];
     S_D_80075568_Position pos;
 } S_D_80075568_Layout;
-
-typedef unsigned long uintptr_t;
-
-/* Current-level header: model index in the first word, then a list of
- * 0x1C-byte boxes (s16 type, s16 model index, axis-aligned box) and its count. */
-typedef struct LevelBoxEntry LevelBoxEntry;
-struct LevelBoxEntry {
-    s16 type;
-    s16 modelIndex;
-    f32 minX;
-    f32 maxX;
-    f32 minY;
-    f32 maxY;
-    f32 minZ;
-    f32 maxZ;
-};
-typedef struct LevelHeader LevelHeader;
-struct LevelHeader {
-    u8 pad00[0xC];
-    LevelBoxEntry *boxList;
-    u8 pad10[0x12];
-    s16 boxCount;
-};
-
-/* Spawn-table record read by spawn_task_object_from_record (same layout
- * spawn_actor_from_object reads as its Obj): position floats at +0x04,
- * integer rotation pair at +0x10/+0x14 (passed to the spawner as floats
- * with z = 0), two task words at +0x18/+0x1C, model/object id at +0x24
- * passed to set_active_model. The word at +0x00 is not read by this
- * spawner variant. */
-typedef struct {
-    s32 field00;
-    f32 position[3];
-    s32 rotationX;
-    s32 rotationY;
-    s32 field18;
-    s32 field1C;
-    u8 pad20[4];
-    s16 modelId;
-} ObjectSpawnTaskRecord;
-
-/* One object in the flagged-callback lists walked by
- * invoke_callback_on_flagged_objects: next object at +0x00 (NULL ends the
- * list) and a flag word at +0x18; the callback runs on an object when its
- * flags share any bit with the caller's mask. Callers pass the list's
- * first object. */
-typedef struct FlaggedCallbackObject FlaggedCallbackObject;
-struct FlaggedCallbackObject {
-    FlaggedCallbackObject *next;
-    u8 pad04[0x14];
-    s32 flags;
-};
-
-/* Object record handed to the spawn-from-record behaviour handlers
- * (spawn_area_task_from_object_record, and its neighbour
- * set_active_model_and_spawn_queued_task, which reads the same
- * position at +4/+8/+0xC and object id at +0x24):
- *   valueSource first word is a pointer; its first u16 is passed as
- *               the spawned task's value (+0xC of the task record)
- *   position    world position triple copied into the spawn call
- *   auxValue    s16 at +0x24 (the neighbour handler's object id),
- *               passed as the task's aux value */
-typedef struct S_func_8026194C_arg0 {
-    u16 *valueSource;
-    f32 position[3];
-    u8 pad10[0x14];
-    s16 auxValue;
-} S_func_8026194C_arg0;
