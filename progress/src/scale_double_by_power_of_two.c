@@ -12,10 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_20A144;
+/**
+ * Returns value multiplied by 2^exponent, computed as (f64)(1 << exponent); an exponent of 0 returns
+ * the value unchanged. An ldexp-style libm helper sitting next to frexp, with no direct callers known.
+ */
+f64 scale_double_by_power_of_two(f64 value, s32 exponent) {
+    f64 result;
 
-void func_8025CDE4(void) {
-    func_802D0850(&D_20A144);
+    result = value;
+    if (exponent != 0) {
+        result *= (f64) (1 << exponent);
+    }
+    return result;
 }
 

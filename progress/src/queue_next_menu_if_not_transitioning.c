@@ -12,13 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void queue_next_menu_if_not_transitioning(void *arg0, s32 arg1) {
-    u16 temp_v1;
+/**
+ * Queues the next menu page, unless a menu transition is already in
+ * progress (flags bit 0x100 set): stores the pending page in the
+ * menu state's +0x30 slot (pendingNextMenu) and sets flag bits
+ * 0x282 (0x200|0x80|0x2) so the menu state machine opens it next.
+ * Called by queue_pending_next_menu_or_pop_back with the pending
+ * page from gPendingNextMenuPage.
+ */
+void queue_next_menu_if_not_transitioning(MenuTransitionState *menuState, s32 pendingNextMenuPage) {
+    u16 flags;
 
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x36);
-    if (!(temp_v1 & 0x100)) {
-        M2C_FIELD(arg0, u16 *, 0x36) = (u16) (temp_v1 | 0x282);
-        M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    flags = menuState->flags;
+    if (!(flags & MENU_STATE_FLAG_PENDING_TRANSITION)) {
+        menuState->flags = (u16)(flags | 0x282);
+        menuState->pendingNextMenu = pendingNextMenuPage;
     }
 }
-

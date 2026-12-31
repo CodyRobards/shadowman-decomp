@@ -13,9 +13,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 stream_read_byte();                                /* extern */
+s32 stream_read_byte(void *stream);                      /* extern */
 
-s32 stream_read_u8(void) {
-    return stream_read_byte() & 255;
+/**
+ * Reads one unsigned byte from the chunked stream: forwards the stream
+ * pointer to stream_read_byte (which loads/decodes the 0x4000-byte block
+ * containing the current position and returns 0xFF at end of stream) and
+ * masks the result to a single byte (0..255). Used by the level-record
+ * loaders (sound points, triangles, colors, dboxes) and color24 reader.
+ */
+s32 stream_read_u8(void *stream) {
+    return stream_read_byte(stream) & 255;
 }
-

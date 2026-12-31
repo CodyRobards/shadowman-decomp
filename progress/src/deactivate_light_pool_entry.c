@@ -12,12 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void deactivate_light_pool_entry(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+/**
+ * Frees one entity-pool light entry: marks its kind -1 (free/inactive,
+ * so emit_entity_pool_lights skips it), clears its owner (+0x2C) and
+ * the word at +0x02, and clears the kind-specific word at +0x34 when
+ * it is nonzero. Called by the per-kind light handlers when the
+ * entry's frame stamp is stale (not submitted this frame) and by the
+ * puzzle controller when its effect light ends.
+ */
+void deactivate_light_pool_entry(EntityPoolLightEntry *entry) {
+    entry->kind = -1;
+    entry->owner = 0;
+    if (entry->field34 != 0) {
+        entry->field34 = 0;
     }
-    M2C_FIELD(arg0, s16 *, 2) = 0;
+    entry->field02 = 0;
 }
-

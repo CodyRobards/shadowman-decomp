@@ -60,7 +60,7 @@ void func_8025C444(void) {
     reset_model_tables_and_start_fade_in();
     activate_current_level();
     choose_area_and_start_level_entry();
-    func_8025CDE4();
+    call_level_reset_hook();
     reset_level_transition_state();
     set_flag(0x2E);
     set_flag(0x32);

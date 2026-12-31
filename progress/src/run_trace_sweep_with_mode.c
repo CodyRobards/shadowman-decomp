@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 s32 trace_sweep();
 extern s32 gTraceMode;
 
-void run_trace_sweep_with_mode(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    gTraceMode = arg3;
+/**
+ * Sets gTraceMode from mode (bit 1: level-relative sweep, bit 2: absolute sweep, as selected inside
+ * trace_sweep), then forwards fromPtr/toPtr/radius unchanged to trace_sweep and returns its reach
+ * result in $f0. The register arguments are a pure passthrough in the assembly.
+ */
+void run_trace_sweep_with_mode(s32 fromPtr, s32 toPtr, s32 radius, s32 mode) {
+    gTraceMode = mode;
     trace_sweep();
 }
 

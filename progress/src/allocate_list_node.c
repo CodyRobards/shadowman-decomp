@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 void *take_or_alloc_list_node();                              /* extern */
 
+/**
+ * Takes a node from the free/list allocator and zeroes its word at offset 0x18, clearing that payload
+ * field before the caller links and uses the node.
+ */
 void allocate_list_node(void) {
     M2C_FIELD(take_or_alloc_list_node(), s32 *, 0x18) = 0;
 }

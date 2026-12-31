@@ -15,7 +15,13 @@ typedef s32 M2C_UNK32;
 s32 reportResult();
 extern s32 gSaveMenuList;
 
-void report_save_menu_list_result(s32 arg0) {
-    reportResult(arg0, gSaveMenuList);
+/**
+ * Reports the save menu list as the result on the given save menu object: a one-call thunk to
+ * reportResult(saveMenu, gSaveMenuList), matching the default case in
+ * wait_for_pak_reply_and_report_result. reportResult stores the value at +0x30 of the owner and sets
+ * flag bits 0x88 at +0x36.
+ */
+void report_save_menu_list_result(s32 saveMenu) {
+    reportResult(saveMenu, gSaveMenuList);
 }
 

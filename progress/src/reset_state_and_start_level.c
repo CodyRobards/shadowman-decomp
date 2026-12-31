@@ -27,7 +27,7 @@ M2C_UNK activate_current_level();                            /* extern */
 M2C_UNK choose_area_and_start_level_entry();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
 M2C_UNK reset_actor_lists_and_object_types();                            /* extern */
-M2C_UNK func_8025CDE4();                            /* extern */
+M2C_UNK call_level_reset_hook();                            /* extern */
 M2C_UNK reset_level_transition_state();                            /* extern */
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
@@ -89,7 +89,7 @@ void reset_state_and_start_level(void) {
     reset_model_tables_and_start_fade_in();
     activate_current_level();
     choose_area_and_start_level_entry();
-    func_8025CDE4();
+    call_level_reset_hook();
     reset_level_transition_state();
     set_flag(0x2E);
     set_flag(0x32);

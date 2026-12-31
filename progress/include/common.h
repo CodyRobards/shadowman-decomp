@@ -1556,3 +1556,43 @@ typedef struct UnpackChunkHeader {
     u16 pad10;
     u8 packedData[1];
 } UnpackChunkHeader;
+
+/* Menu state machine fields (gMenuState; the menu callbacks take its
+ * address): current menu page pointer at +0x28, a pending page at +0x2C
+ * (consumed when flags bit 0x40 is set) and the pending next page at
+ * +0x30 (consumed when bit 0x20 is set) by rotate_menu_pending_result,
+ * stack depth s16 at +0x34, and the flags word at +0x36. Bit 0x100 is
+ * the pending-result/transition-in-progress flag the rotator acts on;
+ * queue_next_menu_if_not_transitioning sets bits 0x282 (0x200|0x80|0x2)
+ * and set_incoming_menu_entry sets 0x488 when queueing at +0x30. */
+typedef struct MenuTransitionState {
+    u8 pad00[0x28];
+    s32 currentMenu;
+    s32 pendingMenu;
+    s32 pendingNextMenu;
+    s16 stackDepth;
+    u16 flags;
+} MenuTransitionState;
+#define MENU_STATE_FLAG_PENDING_TRANSITION 0x100
+#define MENU_STATE_FLAG_PENDING_AT_30 0x20
+#define MENU_STATE_FLAG_PENDING_AT_2C 0x40
+
+/* One entity-pool light entry (0x5C bytes, in gEntityPool; dispatched by
+ * kind at +0 by emit_entity_pool_lights, kind-2 selecting the handler):
+ *   kind       +0x00 s16 light kind (kind-2 < 9 dispatched); -1 = free/
+ *              inactive slot (deactivate_light_pool_entry sets it)
+ *   field02    +0x02 s16, cleared on deactivation
+ *   owner      +0x2C s32 owner object pointer (PuzzleEffect.owner);
+ *              cleared on deactivation
+ *   frameStamp +0x30 s32 frame the light was submitted for; the kind
+ *              handlers deactivate the entry when it is stale
+ *   field34    +0x34 s32 kind-specific word, cleared on deactivation
+ *              only when nonzero */
+typedef struct EntityPoolLightEntry {
+    s16 kind;
+    s16 field02;
+    u8 pad04[0x28];
+    s32 owner;
+    s32 frameStamp;
+    s32 field34;
+} EntityPoolLightEntry;

@@ -1,9 +1,13 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-void unpack_init(void *arg0, s32 arg1, void *arg2) {
-    (*(s32 *)((char *)(arg2) + 4)) = (s32) (arg0 + 0x12);
-    (*(s32 *)((char *)(arg2) + 8)) = arg1;
-    (*(s32 *)((char *)(arg2) + 0xC)) = (s32) (arg1 + (*(s32 *)((char *)(arg0) + 4)));
-    (*(s8 *)((char *)(arg2) + 0)) = 0;
+/**
+ * Initialises a bit-reader state to decompress one packed chunk into
+ * the output buffer: the input cursor starts at the chunk's packed
+ * bitstream (header+0x12), the output cursor at the destination, the
+ * end pointer one unpackedLength past it, and no bits are buffered
+ * yet (bitsRemaining = 0 forces a refill on the first read).
+ */
+void unpack_init(UnpackChunkHeader *header, u8 *output, BitReaderState *state) {
+    state->in = header->packedData;
+    state->out = output;
+    state->end = output + header->unpackedLength;
+    state->bitsRemaining = 0;
 }
-

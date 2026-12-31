@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK parse_pif_status_responses(M2C_UNK *, s32);              /* extern */
 
+/**
+ * Parses the PIF controller status responses into the caller's OSContStatus array (a stack buffer in
+ * run_controller_pak_thread). The present-controller mask parse_pif_status_responses writes to the
+ * local is discarded by this wrapper.
+ */
 void unpack_controller_status_data(s32 arg0) {
     M2C_UNK sp10;
 

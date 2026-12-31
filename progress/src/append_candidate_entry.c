@@ -1,4 +1,8 @@
-void append_candidate_entry(s32 arg0, s32 arg1, u16 *arg2) {
-    ((s32 *)arg0)[*arg2] = arg1;
-    *arg2 = *arg2 + 1;
+/**
+ * Appends one entry pointer to a candidate list and bumps the entry count. Callers build a weighted
+ * list by appending the same entry several times, then pick one at random from it.
+ */
+void append_candidate_entry(s32 entries, s32 entry, u16 *count) {
+    ((s32 *)entries)[*count] = entry;
+    *count = *count + 1;
 }

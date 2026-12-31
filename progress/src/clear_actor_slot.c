@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK set_slot_actor(M2C_UNK, s32);                /* extern */
 
-void clear_actor_slot(s32 arg0) {
-    set_slot_actor(-1, arg0);
+/**
+ * Clears one actor slot by calling set_slot_actor with actor id -1: the slot's effect channel is
+ * released, any actor in the slot is retired, its model entry id is unloaded, and the slot record is
+ * emptied.
+ */
+void clear_actor_slot(s32 slot) {
+    set_slot_actor(-1, slot);
 }
 

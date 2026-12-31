@@ -14,9 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK read_s32_from_cartridge_rom(M2C_UNK, M2C_UNK *);          /* extern */
 
+/**
+ * Reads the 32-bit word at cartridge-ROM offset 0xC into a stack temporary and discards it. No direct
+ * callers are known, so this looks like a dead probe/wait helper (the read still waits for the PI to
+ * be idle).
+ */
 void read_cart_rom_word_at_offset_C(void) {
-    M2C_UNK sp10;
+    M2C_UNK discardedWord;
 
-    read_s32_from_cartridge_rom(0xC, &sp10);
+    read_s32_from_cartridge_rom(0xC, &discardedWord);
 }
 
