@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK apply_weapon_model(u8);                          /* extern */
-extern void *D_8007B1A0;
+extern void *gType3Object;
 
 void func_802839D4(void) {
-    M2C_FIELD(D_8007B1A0, u8 *, 0x56) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x58);
-    M2C_FIELD(D_8007B1A0, u8 *, 0x57) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x5A);
-    apply_weapon_model(M2C_FIELD(D_8007B1A0, u8 *, 0x56));
+    M2C_FIELD(gType3Object, u8 *, 0x56) = (u8) M2C_FIELD(gType3Object, u8 *, 0x58);
+    M2C_FIELD(gType3Object, u8 *, 0x57) = (u8) M2C_FIELD(gType3Object, u8 *, 0x5A);
+    apply_weapon_model(M2C_FIELD(gType3Object, u8 *, 0x56));
 }
 

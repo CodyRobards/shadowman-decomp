@@ -12,18 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK restore_heap_block_lists();                            /* extern */
-M2C_UNK send_channel_stop_message();                            /* extern */
-M2C_UNK receive_reply_is_zero(M2C_UNK *);                   /* extern */
-M2C_UNK reset_zone_and_object_counts_and_stage_from_flags();                            /* extern */
-M2C_UNK wait_for_pending_model_loads();                            /* extern */
-extern M2C_UNK gSaveMenuState;
+s32 receive_reply_is_zero(s32 replyQueue);
+void send_channel_stop_message(void);
+void wait_for_pending_model_loads(void);
+s32 reset_zone_and_object_counts_and_stage_from_flags(void);
+void restore_heap_block_lists(void);
+extern s32 gSaveMenuState;
 
+/**
+ * Tears down the active game session before a reset or level transition: syncs with the background
+ * thread over the gSaveMenuState reply queue, stops the channel-control loop, waits for pending model
+ * loads, resets zone/object counts and stage from the story flags, and restores the heap block lists.
+ */
 void teardown_active_game_session(void) {
-    receive_reply_is_zero(&gSaveMenuState);
+    receive_reply_is_zero((s32)(uintptr_t)&gSaveMenuState);
     send_channel_stop_message();
     wait_for_pending_model_loads();
     reset_zone_and_object_counts_and_stage_from_flags();
     restore_heap_block_lists();
 }
-

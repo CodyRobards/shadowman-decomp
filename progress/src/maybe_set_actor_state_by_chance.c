@@ -15,9 +15,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK set_actor_state(s32);                         /* extern */
 s32 random_below(s16);                             /* extern */
 
-void func_80272314(s16 arg0, s32 arg1) {
-    if ((random_below(arg0) << 0x10) == 0) {
-        set_actor_state(arg1 & 0xFF);
+/**
+ * Rolls random_below(chanceDivisor) and, only when the roll is 0 (a 1-in-chanceDivisor chance; the
+ * <<0x10 comparison sign-extends the s16 roll and is kept for the match), calls
+ * set_actor_state(newState & 0xFF). The sole caller, func_8027C270, passes 0x7F and 0x17, so it
+ * switches the current actor to state 0 logo17 with probability 1/127.
+ */
+void maybe_set_actor_state_by_chance(s16 chanceDivisor, s32 newState) {
+    if ((random_below(chanceDivisor) << 0x10) == 0) {
+        set_actor_state(newState & 0xFF);
     }
 }
 

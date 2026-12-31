@@ -3,7 +3,7 @@ typedef struct { s32 x; s32 y; f32 z; } MotionPointInput;
 typedef struct { u8 pad00[0x66]; u8 contactFlag; u8 pad67[0x144 - 0x67]; TrackedPoint previousPoint; } CameraShakeTracker;
 typedef struct { u8 pad00[0x10C]; s32 motionPointTable; } ActorWithMotionPoints;
 extern ActorWithMotionPoints *gActor;
-extern CameraShakeTracker *D_8007B1A0;
+extern CameraShakeTracker *gType3Object;
 s32 shake_camera_on_segment_contact(TrackedPoint *, TrackedPoint *, f32);
 void transform_motion_point(s32, s32, MotionPointInput *, TrackedPoint *);
 
@@ -29,15 +29,15 @@ void update_tracked_motion_point_19_camera_shake(void) {
     localPoint.y = 0;
     localPoint.z = *(f32 *)0x214CDC;
     transform_motion_point(gActor->motionPointTable, 0x13, &localPoint, &worldPoint);
-    if (D_8007B1A0->contactFlag == 0) {
-        dx = worldPoint.x - D_8007B1A0->previousPoint.x;
-        dy = worldPoint.y - D_8007B1A0->previousPoint.y;
-        dz = worldPoint.z - D_8007B1A0->previousPoint.z;
+    if (gType3Object->contactFlag == 0) {
+        dx = worldPoint.x - gType3Object->previousPoint.x;
+        dy = worldPoint.y - gType3Object->previousPoint.y;
+        dz = worldPoint.z - gType3Object->previousPoint.z;
         if (*(f32 *)0x214CE0 < dx * dx + dy * dy + dz * dz) {
-            if (shake_camera_on_segment_contact(&worldPoint, &D_8007B1A0->previousPoint, 27.000002f) & 0xFF) {
-                D_8007B1A0->contactFlag = 1;
+            if (shake_camera_on_segment_contact(&worldPoint, &gType3Object->previousPoint, 27.000002f) & 0xFF) {
+                gType3Object->contactFlag = 1;
             }
         }
     }
-    D_8007B1A0->previousPoint = worldPoint;
+    gType3Object->previousPoint = worldPoint;
 }

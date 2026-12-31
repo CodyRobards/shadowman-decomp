@@ -131,7 +131,7 @@ extern Game *gCurrentLevel;
 extern s32 D_800458F0;
 extern Obj *gBody;
 extern Player *gActor;
-extern Ent *D_8007B1A0;
+extern Ent *gType3Object;
 extern s16 D_8004EC26;
 extern u16 gType3FirstTableCount;
 extern u16 gType3SecondTableCount;
@@ -164,7 +164,7 @@ f32 yaw_between_points(Vec3 *, void *);
 void prepend_record_to_owner_list(Ent *, void *, void *);
 s16 find_nearest_visible_node(Vec3 *, f32);
 void set_actor_state(s32);
-void func_80283994(void);
+void apply_second_saved_weapon_model(void);
 u8 refresh_actor_line_of_sight_if_due(void);
 void get_actor_yaw_difference(void);
 void compute_actor_object_body_axes(Ent *);
@@ -221,75 +221,75 @@ void func_80282AB0(void) {
     t->m40 = gType3FirstTableCount;
     t->m48 = gType3SecondTableCount;
     t->m20 = *(f32 *) 0x214C68;
-    D_8007B1A0 = t;
+    gType3Object = t;
     if (gAreaEntrySlotClaimedFlags.m3 == 0) {
         if (D_8004EC26 == -1) {
             gBody->m1C = yaw_between_points(&gBody->m24, &gCameraPos);
             return;
         }
         t->m128 = 1;
-        D_8007B1A0->m12C = 1200;
+        gType3Object->m12C = 1200;
         gAreaEntrySlotClaimedFlags.m3 = 1;
-        prepend_record_to_owner_list(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
-        D_8007B1A0->m28 = find_nearest_visible_node(&gBody->m24, 2000.0f);
+        prepend_record_to_owner_list(gType3Object, (char *) gType3Object + 0x74, &D_800331B8);
+        gType3Object->m28 = find_nearest_visible_node(&gBody->m24, 2000.0f);
         gActor->m44 &= ~0x40000;
         set_actor_state(2);
-        func_80283994();
+        apply_second_saved_weapon_model();
     }
     if (refresh_actor_line_of_sight_if_due() == 0) {
         return;
     }
     get_actor_yaw_difference();
     if (gActor->m3B != 1) {
-        compute_actor_object_body_axes(D_8007B1A0);
-        update_script_actor_line_of_sight_yaw(D_8007B1A0);
+        compute_actor_object_body_axes(gType3Object);
+        update_script_actor_line_of_sight_yaw(gType3Object);
     }
-    update_weapon_model_sequence(D_8007B1A0);
+    update_weapon_model_sequence(gType3Object);
     v = gActor->m3B;
     if (v != 0 && v != 0xE && v != 0xD) {
         s = find_entry_at_body_by_kind(3);
         if ((u16) s != 0xFFFF && gActor->m3B != 0x14) {
-            D_8007B1A0->m2C = s;
-            D_8007B1A0->m13D = 0;
+            gType3Object->m2C = s;
+            gType3Object->m13D = 0;
             set_actor_state(0x14);
         }
         if ((D_8004EC88.m0 == gBody || D_8004EC88.m4 == gBody)
             && gActor->m3B != 0x15 && gActor->m3B != 0x16) {
-            D_8007B1A0->m13E += D_80052776;
-            if (D_8007B1A0->m13E >= 0x3D) {
+            gType3Object->m13E += D_80052776;
+            if (gType3Object->m13E >= 0x3D) {
                 set_actor_state(0x15);
                 if ((randomNext() & 1) && gActor->m80 > *(f32 *) 0x214C6C) {
                     set_actor_state(0x16);
                 }
-                D_8007B1A0->m13C = 0;
+                gType3Object->m13C = 0;
             }
         } else {
-            D_8007B1A0->m13E = 0;
+            gType3Object->m13E = 0;
         }
-        if (D_8007B1A0->m138 >= 8) {
-            Link *l = D_8007B1A0->m104;
-            if (l->mC != &D_80033620 && l != (Link *) ((char *) D_8007B1A0 + 0x74)) {
-                func_8010D1A0(D_8007B1A0);
-                prepend_record_to_owner_list(D_8007B1A0, (char *) D_8007B1A0 + 0xBC, &D_80033620);
+        if (gType3Object->m138 >= 8) {
+            Link *l = gType3Object->m104;
+            if (l->mC != &D_80033620 && l != (Link *) ((char *) gType3Object + 0x74)) {
+                func_8010D1A0(gType3Object);
+                prepend_record_to_owner_list(gType3Object, (char *) gType3Object + 0xBC, &D_80033620);
             }
         }
-        if (D_8007B1A0->m128 == 0) {
-            if (D_8007B1A0->m12C < 1200) {
-                D_8007B1A0->m12C += gFrameTicks;
+        if (gType3Object->m128 == 0) {
+            if (gType3Object->m12C < 1200) {
+                gType3Object->m12C += gFrameTicks;
             } else {
-                D_8007B1A0->m128 = 1;
+                gType3Object->m128 = 1;
             }
         }
         if (*(f64 *) 0x214C70 < __builtin_fabs(gBody->m24.y - gCameraPosY)) {
-            D_8007B1A0->m140 += D_80052776;
-            if (D_8007B1A0->m140 >= 0x29) {
-                D_8007B1A0->m142 = 1;
+            gType3Object->m140 += D_80052776;
+            if (gType3Object->m140 >= 0x29) {
+                gType3Object->m142 = 1;
             } else {
-                D_8007B1A0->m142 = 0;
+                gType3Object->m142 = 0;
             }
         } else {
-            D_8007B1A0->m140 = 0;
-            D_8007B1A0->m142 = 0;
+            gType3Object->m140 = 0;
+            gType3Object->m142 = 0;
         }
     }
     if (!(gActor->m3B == 0xD || gActor->m3B == 0xE) || D_00209890[gLevelId].m8 == 1) {
@@ -337,58 +337,58 @@ void func_80282AB0(void) {
         return;
     case 2:
         gActor->m44 &= ~0x8000;
-        func_8010D9EC(D_8007B1A0->m104, D_8007B1A0);
+        func_8010D9EC(gType3Object->m104, gType3Object);
         break;
     case 12:
-        if (D_8007B1A0->m54 == 0) {
-            D_8007B1A0->m54 = 1;
-            D_8007B1A0->m4E = 0;
-            D_8007B1A0->m52 = 0;
+        if (gType3Object->m54 == 0) {
+            gType3Object->m54 = 1;
+            gType3Object->m4E = 0;
+            gType3Object->m52 = 0;
         }
         play_random_actor_anim_until_done(2, &D_80033148, 4);
-        D_8007B1A0->m5D = 1;
+        gType3Object->m5D = 1;
         break;
     case 20:
-        switch (D_8007B1A0->m13D) {
+        switch (gType3Object->m13D) {
         case 0:
-            D_8007B1A0->m28 = -3;
-            D_8007B1A0->m13D++;
+            gType3Object->m28 = -3;
+            gType3Object->m13D++;
         case 1:
-            play_script_actor_animation(D_8007B1A0, D_8007B1A0->m68->m2);
-            if (steer_actor_toward_goal(D_8007B1A0) != 0) {
+            play_script_actor_animation(gType3Object, gType3Object->m68->m2);
+            if (steer_actor_toward_goal(gType3Object) != 0) {
                 set_actor_state(2);
             }
             break;
         }
         break;
     case 21:
-        play_script_actor_animation(D_8007B1A0, D_8007B1A0->m68->m2);
-        switch (D_8007B1A0->m13C) {
+        play_script_actor_animation(gType3Object, gType3Object->m68->m2);
+        switch (gType3Object->m13C) {
         case 0:
-            D_8007B1A0->m28 = -3;
-            if ((D_8007B1A0->m2C = find_nearest_reachable_node(&gBody->m24, D_8007B1A0->m44, D_8007B1A0->m48)) == -1) {
+            gType3Object->m28 = -3;
+            if ((gType3Object->m2C = find_nearest_reachable_node(&gBody->m24, gType3Object->m44, gType3Object->m48)) == -1) {
                 set_actor_state(2);
             }
-            D_8007B1A0->m13C++;
+            gType3Object->m13C++;
             break;
         case 1:
-            if (steer_actor_toward_goal(D_8007B1A0) != 0) {
+            if (steer_actor_toward_goal(gType3Object) != 0) {
                 set_actor_state(2);
             }
             break;
         }
         break;
     case 22:
-        update_script_actor_anim_loop_flag(D_8007B1A0);
-        switch (D_8007B1A0->m13C) {
+        update_script_actor_anim_loop_flag(gType3Object);
+        switch (gType3Object->m13C) {
         case 0:
-            restart_script_actor_animation(D_8007B1A0, 9);
-            D_8007B1A0->m13C++;
+            restart_script_actor_animation(gType3Object, 9);
+            gType3Object->m13C++;
             break;
         case 1:
             if (is_actor_wait_condition_met() != 0) {
-                play_script_actor_animation(D_8007B1A0, 8);
-                D_8007B1A0->m13C++;
+                play_script_actor_animation(gType3Object, 8);
+                gType3Object->m13C++;
             }
             break;
         case 2:
@@ -402,8 +402,8 @@ void func_80282AB0(void) {
         set_actor_state(2);
         break;
     }
-    turn_actor_body_yaw_clamped(D_8007B1A0, &D_800337F4);
-    advance_actor_body_along_vector(gActor, D_8007B1A0);
+    turn_actor_body_yaw_clamped(gType3Object, &D_800337F4);
+    advance_actor_body_along_vector(gActor, gType3Object);
     D_8004EC88.m0 = 0;
     D_8004EC88.m4 = 0;
 }

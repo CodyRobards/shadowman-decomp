@@ -12,7 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 samples_for_duration(void *arg0, s32 arg1) {
-    return (s32) (((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44) * *(f32 *)0x102168) + *(f32 *)0x10216C) & ~0xF;
+/** Converts a duration in microseconds to audio samples at the synth's
+ * output rate: micros * outputRate * scale + offset (the two ROM float
+ * constants at 0x102168/0x10216C), truncated to an integer and rounded
+ * down to a multiple of 16 samples. libultra's _timeToSamples; used by
+ * alSynSetVolume to turn the volume fade time into a sample count. */
+s32 samples_for_duration(SamplesDurationSynth *synth, s32 micros) {
+    return (s32) (((f32) micros * (f32) synth->outputRate * *(f32 *)0x102168) + *(f32 *)0x10216C) & ~0xF;
 }
-

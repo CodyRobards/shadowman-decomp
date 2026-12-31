@@ -22,7 +22,7 @@ extern char gType3SecondTable[];
 extern CurrentActor *gActor;
 extern s8 gAimYawLimits;
 extern s32 D_8007B018[];
-extern ActorObject3 *D_8007B1A0;
+extern ActorObject3 *gType3Object;
 extern char D_28334C[];
 void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
@@ -39,7 +39,7 @@ void restore_current_actor(void);
  * init globals, clears the aim-yaw limit, forces animation 0 and sets the
  * actor flags, allocates the 0x150-byte object (its address stored
  * split across the actor's unk92/unk94 halves) and marks it type 3 in
- * D_8007B1A0, loads weapon models 0x2B and 0x22, switches the actor to
+ * gType3Object, loads weapon models 0x2B and 0x22, switches the actor to
  * state 2, then fills in the object's table pointers and weapon/animation
  * bytes, normalizes the two ROM vectors passed to normalizeVec, and finally
  * restores the previous actor.
@@ -57,13 +57,13 @@ void init_actor_object3(s32 body) {
     allocAddr = memBlockAllocZeroed(0x150, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
-    D_8007B1A0 = make_pointer_from_halves(gActor->unk94, gActor->unk92);
+    gType3Object = make_pointer_from_halves(gActor->unk94, gActor->unk92);
     D_8004EC26 = -1;
     D_8004EC83 = 0;
     apply_weapon_model(0x2B);
     apply_weapon_model(0x22);
     set_actor_state(2);
-    obj = D_8007B1A0;
+    obj = gType3Object;
     obj->unk0 = 3;
     obj->unk28 = -3;
     obj->unk104 = obj->unk74;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,14 +11,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK configure_screen_fade(M2C_UNK, s32, s32, s32);      /* extern */
-extern s32 gDefaultFadeStart;
-extern s32 gDefaultFadeEnd;
+void configure_screen_fade(s32 mode, f32 startValue, f32 endValue, s32 color);
+extern f32 gDefaultFadeStart;
+extern f32 gDefaultFadeEnd;
 extern s32 gDefaultFadeColor;
 extern s32 gActiveFadeMode;
 
+/** Resets the screen fade to the defaults: clearing the active mode to -1
+ *  forces configure_screen_fade to re-apply the default start/end/colour
+ *  (mode 1 snaps the fade instead of animating it). Called when the
+ *  transition/effect state is reset. */
 void reset_active_screen_fade(void) {
     gActiveFadeMode = -1;
     configure_screen_fade(1, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
 }
-

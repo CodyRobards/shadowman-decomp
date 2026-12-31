@@ -1178,6 +1178,15 @@ typedef struct {
     ActorPositionCaptureNode *actor;
 } ActorPositionCaptureEntry;
 
+/* Audio synth driver as samples_for_duration reads it: the synth's
+ * output sample rate (samples per second) at +0x44, converted to float
+ * and multiplied by a microsecond duration to get a sample count.
+ * The same offset/field is Synth.outputRate in set_fx_delay_param. */
+typedef struct {
+    u8 pad00[0x44];
+    s32 outputRate;
+} SamplesDurationSynth;
+
 /* Audio synth driver (_collectPVoices' view of Synth; run_synth_frame
  * defines its own fuller Synth locally):
  *   voices        +0x04 list head (&synth->voices is passed to alLink) of
@@ -1387,3 +1396,19 @@ typedef struct ShadowmanActorEntry {
     void *updateFunc;             /* 0x10 */
     s16 actorId;                  /* 0x14 */
 } ShadowmanActorEntry;
+
+/* Type-3 actor object (gType3Object) weapon fields:
+ *   currentWeaponIndex  +0x56 weapon model index currently applied
+ *   queuedWeaponIndex   +0x57 second model index update_weapon_model_sequence applies later
+ *   savedWeaponIndex0/1 +0x58/+0x59 saved primary weapon indices for two saved pairs
+ *   savedQueuedWeaponIndex0/1 +0x5A/+0x5B saved queued indices for those pairs
+ * The selectors copy a saved pair into the current pair and apply the primary. */
+typedef struct Type3ObjectWeaponState {
+    u8 pad00[0x56];
+    u8 currentWeaponIndex;
+    u8 queuedWeaponIndex;
+    u8 savedWeaponIndex0;
+    u8 savedWeaponIndex1;
+    u8 savedQueuedWeaponIndex0;
+    u8 savedQueuedWeaponIndex1;
+} Type3ObjectWeaponState;

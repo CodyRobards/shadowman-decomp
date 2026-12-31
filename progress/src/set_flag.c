@@ -14,19 +14,24 @@ typedef s32 M2C_UNK32;
 
 extern char gFlags[];
 
-void set_flag(s32 arg0) {
-    s32 *temp_a1;
-    s32 temp_a0;
-    s32 temp_v1;
-    s32 var_a0;
+/**
+ * Sets the given bit in the gFlags bit array: word flagIndex/32 (adjusted so negative indexes
+ * floor-divide correctly), bit flagIndex%32, OR-ed into that word. Level and stage trigger code uses
+ * it to record which global flags have fired.
+ */
+void set_flag(s32 flagIndex) {
+    s32 *flagsWord;
+    s32 wordIndex;
+    s32 flagIndexCopy;
+    s32 adjustedIndex;
 
-    var_a0 = arg0;
-    temp_v1 = var_a0;
-    if (temp_v1 < 0) {
-        var_a0 = temp_v1 + 0x1F;
+    adjustedIndex = flagIndex;
+    flagIndexCopy = adjustedIndex;
+    if (flagIndexCopy < 0) {
+        adjustedIndex = flagIndexCopy + 0x1F;
     }
-    temp_a0 = var_a0 >> 5;
-    temp_a1 = (temp_a0 * 4) + gFlags;
-    *temp_a1 |= 1 << (temp_v1 - (temp_a0 << 5));
+    wordIndex = adjustedIndex >> 5;
+    flagsWord = (wordIndex * 4) + gFlags;
+    *flagsWord |= 1 << (flagIndexCopy - (wordIndex << 5));
 }
 

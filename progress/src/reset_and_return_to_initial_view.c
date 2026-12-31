@@ -18,6 +18,12 @@ extern M2C_UNK gInitialView;
 extern s8 gCurrentViewChanged;
 extern M2C_UNK *gCurrentView;
 
+/**
+ * Returns to the initial (boot) view: tears down the active game session (sound channel stop, wait for
+ * model loads, reset zone/object counts and stage, restore heap lists), sets pending-mode bit 0x40,
+ * marks the view changed and makes gInitialView - the view installed at startup by init_game_systems -
+ * the current view again.
+ */
 void reset_and_return_to_initial_view(void) {
     teardown_active_game_session();
     set_pending_other_mode_l_bit_0x40();

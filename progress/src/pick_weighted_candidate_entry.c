@@ -15,7 +15,7 @@ extern s32 D_80033700;
 extern s32 D_80033738;
 extern void *gBody;
 extern f32 gCameraPosY;
-extern void *D_8007B1A0;
+extern void *gType3Object;
 
 /**
  * Builds a weighted list of candidate entries for this actor and picks one at random from it. The
@@ -80,7 +80,7 @@ s32 *pick_weighted_candidate_entry(void *actor) {
                 append_candidate_entry(candidates, &D_800336A8, &candidateCount);
                 break;
             case 1:
-                if ((*(u8 *)((s8 *)D_8007B1A0 + 0x142)) == 0) {
+                if ((*(u8 *)((s8 *)gType3Object + 0x142)) == 0) {
                     append_candidate_entry(candidates, &D_80033208, &candidateCount);
                     append_candidate_entry(candidates, &D_80033270, &candidateCount);
                     append_candidate_entry(candidates, &D_80033270, &candidateCount);

@@ -61,7 +61,7 @@ s32 try_set_actor_state_when_target_in_range(f32, s32);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 s32 play_actor_anim(s32, s32);
-void func_80272314(s16, s32);
+void maybe_set_actor_state_by_chance(s16, s32);
 u16 get_actor_weapon_stat_tenths(void);
 void point_in_trigger_volume(f32, f32, f32);
 u8 refresh_actor_line_of_sight_if_due(void);
@@ -214,7 +214,7 @@ void func_8027C270(void) {
     case 25:
         gActor->m9E = (randomNext() & 0x18) - 12;
         gActor->mA0 = (randomNext() & 0xA) + 10;
-        func_80272314(0x7F, 0x17);
+        maybe_set_actor_state_by_chance(0x7F, 0x17);
         break;
     }
     if (gActor->mAA != 0) {
