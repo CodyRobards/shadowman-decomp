@@ -24,7 +24,7 @@ extern ActorStateTryNode *gActor;
  * target distance squared at +0x80 must be below `attackRange` squared:
  * then the state timer at +0x54 is cleared and `nextState` is set, or 0 is
  * returned with no state change if out of range. Returns 1 when a state
- * was set. The actor state machine (func_8027C270) calls this from state 1
+ * was set. The actor state machine (update_actor_state_machine) calls this from state 1
  * with a weapon range and next state 2.
  */
 s32 try_set_actor_state_when_target_in_range(f32 attackRange, s32 nextState) {

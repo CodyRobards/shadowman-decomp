@@ -71,7 +71,7 @@ s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
 void try_play_actor_attack_anim(s32, s32, s32);
 s32 begin_attack_if_in_range(s32, f32);
-void func_80271370(void);
+void update_actor_lunge_attack_step(void);
 void try_play_actor_anim_pair(s32, s32, s32);
 void set_state_if_anim_done_with_weapon_init(s32);
 s32 try_record_actor_aim(s8, f32);
@@ -209,7 +209,7 @@ void update_actor_combat_state(void) {
         }
         break;
     case 3:
-        func_80271370();
+        update_actor_lunge_attack_step();
         return;
     case 15:
         play_actor_anim(5, 0x64);

@@ -2,7 +2,7 @@ s32 randomNext();
 f32 cast_downward_ray_from_body(f32, u8);
 
 /* The actor/body fields touched here, at their offsets in the structs the
- * actor update (func_8027C270) uses: the actor's state byte at +0x3B, its
+ * actor update (update_actor_state_machine) uses: the actor's state byte at +0x3B, its
  * raycast timer at +0xA4 and pitch value at +0xBC; the body's pitch at
  * +0x10 and its height at +0x28. */
 typedef struct {

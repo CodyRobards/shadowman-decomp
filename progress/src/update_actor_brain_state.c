@@ -68,7 +68,7 @@ void set_actor_state(u8);
 s32 advance_actor_to_target_node(s32);
 void update_actor_attack_or_move_to_goal_node(s32);
 void apply_actor_damage(void);
-void func_80271370(void);
+void update_actor_lunge_attack_step(void);
 u8 try_play_actor_anim_pair(s32, s32, s32);
 s32 play_actor_anim(s32, s32);
 s32 actor_try_start_attack(s32, f32);
@@ -264,7 +264,7 @@ Lcase12:
     }
     goto Ldone;
 Lcase13:
-    func_80271370();
+    update_actor_lunge_attack_step();
     return;
 Lcase14:
     if (gActor->unk90 == 1) {

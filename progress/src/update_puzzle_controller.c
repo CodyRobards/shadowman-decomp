@@ -108,6 +108,13 @@ static __inline__ u32 puzzleByte(f32 value, f32 limit) {
     return (s32)value;
 }
 
+/**
+ * State machine for a puzzle mechanism (platform, arms, lever and emitter): on init it collects the
+ * parts sharing its group and starts their sounds, then rotates the mechanism at ramping speed until
+ * all parts are ready, sets the puzzle flag, and slows to a stop. While running it also drives a
+ * pooled light effect at the mechanism centre, fading with brightness. Called from
+ * initialize_puzzle_objects.
+ */
 void update_puzzle_controller(PuzzleObject *object) {
     float limit2;
     const PuzzleFlags flags = D_203688;

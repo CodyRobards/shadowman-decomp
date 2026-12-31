@@ -11,7 +11,7 @@ typedef struct {
     f32 position[3];
 } SetupActorBody;
 
-/* Current actor node (the same node func_8027C270 updates and
+/* Current actor node (the same node update_actor_state_machine updates and
  * update_actor_body_pitch reads): flags at +0x44, turn/weapon timers
  * at +0xA8/+0xAC, yaw step at +0x9E (added to the body yaw each frame
  * in the turn states), and the pitch target at +0xBC. The float at
@@ -48,7 +48,7 @@ extern SetupActorNode *gActor;
 
 /**
  * Sets up the current actor for the behaviour updated by
- * func_8027C270: gives the body a random yaw (0..359 degrees), loads
+ * update_actor_state_machine: gives the body a random yaw (0..359 degrees), loads
  * the ROM float constants at 0x2146D4/0x2146D8 into the actor's fields
  * at +0xB0 and its pitch target at +0xBC, resets the turn timer to
  * 150 and the field at +0xAC to 2 (the values the update re-arms them

@@ -73,10 +73,16 @@ void update_actor_attack_or_move_to_goal_node(s32);
 void turn_body_toward_actor_yaw(s32);
 f64 fabs(f64);
 
-void func_8027C270(void) {
-    Cam *c;
-    S_D_80075568_Layout *b;
-    s32 kind;
+/**
+ * Actor behaviour update, called through the actor update table. Periodically refreshes the
+ * trigger-volume height bound and line of sight, then runs the actor's state machine (idle, chase,
+ * attack, turning and strafing states with randomised timers and yaw rates), applies weapon camera
+ * shake on a per-weapon cooldown, and finally moves the actor and updates its body pitch.
+ */
+void update_actor_state_machine(void) {
+    Cam *body;
+    S_D_80075568_Layout *camera;
+    s32 weaponKind;
     s16 v;
 
     if (gActor->mAE-- <= 0) {
@@ -102,11 +108,11 @@ void func_8027C270(void) {
     case 2:
         play_actor_anim(0, 0);
         if (gActor->m3C == 4) {
-            c = gBody;
-            b = &gCamera;
-            if (*(f32 *)0x2146A0 < __builtin_fabsf(c->m28 - b->pos.y)) {
+            body = gBody;
+            camera = &gCamera;
+            if (*(f32 *)0x2146A0 < __builtin_fabsf(body->m28 - camera->pos.y)) {
                 gActor->mBC = *(f32 *)0x2146A4;
-                if (c->m28 > b->pos.y) {
+                if (body->m28 > camera->pos.y) {
                     gActor->mBC = *(f32 *)0x2146A8;
                 }
             }
@@ -220,34 +226,34 @@ void func_8027C270(void) {
     if (gActor->mAA != 0) {
         gActor->mAA--;
     } else {
-        kind = get_actor_weapon_stat_tenths();
-        if (kind != 0 && fabs(gBody->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
+        weaponKind = get_actor_weapon_stat_tenths();
+        if (weaponKind != 0 && fabs(gBody->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
             if ((u8)apply_weapon_camera_shake(gWeaponInfo[gActor->m40].m10) == 1) {
-                if (kind == 1) {
+                if (weaponKind == 1) {
                     gActor->mAA = 60;
                 }
-                if (kind == 2) {
+                if (weaponKind == 2) {
                     gActor->mAA = 50;
                 }
-                if (kind == 3) {
+                if (weaponKind == 3) {
                     gActor->mAA = 40;
                 }
-                if (kind == 4) {
+                if (weaponKind == 4) {
                     gActor->mAA = 30;
                 }
-                if (kind == 5) {
+                if (weaponKind == 5) {
                     gActor->mAA = 20;
                 }
-                if (kind == 6) {
+                if (weaponKind == 6) {
                     gActor->mAA = 15;
                 }
-                if (kind == 7) {
+                if (weaponKind == 7) {
                     gActor->mAA = 10;
                 }
-                if (kind == 8) {
+                if (weaponKind == 8) {
                     gActor->mAA = 5;
                 }
-                if (kind == 9) {
+                if (weaponKind == 9) {
                     gActor->mAA = 2;
                 }
                 gActor->mAC = 2;

@@ -60,7 +60,15 @@ extern s32 gParticleVelBase;
 extern s16 D_00216BC6;
 extern f32 gEffectState[];
 
-void func_802AF0B8(Obj *arg0) {
+/**
+ * Per-frame update, reached through the effect object's vtable, for a ten-part explosion effect. State
+ * 0 starts its looping sound and spins each part around the object position (growing them once the
+ * timer is high), spawning trail-scatter particles; state 1 stops the sound and shrinks the parts;
+ * state 2 fires the main burst — a ring of capped particles, explosion effects, a camera shake and a
+ * child effect; state 3 rains occasional secondary explosions while ramping two fields. When the timer
+ * expires it frees every part and calls the object's finish callback.
+ */
+void update_burst_effect_object(Obj *arg0) {
     f32 sp20[3];
     Vec3 sp30;
     Vec3 sp40;

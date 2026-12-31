@@ -93,7 +93,7 @@ void actor_attack_nearest_visible_node(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
-void func_80271370(void);
+void update_actor_lunge_attack_step(void);
 void try_play_actor_anim_pair(s32, s32, s32);
 s32 randomNext(void);
 void queue_sound(s32, s32, s32);
@@ -244,7 +244,7 @@ void func_80290BE0(void) {
         set_actor_state(2);
         break;
     case 3:
-        func_80271370();
+        update_actor_lunge_attack_step();
         return;
     case 15:
         play_actor_anim(0x1F, 0x64);

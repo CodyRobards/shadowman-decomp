@@ -56,6 +56,12 @@ extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
 extern void setup_face_plane(SweepHit *);
 extern void func_802CB820(void);
 
+/**
+ * Sweeps each active probe along the motion, up to 5 collision passes: on the closest hit it advances
+ * to the hit point, reflects the remaining motion and direction off the hit face plane scaled by
+ * bounce, and transforms back to world space. Writes the final end position and outgoing direction
+ * into the sweep state; used by body and camera movement.
+ */
 void sweep_with_collision_response(Sweep *sweep, f32 bounce) {
     s16 pass = 0;
     s16 i = 0;

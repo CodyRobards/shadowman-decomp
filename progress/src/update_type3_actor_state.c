@@ -189,14 +189,19 @@ u8 is_actor_wait_condition_met(void);
 void turn_actor_body_yaw_clamped(Ent *, void *);
 void advance_actor_body_along_vector(Player *, Ent *);
 
+/**
+ * Per-frame state-machine update for the type-3 script actor held in gType3Object:
+ * ground-contact/damage checks, timers that trigger state 0x14/0x15/0x16 reactions, and a switch on
+ * the actor state driving animations, steering toward goals/nodes, and movement.
+ */
 void update_type3_actor_state(void) {
-    Vec3 buf;
-    Ent *t;
-    s16 s;
-    u8 v;
+    Vec3 scratchVec;
+    Ent *type3Obj;
+    s16 foundEntry;
+    u8 actorState;
     Ctl *q;
 
-    setMem(&buf, 0, 0xC);
+    setMem(&scratchVec, 0, 0xC);
     if (gCurrentLevel->m14->m3E != 2) {
         return;
     }
@@ -217,17 +222,17 @@ void update_type3_actor_state(void) {
     gBody->m64->mE = 0;
     gBody->m64->m10 = 0;
     update_object_rotation_matrix(gBody);
-    t = (Ent *) make_pointer_from_halves(gActor->m94, gActor->m92);
-    t->m40 = gType3FirstTableCount;
-    t->m48 = gType3SecondTableCount;
-    t->m20 = *(f32 *) 0x214C68;
-    gType3Object = t;
+    type3Obj = (Ent *) make_pointer_from_halves(gActor->m94, gActor->m92);
+    type3Obj->m40 = gType3FirstTableCount;
+    type3Obj->m48 = gType3SecondTableCount;
+    type3Obj->m20 = *(f32 *) 0x214C68;
+    gType3Object = type3Obj;
     if (gAreaEntrySlotClaimedFlags.m3 == 0) {
         if (D_8004EC26 == -1) {
             gBody->m1C = yaw_between_points(&gBody->m24, &gCameraPos);
             return;
         }
-        t->m128 = 1;
+        type3Obj->m128 = 1;
         gType3Object->m12C = 1200;
         gAreaEntrySlotClaimedFlags.m3 = 1;
         prepend_record_to_owner_list(gType3Object, (char *) gType3Object + 0x74, &D_800331B8);
@@ -245,11 +250,11 @@ void update_type3_actor_state(void) {
         update_script_actor_line_of_sight_yaw(gType3Object);
     }
     update_weapon_model_sequence(gType3Object);
-    v = gActor->m3B;
-    if (v != 0 && v != 0xE && v != 0xD) {
-        s = find_entry_at_body_by_kind(3);
-        if ((u16) s != 0xFFFF && gActor->m3B != 0x14) {
-            gType3Object->m2C = s;
+    actorState = gActor->m3B;
+    if (actorState != 0 && actorState != 0xE && actorState != 0xD) {
+        foundEntry = find_entry_at_body_by_kind(3);
+        if ((u16) foundEntry != 0xFFFF && gActor->m3B != 0x14) {
+            gType3Object->m2C = foundEntry;
             gType3Object->m13D = 0;
             set_actor_state(0x14);
         }

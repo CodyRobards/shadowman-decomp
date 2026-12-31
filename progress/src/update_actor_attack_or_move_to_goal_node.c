@@ -66,16 +66,22 @@ static inline void setDest(s16 node) {
     gActor->dest.z = gNodes[index].pos.z;
 }
 
-void update_actor_attack_or_move_to_goal_node(s32 arg0) {
-    Vec from;
-    Vec to;
+/**
+ * Actor attack/move decision (state 4, usually called with attack state 5): if a goal node is set,
+ * step toward it and commit attack 5, giving up to state 3/0x10 on arrival; otherwise record aim
+ * points at the camera and, gated by the weapon-stat decile, target range and yaw window, either enter
+ * state 3 or commit the caller's attackState.
+ */
+void update_actor_attack_or_move_to_goal_node(s32 attackState) {
+    Vec aimOrigin;
+    Vec aimTarget;
     s16 node;
-    s16 next;
-    s16 near;
-    s32 link;
-    s16 state;
-    f32 angle;
-    s32 mode = gActor->unk3C;
+    s16 nextNode;
+    s16 junctionNode;
+    s32 goalDistance;
+    s16 savedMode;
+    f32 yawDifference;
+    s32 initialMode = gActor->unk3C;
 
     if (gActor->unk20 != -1) {
         gActor->unk18 = gActor->unk22 = gActor->unk20;
@@ -86,7 +92,7 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
         }
     }
     if (gActor->unk22 != -1) {
-        if (mode != 3) {
+        if (initialMode != 3) {
             set_actor_state(0xB);
             return;
         }
@@ -95,11 +101,11 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
         }
         node = gActor->node;
         if (gActor->unk18 == gCameraGoalNode && gNodeSearchGoal == gActor->unk18) {
-            link = gNodeGoalDistances[node];
-            if (link == -1) {
+            goalDistance = gNodeGoalDistances[node];
+            if (goalDistance == -1) {
                 if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
                     gActor->unk3C = 2;
-                    gActor->unk22 = link;
+                    gActor->unk22 = goalDistance;
                     actor_enter_state_3();
                     return;
                 }
@@ -110,10 +116,10 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
                 return;
             }
         }
-        next = find_next_node_toward_goal(gActor->node, gActor->unk18);
+        nextNode = find_next_node_toward_goal(gActor->node, gActor->unk18);
         gActor->unk1E = node;
-        if (next == -1) return;
-        if (next == node && gActor->unkC == 0 && gActor->unk4F == 0) {
+        if (nextNode == -1) return;
+        if (nextNode == node && gActor->unkC == 0 && gActor->unk4F == 0) {
             gActor->unk22 = -1;
             actor_enter_state_3();
             return;
@@ -123,7 +129,7 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
                 gActor->unk22 = -1;
             }
         }
-        node = next;
+        node = nextNode;
         gActor->unk1A = node;
         setDest(node);
         gActor->unk3C = 3;
@@ -144,18 +150,18 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
     gActor->dest.x = gCamera.pos.x;
     gActor->dest.y = gCamera.pos.y;
     gActor->dest.z = gCamera.pos.z;
-    to.x = gCamera.pos.x;
-    to.y = gCamera.pos.y + -70.0f;
-    to.z = gCamera.pos.z;
-    from.x = gBody->pos.x;
-    from.y = gBody->pos.y + gWeaponInfo[gActor->kind].height + 60.000004f;
+    aimTarget.x = gCamera.pos.x;
+    aimTarget.y = gCamera.pos.y + -70.0f;
+    aimTarget.z = gCamera.pos.z;
+    aimOrigin.x = gBody->pos.x;
+    aimOrigin.y = gBody->pos.y + gWeaponInfo[gActor->kind].height + 60.000004f;
     if (gActor->kind == 0x1F) {
-        to.y += 100.0f;
+        aimTarget.y += 100.0f;
     }
-    from.z = gBody->pos.z;
+    aimOrigin.z = gBody->pos.z;
     gSavedActorTimer = gActor->unk6C;
     if (gSavedActorTimer == -1.0f) {
-        record_actor_aim_points(from, to, 1.0f);
+        record_actor_aim_points(aimOrigin, aimTarget, 1.0f);
         return;
     }
     gActor->unk6C = -1.0f;
@@ -171,14 +177,14 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
         return;
     }
     if (gActor->unk44 & 0x1000000) {
-        state = mode;
-        if (state != 3) {
+        savedMode = initialMode;
+        if (savedMode != 3) {
             set_actor_state(0xB);
             return;
         }
-        near = find_best_aligned_junction_node(gActor->node);
-        setDest(near);
-        gActor->unk18 = gActor->unk1A = near;
+        junctionNode = find_best_aligned_junction_node(gActor->node);
+        setDest(junctionNode);
+        gActor->unk18 = gActor->unk1A = junctionNode;
         gActor->unk3C = 3;
         gActor->unk44 |= 0x40;
         commit_actor_attack(5);
@@ -213,15 +219,15 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
     gActor->unk44 &= ~0x40;
     gActor->unk3C = 4;
     if (get_actor_weapon_stat_decile() == 1) {
-        angle = get_actor_yaw_difference();
-        if (get_actor_range_or_sentinel(1000.0f) == -1.0f || angle < gAimYawNearLimit || angle > gAimYawFarLimit) {
+        yawDifference = get_actor_yaw_difference();
+        if (get_actor_range_or_sentinel(1000.0f) == -1.0f || yawDifference < gAimYawNearLimit || yawDifference > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
     if (get_actor_weapon_stat_decile() == 2) {
-        angle = get_actor_yaw_difference();
-        if (get_actor_range_or_sentinel(1500.0f) == -1.0f || angle < gAimYawNearLimit || angle > gAimYawFarLimit) {
+        yawDifference = get_actor_yaw_difference();
+        if (get_actor_range_or_sentinel(1500.0f) == -1.0f || yawDifference < gAimYawNearLimit || yawDifference > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
@@ -239,6 +245,6 @@ void update_actor_attack_or_move_to_goal_node(s32 arg0) {
         }
     }
     gActor->unk4F = 0;
-    commit_actor_attack((u8)arg0);
+    commit_actor_attack((u8)attackState);
     try_commit_attack_5_if_off_target();
 }

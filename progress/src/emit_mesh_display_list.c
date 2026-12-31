@@ -71,24 +71,31 @@ static inline void addFace(Gfx262 **pgfx, Vtx262 **pvtx, Mesh262 *mesh, Face262 
     *pgfx = g;
 }
 
+/**
+ * Builds the RDP display list for one mesh: walks its material groups, emits texture load/tile
+ * commands when the texture changes (reusing the previous tile state when size/format match, and
+ * updating animated UV offsets), then appends each face's vertices (gamma-corrected colours, UV offset
+ * applied) and triangle/strip commands in runs of up to 32 vertices. Ends the list and returns the
+ * next free vertex slot.
+ */
 Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
 {
-    Tex262 *prev = NULL;
-    Gfx262 *tri = NULL;
-    u8 vcount = 32;
-    Vtx262 *vstart;
+    Tex262 *prevTex = NULL;
+    Gfx262 *pendingVtxCmd = NULL;
+    u8 vertexCount = 32;
+    Vtx262 *vertexRunStart;
     u16 s, t;
 
     gTextureUvOffsetT = 0;
     gTextureUvOffsetS = 0;
     while (idx != -1) {
-        u8 ti = gPaletteIndexTable[idx];
-        Tex262 *tex = &gLoadedObject[ti];
+        u8 texIndex = gPaletteIndexTable[idx];
+        Tex262 *tex = &gLoadedObject[texIndex];
         Gfx262 *g = gfx;
         Gfx262 *p = g;
-        s16 fi;
+        s16 faceIndex;
 
-        if (prev != NULL && (tex->u.word & 0xFFFF0000) == (prev->u.word & 0xFFFF0000)) {
+        if (prevTex != NULL && (tex->u.word & 0xFFFF0000) == (prevTex->u.word & 0xFFFF0000)) {
             g++;
             if (tex->h.b.type == 1) {
                 CMD(p, 0xFD180000, tex->image);
@@ -126,35 +133,35 @@ Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
             }
         }
         if (tex->h.flags & 0x800000) {
-            update_animated_texture_uv_offsets(ti, tex);
-        } else if (prev != NULL && (prev->h.flags & 0x800000)) {
+            update_animated_texture_uv_offsets(texIndex, tex);
+        } else if (prevTex != NULL && (prevTex->h.flags & 0x800000)) {
             gTextureUvOffsetT = 0;
             gTextureUvOffsetS = 0;
         }
-        prev = tex;
+        prevTex = tex;
         gfx = g;
         s = gTextureUvOffsetS;
         t = gTextureUvOffsetT;
-        fi = gMaterialFaceHeadIndex[idx];
+        faceIndex = gMaterialFaceHeadIndex[idx];
         gMaterialFaceHeadIndex[idx] = -1;
         idx = gLoadedObject[idx].h.b.next;
         do {
-            Face262 *face = &mesh->faces[fi];
-            if (vcount + face->count > 32) {
-                if (tri != NULL) {
-                    CMD(tri, _SHIFTL(1, 24, 8) | _SHIFTL(vcount, 12, 8) | _SHIFTL(0 + vcount, 1, 7), vstart);
+            Face262 *face = &mesh->faces[faceIndex];
+            if (vertexCount + face->count > 32) {
+                if (pendingVtxCmd != NULL) {
+                    CMD(pendingVtxCmd, _SHIFTL(1, 24, 8) | _SHIFTL(vertexCount, 12, 8) | _SHIFTL(0 + vertexCount, 1, 7), vertexRunStart);
                 }
-                vcount = 0;
-                tri = gfx++;
-                vstart = vtx;
+                vertexCount = 0;
+                pendingVtxCmd = gfx++;
+                vertexRunStart = vtx;
             }
-            addFace(&gfx, &vtx, mesh, face, vcount, s, t);
-            vcount += face->count;
-            fi = face->next;
-        } while (fi != -1);
+            addFace(&gfx, &vtx, mesh, face, vertexCount, s, t);
+            vertexCount += face->count;
+            faceIndex = face->next;
+        } while (faceIndex != -1);
     }
-    if (tri != NULL) {
-        CMD(tri, _SHIFTL(1, 24, 8) | _SHIFTL(vcount, 12, 8) | _SHIFTL(0 + vcount, 1, 7), vstart);
+    if (pendingVtxCmd != NULL) {
+        CMD(pendingVtxCmd, _SHIFTL(1, 24, 8) | _SHIFTL(vertexCount, 12, 8) | _SHIFTL(0 + vertexCount, 1, 7), vertexRunStart);
     }
     CMD(gfx++, 0xD8380002, 0x40);
     CMD(gfx++, 0xDF000000, 0);

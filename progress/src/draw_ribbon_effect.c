@@ -65,7 +65,14 @@ static inline void transform_ribbon_vec(RibbonVec *out, RibbonVec *in, RibbonMat
     out->z = in->x * mat->row[2][0] + in->y * mat->row[2][1] + in->z * mat->row[2][2];
 }
 
-void func_802B2A48(Ribbon *ribbon)
+/**
+ * Draws a ribbon trail effect. It first draws the acquired model (0x20) at the ribbon position with
+ * life-based scale and alpha proportional to length/extent, then emits two spiral ribbon passes along
+ * the path points: each step rotates a growing radial offset around the path, builds a small vertical
+ * quad strip (top/bottom vertices with fading purple colour and alpha), and submits it as a textured
+ * strip.
+ */
+void draw_ribbon_effect(Ribbon *ribbon)
 {
     RibbonDraw draw;
     RibbonVec top, bottom, top2, bottom2, seg[2], radial, transformed;

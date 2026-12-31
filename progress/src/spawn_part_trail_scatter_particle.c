@@ -1,7 +1,7 @@
 s32 randomNext();
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 
-/* One orbiting part of the effect in func_802AF0B8: current position at +0x00
+/* One orbiting part of the effect in update_burst_effect_object: current position at +0x00
  * and the position saved before this frame's move at +0x0C (prevPos), so
  * pos - prevPos is the part's per-frame displacement. */
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
  * Spawn one scatter particle trailing an orbiting part. The particle spawns at
  * part->pos + object->pos, with direction (part->pos - part->prevPos) scaled by
  * the ROM float constant at 0x216830 (the part's per-frame displacement), and a
- * random kind flag of 1 or 2. Called once per part per frame by func_802AF0B8
+ * random kind flag of 1 or 2. Called once per part per frame by update_burst_effect_object
  * while the part orbits. The trailing arg2/arg3 of the original signature were
  * unused and are dropped (the caller passes only the part and the object).
  */

@@ -67,7 +67,12 @@ extern f64 fabs(f64);
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x58, 0x5c, 0x60, 0x64], gap at: 0x50. */
-void func_80271370(void) {
+/**
+ * One step of an enemy actor's lunging attack: first it counts down a randomly chosen turn, then it
+ * steps forward in increments, tracing ahead with its weapon range and committing the attack once
+ * fully extended or blocked. Called from the actor behaviour/AI state dispatchers.
+ */
+void update_actor_lunge_attack_step(void) {
     f32 sp18[3];
     f32 sp28[3];
     State71370 *temp_a0_2;
