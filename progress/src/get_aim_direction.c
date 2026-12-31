@@ -15,19 +15,24 @@ typedef s32 M2C_UNK32;
 s32 normalizeVec();
 extern char gAimTargets[];
 
-void get_aim_direction(s32 arg0, void *arg1, void *arg2) {
+/**
+ * If aim target slot targetIndex is set, writes the normalized direction from fromPos to that target's
+ * position into outDir. Callers scale outDir to aim an effect or shot from the camera/origin toward
+ * the locked target.
+ */
+void get_aim_direction(s32 targetIndex, void *outDir, void *fromPos) {
     char *__base_D_8007BDE8;
     void **temp_a0;
     void *temp_v0;
 
     __base_D_8007BDE8 = gAimTargets;
-    temp_a0 = (arg0 * 4) + __base_D_8007BDE8;
+    temp_a0 = (targetIndex * 4) + __base_D_8007BDE8;
     temp_v0 = *temp_a0;
     if (temp_v0 != NULL) {
-        M2C_FIELD(arg1, f32 *, 0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0));
-        M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(*temp_a0, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4));
-        M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(*temp_a0, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8));
-        normalizeVec(arg1);
+        M2C_FIELD(outDir, f32 *, 0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0) - M2C_FIELD(fromPos, f32 *, 0));
+        M2C_FIELD(outDir, f32 *, 4) = (f32) (M2C_FIELD(*temp_a0, f32 *, 4) - M2C_FIELD(fromPos, f32 *, 4));
+        M2C_FIELD(outDir, f32 *, 8) = (f32) (M2C_FIELD(*temp_a0, f32 *, 8) - M2C_FIELD(fromPos, f32 *, 8));
+        normalizeVec(outDir);
     }
 }
 

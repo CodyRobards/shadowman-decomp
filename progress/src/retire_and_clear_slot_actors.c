@@ -12,21 +12,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK retire_actor(s32);                         /* extern */
-extern M2C_UNK gActorSlots;
+/* One 16-byte actor-slot record in gActorSlots (same layout
+ * executeScriptCommand and set_slot_actor use): the spawned actor
+ * object, its actor id (-1 = slot empty), and its status/active flag
+ * (set_slot_actor sets it to 1 when spawning into the slot). */
+typedef struct {
+    void *actor;
+    s32 id;
+    s32 status;
+    s32 unk0C;
+} ScriptActorSlot;
 
+void retire_actor(void *);                         /* extern */
+extern ScriptActorSlot gActorSlots[];
+
+/**
+ * Script command 3 (executeScriptCommand): retire the actor occupying
+ * each of the two actor slots, if any, and empty both slot records:
+ * actor pointer cleared, status cleared, and id set to -1 (empty).
+ */
 void retire_and_clear_slot_actors(void) {
-    if (M2C_FIELD(&gActorSlots, s32 *, 0) != 0) {
-        retire_actor(M2C_FIELD(&gActorSlots, s32 *, 0));
-        M2C_FIELD(&gActorSlots, s32 *, 0) = 0;
-        M2C_FIELD(&gActorSlots, s32 *, 8) = 0;
-        M2C_FIELD(&gActorSlots, s32 *, 4) = -1;
+    if (gActorSlots[0].actor != NULL) {
+        retire_actor(gActorSlots[0].actor);
+        gActorSlots[0].actor = NULL;
+        gActorSlots[0].status = 0;
+        gActorSlots[0].id = -1;
     }
-    if (M2C_FIELD(&gActorSlots, s32 *, 0x10) != 0) {
-        retire_actor(M2C_FIELD(&gActorSlots, s32 *, 0x10));
-        M2C_FIELD(&gActorSlots, s32 *, 0x10) = 0;
-        M2C_FIELD(&gActorSlots, s32 *, 0x18) = 0;
-        M2C_FIELD(&gActorSlots, s32 *, 0x14) = -1;
+    if (gActorSlots[1].actor != NULL) {
+        retire_actor(gActorSlots[1].actor);
+        gActorSlots[1].actor = NULL;
+        gActorSlots[1].status = 0;
+        gActorSlots[1].id = -1;
     }
 }
-

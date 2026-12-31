@@ -14,19 +14,27 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK retire_actor(M2C_UNK *);                   /* extern */
 
-void retire_flagged_objects_in_list(M2C_UNK *arg0) {
-    M2C_UNK *var_a0;
+/**
+ * Walks the singly linked object list headed by listHead (next pointer at +0) and retires every
+ * flagged type-2 object: a node whose word at +0x18 is 2 and whose flag word at +0x16 is already 0x10
+ * is passed to retire_actor, which moves it to the immediate-retire or destroy queue. Because retiring
+ * unlinks the node, the scan restarts from the list head after each retirement. Called by
+ * apply_stream_flag_bytes_to_objects for every per-model list and the default list after applying FLGS
+ * stream flag bytes.
+ */
+void retire_flagged_objects_in_list(M2C_UNK *listHead) {
+    M2C_UNK *node;
 
-    var_a0 = arg0;
-    var_a0 = *var_a0;
-    if (var_a0 != NULL) {
+    node = listHead;
+    node = *node;
+    if (node != NULL) {
         do {
-            if ((M2C_FIELD(var_a0, s32 *, 0x18) == 2) && (M2C_FIELD(var_a0, s16 *, 0x16) == 0x10)) {
-                retire_actor(var_a0);
-                var_a0 = arg0;
+            if ((M2C_FIELD(node, s32 *, 0x18) == 2) && (M2C_FIELD(node, s16 *, 0x16) == 0x10)) {
+                retire_actor(node);
+                node = listHead;
             }
-            var_a0 = *var_a0;
-        } while (var_a0 != NULL);
+            node = *node;
+        } while (node != NULL);
     }
 }
 

@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_80288710 in Shadowman (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in play_weapon_camera_shake_sound in Shadowman (matched), with its names changed by decompdecomp */
 extern char gWeaponInfo[];
 extern s32 gBody;
 extern void *gActor;
