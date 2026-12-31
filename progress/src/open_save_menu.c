@@ -7,7 +7,7 @@ extern MenuDriver2BC *D_8007DB68;
 extern PakBuffers2BC gSaveMenuItemTable;
 extern PakRequest2BC gSaveRequest;
 extern u8 D_80046380[];
-extern s8 D_8004638C;
+extern s8 gSavePakScanViaQueue;
 extern u8 gSineToggleQueue[];
 extern s8 gSaveMenuActive;
 extern SaveScanState2BC gSaveMenuState;
@@ -41,7 +41,7 @@ void open_save_menu(MenuStack2BC *menuStack) {
     sendMessage(gSineToggleQueue, D_80046380, 1);
     receiveMessage(&gSaveMenuState, &replyMsg, 1);
     mappedReply = mapSaveReply(replyMsg);
-    D_8004638C = 0;
+    gSavePakScanViaQueue = 0;
 #define PUSH_MENU(off) open_menu_screen(D_8007DB68->data + off); menuStack->stack[(s16)menuStack->count++] = D_8007DB68->currentMenuId; return
     switch (mappedReply) {
     case 2:

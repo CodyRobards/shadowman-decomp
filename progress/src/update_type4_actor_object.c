@@ -84,7 +84,7 @@ void compute_actor_object_body_axes();
 void update_script_actor_line_of_sight_yaw();
 void update_weapon_model_sequence();
 s32 find_entry_at_body_by_kind();
-void func_8010D1A0();
+void dereference_pointer_field_104();
 void append_candidate_entry();
 void *pick_random_candidate_entry();
 s32 refresh_actor_line_of_sight_if_due();
@@ -218,7 +218,7 @@ void update_type4_actor_object(void)
             temp_a1_2 = gActorObject4->field104;
             if (*(void **)((u8 *)temp_a1_2 + 0x0C) != D_800317B8) {
                 if (temp_a1_2 != (void *)((u8 *)gActorObject4 + 0x74)) {
-                    func_8010D1A0(gActorObject4);
+                    dereference_pointer_field_104(gActorObject4);
                     prepend_record_to_owner_list(gActorObject4, (u8 *)gActorObject4 + 0xBC, D_800317B8);
                 }
             }
@@ -249,7 +249,7 @@ void update_type4_actor_object(void)
                     temp_v0_3 = pick_random_candidate_entry(gActorObject4, candidateList, candidateCount);
                     if (temp_v0_3 != 0) {
                         if (*(void **)((u8 *)gActorObject4->field104 + 0x0C) != temp_v0_3) {
-                            func_8010D1A0(gActorObject4);
+                            dereference_pointer_field_104(gActorObject4);
                             prepend_record_to_owner_list(gActorObject4, (u8 *)gActorObject4 + 0xBC, temp_v0_3);
                         }
                     }

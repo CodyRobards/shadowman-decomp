@@ -25,7 +25,7 @@ extern s8 menuEntry0Alt;
 extern s32 gEmitterSounds[2];
 extern s32 gMenuArchive;
 extern s32 gEntryUnpackReplyQueue;
-extern s8 D_8004DF42;
+extern s8 gUnderwaterSound;
 extern s32 *gCurrentView;
 extern s32 gLevelId;
 extern s32 D_80074C20;
@@ -69,7 +69,7 @@ void init_menu_screen(void)
     D_80074C40 = 0;
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, &D_109620);
     waitPiDmaDone();
-    D_8004DF42 = 0;
+    gUnderwaterSound = 0;
     receive_reply_is_zero(&gSaveMenuState);
     send_channel_stop_message();
     /* record 3's flags byte */

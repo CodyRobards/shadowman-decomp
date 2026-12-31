@@ -14,11 +14,15 @@ typedef s32 M2C_UNK32;
 
 extern void *gFreeObjectList;
 
-void free_object(void *arg0) {
-    void *temp_v1;
+/**
+ * Pushes an object onto the free-object list: its field at +0x88 (next-free link) takes the old head
+ * gFreeObjectList, which then becomes this object.
+ */
+void free_object(void *obj) {
+    void *prev_head;
 
-    temp_v1 = gFreeObjectList;
-    gFreeObjectList = arg0;
-    M2C_FIELD(arg0, void **, 0x88) = temp_v1;
+    prev_head = gFreeObjectList;
+    gFreeObjectList = obj;
+    M2C_FIELD(obj, void **, 0x88) = prev_head;
 }
 

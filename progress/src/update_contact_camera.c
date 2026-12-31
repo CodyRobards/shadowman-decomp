@@ -75,7 +75,7 @@ extern Camera gCamera;
 extern u8 gCameraPos[];
 extern Vec gCameraOffset;
 f32 sqrtf(f32, f32);
-void func_80109DB4(s32);
+void noop_hook(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 void spawn_effect_once(s32, s32);
@@ -312,7 +312,7 @@ void update_contact_camera(Object *obj)
     anim = &gCameraMotion;
     if (anim->anim != 0x90)
     {
-      func_80109DB4(0);
+      noop_hook(0);
       arg = gCameraPos;
       add_camera_shake(1000.0f, arg, 3, 0);
       start_motion(arg - 0x24, anim, 0x90, 0xA, 0, 2);

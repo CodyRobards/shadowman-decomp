@@ -1,5 +1,5 @@
 s32 send_audio_sound_request(s32, s32, s32, s32);
-s32 func_80109D80(void);
+s32 noop_level_transition_hook(void);
 s32 alloc_transition_buffers(void);
 s32 reset_active_entities(void *);
 s32 call_linked_list_callbacks(s32);
@@ -34,7 +34,7 @@ void activate_current_level(void) {
     s32 entityPool;
 
     debug_trace_stub(&D_20A068);
-    func_80109D80();
+    noop_level_transition_hook();
     if (gGameMode != 5) {
         send_audio_sound_request(0, -1, 1, 0x7F);
     }

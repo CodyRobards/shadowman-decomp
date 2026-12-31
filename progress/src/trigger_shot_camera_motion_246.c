@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 sound_effect_suppression_active(void);
-s32 func_80109DB4(s32);
+s32 noop_hook(s32);
 void setMem(void *dst, s32 value, s32 size);
 void start_motion(void *camera, void *cameraMotion, s32 motionId, s32 startFrame, s32 arg4, s32 slot);
 s32 get_state_value(s32 state);
@@ -36,7 +36,7 @@ extern u8 gEffectForceActiveFlag;
  * flag and spawns the type-9 shot particle using that zero vector and
  * the camera-motion point-9 offset; then starts camera motion 0xF6
  * and, when state 9 is inactive and sound_effect_suppression_active() is false, calls
- * func_80109DB4(1) (an empty stub in the ROM).
+ * noop_hook(1) (an empty stub in the ROM).
  */
 void trigger_shot_camera_motion_246(void) {
     char zeroOffset[0x10];
@@ -49,7 +49,7 @@ void trigger_shot_camera_motion_246(void) {
         }
         start_motion(gCamera, gCameraMotion, 0xF6, 0xA, 0x46, 0);
         if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
-            func_80109DB4(1);
+            noop_hook(1);
         }
     }
 }

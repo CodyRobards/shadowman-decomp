@@ -4,7 +4,7 @@ void receiveMessage(void *, s32 *, s32);
 void report_result(void *, s32);
 u32 mapSaveReply(s32);
 extern u8 D_80046380[];
-extern u8 D_8004638C;
+extern u8 gSavePakScanViaQueue;
 extern u8 gSineToggleQueue[];
 extern S802D9658 gSaveRequest;
 extern u8 gSaveMenuState[];
@@ -19,7 +19,7 @@ extern void *jtbl_2D6DD8[];
  * Send a type-0 save request through the message queue, receive the reply on the save-menu queue and
  * map its status with mapSaveReply. Result codes 0/3, 2 and 7 report their result codes (D_8007E050,
  * D_8007E03C, gSaveMenuItemTable) on the save menu state. Any other code retries once with a type-3 request
- * (also setting the retry flag D_8004638C); the second reply reports D_8007E048 for code 0,
+ * (also setting the retry flag gSavePakScanViaQueue); the second reply reports D_8007E048 for code 0,
  * D_8007E050/D_8007E03C/D_8007E04C/gSaveMenuItemTable for codes 2-5 (via the ROM jump table), and nothing for
  * code 6 or out-of-range codes.
  */
@@ -49,7 +49,7 @@ void request_save_and_report_result(void *saveMenu) {
         sendMessage(gSineToggleQueue, D_80046380, 1);
         receiveMessage(gSaveMenuState, &replyStatus, 1);
         resultCode = mapSaveReply(replyStatus);
-        D_8004638C = 1;
+        gSavePakScanViaQueue = 1;
         if (resultCode == 0) {
             report_result(saveMenu, D_8007E048);
             break;

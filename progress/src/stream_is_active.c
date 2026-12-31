@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800512E8;
+extern s32 gMusicStreamActive;
 
+/**
+ * Returns the music stream's active flag gMusicStreamActive (nonzero while a music stream is playing).
+ * update_music polls it; stream_stop clears the same flag.
+ */
 s32 stream_is_active(void) {
-    return D_800512E8;
+    return gMusicStreamActive;
 }
 

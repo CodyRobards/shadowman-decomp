@@ -12,7 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void mark_object_finished(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0x36) = (u16) (M2C_FIELD(arg0, u16 *, 0x36) | 0x81);
+/**
+ * Marks a menu/view object finished: sets bits 0x81 (0x80|0x01) in its flags
+ * word at +0x36 (MenuTransitionState.flags; the stack depth s16 sits at
+ * +0x34). Called when leaving a screen - activate_menu_item's finish bit,
+ * the exit-fade callbacks, and request_menu_stack_pop_or_finish when the
+ * menu stack is empty (with entries left it sets 0x84 instead, to pop back
+ * to the previous menu).
+ */
+void mark_object_finished(MenuTransitionState *object) {
+    object->flags |= 0x81;
 }
-

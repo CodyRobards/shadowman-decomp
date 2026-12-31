@@ -49,7 +49,7 @@ typedef struct
   s32 e;
 } Ent;
 Obj *load_and_fixup_asset(s32 *, s32, s32 *);
-s32 func_8022D430();
+s32 is_non_pal_tv_type();
 s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void reset_effect_and_node_state(void);
@@ -150,7 +150,7 @@ void init_game_mode(void)
       gEffectState.f2 = 1;
       gEffectState.fA = 1;
       gEffectState.f8C = 5;
-      if (func_8022D430() == 0)
+      if (is_non_pal_tv_type() == 0)
     {
       gPendingMenuOpen = 0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x140;

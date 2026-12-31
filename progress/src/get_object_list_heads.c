@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 extern s32 gObjectListHeads;
 
+/**
+ * Returns the object list heads word (gObjectListHeads): nonzero once initialize_list_heads has
+ * created the heads during level load. Callers use it as a presence/success check and pass its value
+ * on when spawning objects, sounds and zone triggers.
+ */
 s32 get_object_list_heads(void) {
     return gObjectListHeads;
 }

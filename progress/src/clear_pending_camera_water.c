@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gPendingCameraWater;
 
+/**
+ * Clears both words of the pending camera-water state at gPendingCameraWater (offsets 0 and 4). Called
+ * from update_frame_phase1 each frame.
+ */
 void clear_pending_camera_water(void) {
     M2C_FIELD(&gPendingCameraWater, s32 *, 0) = 0;
     M2C_FIELD(&gPendingCameraWater, s32 *, 4) = 0;

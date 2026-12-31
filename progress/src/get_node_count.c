@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern s32 gNodeCount;
 
+/**
+ * Returns gNodeCount, the number of nodes in the current level's node table. Callers clamp node
+ * indices against it when picking actor movement waypoints.
+ */
 s32 get_node_count(void) {
     return gNodeCount;
 }

@@ -20,7 +20,7 @@ s32 reset_level_globals();
 s32 init_level_node_graph();
 s32 debug_trace_stub();
 s32 set_active_model();
-s32 func_802D1F54();
+s32 clear_effect_overlay_flag();
 s32 load_level_events();
 void initialize_puzzle_objects();
 void update_paired_actor_sequence();
@@ -120,7 +120,7 @@ void load_level(s32 levelId) {
     set_active_model(gObjectList, gLevels[levelId].unk4, 1);
     gActiveModelId = gLevels[levelId].unk4;
     load_level_sound_points();
-    func_802D1F54();
+    clear_effect_overlay_flag();
     init_face_chain_and_scale_matrix();
     switch (gLevelId) {
     case 0xC:

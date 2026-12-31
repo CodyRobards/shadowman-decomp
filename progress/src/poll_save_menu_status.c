@@ -1,4 +1,4 @@
-extern u8 gSaveMenuActive, D_80059088, D_8004638C;
+extern u8 gSaveMenuActive, D_80059088, gSavePakScanViaQueue;
 extern s32 D_8007E03C, D_8007E044, D_8007E050;
 extern struct { s32 first, second, enabled, special; } gSaveMenuItemTable;
 s32 step_save_pak_scan(void);
@@ -22,7 +22,7 @@ void poll_save_menu_status(void *owner) {
         return;
     }
     switch (scanStatus - 2) {
-    case 4: D_8004638C = 1; begin_save_pak_scan(0); return;
+    case 4: gSavePakScanViaQueue = 1; begin_save_pak_scan(0); return;
     case 0: if (D_8007E03C) report_result(owner, D_8007E03C); return;
     case 1: if (D_8007E050) report_result(owner, D_8007E050); return;
     case 2: if (gSaveMenuItemTable.enabled) report_result(owner, gSaveMenuItemTable.special); return;

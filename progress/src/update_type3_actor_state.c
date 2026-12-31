@@ -172,7 +172,7 @@ void update_script_actor_line_of_sight_yaw(Ent *);
 void update_weapon_model_sequence(Ent *);
 s16 find_entry_at_body_by_kind(u16);
 u32 randomNext(void);
-void func_8010D1A0(Ent *);
+void dereference_pointer_field_104(Ent *);
 void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(s32);
@@ -274,7 +274,7 @@ void update_type3_actor_state(void) {
         if (gType3Object->m138 >= 8) {
             Link *l = gType3Object->m104;
             if (l->mC != &D_80033620 && l != (Link *) ((char *) gType3Object + 0x74)) {
-                func_8010D1A0(gType3Object);
+                dereference_pointer_field_104(gType3Object);
                 prepend_record_to_owner_list(gType3Object, (char *) gType3Object + 0xBC, &D_80033620);
             }
         }

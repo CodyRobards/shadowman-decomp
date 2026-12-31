@@ -1,5 +1,5 @@
 s32 sound_effect_suppression_active();
-s32 func_80109DB4();
+s32 noop_hook();
 s32 setMem();
 s32 start_motion();
 s32 get_state_value();
@@ -22,7 +22,7 @@ extern u8 gEffectForceActiveFlag;
  * view and a shot effect is pending (D_80030E58), clears the flag and
  * spawns the type-0xD track particle at that zero offset; then, when
  * state 9 is inactive and no music/sway condition holds, calls
- * func_80109DB4(1), and starts camera motion 0xF3.
+ * noop_hook(1), and starts camera motion 0xF3.
  */
 void trigger_shot_camera_motion_243(void) {
     char zeroOffset[0x10];
@@ -34,7 +34,7 @@ void trigger_shot_camera_motion_243(void) {
             spawn_camera_motion_particle(zeroOffset, gChannel1EffectOffset, 0xD);
         }
         if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
-            func_80109DB4(1);
+            noop_hook(1);
         }
         start_motion(gCamera, gCameraMotion, 0xF3, 0xA, 0x46, 1);
     }

@@ -12,6 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * libultra OS helper: exchanges the floating-point control/status register (FCSR) with value and
+ * returns the previous FCSR contents (rounding mode, enables and cause flags). Called by the
+ * float-environment setup code.
+ */
 unsigned int __osSetFpcCsr(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
 
 

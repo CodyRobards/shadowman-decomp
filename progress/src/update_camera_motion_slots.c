@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 global_80075b18_is_zero();                                /* extern */
+s32 is_camera_motion_gate_word_zero();                                /* extern */
 extern s32 D_800458F0;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
@@ -31,7 +31,7 @@ char *__repair_addr;
 
     M2C_UNK motionId;
 
-    if (((global_80075b18_is_zero() & 0xFF) == 1) && (D_800458F0 == 0)) {
+    if (((is_camera_motion_gate_word_zero() & 0xFF) == 1) && (D_800458F0 == 0)) {
 __repair_addr = (char *)(((M2C_UNK *) ((u8 *) &gCamera - 0x50)));
 
         if (!(M2C_FIELD(__repair_addr, u16 *, 0x1C) & 4)) {

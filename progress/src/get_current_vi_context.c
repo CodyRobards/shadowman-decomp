@@ -12,9 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80027780;
+extern void *gCurrentViContextPtr;
 
-s32 get_current_vi_context(void) {
-    return D_80027780;
+/**
+ * Returns the current VI context pointer (gCurrentViContextPtr, the libultra
+ * __osViCtx slot right before gOsViContext): vi_swap_context stores the
+ * incoming ViContext there on retrace, keeping the previous one in
+ * D_80027784. run_vi_manager_thread reads the retrace count, message queue
+ * and message through it. The result used to be typed s32; it is a pointer.
+ */
+void *get_current_vi_context(void) {
+    return gCurrentViContextPtr;
 }
-

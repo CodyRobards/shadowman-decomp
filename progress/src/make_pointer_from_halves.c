@@ -12,8 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 make_pointer_from_halves(s32 arg0, s32 arg1) {
-    arg0 &= 0xFFFF;
-    return arg0 | (arg1 << 0x10);
+/**
+ * Rebuilds a 32-bit pointer/word from two stored 16-bit halves: lowHalf masked to 16 bits ORed with
+ * highHalf << 16. Actor-object code calls it with the u16 pair at actor+0x94 (low) / +0x92 (high) to
+ * recover the pointer it had split for storage.
+ */
+s32 make_pointer_from_halves(s32 lowHalf, s32 highHalf) {
+    lowHalf &= 0xFFFF;
+    return lowHalf | (highHalf << 0x10);
 }
 

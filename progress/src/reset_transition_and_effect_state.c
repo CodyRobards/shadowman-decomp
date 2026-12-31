@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK reset_asset_cache_list();                            /* extern */
 M2C_UNK reset_effect_color_tables();                            /* extern */
 M2C_UNK reset_palette_cycle_slots();                            /* extern */
-M2C_UNK func_80242330(M2C_UNK);                     /* extern */
+M2C_UNK set_word_8006A980(M2C_UNK);                     /* extern */
 M2C_UNK reset_active_screen_fade();                            /* extern */
 extern s32 gCurrentLevel;
 extern s32 gMaxVertexRange;
@@ -40,6 +40,6 @@ void reset_transition_and_effect_state(void) {
     reset_asset_cache_list();
     reset_palette_cycle_slots();
     reset_effect_color_tables();
-    func_80242330(0);
+    set_word_8006A980(0);
     reset_active_screen_fade();
 }

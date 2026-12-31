@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,9 +11,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8005984D;
+extern ScreenFadeState gScreenFadeState;
 
+/** Returns nonzero while a screen fade is being held (hold counter
+ *  positive), so callers can defer drawing until the fade clears. */
 s32 screen_fade_active(void) {
-    return D_8005984D > 0;
+    return gScreenFadeState.hold > 0;
 }
-

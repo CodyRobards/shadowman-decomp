@@ -1597,3 +1597,13 @@ typedef struct EntityPoolLightEntry {
     s32 frameStamp;
     s32 field34;
 } EntityPoolLightEntry;
+
+/* Looping underwater ambience sound (gUnderwaterSound at 0x8004DF42):
+ * update_level_music starts it (playSound 0x149/0x141) while the player
+ * is underwater and stops it on surfacing.
+ *   active  nonzero while the loop is running (handle holds its voice)
+ *   handle  sound voice handle returned by playSound (-1 = failed) */
+typedef struct {
+    s8 active;
+    s8 handle;
+} UnderwaterSoundState;

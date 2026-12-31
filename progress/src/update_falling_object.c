@@ -19,7 +19,7 @@ f32 math_sin(f32);
 f32 math_cos(f32);
 s32 flag_is_set(s32);
 void spawnEffect(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-void func_802D2240(f32);
+void start_camera_shake(f32);
 s32 playSound(s32, Vec3 *, s32);
 
 /**
@@ -29,7 +29,7 @@ s32 playSound(s32, Vec3 *, s32);
  * per-id start delay armed. In state 2 it waits out that delay in frame
  * ticks, then accelerates downward (0.2 per tick) while spinning; when
  * its height reaches 2700 it clamps there, spawns ten effects in a ring
- * of radius 32 around it, triggers func_802D2240(25.0f), plays sound
+ * of radius 32 around it, triggers start_camera_shake(25.0f), plays sound
  * 0xD4, and rests in state 3.
  */
 void update_falling_object(FallingObjectNode *node) {
@@ -76,7 +76,7 @@ void update_falling_object(FallingObjectNode *node) {
                         spawnEffect(&object->pos, &impactOffset, 0.9f, 48.0f, 60.0f, 0x1C, randomNext() % 3, 0xC4, 0x9E, 0x80, 0);
                     }
                     fallState->state = 3;
-                    func_802D2240(25.0f);
+                    start_camera_shake(25.0f);
                     playSound(0xD4, &object->pos, 0);
                 }
             }

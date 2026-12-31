@@ -549,7 +549,7 @@
   "score_after": 710
  },
  {
-  "function": "func_8026F8E8",
+  "function": "draw_sweep_debug_segment",
   "text": "Target: sw a0..a2 to 0..8($sp), jr ra, sw a3 in delay slot (empty varargs-like fn, e.g. stubbed printf). `void f(const char*fmt, ...){}` gives all 4 sw then jr; nop (score 330) \u2014 only delay-slot fill differs. K&R / plain 4 int args emit nothing. Tried &fmt+4, float first arg, int return. Next step: find how a varargs stub gets delay-slot filled (e.g. non-void return type with different arg count, or look at other matched empty-varargs stubs via find_similar).",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795225025.7315981,
@@ -1120,7 +1120,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f408c9facb8b8433e1dea251d0718e9a4dc70cf65b835f10867b2a630e3d926"
  },
  {
-  "function": "func_8026F8E8",
+  "function": "draw_sweep_debug_segment",
   "text": "Target: sw a0..a2 to 0..8($sp), jr ra, sw a3 in delay slot (empty varargs-like fn, e.g. stubbed printf). `void f(const char*fmt, ...){}` gives all 4 sw then jr; nop (score 330) \u2014 only delay-slot fill differs. K&R / plain 4 int args emit nothing. Tried &fmt+4, float first arg, int return. Next step: find how a varargs stub gets delay-slot filled (e.g. non-void return type with different arg count, or look at other matched empty-varargs stubs via find_similar).",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795225025.7315981,
@@ -169412,5 +169412,41 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:99e8f1648f73353a4e54e607a9234f8dd8e1ec70e59716e8abcce022f3290fbc:8a50fe9ea1f1a59840338d3a07a53d59e5e79ad139f953e93b3976da9607ace1"
+ },
+ {
+  "function": "begin_menu_transition",
+  "text": "PC check clean for the pointer-typed form (0 errors/warnings). Matched C keeps the nextMenu argument as s32 and stores it through M2C_FIELD at +0x30 (MenuTransitionState.pendingNextMenu): a genuine 32-bit word store the SN64 match requires; a PC port needs the pendingNextMenu field retyped as a pointer.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798726142.5961847,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:99e8f1648f73353a4e54e607a9234f8dd8e1ec70e59716e8abcce022f3290fbc:2b37cca22b7b89264e819df38f532fa5690125738702bae462452396381be58f"
+ },
+ {
+  "function": "draw_sweep_debug_segment",
+  "text": "Empty stub; body is PC-trivial. check_for_pc reports 19 errors/29 warnings, all inside the shared common.h (negative-size size_check arrays on a 64-bit build), none in this function. Signature kept at the matched 4 s32 args (callers pass two Vec3 by value plus s32s); changing it risks the IDO arg-home spills that are the whole instruction stream.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798726210.613356,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "628f5e610f2b5a91852db764f5508fabcb4e60949ce1175df7e4bd065d00341a:e4b37e278c073a1dc69bc3b4d49da187a24c2884ea5f38f4c513d9bd4a3dcaf7:4b550a7b26e4d151ec274e82ab8870e89d2cc83dd9512392f205000caf092b5d"
+ },
+ {
+  "function": "start_camera_shake",
+  "text": "PC check clean (0 errors/warnings). gCameraShakePhase is declared s32 in this file (integer zero store, as the target's sw $zero requires) but f32 in dispatch_camera_update, which advances it as a float phase; same storage. Amplitude was D_80045B50+4 via M2C_FIELD, now referenced directly as gCameraShakeAmplitude \u2014 still matches byte for byte.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798726414.3494482,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:99e8f1648f73353a4e54e607a9234f8dd8e1ec70e59716e8abcce022f3290fbc:d5ede97be3f914cd12ef1b386a9eeab1cd531f277aeae308c99f349b08296a20"
+ },
+ {
+  "function": "init_effect_duration_and_lifetime_to_default",
+  "text": "PC compile OK (check_for_pc: 0 errors/warnings). Literal *(f32*)0x216318 kept: address is in an unloaded ROM segment (read_data: not loaded), cannot be named as a mapped global without risking the lui/lwc1 match; value of the constant is unknown from split data.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798726417.7636518,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a2a47ccf046e97e3c1cecea0a8b13344bd0ffd3544aac63f5d2e134b0083bf59:3e12420f12fcfb486b20576929a2126a4a1f2e7775b1c00f02a41e0e34b3c942"
  }
 ]

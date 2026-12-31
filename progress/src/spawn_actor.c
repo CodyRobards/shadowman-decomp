@@ -94,7 +94,7 @@ void evaluate_animation_set(void *, void *);
 void register_object_records_in_texture_table(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void compute_model_bounding_center(void *, void *);
-s32 *func_80261418(void);
+s32 *get_team_list_heads(void);
 u32 get_state_value(s32);
 void load_stream_entry_tables(void *, s16, void *, s16, void *);
 s32 testFlag(s32);
@@ -286,7 +286,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         slot = -1;
         break;
     }
-    node = create_task(func_80261418()[gSoundGroupIndex], obj, type, D_276424, 1);
+    node = create_task(get_team_list_heads()[gSoundGroupIndex], obj, type, D_276424, 1);
     obj->unk88 = node;
     if (slot != -1) {
         D_8004EC90[slot] = node;

@@ -28,7 +28,7 @@ typedef struct {
 } SweepState8028C0E8;
 
 void run_trace_sweep_with_mode(Vec3f8028 *, Vec3f8028 *, f32, s32);
-void func_8026F8E8(Vec3f8028, Vec3f8028, s32, s32, s32);
+void draw_sweep_debug_segment(Vec3f8028, Vec3f8028, s32, s32, s32);
 
 extern Body8028C0E8 *gBody;
 extern SweepState8028C0E8 gSweepState;
@@ -40,7 +40,7 @@ extern WeaponInfo8028C0E8 gWeaponInfo[];
  * in the actor's bodyHeight (+0xB0), which the caller then uses as the
  * body's new Y. The sweep starts at bodyPos.y + *(f32 *)0x215338 and runs
  * to start.y + *(f32 *)0x21533C (mode 1, radius 10.0f); the empty stub
- * func_8026F8E8 is called with the segment in between. On a sweep hit
+ * draw_sweep_debug_segment is called with the segment in between. On a sweep hit
  * (hitFlag == 1) with positive hitHeight, bodyHeight is the hit height
  * minus the current weapon's heightOffset; otherwise it takes the
  * default constant at 0x215340.
@@ -56,7 +56,7 @@ void update_actor_body_height_from_sweep(void) {
     end.y = start.y + *(f32 *)0x21533C;
     end.z = start.z;
     run_trace_sweep_with_mode(&start, &end, 10.0f, 1);
-    func_8026F8E8(start, end, 0xFF, 0, 0xFF);
+    draw_sweep_debug_segment(start, end, 0xFF, 0, 0xFF);
     if (gSweepState.hitFlag == 1 && gSweepState.hitHeight > 0.0f) {
         gActor->bodyHeight = gSweepState.hitHeight - gWeaponInfo[gActor->weaponIndex].heightOffset;
     } else {

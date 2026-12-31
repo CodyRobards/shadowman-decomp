@@ -16,8 +16,8 @@ typedef struct {
 typedef struct { s32 a; s32 b; Vec3 *v; s32 c; s32 d; } T45930;
 
 extern s32 D_8007C2D0;
-extern f32 D_80045B54;
-extern f32 D_80045B58;
+extern f32 gCameraShakeAmplitude;
+extern f32 gCameraShakePhase;
 extern SBF58 gScriptQueueState;
 extern T45930 gObjectTypeTable[];
 extern char D_8007C140[];
@@ -39,7 +39,7 @@ extern f64 math_sin_double(f64);
  * struct, and mode 0 just runs the setup stages. Every mode ends by
  * handing a camera struct to refresh_view_camera_matrices. Afterwards the shake angle
  * at +0x24C is advanced by math_sin_double(phase) * amplitude twice (two
- * decay parameter sets), decaying the amplitude at D_80045B54 to zero.
+ * decay parameter sets), decaying the amplitude at gCameraShakeAmplitude to zero.
  */
 void dispatch_camera_update(void)
 {
@@ -102,26 +102,26 @@ void dispatch_camera_update(void)
         break;
     }
 
-    if (D_80045B54 > 0.0f) {
+    if (gCameraShakeAmplitude > 0.0f) {
         f64 angleBefore;
         SBF58 *cam = &gScriptQueueState;
         angleBefore = cam->shakeAngle;
-        cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
-        D_80045B54 *= *(f32 *)0x218C94;
-        D_80045B58 += *(f32 *)0x218C98;
-        if (D_80045B54 < *(f32 *)0x218C9C) {
-            D_80045B54 = 0.0f;
+        cam->shakeAngle = angleBefore + math_sin_double(gCameraShakePhase) * gCameraShakeAmplitude;
+        gCameraShakeAmplitude *= *(f32 *)0x218C94;
+        gCameraShakePhase += *(f32 *)0x218C98;
+        if (gCameraShakeAmplitude < *(f32 *)0x218C9C) {
+            gCameraShakeAmplitude = 0.0f;
         }
     }
-    if (D_80045B54 > 0.0f) {
+    if (gCameraShakeAmplitude > 0.0f) {
         f64 angleBefore;
         SBF58 *cam = &gScriptQueueState;
         angleBefore = cam->shakeAngle;
-        cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
-        D_80045B54 *= *(f32 *)0x218CA0;
-        D_80045B58 += *(f32 *)0x218CA4;
-        if (D_80045B54 < *(f32 *)0x218CA8) {
-            D_80045B54 = 0.0f;
+        cam->shakeAngle = angleBefore + math_sin_double(gCameraShakePhase) * gCameraShakeAmplitude;
+        gCameraShakeAmplitude *= *(f32 *)0x218CA0;
+        gCameraShakePhase += *(f32 *)0x218CA4;
+        if (gCameraShakeAmplitude < *(f32 *)0x218CA8) {
+            gCameraShakeAmplitude = 0.0f;
         }
     }
 }

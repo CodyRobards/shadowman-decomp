@@ -12,8 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void begin_menu_transition(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, u16 *, 0x36) = (u16) (M2C_FIELD(arg0, u16 *, 0x36) | 0x82);
+/**
+ * Queue a menu page transition: store nextMenu (the selected item's next page, per activate_menu_item)
+ * as the pending next menu at menuState+0x30 and set flags bits 0x80 (input lock while transitioning)
+ * and 0x2 (transition request) at +0x36. rotate_menu_pending_result consumes the pending page.
+ */
+void begin_menu_transition(void *menuState, s32 nextMenu) {
+    M2C_FIELD(menuState, s32 *, 0x30) = nextMenu;
+    M2C_FIELD(menuState, u16 *, 0x36) = (u16) (M2C_FIELD(menuState, u16 *, 0x36) | 0x82);
 }
 

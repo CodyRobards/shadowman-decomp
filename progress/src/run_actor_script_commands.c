@@ -42,7 +42,7 @@ u8 turn_body_toward_target_point_until_in_range(Actor *, f32);
 u8 is_actor_wait_condition_met(Actor *);
 u8 turn_body_to_face_target(Actor *, Vec3 *, s32);
 void run_script_body_yaw_command(Script *, Actor *, s32);
-void func_8010D1A0(Actor *);
+void dereference_pointer_field_104(Actor *);
 void prepend_record_to_owner_list(Actor *, u8 *, s32);
 void add_camera_shake(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
@@ -85,7 +85,7 @@ s32 __repair_phase_t;
             a->tm[0] = __repair_phase_t - gFrameCounters[1];
         } else if ((s->flags & 1) && s->f0 != 0) {
             a->f67 = 1;
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
             s = a->scr;
             s->cur = s->base + a->f108;
         }
@@ -96,35 +96,35 @@ s32 __repair_phase_t;
             a->tm[1] = t - gFrameCounters[1];
         } else if ((s->flags & 2) && s->f0 != 0) {
             a->f67 = 1;
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
         }
     }
     if (a->f5D != 0) {
         if ((s->flags & 8) && s->f0 != 0) {
             a->f67 = 1;
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
         }
         a->f5D = 0;
     }
     if (a->f1 == 0) {
         if ((s->flags & 0x20) && s->f0 != 0) {
             a->f67 = 1;
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
         }
     }
     if (a->f1 != 0) {
         if ((s->flags & 0x40) && s->f0 != 0) {
             a->f67 = 1;
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
         }
     }
     if (s->obj->f8 * s->obj->f8 < gActor->f80 && (s->flags & 0x10) && s->f0 != 0) {
         a->f67 = 1;
-        func_8010D1A0(a);
+        dereference_pointer_field_104(a);
     }
     if (a->f138 >= 10 && (s->flags & 0x80) && s->f0 != 0) {
         a->f67 = 1;
-        func_8010D1A0(a);
+        dereference_pointer_field_104(a);
     }
     a->f67 = 0;
     if (s->cur->dur < 0xFE) {
@@ -302,7 +302,7 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 19:
-            func_8010D1A0(a);
+            dereference_pointer_field_104(a);
             break;
         case 21:
             if (a->f1) s->flag = 1;

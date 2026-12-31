@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 sound_effect_suppression_active();                                /* extern */
-M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
+M2C_UNK noop_hook(M2C_UNK);                     /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 get_state_value(M2C_UNK);                         /* extern */
@@ -33,7 +33,7 @@ extern u8 gEffectForceActiveFlag;
  * the effect force-active flag is clear. It zeroes a local offset, and if not in alt view and a shot
  * effect is pending, clears the pending flag and spawns the type-13 track particle at that zero
  * offset; then starts camera motion 0xF9 and, when state 9 is inactive and no music/sway condition
- * holds, calls func_80109DB4(1).
+ * holds, calls noop_hook(1).
  */
 void trigger_shot_camera_motion_249(void) {
     char zeroOffset[0x10];
@@ -46,7 +46,7 @@ void trigger_shot_camera_motion_249(void) {
         }
         start_motion(&gCamera, &gCameraMotion, 0xF9, 0xA, 0x46, 1);
         if ((get_state_value(9) == 0) && (sound_effect_suppression_active() == 0)) {
-            func_80109DB4(1);
+            noop_hook(1);
         }
     }
 }

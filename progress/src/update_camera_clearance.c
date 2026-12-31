@@ -31,7 +31,7 @@ extern f32 gCameraMatrix[][3];
 extern s32 gUnderwater;
 
 s32 sound_effect_suppression_active(void);
-void func_80109DB4(s32);
+void noop_hook(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_sweep(void *, Vec3 *, f32);
 void call_effect_channel_handler(s32, s32);
@@ -120,7 +120,7 @@ void update_camera_clearance(void)
                         spawn_effect_once(1, 0xB);
                     } else {
                         if (sound_effect_suppression_active() == 0) {
-                            func_80109DB4(0);
+                            noop_hook(0);
                             call_effect_channel_handler(1, -1000);
                         }
                         spawn_effect_actor(longLife, loopAnim, 9, 0);

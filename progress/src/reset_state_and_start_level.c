@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80108D10();                            /* extern */
+M2C_UNK clear_underwater_sound_active();                            /* extern */
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 M2C_UNK reset_transition_and_clear_entry_table();                            /* extern */
@@ -70,7 +70,7 @@ void reset_state_and_start_level(void) {
             p->unk_0C = 0;
         }
     }
-    func_80108D10();
+    clear_underwater_sound_active();
     clear_actor_object_lookup_table();
     gActorSpotLightActive = 0;
     gFallingObjectState = 0;

@@ -36,7 +36,7 @@ extern f32 gAimConeHalfAngle;
 extern s32 gCameraTargetFound;
 extern s32 gCameraTargetActorId;
 extern V3 gCameraTargetOffset;
-extern s8 D_80072D0C;
+extern s8 gBeamActiveFlag;
 extern u8 gCameraMotion[];
 extern Obj802C1034 gCamera;
 extern f32 gCameraTargetYawOffset;
@@ -94,7 +94,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             cam->rotY = o->rotY - *(f32 *)0x218294;
             cam->pos.x = o->pos.x + off.x;
             cam->pos.y = o->pos.y + off.y;
-            D_80072D0C = 0;
+            gBeamActiveFlag = 0;
             cam->pos.z = o->pos.z + off.z;
             return;
         }

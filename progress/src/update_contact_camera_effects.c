@@ -13,7 +13,7 @@ extern char gCamera[];
 extern ContactModel *gActiveModel;
 extern s32 gUnderwater;
 s32 sound_effect_suppression_active(void);
-s32 func_80109DB4(s32);
+s32 noop_hook(s32);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
 void call_effect_channel_handler(s32, s32);
 s32 spawn_effect_actor(f32, void *, s32, s32);
@@ -100,7 +100,7 @@ s32 update_contact_camera_effects(void)
         } else {
           if (sound_effect_suppression_active() == 0) {
             call_effect_channel_handler(1, -1000);
-            func_80109DB4(0);
+            noop_hook(0);
           }
           spawn_effect_actor(30.0f, gCameraMotion, 9, 0);
           spawn_effect_actor(30.0f, gCameraMotion, 0xD, 0);

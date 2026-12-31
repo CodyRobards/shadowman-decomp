@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 extern s32 gContactEntryCount;
 
+/**
+ * Zeroes gContactEntryCount, the number of entries in the current collision-contact list. Movement and
+ * camera code call it just before begin_contact_query/gather_sphere_contacts so each new contact query
+ * starts from an empty list.
+ */
 void reset_contact_entry_count(void) {
     gContactEntryCount = 0;
 }

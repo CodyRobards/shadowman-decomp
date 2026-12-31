@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800698B4;
-extern s32 D_8006A4C0;
+extern s32 gFreeListHead;
+extern s32 gFreeObjectList;
 
-void func_8023946C(void) {
-    D_800698B4 = 0;
-    D_8006A4C0 = 0;
+/**
+ * Clears both node-allocator free-list heads (gFreeListHead and gFreeObjectList) to NULL, discarding
+ * the current free-node lists. Called by reset_node_allocator when actor/object state is torn down.
+ */
+void clear_free_list_heads(void) {
+    gFreeListHead = 0;
+    gFreeObjectList = 0;
 }
 

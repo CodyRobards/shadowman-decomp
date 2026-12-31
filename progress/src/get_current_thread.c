@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800285E4;
+extern ThreadControlBlock *gCurrentThread;
 
-s32 get_current_thread(void) {
-    return D_800285E4;
+/**
+ * Return the currently running thread's control block (gCurrentThread,
+ * 0x800285E4, updated by the context-switch path). handle_tlb_page_fault
+ * reads the saved cause and badVaddr of the faulting thread through it.
+ */
+ThreadControlBlock *get_current_thread(void) {
+    return gCurrentThread;
 }
-

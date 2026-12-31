@@ -12,8 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void report_result(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, u16 *, 0x36) = (u16) (M2C_FIELD(arg0, u16 *, 0x36) | 0x88);
+/**
+ * Publishes a result on a menu/save state object: stores the result word at +0x30 (the pending-next
+ * slot) and sets flag bits 0x88 in the u16 flags at +0x36, marking the result ready for its consumer.
+ * Callers include the save/load-game flows and the menu pending-result rotator.
+ */
+void report_result(void *state, s32 result) {
+    M2C_FIELD(state, s32 *, 0x30) = result;
+    M2C_FIELD(state, u16 *, 0x36) = (u16) (M2C_FIELD(state, u16 *, 0x36) | 0x88);
 }
 

@@ -6,7 +6,7 @@ extern struct { u8 v; } gAreaId;
 #define gAreaId gAreaId.v
 extern s32 gLevelId;
 extern s32 gNextLevelId;
-extern void func_80109D80(s32);
+extern void noop_level_transition_hook(s32);
 extern void reset_level_entry_flags(void);
 extern void swap_spawned_object_values_by_area(void);
 extern void wait_for_pending_model_loads(void);
@@ -26,7 +26,7 @@ void process_pending_level_transition(s32 pendingIndex)
     T *entry;
     T *table;
 
-    func_80109D80(pendingIndex);
+    noop_level_transition_hook(pendingIndex);
     if (gPendingTransitionIndex != -1) {
         table = gLevelTransitionTable;
         entry = table + pendingIndex;

@@ -27,7 +27,7 @@ extern s32 gFrameBufferIndex;
 extern s32 gDefaultListHead;
 extern u8 gGameArchive[];
 extern u8 gMenuArchive[];
-extern s8 D_8004DF42;
+extern s8 gUnderwaterSound;
 extern void *gCurrentView;
 extern u8 gSavedSceneObjectId;
 extern s32 gIconIds;
@@ -55,7 +55,7 @@ void open_menu_over_current_frame(void) {
     D_8007DB68.w &= ~0x7F00;
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, D_109620);
     waitPiDmaDone();
-    D_8004DF42 = 0;
+    gUnderwaterSound = 0;
     receive_reply_is_zero(gSaveMenuState);
     send_channel_stop_message();
     backdropPixels = menuAssetBase;

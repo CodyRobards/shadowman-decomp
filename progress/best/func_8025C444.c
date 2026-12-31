@@ -17,7 +17,7 @@ extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
 void start_screen_fade(s32, s16, s8, s8, s8);
 void free_texture_heap_slots_for_owner(s32);
-void func_80108D10(void);
+void clear_underwater_sound_active(void);
 void reset_transition_and_clear_entry_table(void);
 void evict_flagged_models_and_init_acquired_table(void);
 void reset_model_tables_and_start_fade_in(void);
@@ -41,7 +41,7 @@ void func_8025C444(void) {
         free_texture_heap_slots_for_owner(gScreenFadeState.c);
         gScreenFadeState.c = 0;
     }
-    func_80108D10();
+    clear_underwater_sound_active();
     clear_actor_object_lookup_table();
     gActorSpotLightActive = 0;
     gFallingObjectState = 0;

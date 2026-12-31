@@ -12,7 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sndp_set_sound(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) arg1;
+/**
+ * Sets the sound player's current sound ID: stores the (sign-extended) s16 soundId into the word at
+ * soundPlayer+0x3C. Callers pass the ID from the music state, a sound slot (+0xE) or the current
+ * sequence entry before (re)starting playback.
+ */
+void sndp_set_sound(void *soundPlayer, s16 soundId) {
+    M2C_FIELD(soundPlayer, s32 *, 0x3C) = (s32) soundId;
 }
 

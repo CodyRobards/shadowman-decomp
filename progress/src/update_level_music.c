@@ -12,7 +12,7 @@ typedef struct {
     u8 pad32[2];
 } LevelMusicA05C;
 
-extern MusicHandleA05C D_8004DF42;
+extern MusicHandleA05C gUnderwaterSound;
 extern MusicTransitionA05C D_8004E058;
 extern f32 D_8004E05C;
 extern LevelMusicA05C gLevels[];
@@ -47,20 +47,20 @@ static void *const jtbl_100730[20] = {
 void update_level_music(void)
 {
     static void *keep[] = { &&L0, &&L1, &&L2, &&L3, &&L4, &&L5, &&L6, &&L7, &&L8, &&L19 };
-    if (!D_8004DF42.active) {
+    if (!gUnderwaterSound.active) {
         if (gUnderwater) {
             if (!gWaterFxActive) {
-                D_8004DF42.handle = playSound(0x149, (s32)gCameraPos, 1);
+                gUnderwaterSound.handle = playSound(0x149, (s32)gCameraPos, 1);
             } else {
-                D_8004DF42.handle = playSound(0x141, (s32)gCameraPos, 1);
+                gUnderwaterSound.handle = playSound(0x141, (s32)gCameraPos, 1);
             }
-            if (D_8004DF42.handle != -1) {
-                D_8004DF42.active = 1;
+            if (gUnderwaterSound.handle != -1) {
+                gUnderwaterSound.active = 1;
             }
         }
     } else if (!gUnderwater) {
-        stop_sound_voice(D_8004DF42.handle);
-        D_8004DF42.active = 0;
+        stop_sound_voice(gUnderwaterSound.handle);
+        gUnderwaterSound.active = 0;
     }
 
     if (D_800458F0) return;

@@ -51,7 +51,7 @@ u8 steer_actor_toward_goal(Boss *);
 s16 find_nearest_visible_node(Vec3 *, f32);
 void advance_actor_body_along_vector(Player *, Boss *);
 void prepend_record_to_owner_list(Boss *, void *, void *);
-void func_8010D1A0(Boss *);
+void dereference_pointer_field_104(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
 void run_actor_script_commands(Anim *, Boss *);
 void turn_actor_body_yaw_clamped(Boss *, void *);
@@ -155,7 +155,7 @@ void tick_script_actor_behavior(void)
             set_actor_state(0x14);
         }
         if (gCurrentScriptActor->field138 != 0 && gCurrentScriptActor->anim->data != D_80034B38 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
-            func_8010D1A0(gCurrentScriptActor);
+            dereference_pointer_field_104(gCurrentScriptActor);
             prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->animBC, D_80034B38);
         }
         if (gCurrentScriptActor->field128 == 0) {
@@ -169,7 +169,7 @@ void tick_script_actor_behavior(void)
             if (gCurrentScriptActor->anim->data != D_800349C4 && gCurrentScriptActor->anim->data != D_80034A14 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
                 gCurrentScriptActor->field13C += D_80052776;
                 if (gCurrentScriptActor->field13C > 0x28) {
-                    func_8010D1A0(gCurrentScriptActor);
+                    dereference_pointer_field_104(gCurrentScriptActor);
                     anims[0] = D_800349C4;
                     anims[1] = D_80034A14;
                     nextAnim = pick_random_candidate_entry(gCurrentScriptActor, anims, 2);

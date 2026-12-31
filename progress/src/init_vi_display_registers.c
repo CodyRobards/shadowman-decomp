@@ -10,7 +10,7 @@ typedef struct {
     u8 pad10[0x20];
 } Rec_80027720;
 extern Rec_80027720 D_80027720[2];
-extern Rec_80027720 *D_80027780;
+extern Rec_80027720 *gCurrentViContextPtr;
 extern Rec_80027720 *gOsViContext;
 extern s32 D_800277B0[];
 extern s32 D_80027800[];
@@ -32,7 +32,7 @@ void init_vi_display_registers(void) {
     gOsViContext = &D_80027720[1];
     D_80027720[1].unk2 = 1;
     D_80027720[0].unk2 = 1;
-    D_80027780 = &D_80027720[0];
+    gCurrentViContextPtr = &D_80027720[0];
     D_80027720[1].unk4 = 0x80000000;
     D_80027720[0].unk4 = 0x80000000;
     if (tvType == 0) {

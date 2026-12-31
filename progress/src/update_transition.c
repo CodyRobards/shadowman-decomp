@@ -24,7 +24,7 @@ typedef struct
 } Transition;
 extern void send_audio_sound_request(s32, s16, s32, s32);
 extern void queue_sound(s16, s32, s32);
-extern void func_80109DB4();
+extern void noop_hook();
 extern void send_channel_stop_message(void);
 extern void receive_reply_is_zero(void *);
 extern void transformVector(f32, f32, f32, void *, void *);
@@ -179,12 +179,12 @@ void update_transition(Transition *transition)
       case 11: break;
       default:
         defaultAction:
-      func_80109DB4(4);
+      noop_hook(4);
 
         break;
 
       case 8:
-        func_80109DB4(4);
+        noop_hook(4);
         if (gLevelId == 0x12)
       {
         set_flag(0x82);

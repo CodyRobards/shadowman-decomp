@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern s32 gMarkCount;
 
+/**
+ * Clears gMarkCount to zero. Called when a camera/effect motion is triggered (e.g.
+ * trigger_effect_channel_1_motion) so the marks that motion lays down are counted from scratch.
+ */
 void reset_mark_count(void) {
     gMarkCount = 0;
 }

@@ -38,7 +38,7 @@ typedef struct
 extern s32 sound_effect_suppression_active(void);
 extern s32 play_sound_at(s32, s32, s16);
 extern s16 D_216C08;
-extern void func_80109DB4();
+extern void noop_hook();
 extern void setMem(void *, s32, s32);
 extern void queue_camera_command(s32, f32, f32, f32);
 extern void build_rotation_matrix(Vec3 *, f32 (*)[3], f32 *);
@@ -190,6 +190,6 @@ void update_camera_effect(s32 slot)
   }
   if ((get_state_value(7) == 0) && (sound_effect_suppression_active() == 0))
   {
-    func_80109DB4(1);
+    noop_hook(1);
   }
 }
