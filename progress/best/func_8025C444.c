@@ -25,7 +25,7 @@ void reset_effect_state_by_game_mode(void);
 void activate_current_level(void);
 void func_8025C8D4(void);
 void reset_actor_lists_and_object_types(void);
-void func_8025CE04(void);
+void reset_level_transition_state(void);
 void activate_first_entry_of_type(s32);
 void set_flag(s32);
 void func_8026ED04(void);
@@ -61,7 +61,7 @@ void func_8025C444(void) {
     activate_current_level();
     func_8025C8D4();
     func_8025CDE4();
-    func_8025CE04();
+    reset_level_transition_state();
     set_flag(0x2E);
     set_flag(0x32);
     activate_first_entry_of_type(0);

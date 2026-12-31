@@ -23,7 +23,13 @@ M2C_UNK update_camera_underwater_motion();                            /* extern 
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802C6ED8(void) {
+/**
+ * Runs the per-frame camera motion updates in order: contact motion, idle motion, stick panning
+ * (scaled by the ROM float at 0x218534), ground contact, underwater motion and the held motion.
+ * Afterwards, if the camera is deeper than the first water limit, it starts the depth motion (id 0x31)
+ * on the camera. Invoked through a table/pointer each frame.
+ */
+void update_all_camera_motions(void) {
     update_camera_contact_motion();
     update_camera_idle_motion();
     pan_camera_with_stick(*(f32 *)0x218534);

@@ -24,7 +24,13 @@ extern s8 gLevelTransitionStage;
 extern M2C_UNK gCameraEffectSounds;
 extern s8 D_8007DB7B;
 
-void func_8025CE04(void) {
+/**
+ * Resets the level-transition/effect state when a level starts: calls the empty hook on the ROM object
+ * at 0x20A16C, sets the overlay effect angle to 1 and camera snap frames to 5, restarts the level
+ * transition (delay 0x20 frames, stage 0, next level -1), and clears the transition/shot-effect flags
+ * and the first two words of the camera-effect sound state.
+ */
+void reset_level_transition_state(void) {
     func_802D0850(&D_20A16C);
     gOverlayEffectAngle = 1;
     gCameraSnapFrames = 5;

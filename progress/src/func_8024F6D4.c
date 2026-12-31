@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
-s32 func_8024F654(void *);                          /* extern */
+s32 try_spawn_actor_object(void *);                          /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
@@ -21,7 +21,7 @@ void func_8024F6D4(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 8);
-    if ((*M2C_FIELD(temp_s0, s32 **, 0x6C) == 1) && (flag_is_set(0xA2) == 0) && (func_8024F654(temp_s0) & 0xFF)) {
+    if ((*M2C_FIELD(temp_s0, s32 **, 0x6C) == 1) && (flag_is_set(0xA2) == 0) && (try_spawn_actor_object(temp_s0) & 0xFF)) {
         playSound(0x195, temp_s0 + 0x24, 0);
         set_flag(0xA2);
     }

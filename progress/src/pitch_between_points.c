@@ -1,13 +1,19 @@
-f32 pitch_between_points(f32 *arg0, f32 *arg1) {
+/**
+ * Returns the pitch from fromPoint to toPoint: the negated two-argument angle of (dy, horizontal
+ * distance sqrt(dx*dx+dz*dz)) scaled by the ROM constant at 0x2023DC, wrapped by adding the ROM
+ * constant at 0x2023E0 when negative. Used by update_actor_turning to aim an actor's pitch at a target
+ * point.
+ */
+f32 pitch_between_points(f32 *fromPoint, f32 *toPoint) {
     f32 dx;
     f32 dz;
-    f32 angle;
+    f32 pitch;
 
-    dx = arg1[0] - arg0[0];
-    dz = arg1[2] - arg0[2];
-    angle = -(((f32 (*)(f32, f32))sqrtf)(arg1[1] - arg0[1], sqrtf(dx * dx + dz * dz)) * *(f32 *)0x2023DC);
-    if (angle < 0.0f) {
-        angle += *(f32 *)0x2023E0;
+    dx = toPoint[0] - fromPoint[0];
+    dz = toPoint[2] - fromPoint[2];
+    pitch = -(((f32 (*)(f32, f32))sqrtf)(toPoint[1] - fromPoint[1], sqrtf(dx * dx + dz * dz)) * *(f32 *)0x2023DC);
+    if (pitch < 0.0f) {
+        pitch += *(f32 *)0x2023E0;
     }
-    return angle;
+    return pitch;
 }

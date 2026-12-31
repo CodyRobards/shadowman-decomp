@@ -5,34 +5,40 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   return (arg0 * 0x34) + arg1;
 }
 
+/**
+ * Returns the neighbour of the given node closest to the goal: scans the node's up-to-four neighbour
+ * indices (+0x24, -1 ends the list) and keeps the one with the smallest gNodeGoalDistances entry that
+ * is closer than the current best, or the node itself if none is. Used by find_next_node_toward_goal
+ * for greedy steps along the node graph.
+ */
 s32 pick_neighbor_closest_to_goal(s32 arg0)
 {
-  s32 var_a0;
-  s32 var_a1;
-  u32 var_t0;
-  void *temp_v1;
-  void *var_a2;
-  var_a0 = arg0;
-  temp_v1 = inline_fn(var_a0, gNodes);
-  var_a1 = *((s32 *) (((char *) temp_v1) + 0x24));
-  var_t0 = 0;
-  if (var_a1 != (-1))
+  s32 bestIndex;
+  s32 neighborIndex;
+  u32 neighborCount;
+  void *nodePtr;
+  void *neighborCursor;
+  bestIndex = arg0;
+  nodePtr = inline_fn(bestIndex, gNodes);
+  neighborIndex = *((s32 *) (((char *) nodePtr) + 0x24));
+  neighborCount = 0;
+  if (neighborIndex != (-1))
   {
     u32 *tbl = (u32 *)gNodeGoalDistances;
     s32 neg1 = -1;
-    var_a2 = temp_v1;
+    neighborCursor = nodePtr;
     for (;;)
     {
-      if (var_t0 < 4U)
+      if (neighborCount < 4U)
       {
-        if (tbl[var_a1] < tbl[var_a0])
+        if (tbl[neighborIndex] < tbl[bestIndex])
         {
-          var_a0 = var_a1;
+          bestIndex = neighborIndex;
         }
-        var_a2 += 4;
-        var_a1 = *((s32 *) (((char *) var_a2) + 0x24));
-        var_t0 += 1;
-        if (var_a1 != neg1)
+        neighborCursor += 4;
+        neighborIndex = *((s32 *) (((char *) neighborCursor) + 0x24));
+        neighborCount += 1;
+        if (neighborIndex != neg1)
         {
           continue;
         }
@@ -41,6 +47,6 @@ s32 pick_neighbor_closest_to_goal(s32 arg0)
     }
 
   }
-  return var_a0;
+  return bestIndex;
 }
 

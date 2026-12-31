@@ -5,7 +5,7 @@ extern unsigned char gTimedStateGlobalCounter;
 
 /**
  * Timed-state step handler, called through a table (like its siblings
- * func_80243898, which adds 6, and func_80243920, which sets 7). In state 1
+ * func_80243898, which adds 6, and step_timed_state_set_counter_to_7, which sets 7). In state 1
  * it waits for tick_countdown_timer to expire; on expiry it advances the
  * shared gTimedStateGlobalCounter byte by 5 modulo 8 and moves to state 3.
  * State 3 calls complete_state_transition; states 0 and 2 do nothing.

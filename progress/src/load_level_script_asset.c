@@ -3,7 +3,7 @@ extern s32 asset_length();
 extern s32 alloc_zeroed_memory(s32);
 extern void unpack_archive_entry_sync(s16,s32,s32,s32);
 extern void reset_text_line_queue(void);
-extern void func_802D62B0(void*);
+extern void resolve_type4_script_command(void*);
 extern void setup_camera_object_and_textures(u8);
 typedef struct { s32 size; s32 handler; } ScriptCommandEntry;
 typedef struct { s32 *head; s32 *count; } ScriptQueueHead;
@@ -22,7 +22,7 @@ extern ScriptQueueHead gScriptQueueState;
  * the command count; word 0 is not read here. The queue state is pointed
  * at the buffer (head) and at its count word, the text line queue is
  * reset, and the commands are pre-walked: type 4 goes through
- * func_802D62B0, types 7/36/44/45/50 set up a camera object with the byte
+ * resolve_type4_script_command, types 7/36/44/45/50 set up a camera object with the byte
  * at command offset 7, and each step advances by the command-size stride
  * from gScriptCommandHandlers[type]. Returns 1 on success.
  */
@@ -45,7 +45,7 @@ s32 load_level_script_asset(void *archive, s16 assetId) {
         commandType = *(s32 *)command;
         switch (commandType) {
         case 4:
-            func_802D62B0(command);
+            resolve_type4_script_command(command);
             break;
         case 7:
         case 36:

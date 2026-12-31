@@ -16,7 +16,7 @@ s32 spawn_queued_object_task(f32 *, u16, s32, s16, f32);       /* extern */
 M2C_UNK set_active_model(s32, s16, M2C_UNK);           /* extern */
 extern s32 gObjectList;
 
-s32 func_802618CC(void *arg0, s32 arg1) {
+s32 set_active_model_and_spawn_queued_task(void *arg0, s32 arg1) {
     f32 sp18[3];
 
     sp18[0] = M2C_FIELD(arg0, f32 *, 4);

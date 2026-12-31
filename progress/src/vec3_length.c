@@ -1,19 +1,24 @@
 extern float sqrtf(float);
 
-f32 vec3_length(f32 arg0, f32 arg1, f32 arg2) {
-    f32 t;
-    f32 v;
-    t = (arg0 * arg0) + (arg1 * arg1) + (arg2 * arg2);
-    v = *(f32 *)0x20A1BC;
-    if (t != 0.0f) {
-        v = t;
+/**
+ * Euclidean length of a 3D vector given as separate x/y/z components: returns sqrt(x*x + y*y + z*z). A
+ * zero vector takes the early return, yielding the zero constant instead of a length; used by
+ * update_effect for effect sizing.
+ */
+f32 vec3_length(f32 x, f32 y, f32 z) {
+    f32 sumOfSquares;
+    f32 sqrtArg;
+    sumOfSquares = (x * x) + (y * y) + (z * z);
+    sqrtArg = *(f32 *)0x20A1BC;
+    if (sumOfSquares != 0.0f) {
+        sqrtArg = sumOfSquares;
     }
-    if (sqrtf(v) != 0.0f) {
-        v = *(f32 *)0x20A1C0;
-        if (t != 0.0f) {
-            v = t;
+    if (sqrtf(sqrtArg) != 0.0f) {
+        sqrtArg = *(f32 *)0x20A1C0;
+        if (sumOfSquares != 0.0f) {
+            sqrtArg = sumOfSquares;
         }
-        return sqrtf(v);
+        return sqrtf(sqrtArg);
     }
     return *(f32 *)0x20A1C4;
 }

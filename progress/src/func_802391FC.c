@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80239454();                            /* extern */
+M2C_UNK free_list_node();                            /* extern */
 
 void func_802391FC(void *arg0) {
     void **temp_v1;
@@ -26,6 +26,6 @@ void func_802391FC(void *arg0) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
         }
     }
-    func_80239454();
+    free_list_node();
 }
 

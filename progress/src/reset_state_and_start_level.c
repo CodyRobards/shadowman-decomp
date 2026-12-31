@@ -28,7 +28,7 @@ M2C_UNK func_8025C8D4();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
 M2C_UNK reset_actor_lists_and_object_types();                            /* extern */
 M2C_UNK func_8025CDE4();                            /* extern */
-M2C_UNK func_8025CE04();                            /* extern */
+M2C_UNK reset_level_transition_state();                            /* extern */
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 M2C_UNK func_8026ED04();                            /* extern */
@@ -90,7 +90,7 @@ void reset_state_and_start_level(void) {
     activate_current_level();
     func_8025C8D4();
     func_8025CDE4();
-    func_8025CE04();
+    reset_level_transition_state();
     set_flag(0x2E);
     set_flag(0x32);
     activate_first_entry_of_type(0);

@@ -12,18 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 read_stream_bytes(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u32 temp_lo;
-    u32 var_s0;
+/**
+ * Reads count * elementSize bytes from a level stream into the dest buffer, one byte at a time via
+ * stream_read_byte(stream), and returns elementSize. Used by the texture/model loaders to bulk-read
+ * records; for example stream_read_f32 reads one 4-byte float this way (count=4, elementSize=1).
+ */
+s32 read_stream_bytes(s32 dest, s32 count, s32 elementSize, s32 stream) {
+    u32 totalBytes;
+    u32 index;
 
-    var_s0 = 0;
-    temp_lo = arg1 * arg2;
-    if (temp_lo != 0) {
+    index = 0;
+    totalBytes = count * elementSize;
+    if (totalBytes != 0) {
         do {
-            *(s8 *)(arg0 + var_s0) = stream_read_byte(arg3);
-            var_s0 += 1;
-        } while (var_s0 < (arg1 * arg2));
+            *(s8 *)(dest + index) = stream_read_byte(stream);
+            index += 1;
+        } while (index < (count * elementSize));
     }
-    return arg2;
+    return elementSize;
 }
 

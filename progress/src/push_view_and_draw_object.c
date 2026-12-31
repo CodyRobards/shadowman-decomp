@@ -20,17 +20,23 @@ extern s32 gLoadedObject;
 extern s32 gView;
 extern s32 gUpdateFlags;
 
-void func_802D46A8(void *arg0) {
-    s32 temp_a0;
-    void *temp_s1;
+/**
+ * If update flag bit 1 is set, push the current view matrix, multiply it by the entry object's matrix
+ * (at +0x34), set gLoadedObject from the object (+0x80), project and draw the object, then pop the
+ * view matrix. This is the drawing tail also used by draw_object, without building the object's matrix
+ * first.
+ */
+void push_view_and_draw_object(void *entry) {
+    s32 viewMatrix;
+    void *object;
 
     if (gUpdateFlags & 2) {
-        temp_s1 = M2C_FIELD(arg0, void **, 8);
+        object = M2C_FIELD(entry, void **, 8);
         push_view_matrix(gView + 0x3C);
-        temp_a0 = gView + 0x3C;
-        multiply_3x4_matrices(temp_a0, temp_s1 + 0x34, temp_a0);
-        gLoadedObject = M2C_FIELD(temp_s1, s32 *, 0x80);
-        project_and_draw_model(temp_s1, 1);
+        viewMatrix = gView + 0x3C;
+        multiply_3x4_matrices(viewMatrix, object + 0x34, viewMatrix);
+        gLoadedObject = M2C_FIELD(object, s32 *, 0x80);
+        project_and_draw_model(object, 1);
         pop_view_matrix(gView + 0x3C);
     }
 }

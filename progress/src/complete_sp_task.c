@@ -15,25 +15,30 @@ typedef s32 M2C_UNK32;
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
 
-void complete_sp_task(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v1;
+/**
+ * Finishes an SP task node (flags at +0x10): does nothing while the low flag bits are set; for a
+ * type-1 task it swaps in the framebuffer at +4 when flag 0x10 is set, then (falling through for type
+ * 2 as well) sends the completion message (id 1) to the message queue at +8 if that queue is non-null.
+ */
+void complete_sp_task(void *taskNode) {
+    s32 flags;
+    s32 messageQueue;
+    s32 taskType;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x10);
-    if (!(temp_a0 & 3)) {
-        temp_v1 = *M2C_FIELD(arg0, s32 **, 0);
-        if (temp_v1 == 1) {
-            if (temp_a0 & 0x10) {
-                osViSwapBuffer(M2C_FIELD(arg0, s32 *, 4));
+    flags = M2C_FIELD(taskNode, s32 *, 0x10);
+    if (!(flags & 3)) {
+        taskType = *M2C_FIELD(taskNode, s32 **, 0);
+        if (taskType == 1) {
+            if (flags & 0x10) {
+                osViSwapBuffer(M2C_FIELD(taskNode, s32 *, 4));
             }
             goto block_5;
         }
-        if (temp_v1 == 2) {
+        if (taskType == 2) {
 block_5:
-            temp_a0_2 = M2C_FIELD(arg0, s32 *, 8);
-            if (temp_a0_2 != 0) {
-                sendMessage(temp_a0_2, 0, 1);
+            messageQueue = M2C_FIELD(taskNode, s32 *, 8);
+            if (messageQueue != 0) {
+                sendMessage(messageQueue, 0, 1);
             }
         }
     }

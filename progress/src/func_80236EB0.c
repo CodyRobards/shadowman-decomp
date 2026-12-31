@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 is_light_sphere_visible(s32);                             /* extern */
 M2C_UNK apply_light_to_vertices(s32);                         /* extern */
-M2C_UNK func_80236DB8();                            /* extern */
+M2C_UNK update_light_sphere_flicker();                            /* extern */
 
 void func_80236EB0(s32 arg0) {
-    func_80236DB8();
+    update_light_sphere_flicker();
     if (is_light_sphere_visible(arg0) != 0) {
         apply_light_to_vertices(arg0);
     }

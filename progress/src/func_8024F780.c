@@ -1,5 +1,5 @@
 extern int flag_is_set(int);
-extern unsigned char func_8024F654(void *);
+extern unsigned char try_spawn_actor_object(void *);
 
 void func_8024F780(void *arg0) {
     char *s1 = *(char **)((char *)arg0 + 8);
@@ -7,7 +7,7 @@ void func_8024F780(void *arg0) {
     if (*s0 == 0) {
         if (flag_is_set(0xA2) == 0) {
             *s0 = 1;
-        } else if (func_8024F654(s1) != 0) {
+        } else if (try_spawn_actor_object(s1) != 0) {
             *s0 = 2;
         }
     }

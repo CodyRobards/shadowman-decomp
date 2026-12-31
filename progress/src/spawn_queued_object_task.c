@@ -19,7 +19,7 @@ typedef struct { unsigned char pad_0[12]; f32 field_C; s16 field_10; s16 field_1
  * Allocates a zeroed 0x1C-byte task record, copies the three-float position into it, stores the float
  * at +0xC and the three shorts at +0x10/+0x12/+0x14 (modelId is the caller's s16 at +0x24, also passed
  * to set_active_model by the caller), queues it with create_task on the list headed at D_8002D494, and
- * always returns 1. Called by func_802618CC from an object record's position fields.
+ * always returns 1. Called by set_active_model_and_spawn_queued_task from an object record's position fields.
  */
 s32 spawn_queued_object_task(void *position, s16 value10, s16 value14, s16 modelId, f32 floatValue) {
     void *taskRecord;
