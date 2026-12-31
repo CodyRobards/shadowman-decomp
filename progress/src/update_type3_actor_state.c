@@ -178,7 +178,7 @@ void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(s32);
 void load_sound_by_name(s32, char *, s32, s32);
 void set_state_if_anim_done_with_weapon_init(s32);
-void func_8010D9EC(Link *, Ent *);
+void run_actor_script_commands(Link *, Ent *);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void play_script_actor_animation(Ent *, u16);
 u8 steer_actor_toward_goal(Ent *);
@@ -342,7 +342,7 @@ void update_type3_actor_state(void) {
         return;
     case 2:
         gActor->m44 &= ~0x8000;
-        func_8010D9EC(gType3Object->m104, gType3Object);
+        run_actor_script_commands(gType3Object->m104, gType3Object);
         break;
     case 12:
         if (gType3Object->m54 == 0) {

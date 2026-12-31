@@ -96,7 +96,7 @@ s32 randomNext();
 void queue_sound();
 void play_actor_anim();
 void set_state_if_anim_done_with_weapon_init();
-void func_8010D9EC();
+void run_actor_script_commands();
 void play_random_actor_anim_until_done();
 void play_script_actor_animation();
 s32 steer_actor_toward_goal();
@@ -320,7 +320,7 @@ case3_lbl:
             return;
 case4_lbl:
             gActor->flags &= ~0x8000;
-            func_8010D9EC(gActorObject4->field104, gActorObject4);
+            run_actor_script_commands(gActorObject4->field104, gActorObject4);
             goto dispatch_end;
 case5_lbl:
             if (gActorObject4->field54 == 0) {

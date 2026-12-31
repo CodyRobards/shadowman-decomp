@@ -153,7 +153,7 @@ void update_and_draw_actor_entry(Obj *entry) {
     s32 pad[16];
     void (*fn)(void);
     Actor *a;
-    State *st;
+    State *actorState;
     State *p;
     s32 updateTableIndex;
     s32 savedSoundGroupIndex;
@@ -162,10 +162,10 @@ void update_and_draw_actor_entry(Obj *entry) {
 
     a = entry->actor;
     gBody = a;
-    st = a->state;
+    actorState = a->state;
     updateTableIndex = entry->m14;
-    gActor = st;
-    D_8007AF84 = st->m10C;
+    gActor = actorState;
+    D_8007AF84 = actorState->m10C;
     savedSoundGroupIndex = gSoundGroupIndex;
     sweepState = NULL;
     if (gUpdateFlags & 1) {

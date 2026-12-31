@@ -3,7 +3,7 @@ inline static int inline_fn(s32 arg0)
   return arg0 * 4;
 }
 
-s32 func_8010D0CC(void *arg0)
+s32 pop_script_stack_value(void *arg0)
 {
   s32 temp_v1;
   s32 ret;

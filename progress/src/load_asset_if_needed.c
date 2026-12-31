@@ -14,7 +14,7 @@ typedef struct {
     u8 pad[0x20];
 } AssetSlot;
 
-extern u32 D_8002C1B4;
+extern u32 gTextureBankEntryCount;
 extern u8 gModelArchive[];
 extern u8 gEntryUnpackReplyQueue[];
 extern u32 gFrameCounter;
@@ -32,7 +32,7 @@ u8 evict_oldest_model_entry(void);
  * allocation fails), prepares the load, then relocates the asset: every
  * entry's ptr is rebased by the allocation address, its data word is
  * rebased only when non-zero, and its mid bitfield is cleared. The first
- * entry's data word (>> 4) is the entry count, kept in D_8002C1B4 and
+ * entry's data word (>> 4) is the entry count, kept in gTextureBankEntryCount and
  * returned. The slot is marked loaded and stamped with the current frame
  * counter gFrameCounter for LRU eviction. Returns 0 if the asset was already
  * loaded or could not be loaded (*outData is set to NULL in that case).
@@ -47,8 +47,8 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
         if (assetEntries != NULL) {
             *outData = assetEntries;
             unpack_archive_entry_sync(assetId, assetEntries, gModelArchive, gEntryUnpackReplyQueue);
-            D_8002C1B4 = assetEntries->data >> 4;
-            for (entryIndex = 0; entryIndex < D_8002C1B4; entryIndex++) {
+            gTextureBankEntryCount = assetEntries->data >> 4;
+            for (entryIndex = 0; entryIndex < gTextureBankEntryCount; entryIndex++) {
                 if (assetEntries[entryIndex].data != 0) {
                     assetEntries[entryIndex].data += ((u32)assetEntries >> 1) << 1;
                 }
@@ -57,7 +57,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
             }
             gModelCacheEntries[assetId].flags |= 1;
             gModelCacheEntries[assetId].lastUsedFrame = gFrameCounter;
-            return D_8002C1B4;
+            return gTextureBankEntryCount;
         }
         if (!evict_oldest_model_entry()) {
             *outData = NULL;

@@ -53,7 +53,7 @@ void advance_actor_body_along_vector(Player *, Boss *);
 void prepend_record_to_owner_list(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
-void func_8010D9EC(Anim *, Boss *);
+void run_actor_script_commands(Anim *, Boss *);
 void turn_actor_body_yaw_clamped(Boss *, void *);
 void update_object_rotation_matrix(Obj *);
 s32 flag_is_set(s32);
@@ -195,7 +195,7 @@ void tick_script_actor_behavior(void)
             }
             break;
         case 1:
-            func_8010D9EC(gCurrentScriptActor->anim, gCurrentScriptActor);
+            run_actor_script_commands(gCurrentScriptActor->anim, gCurrentScriptActor);
             break;
         case 2:
             retire_current_actor();
@@ -219,7 +219,7 @@ void tick_script_actor_behavior(void)
         return;
     case 2:
         gActor->flags &= ~0x8000;
-        func_8010D9EC(gCurrentScriptActor->anim, gCurrentScriptActor);
+        run_actor_script_commands(gCurrentScriptActor->anim, gCurrentScriptActor);
         break;
     case 12:
         play_random_actor_anim_until_done(2, D_80034754, 1);

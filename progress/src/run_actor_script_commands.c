@@ -37,7 +37,7 @@ void turn_body_yaw_scaled(f32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 find_nearest_reachable_node(Vec3 *, s32, s32);
 s16 find_nearest_clear_node(Vec3 *, s32, s32);
-s32 func_8010D0CC(Script *);
+s32 pop_script_stack_value(Script *);
 u8 turn_body_toward_target_point_until_in_range(Actor *, f32);
 u8 is_actor_wait_condition_met(Actor *);
 u8 turn_body_to_face_target(Actor *, Vec3 *, s32);
@@ -47,7 +47,13 @@ void prepend_record_to_owner_list(Actor *, u8 *, s32);
 void add_camera_shake(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
-s32 func_8010D9EC(Script *s, Actor *a) {
+/**
+ * Executes one tick of an actor's behaviour script: counts down its script timers and wait conditions,
+ * then runs the current command and follow-on commands until one lasts (duration 0xFE) or does not
+ * finish. Timer expiry or a satisfied wait condition advances the actor to its linked next script.
+ * Returns 1 if a script ran, 0 if there is no script/current command/object.
+ */
+s32 run_actor_script_commands(Script *s, Actor *a) {
     Vec3 g1;
     Vec3 g2;
     Vec3 b1;
@@ -232,20 +238,20 @@ s32 __repair_phase_t;
             break;
         }
         case 10:
-            func_8010D0CC(s);
+            pop_script_stack_value(s);
             break;
         case 11: {
             s32 *p = (s32 *)s->cur->arg;
-            *p = func_8010D0CC(s);
+            *p = pop_script_stack_value(s);
             s->flag = 1;
             break;
         }
         case 12:
             switch (s->state) {
             case 0:
-                a->f38 = (f32)func_8010D0CC(s);
-                a->f34 = (f32)func_8010D0CC(s);
-                a->f30 = (f32)func_8010D0CC(s);
+                a->f38 = (f32)pop_script_stack_value(s);
+                a->f34 = (f32)pop_script_stack_value(s);
+                a->f30 = (f32)pop_script_stack_value(s);
                 s->state++;
                 break;
             case 1:
@@ -259,7 +265,7 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 14:
-            t = func_8010D0CC(s);
+            t = pop_script_stack_value(s);
             a->tm[t] = s->cur->arg;
             s->flag = 1;
             break;

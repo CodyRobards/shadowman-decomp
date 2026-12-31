@@ -39,9 +39,9 @@ void mirror_texture_pixels_vertically(u8 *);
 void free_texture_heap_slots_for_owner(s32);
 s32 alloc_zeroed_memory(s32);
 
-extern u32 D_8002C1B4;
-extern s32 D_8002D1F0;
-extern s32 D_8002D1F4;
+extern u32 gTextureBankEntryCount;
+extern s32 gTextureBanksLoaded;
+extern s32 gTextureBankBytesTotal;
 extern s32 *gTextureBankStream;
 extern s32 gTexRawBuf;
 extern s32 gTextureRollScratch;
@@ -80,9 +80,15 @@ extern s32 gTexPalBuf;
     (entry)->palette = image;                                         \
     image += (entry)->width * (entry)->height * 4
 
+/**
+ * Loads one texture bank from the bank stream: reads the palette base, entry count and allocation
+ * size, allocates the ImageEntry table plus palette/image storage, then decodes each entry by type
+ * (inline indexed/RGBA, solid colour, and linked entries with optional rotate/mirror/roll transforms)
+ * and finally loads every entry's palette.
+ */
 ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     s32 paletteBase;
-    s32 cursor;
+    s32 fileCursor;
     s32 allocSize = 0;
     u16 paletteIndex;
     s32 fileLink;
@@ -104,7 +110,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     u32 repeat;
     s32 *offset;
     u32 headerMask;
-    s32 base;
+    s32 scratchBase;
     s8 *flags;
     u32 size;
 
@@ -112,7 +118,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     stream_seek_to(stream, 0, 0);
     read_stream_bytes(&paletteBase, 4, 1, stream);
     stream_seek_to(stream, (bank + 1) * 10, 0);
-    read_stream_bytes(&cursor, 4, 1, stream);
+    read_stream_bytes(&fileCursor, 4, 1, stream);
     count = (u8)stream_read_byte(stream);
     if (count == 0) {
         count = 256;
@@ -133,23 +139,23 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     tableBytes = count * sizeof(ImageEntry);
     palette = (u8 *)entries + tableBytes;
     image = palette + paletteCount * 32;
-    base = alloc_zeroed_memory(0x4E20);
-    paletteOffsets = (s32 *)(base + 0x4000);
+    scratchBase = alloc_zeroed_memory(0x4E20);
+    paletteOffsets = (s32 *)(scratchBase + 0x4000);
     clearBytes = count * 4;
-    gTextureRotationScratch = base;
-    gTextureRollScratch = base;
-    gRotatedTextureScratch = base + 0x2000;
-    gTexRawBuf = base;
-    gTexPalBuf = base + 0x3D00;
-    flags = (s8 *)(base + 0x4400);
-    transformArgs = (u8 *)(base + 0x4800);
+    gTextureRotationScratch = scratchBase;
+    gTextureRollScratch = scratchBase;
+    gRotatedTextureScratch = scratchBase + 0x2000;
+    gTexRawBuf = scratchBase;
+    gTexPalBuf = scratchBase + 0x3D00;
+    flags = (s8 *)(scratchBase + 0x4400);
+    transformArgs = (u8 *)(scratchBase + 0x4800);
     setMem((s8 *)paletteOffsets, 0, clearBytes);
     setMem(flags, 0, clearBytes);
-    D_8002D1F0++;
-    D_8002D1F4 += tableBytes + allocSize;
+    gTextureBanksLoaded++;
+    gTextureBankBytesTotal += tableBytes + allocSize;
 
     for (i = 0; i < count; i++) {
-        stream_seek_to(stream, cursor, 0);
+        stream_seek_to(stream, fileCursor, 0);
         type = stream_read_byte(stream);
         switch ((u8)type) {
         case 0:
@@ -165,13 +171,13 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
             entries[i].palette = palette;
             palette += 32;
             image += size;
-            cursor += 5 + size;
+            fileCursor += 5 + size;
             break;
         case 1:
             entries[i].type = type;
             READ_IMAGE_SIZE((&entries[i]), stream, sizeByte, 0xFFFF7FFF);
             entries[i].image.data = image;
-            cursor += decode_texture(stream, &entries[i]);
+            fileCursor += decode_texture(stream, &entries[i]);
             entries[i].palette = image;
             image += entries[i].width * entries[i].height * 4;
             break;
@@ -192,7 +198,7 @@ solidColor:
             palette += 32;
             entries[i].image.data = image;
             image += 16;
-            cursor += 3;
+            fileCursor += 3;
             break;
         case 5:
         case 6:
@@ -212,7 +218,7 @@ solidColor:
             paletteOffsets[i] = paletteIndex * 32 + paletteBase;
             entries[i].palette = palette;
             palette += 32;
-            cursor += 7;
+            fileCursor += 7;
             break;
         case 11:
         case 12:
@@ -225,7 +231,7 @@ solidColor:
             paletteOffsets[i] = paletteIndex * 32 + paletteBase;
             entries[i].palette = palette;
             palette += 32;
-            cursor += 8;
+            fileCursor += 8;
             break;
         case 13:
         case 14:
@@ -235,14 +241,14 @@ solidColor:
         case 18:
             entries[i].type = type;
             read_stream_bytes(&entries[i].image.offset, 4, 1, stream);
-            cursor += 5;
+            fileCursor += 5;
             break;
         case 19:
         case 20:
             entries[i].type = type;
             transformArgs[i] = stream_read_byte(stream);
             read_stream_bytes(&entries[i].image.offset, 4, 1, stream);
-            cursor += 6;
+            fileCursor += 6;
             break;
         case 21:
             entries[i].type = 1;
@@ -267,11 +273,11 @@ solidColor:
             }
             while (row < entries[i].width);
             }
-            cursor += 5 + entries[i].width * entries[i].height;
+            fileCursor += 5 + entries[i].width * entries[i].height;
             break;
         case 30:
             col = (u8)stream_read_byte(stream);
-            cursor += 2;
+            fileCursor += 2;
             setMem((s8 *)&entries[i], 0, col * 16);
             
             i += col - 1;
@@ -366,6 +372,6 @@ indexedWithoutHeader:
         }
     }
     free_texture_heap_slots_for_owner(gTextureRotationScratch);
-    D_8002C1B4 = count;
+    gTextureBankEntryCount = count;
     return entries;
 }

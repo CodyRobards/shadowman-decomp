@@ -73,7 +73,12 @@ extern f32 compute_life_scale(TrailObject *, f32, f32);
 #define SET_ATTR0(s0, h) { v->flag = 0; v->s = (s0); v->t = (s32)(fraction * (h)) * 64; v->color = CLR; }
 #define SET_ATTR(vp, s0, h) { p = (vp); p->flag = 0; p->s = (s0); p->t = (s32)(fraction * (h)) * 64; p->color = CLR; }
 
-void func_802B5D68(TrailObject *obj)
+/**
+ * Draws a straight tapered beam effect: a life-scaled glowing model, then a textured ribbon from start
+ * to end narrowing over 32 steps with alpha fading along its length, followed by two passes of
+ * jittered spark quads, each emitted as a textured strip.
+ */
+void draw_tapered_trail_effect(TrailObject *trail)
 {
   TrailRender render;
   TrailVec sparkBase;
@@ -112,17 +117,17 @@ void func_802B5D68(TrailObject *obj)
   f32 increment;
   f32 slope;
 
-  render.origin = obj->start;
+  render.origin = trail->start;
   render.mode = 0;
   render.scale = 180.0f;
-  render.angle = obj->angle;
+  render.angle = trail->angle;
   render.field6C = 0;
   render.field68 = 0;
-  render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
-  render.opacity = compute_life_scale(obj, 1.0f, 0.95f);
-  build_direction_matrix(&obj->direction, &render.basis);
+  render.alpha = (u32)((trail->progress / trail->duration) * 255.0f);
+  render.opacity = compute_life_scale(trail, 1.0f, 0.95f);
+  build_direction_matrix(&trail->direction, &render.basis);
   render.resource = acquireObject(D_8002C844);
-  if (render.resource != NULL && obj->flag51 == 0)
+  if (render.resource != NULL && trail->flag51 == 0)
   {
     render.renderMode = get_model(0x20, 0);
     draw_object(&render, 2, 0x46, -1);
@@ -141,13 +146,13 @@ void func_802B5D68(TrailObject *obj)
   {
     return;
   }
-  delta.x = obj->start.x - obj->end.x;
-  delta.y = obj->start.y - obj->end.y;
-  delta.z = obj->start.z - obj->end.z;
+  delta.x = trail->start.x - trail->end.x;
+  delta.y = trail->start.y - trail->end.y;
+  delta.z = trail->start.z - trail->end.z;
   step.x = delta.x * 0.03125f;
   step.y = delta.y * 0.03125f;
   step.z = delta.z * 0.03125f;
-  buildZRotationMatrix(obj->angle + 90.0f);
+  buildZRotationMatrix(trail->angle + 90.0f);
   multiply_3x4_matrices(&render.basis, gZRotationMatrix, &render.basis);
   side[0].x = D_80036E0C.x * render.basis.m[0][0] + D_80036E0C.y * render.basis.m[0][1] + D_80036E0C.z * render.basis.m[0][2];
   side[0].y = D_80036E0C.x * render.basis.m[1][0] + D_80036E0C.y * render.basis.m[1][1] + D_80036E0C.z * render.basis.m[1][2];
@@ -155,9 +160,9 @@ void func_802B5D68(TrailObject *obj)
   side[1].x = D_80036E18.x * render.basis.m[0][0] + D_80036E18.y * render.basis.m[0][1] + D_80036E18.z * render.basis.m[0][2];
   side[1].y = D_80036E18.x * render.basis.m[1][0] + D_80036E18.y * render.basis.m[1][1] + D_80036E18.z * render.basis.m[1][2];
   side[1].z = D_80036E18.x * render.basis.m[2][0] + D_80036E18.y * render.basis.m[2][1] + D_80036E18.z * render.basis.m[2][2];
-  base.x = obj->end.x - obj->start.x;
-  base.y = obj->end.y - obj->start.y;
-  base.z = obj->end.z - obj->start.z;
+  base.x = trail->end.x - trail->start.x;
+  base.y = trail->end.y - trail->start.y;
+  base.z = trail->end.z - trail->start.z;
   i = 0;
   count = 0;
   width = 80.0f;
@@ -212,7 +217,7 @@ loop1:
   alpha = 0;
   slope = 0.125f;
   accumulator = 0.0f;
-  q = obj->progress / obj->duration;
+  q = trail->progress / trail->duration;
   increment = q * 7.96875f;
   fraction = q;
 #define v ((TrailVertex *)((u8 *)vertices + k))
@@ -237,19 +242,19 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
+  emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &trail->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
   side[1].x *= 15.0f;
   side[1].y *= 15.0f;
   side[1].z *= 15.0f;
-  side[0].x -= obj->start.x;
-  side[0].y -= obj->start.y;
-  side[0].z -= obj->start.z;
-  side[1].x -= obj->start.x;
-  side[1].y -= obj->start.y;
-  side[1].z -= obj->start.z;
+  side[0].x -= trail->start.x;
+  side[0].y -= trail->start.y;
+  side[0].z -= trail->start.z;
+  side[1].x -= trail->start.x;
+  side[1].y -= trail->start.y;
+  side[1].z -= trail->start.z;
   for (pass = 0; pass < 2; pass++)
   {
     vertices = alloc_vertices(0x60);
@@ -261,11 +266,11 @@ loop1:
     step.y = delta.y * 0.03125f;
     step.z = delta.z * 0.03125f;
     noise = 70.0f;
-    sparkBase = obj->end;
-    jitter.x = obj->end.x + randomOffset(noise);
-    jitter.y = obj->end.y + randomOffset(noise);
+    sparkBase = trail->end;
+    jitter.x = trail->end.x + randomOffset(noise);
+    jitter.y = trail->end.y + randomOffset(noise);
     i = 0;
-    jitter.z = obj->end.z + randomOffset(noise);
+    jitter.z = trail->end.z + randomOffset(noise);
     do {
     left = right = jitter;
     left.x += side[0].x;
@@ -308,7 +313,7 @@ loop3:
 #define CLR color4
     alpha = 0;
     accumulator = 0.0f;
-    increment = (obj->progress / obj->duration) * 10.625f;
+    increment = (trail->progress / trail->duration) * 10.625f;
 #define v ((TrailVertex *)((u8 *)vertices + k))
     k = 0;
     do
@@ -326,6 +331,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &obj->start);
+    emit_textured_strip(vertices, count, 4, gLoadedObject + 0x30, &trail->start);
   }
 }

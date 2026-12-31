@@ -52,6 +52,13 @@ typedef struct
   s16 unk0A;
   u32 payload[12];
 } ModelAuxRecord;
+/**
+ * Loads a model (and optionally its skin/aux data) from an archive stream into a freshly allocated (or
+ * caller-supplied, flags&7==4) buffer: allocates space for its triangle/vertex/colour sections by the
+ * header counts, streams each section in, and computes shape bounds. Format 1 ('EMpc') loads raw
+ * packed sections instead. The aux 'NSK2' pass remaps the model's indices/attributes through the
+ * skin's index table. Called by ensure_model_loaded and the camera model setup.
+ */
 void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **modelOut, void **auxOut, s32 flags)
 {
   u8 *model = NULL;

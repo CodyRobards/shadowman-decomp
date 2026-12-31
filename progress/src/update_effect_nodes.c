@@ -19,7 +19,7 @@ void spawn_timed_effects_at_model_points(Rec *, s32, s32);
 void allocate_ring_effect_data(Rec *);
 void allocate_particle_effect_data(Rec *);
 void allocate_effect_timer(Rec *);
-void func_802B87E8(Rec *, s32, s32);
+void update_spinning_ring_particle_effect(Rec *, s32, s32);
 void spawn_effect_particles(Rec *, s32, s32);
 void burst_random_effects_at_position(Rec *, s32, s32);
 void spawn_effect_at_each_model_point(Rec *, s32, s32);
@@ -68,7 +68,7 @@ void update_effect_nodes(void) {
                 goto *firstJumpTable[tableIndex];
             a_1:
                 if (node->f20 == NULL) allocate_ring_effect_data(node);
-                func_802B87E8(node, node->f00, node->f08);
+                update_spinning_ring_particle_effect(node, node->f00, node->f08);
                 goto a_end;
             a_2:
                 if (node->f20 == NULL) allocate_particle_effect_data(node);
@@ -94,7 +94,7 @@ void update_effect_nodes(void) {
                 free_sound_node(node, 0);
                 goto b_end;
             b_2:
-                func_802B87E8(node, node->f00, node->f08);
+                update_spinning_ring_particle_effect(node, node->f00, node->f08);
                 goto b_end;
             b_3:
                 if (node->f20 == NULL) allocate_effect_timer(node);

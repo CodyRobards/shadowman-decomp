@@ -92,12 +92,10 @@ extern f64 fabs(f64);
 typedef struct { f32 x, y, z; } Vec3;
 
 /**
- * Updates an aiming actor: applies damage, runs its timers and the
- * line-of-sight gate, positions the fixed spotlight for kind 0x33,
- * turns the body toward the current aim target (path node or camera)
- * with a clamped yaw step, then by state moves toward its path node
- * (0), runs the aim timer (2), picks a new aim target (0x14), or
- * falls back to aiming (0xE).
+ * Updates an aiming actor: applies damage, runs its timers and the line-of-sight gate, positions the
+ * fixed spotlight for kind 0x33, turns the body toward the current aim target (path node or camera)
+ * with a clamped yaw step, then by state moves toward its path node (0), runs the aim timer (2), picks
+ * a new aim target (0x14), or falls back to aiming (0xE).
  */
 void update_actor_aim_behaviour(void) {
     Vec3 spotlightPos;
@@ -236,7 +234,7 @@ void update_actor_aim_behaviour(void) {
         body->posY += gActor->velY;
         body->posZ += gActor->velZ;
         nodeTable = gNodes;
-        targetNode = (PathNode *)(gActor->pathNodeIndex * sizeof(PathNode) + (s32)nodeTable);
+        targetNode = (PathNode *)(gActor->pathNodeIndex * sizeof(PathNode) + (intptr_t)nodeTable);
         dx = targetNode->x - body->posX;
         dy = targetNode->y - body->posY;
         dz = targetNode->z - body->posZ;

@@ -59,7 +59,7 @@ typedef struct {
 extern KindInfo D_00212078[];
 extern s32 *gLoadedObject;
 extern s32 D_80036B9C[];
-extern f32 D_800373B8[];
+extern f32 gRingHeightCycle[];
 extern RingActor *gActor;
 extern f32 gEffectDelta;
 extern u8 gFreezeUpdates;
@@ -92,7 +92,7 @@ static inline void xform(Vec3f *in, Vec3f *out, f32 *m)
   out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
+void update_spinning_ring_particle_effect(RingObj *arg0, RingActor *arg1, RingArg *arg2)
 {
   Vec3f sp30;
   Vec3f sp40;
@@ -389,9 +389,9 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           {
             queue_primitive(dl, 0, 0, 5, 0, gLoadedObject);
           }
-          if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
+          if (ring->height[ic] < (gRingHeightCycle[(ic + 1) % 3]))
           {
-            ring->height[ic] += ((D_800373B8[(ic + 1) % 3]) - ring->height[ic]) * 0.16666667f;
+            ring->height[ic] += ((gRingHeightCycle[(ic + 1) % 3]) - ring->height[ic]) * 0.16666667f;
           }
           ring->rot[ic].x += ring->vel[ic].x;
           ring->rot[ic].y += ring->vel[ic].y;
