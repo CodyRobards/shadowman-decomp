@@ -10,14 +10,14 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern float D_80045C44;
+extern float gWaveMarkerFraction;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 extern char D_80045C40[];
 extern s32 D_8007C2BC;
 
 void *func_802D4658(const void *arg0) {
-    D_80045C44 = (f32) M2C_FIELD(arg0, const f32 *, 4);
+    gWaveMarkerFraction = (f32) M2C_FIELD(arg0, const f32 *, 4);
     D_8007C2BC = 1;
     return arg0 + 8;
 }

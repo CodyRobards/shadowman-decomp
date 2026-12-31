@@ -6,7 +6,12 @@ extern u8 D_8007DBC0;
 void start_motion();
 void func_802CE214();
 
-void func_802CE188(void) {
+/**
+ * When gate byte D_8007DBC0 is 0 and input bit 0x100 was just pressed, start camera motion 0xE4 (frame
+ * 0xA, arg 0x14, slot 0) if the current camera-motion entry's flags have bit 4 set, otherwise motion
+ * 0xE1 (frame 0xA, arg 0, slot 0). Called through a pointer, so it has no direct callers.
+ */
+void start_camera_motion_on_button_press(void) {
     if (D_8007DBC0 == 0) {
         if (gCameraMotion.tab[gCameraMotion.idx].flags & 4) {
             if (gInputPressed & 0x100) {

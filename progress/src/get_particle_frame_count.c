@@ -3,17 +3,25 @@ s32 func_80230834(s32, void *);
 s32 func_802967CC(s32, void *);
 inline static char *inline_fn(char *arg0, int arg1) { return arg0 + arg1; }
 inline static s32 *inline_fn2(char *arg0) { return (s32 *) arg0; }
-s32 get_particle_frame_count(s32 arg0) {
-  char *base;
-  u8 *p;
-  s32 *q;
-  if (arg0 == 0x2F) return 1;
-  base = D_8002C2A0;
-  p = (u8 *)(base + 12 * arg0);
-  if (*(s32 *)p == 0) func_802967CC(arg0,p);
-  else func_80230834(*(s16 *)inline_fn(p,0xA),p);
-  q = inline_fn2(inline_fn(D_8002C2A0,arg0*12));
-  __repair_rows: { if (q[1] == 0) q[1] = 1; }
+
+/**
+ * Returns the frame count (entry word at +4) for a particle/effect type
+ * from the 12-byte entry table at D_8002C2A0. Type 0x2F short-circuits
+ * to 1; otherwise the entry is resolved or touched through its s16
+ * asset id at +10 (depending on whether the word at +0 is zero), a zero
+ * frame count is bumped to 1, and the count is returned.
+ */
+s32 get_particle_frame_count(s32 particleType) {
+  char *entries;
+  u8 *entryBytes;
+  s32 *entryWords;
+  if (particleType == 0x2F) return 1;
+  entries = D_8002C2A0;
+  entryBytes = (u8 *)(entries + 12 * particleType);
+  if (*(s32 *)entryBytes == 0) func_802967CC(particleType,entryBytes);
+  else func_80230834(*(s16 *)inline_fn((char *)entryBytes,0xA),entryBytes);
+  entryWords = inline_fn2(inline_fn(D_8002C2A0,particleType*12));
+  __repair_rows: { if (entryWords[1] == 0) entryWords[1] = 1; }
 if (0) goto __repair_rows;
-  return q[1];
+  return entryWords[1];
 }

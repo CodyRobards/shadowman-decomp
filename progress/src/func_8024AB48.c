@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8024E834();                            /* extern */
+M2C_UNK handle_wanted_actor_spawn();                            /* extern */
 extern s32 gWantedActorId;
 
 void func_8024AB48(void *arg0) {
     if (M2C_FIELD(arg0, s16 *, 0x14) == gWantedActorId) {
-        func_8024E834();
+        handle_wanted_actor_spawn();
     }
 }
 

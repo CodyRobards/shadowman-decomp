@@ -5,7 +5,7 @@ extern s32 gInputPressed;
 s32 start_motion();
 s32 init_effect_channel();
 
-void func_802CDAD0(void) {
+void trigger_camera_motions_at_age_thresholds(void) {
     init_effect_channel(0, 0);
     if (gCameraMotion.x >= 0x1C) {
         if (gInputPressed & 0x100) {

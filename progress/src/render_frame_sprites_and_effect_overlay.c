@@ -17,7 +17,7 @@ void func_8021F16C(s32);
 void func_8021F1E0(void);
 void build_node_display_list(void);
 void queue_sprite(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
-void func_80220A84(void);
+void reset_sprite_queue_state(void);
 void render_sprite_queue(void);
 void draw_centered_text(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
@@ -62,7 +62,7 @@ void render_frame_sprites_and_effect_overlay(void)
   gSPSetOtherMode(gDisplayListPos++,0xe2,2,1,4);
   gDPSetCombine(gDisplayListPos++,0x119623,0xFF2FFFFF);
   if (gCameraModeIndex==4 && D_8007DB7A==0 && *(u8 *)((char *)(gCurrentActorIndex*0x14+gScriptActorEntries)+0x11)) func_8021F16C(0xF);
-  build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); advance_and_draw_text_lines();
+  build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); reset_sprite_queue_state(); func_8021F1E0(); advance_and_draw_text_lines();
   if (gEffectState.overlayActive) {
     D_8007DB68.pulsePhase -= D_80052776*2;
     if ((s16)D_8007DB68.pulsePhase < 0) D_8007DB68.pulsePhase += 0xFE;

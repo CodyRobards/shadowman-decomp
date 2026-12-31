@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80000300;
+extern s32 gOsTvType;
 
 s32 func_8022D430(void) {
-    return D_80000300 != 0;
+    return gOsTvType != 0;
 }
 

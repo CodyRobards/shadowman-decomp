@@ -2,21 +2,27 @@ extern char D_80036C18[];
 s32 randomNext(void);
 void *spawn_particle(s32, s32, void *);
 
-void *spawn_scaled_particle(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 ret;
-    void *p;
+/**
+ * Spawns a particle at position with velocity base velocityBase and the fixed texture at D_80036C18,
+ * then initializes it: state byte (+0x73) = 0, size (+0xC) and scale (+0x4C) = size, duration (+0x50)
+ * and life (+0x54) = duration, texture/object id (+0x6C) = 0x1C, and frame (+0x58) = randomNext() % 3.
+ * Returns the particle, or NULL if spawning failed. Used for contact impact effects.
+ */
+void *spawn_scaled_particle(s32 position, s32 velocityBase, f32 size, f32 duration) {
+    s32 randomValue;
+    void *particle;
 
-    p = spawn_particle(arg0, arg1, D_80036C18);
-    if (p != NULL) {
-        *(u8 *)((u8 *)p + 0x73) = 0;
-        *(f32 *)((u8 *)p + 0x50) = arg3;
-        *(f32 *)((u8 *)p + 0x54) = arg3;
-        *(f32 *)((u8 *)p + 0xC) = arg2;
-        *(f32 *)((u8 *)p + 0x4C) = arg2;
-        ret = randomNext();
-        *(s32 *)((u8 *)p + 0x6C) = 0x1C;
-        *(f32 *)((u8 *)p + 0x58) = (f32)(ret % 3);
+    particle = spawn_particle(position, velocityBase, D_80036C18);
+    if (particle != NULL) {
+        *(u8 *)((u8 *)particle + 0x73) = 0;
+        *(f32 *)((u8 *)particle + 0x50) = duration;
+        *(f32 *)((u8 *)particle + 0x54) = duration;
+        *(f32 *)((u8 *)particle + 0xC) = size;
+        *(f32 *)((u8 *)particle + 0x4C) = size;
+        randomValue = randomNext();
+        *(s32 *)((u8 *)particle + 0x6C) = 0x1C;
+        *(f32 *)((u8 *)particle + 0x58) = (f32)(randomValue % 3);
     }
-    return p;
+    return particle;
 }
 

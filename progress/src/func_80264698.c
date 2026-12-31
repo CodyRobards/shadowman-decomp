@@ -16,7 +16,7 @@ extern s32 D_800458F0;
 extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern s32 gUnderwater;
-extern s32 D_8007BD90;
+extern s32 gSlotRestoreMotionPending;
 extern s32 gLevelId;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
@@ -110,7 +110,7 @@ void func_80264698(s32 mode)
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }
-    D_8007BD90 = 0;
+    gSlotRestoreMotionPending = 0;
     if (gLevels[gLevelId].kind == 1) {
         init_effect_channel(mode, 2);
         set_effect_channel_flag(mode, 0);

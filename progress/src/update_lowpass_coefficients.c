@@ -1761,6 +1761,12 @@ void alResampleNew(ALResampler *r, ALHeap *hp);
 void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
+/**
+ * Rebuilds a low-pass filter's 16 fixed-point coefficients from its cutoff frequency: the first eight
+ * taps are zero, the eighth is half the cutoff, and later taps decay by successive powers of the
+ * cutoff ratio. It also sets the complementary gain and marks the filter to reinitialise on its next
+ * sample.
+ */
 void update_lowpass_coefficients (ALLowPass *lp)
 {
     s32		i, temp;

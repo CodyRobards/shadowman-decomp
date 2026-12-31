@@ -5,11 +5,11 @@ extern E gLevels[];
 extern s32 gLevelId;
 extern char gCameraMotion[];
 extern char gCamera[];
-extern s32 D_8007BD90;
+extern s32 gSlotRestoreMotionPending;
 
-void func_802CE064(void) {
-    if (D_8007BD90 != 0) {
-        D_8007BD90 = 0;
+void restore_pending_camera_motion(void) {
+    if (gSlotRestoreMotionPending != 0) {
+        gSlotRestoreMotionPending = 0;
         init_effect_channel(0, 0);
         if (gLevels[gLevelId].x == 0) {
             start_motion(gCamera, gCameraMotion, 0xD7, 0xA, 0x28, 0);

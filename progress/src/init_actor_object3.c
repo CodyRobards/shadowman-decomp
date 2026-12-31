@@ -15,7 +15,7 @@ extern char D_80033758[];
 extern char D_80033790[];
 extern char D_800337F4[];
 extern char D_80033840[];
-extern char D_8004EC30[];
+extern char gType3FirstTable[];
 extern s16 D_8004EC26;
 extern s8 D_8004EC83;
 extern char gType3SecondTable[];
@@ -80,7 +80,7 @@ void init_actor_object3(s32 body) {
     obj->unk6C = D_8007B018[gWeaponInfo[0].unk68];
     obj->unk70 = D_800337F4;
     obj->unk130 = -1;
-    obj->unk3C = D_8004EC30;
+    obj->unk3C = gType3FirstTable;
     obj->unk44 = gType3SecondTable;
     obj->unk120 = D_80033840;
     obj->unk4A = 8;

@@ -14,7 +14,7 @@ extern s32 gTraceResult;
 extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern s32 gCamera;
-extern s32 D_8007BD90;
+extern s32 gSlotRestoreMotionPending;
 extern s32 gApproachSide;
 extern void *gApproachActor;
 extern f32 gFrameDelta;
@@ -101,13 +101,13 @@ void update_camera_approach(void)
   }
   if (gApproachSide == (-1))
   {
-    new_approach_dist = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (gFrameDelta * (*((f32 *) 0x2185A0)));
-    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = new_approach_dist;
+    new_approach_dist = (*((f32 *) (((s8 *) (&gSlotRestoreMotionPending)) + 4))) - (gFrameDelta * (*((f32 *) 0x2185A0)));
+    *((f32 *) (((s8 *) (&gSlotRestoreMotionPending)) + 4)) = new_approach_dist;
   }
   else
   {
-    new_approach_dist = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (gFrameDelta * (*((f32 *) 0x2185A4)));
-    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = new_approach_dist;
+    new_approach_dist = (*((f32 *) (((s8 *) (&gSlotRestoreMotionPending)) + 4))) + (gFrameDelta * (*((f32 *) 0x2185A4)));
+    *((f32 *) (((s8 *) (&gSlotRestoreMotionPending)) + 4)) = new_approach_dist;
   }
   if (gInputPressed & 0x80)
   {

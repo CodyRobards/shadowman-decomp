@@ -12,13 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 point_inside_expanded_box(f32 arg0, f32 arg1, f32 arg2, void *arg3, f32 arg4) {
-    s32 var_v0;
+/**
+ * Returns 1 if the point (pointX, pointY, pointZ) lies inside the axis-aligned box `box` (an
+ * AxisAlignedBox: floats [+0x00]=minX, [+0x04]=maxX, [+0x08]=minY, [+0x0C]=maxY, [+0x10]=minZ,
+ * [+0x14]=maxZ) after the box is grown by expandRadius on every side, i.e. minX < pointX+expandRadius
+ * and pointX-expandRadius < maxX, and likewise for Y and Z; otherwise returns 0. Its only caller,
+ * update_camera_underwater_state, tests the (height-adjusted) camera position against each level
+ * water-trigger record's box.
+ */
+s32 point_inside_expanded_box(f32 pointX, f32 pointY, f32 pointZ, void *box, f32 expandRadius) {
+    s32 inside;
 
-    var_v0 = 0;
-    if ((M2C_FIELD(arg3, f32 *, 0) < (arg0 + arg4)) && ((arg0 - arg4) < M2C_FIELD(arg3, f32 *, 4)) && (M2C_FIELD(arg3, f32 *, 8) < (arg1 + arg4)) && ((arg1 - arg4) < M2C_FIELD(arg3, f32 *, 0xC)) && (M2C_FIELD(arg3, f32 *, 0x10) < (arg2 + arg4)) && ((arg2 - arg4) < M2C_FIELD(arg3, f32 *, 0x14))) {
-        var_v0 = 1;
+    inside = 0;
+    if ((M2C_FIELD(box, f32 *, 0) < (pointX + expandRadius)) && ((pointX - expandRadius) < M2C_FIELD(box, f32 *, 4)) && (M2C_FIELD(box, f32 *, 8) < (pointY + expandRadius)) && ((pointY - expandRadius) < M2C_FIELD(box, f32 *, 0xC)) && (M2C_FIELD(box, f32 *, 0x10) < (pointZ + expandRadius)) && ((pointZ - expandRadius) < M2C_FIELD(box, f32 *, 0x14))) {
+        inside = 1;
     }
-    return var_v0;
+    return inside;
 }
 

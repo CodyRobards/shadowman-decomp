@@ -20,7 +20,7 @@ extern f32 gMenuWaveHeights[4][32];
 extern f32 gMenuWavePhases[4][32];
 extern f32 gMenuWaveSpeeds[4][32];
 
-void func_802DB808(u8 alpha)
+void draw_menu_wave_overlay(u8 alpha)
 {
     Vec3 top0;
     Vec3 bot0;

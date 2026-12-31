@@ -17,34 +17,43 @@ extern char D_80036D30[];
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x20, 0x24, 0x28, 0x2c], gap at: 0x14. */
-void *spawn_typed_particle(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4_in, s32 arg5, f32 arg6, s32 arg7) {
-  f32 arg4;
-    f32 temp_fv0f;
-    void *temp_v0;
-    f32 temp;
-    f32 temp2;
-  arg4 = arg4_in;
-  arg4_in = 0;
+/**
+ * Spawns a particle from spawn_particle(position, velocity, template D_80036D30) and, when the pool
+ * returns one, fills in its EffectParticle fields: particleType at +0x6C, drag at +0x5C, size at +0xC
+ * and scale at +0x4C, lifetime at duration +0x50 and life +0x54, frame at +0x58, and the flags byte at
+ * +0x72. Returns the particle, or NULL when the pool is empty. The first stores of the ROM constants
+ * at 0x215BB0/0x215BB4 (and 7 to +0x6C) are overwritten by the later volatile/final stores and are
+ * kept because matching requires that store shape. Callers pass drag 0.98, type 4 and a random frame
+ * 1..7 (
+ */
+void *spawn_typed_particle(s32 position, s32 velocity, f32 drag, f32 lifetime, f32 size, s32 particleType, f32 frame, s32 flags) {
+  f32 sizeCopy;
+    f32 defaultLifetime;
+    void *particle;
+    f32 defaultScale;
+    f32 firstConstant;
+  sizeCopy = size;
+  size = 0;
 
-    temp_v0 = spawn_particle(arg0, arg1, D_80036D30);
-    if (temp_v0 != NULL) {
-        (*(s32 *)((s8 *)temp_v0 + 0x6C)) = 7;
-        (*(f32 *)((s8 *)temp_v0 + 0x5C)) = arg2;
-        (*(f32 *)((s8 *)temp_v0 + 0xC)) = arg4;
-        temp2 = *(f32 *)0x215BB0;
-        temp = temp2;
-        temp_fv0f = temp;
-        temp = *(f32 *)0x215BB4;
-        (*(f32 *)((s8 *)temp_v0 + 0x58)) = arg6;
-        (*(s8 *)((s8 *)temp_v0 + 0x72)) = (s8) arg7;
-        { (*(f32 *)((s8 *)temp_v0 + 0x54)) = temp_fv0f; }
-        { (*(f32 *)((s8 *)temp_v0 + 0x50)) = temp_fv0f; }
-        (*(f32 *)((s8 *)temp_v0 + 0x4C)) = temp;
-        (*(volatile f32 *)((s8 *)temp_v0 + 0x4C)) = arg4;
-        (*(volatile f32 *)((s8 *)temp_v0 + 0x54)) = arg3;
-        (*(volatile f32 *)((s8 *)temp_v0 + 0x50)) = arg3;
-        (*(s32 *)((s8 *)temp_v0 + 0x6C)) = arg5;
+    particle = spawn_particle(position, velocity, D_80036D30);
+    if (particle != NULL) {
+        (*(s32 *)((s8 *)particle + 0x6C)) = 7;
+        (*(f32 *)((s8 *)particle + 0x5C)) = drag;
+        (*(f32 *)((s8 *)particle + 0xC)) = sizeCopy;
+        firstConstant = *(f32 *)0x215BB0;
+        defaultScale = firstConstant;
+        defaultLifetime = defaultScale;
+        defaultScale = *(f32 *)0x215BB4;
+        (*(f32 *)((s8 *)particle + 0x58)) = frame;
+        (*(s8 *)((s8 *)particle + 0x72)) = (s8) flags;
+        { (*(f32 *)((s8 *)particle + 0x54)) = defaultLifetime; }
+        { (*(f32 *)((s8 *)particle + 0x50)) = defaultLifetime; }
+        (*(f32 *)((s8 *)particle + 0x4C)) = defaultScale;
+        (*(volatile f32 *)((s8 *)particle + 0x4C)) = sizeCopy;
+        (*(volatile f32 *)((s8 *)particle + 0x54)) = lifetime;
+        (*(volatile f32 *)((s8 *)particle + 0x50)) = lifetime;
+        (*(s32 *)((s8 *)particle + 0x6C)) = particleType;
     }
-    return temp_v0;
+    return particle;
 }
 

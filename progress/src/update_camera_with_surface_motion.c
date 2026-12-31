@@ -22,7 +22,12 @@ extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 extern s32 gUnderwater;
 
-void func_802CCB3C(void) {
+/**
+ * Per-frame camera step reached through a table: restarts idle motion 0x2A in slot 2 unless input bit
+ * 0x80 is held, starts the surface motion when dry or near the surface, applies input scaled by the
+ * ROM constant at 0x218754, and maybe spawns a joint particle.
+ */
+void update_camera_with_surface_motion(void) {
     if (!(gInputHeld & 0x80)) {
         start_motion(&gCamera, &gCameraMotion, 0x2A, 0xA, 0x118, 2);
     }

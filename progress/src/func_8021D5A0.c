@@ -35,7 +35,7 @@ extern void submit_frame_rsp_task(void);
 extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
 extern void build_node_display_list(void);
-extern void func_80220A84(void);
+extern void reset_sprite_queue_state(void);
 extern void render_sprite_queue(void);
 extern void draw_string_at(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
@@ -96,7 +96,7 @@ void func_8021D5A0(void)
 
         begin_frame_display_lists();
         func_8021E2EC();
-        func_80220A84();
+        reset_sprite_queue_state();
         func_8021F1E0();
         poll_controller_pads();
         D_80052760 = 0;

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80103AFC();                                /* extern */
+s32 unlink_heap_block_by_id();                                /* extern */
 M2C_UNK coalesce_heap_blocks();                            /* extern */
 
 s32 memBlockFree(s32 arg0) {
     if (arg0 != 0) {
-        if (func_80103AFC() != -1) {
+        if (unlink_heap_block_by_id() != -1) {
             coalesce_heap_blocks();
             return 0;
         }

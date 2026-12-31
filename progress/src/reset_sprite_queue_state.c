@@ -1,7 +1,7 @@
 extern u16 gScreenWidth; extern u16 gScreenHeight;
 extern s32 gSpriteListHead,gSpriteCurrentBlock,gSpriteNextRecord,gSpriteDlWords,D_800569D0,gBytesPerTexel;
 extern s16 D_800569F0,D_800569F2;
-void func_80220A84(void) {
+void reset_sprite_queue_state(void) {
  gSpriteNextRecord=0; gSpriteCurrentBlock=0; gSpriteListHead=0; D_800569D0=0; gSpriteDlWords=4;
  D_800569F0=gScreenHeight*4; D_800569F2=gScreenWidth*4;
  *(f32 *)((s8 *)&gBytesPerTexel)=*(f32 *)0x200118;

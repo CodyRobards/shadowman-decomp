@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 
-void func_80299D2C(void *arg0) {
+void force_expire_effect(void *arg0) {
     f32 __repair_fzero = 0.0f;
 
     M2C_FIELD(arg0, f32 *, 0x50) = __repair_fzero;

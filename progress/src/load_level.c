@@ -8,7 +8,7 @@ s32 func_80239174();
 s32 mark_texture_entry_for_reload();
 s32 func_802429C0();
 s32 link_zone_triggers_to_objects();
-s32 func_80242B40();
+s32 load_and_spawn_zone_triggers();
 s32 load_level_object_records();
 s32 func_80260E74();
 s32 init_viewports_and_camera_ranges();
@@ -100,7 +100,7 @@ void load_level(s32 levelId) {
         link_zone_triggers_to_objects(gLevels[levelId].unkC, gLevels[levelId].unk22, gLevels[levelId].unk24);
     }
     if (gLevels[levelId].unk26 != -1) {
-        func_80242B40(gLevels[levelId].unkC, gLevels[levelId].unk26);
+        load_and_spawn_zone_triggers(gLevels[levelId].unkC, gLevels[levelId].unk26);
     }
     if (gLevels[levelId].unk20 != -1) {
         load_level_events(gLevels[levelId].unkC, gLevels[levelId].unk20);

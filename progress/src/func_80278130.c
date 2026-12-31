@@ -106,7 +106,7 @@ void advance_actor_body_along_vector();
 extern s32 D_800458F0;
 extern void *gCurrentLevel;
 extern void *gBody;
-extern u16 D_800273F2;
+extern u16 gType4FirstTableCount;
 extern u16 gType4SecondTableCount;
 extern u8 D_8004EC80[];
 extern s16 D_8004EC28;
@@ -165,7 +165,7 @@ void func_80278130(void)
         *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x10) = 0;
         update_object_rotation_matrix(gBody);
         temp_v0 = (void *)make_pointer_from_halves(gActor->field94, gActor->field92);
-        ((ActorObj *)temp_v0)->field40 = D_800273F2;
+        ((ActorObj *)temp_v0)->field40 = gType4FirstTableCount;
         ((ActorObj *)temp_v0)->field48 = gType4SecondTableCount;
         *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
         gActorObject4 = temp_v0;

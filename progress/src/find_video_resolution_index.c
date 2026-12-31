@@ -1,11 +1,11 @@
-extern s32 D_80000300;
+extern s32 gOsTvType;
 s32 find_video_resolution_index(s32 arg0, s32 arg1)
 {
     s32 v1;
     s32 a3;
     s32 a2;
     a3 = 0xF0;
-    do { a2 = D_80000300; } while (0);
+    do { a2 = gOsTvType; } while (0);
     if (a2 == 0) {
         a3 = 0x100;
     }

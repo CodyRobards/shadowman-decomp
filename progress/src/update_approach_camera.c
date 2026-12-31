@@ -28,7 +28,7 @@ extern f32 gFrameDelta;
 extern s32 gCameraMotion;
 extern Obj93 gCamera;
 extern s32 gCameraPos;
-extern s32 D_8007BD90;
+extern s32 gSlotRestoreMotionPending;
 extern s32 gApproachSide;
 extern void *gApproachActor;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])

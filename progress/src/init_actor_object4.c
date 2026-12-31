@@ -23,7 +23,7 @@ extern ActorObject4 *gActorObject4;
 extern s16 D_8004EC28;
 extern u8 D_8004EC84;
 extern s32 D_8007B018[];
-extern u8 D_800313F8[], D_8003188C[], D_800318E4[], D_8004ED60[], gType4SecondTable[], D_278900[];
+extern u8 D_800313F8[], D_8003188C[], D_800318E4[], gType4FirstTable[], gType4SecondTable[], D_278900[];
 extern ActorBodyView *gBody;
 extern ActorVec3f D_8007B0C8;
 extern ActorVec3f D_8007B0D8;
@@ -79,7 +79,7 @@ void init_actor_object4(s32 body) {
     { extern s16 D_2123D4; obj->unk78 = obj->unk7C; obj->unk6C = lookupTable[D_2123D4]; }
     obj->unk70 = D_8003188C;
     obj->unk130 = -1;
-    obj->unk3C = D_8004ED60;
+    obj->unk3C = gType4FirstTable;
     obj->unk44 = gType4SecondTable;
     obj->unk4A = 8;
     obj->unk4B = 0x32;

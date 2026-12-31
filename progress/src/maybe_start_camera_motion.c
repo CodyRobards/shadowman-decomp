@@ -7,7 +7,12 @@ extern s32 gLevelId;
 extern char gCameraMotion[];
 extern char gCamera[];
 
-void func_802CAFA0(void) {
+/**
+ * When input bit 1 is held and camera_path_clear() reports the path free, start camera motion 0x20 in
+ * slot 2 (frame 0xA, arg 0x28) if the current level's f8 variant field is 0, otherwise motion 0x1F.
+ * Called through a pointer, so it has no direct callers.
+ */
+void maybe_start_camera_motion(void) {
     if ((gInputHeld & 1) && (camera_path_clear() != 0)) {
         if (gLevels[gLevelId].f8 == 0) {
             start_motion(gCamera, gCameraMotion, 0x20, 0xA, 0x28, 2);

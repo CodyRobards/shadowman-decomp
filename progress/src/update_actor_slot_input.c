@@ -53,7 +53,7 @@ extern s32 gLevelId;
 extern RequestPair gCameraMotion;
 extern u8 gCamera;
 extern s32 gUnderwater;
-extern s32 D_8007BD90;
+extern s32 gSlotRestoreMotionPending;
 extern u8 gFreezeUpdates;
 
 /**
@@ -177,7 +177,7 @@ check_pending:
         } else {
             restore_second_slot_actor(1, 0);
             if (!(gInputHeld & 0x800)) {
-                D_8007BD90 = 1;
+                gSlotRestoreMotionPending = 1;
             }
         }
     }
@@ -189,7 +189,7 @@ check_pending:
         } else {
             restore_first_slot_actor(1, 0);
             if (!(gInputHeld & 0x800)) {
-                D_8007BD90 = 1;
+                gSlotRestoreMotionPending = 1;
             }
         }
     }
