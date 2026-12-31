@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK unlink_and_free_list_node(void *);                      /* extern */
 M2C_UNK free_object(s32);                         /* extern */
 
-void destroy_object_node(void *arg0) {
-    free_object(M2C_FIELD(arg0, const s32 *, 8));
-    unlink_and_free_list_node(arg0);
+/**
+ * Destroy one queued object node: hand the object stored at node+8 back to the object free list
+ * (free_object), then unlink the node from its doubly-linked destroy queue and push the node
+ * itself onto the free list (unlink_and_free_list_node). Called by destroy_queued_objects for
+ * every node queued for destruction during the frame.
+ */
+void destroy_object_node(void *node) {
+    free_object(*(s32 *)((s8 *)node + 8));
+    unlink_and_free_list_node(node);
 }
-

@@ -14,26 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *str_chr(u8 *arg0, s32 arg1) {
-    s32 temp_a1;
-    u8 *var_v0;
-    u8 var_v1;
+/**
+ * Finds the first occurrence of ch (masked to a byte) in the NUL-terminated string str and returns a
+ * pointer to it, or NULL if ch is not found before the terminator. The goto loop shape is kept because
+ * it is what reproduces the original instruction schedule.
+ */
+u8 *str_chr(u8 *str, s32 ch) {
+    s32 targetChar;
+    u8 *cursor;
+    u8 currentChar;
 
-    var_v0 = arg0;
-    var_v1 = *var_v0;
-    temp_a1 = arg1 & 0xFF;
-    if (var_v1 != temp_a1) {
+    cursor = str;
+    currentChar = *cursor;
+    targetChar = ch & 0xFF;
+    if (currentChar != targetChar) {
 loop_1:
-        var_v0 += 1;
-        if (var_v1 == 0) {
+        cursor += 1;
+        if (currentChar == 0) {
             return NULL;
         }
-        var_v1 = *var_v0;
-        if (var_v1 == temp_a1) {
+        currentChar = *cursor;
+        if (currentChar == targetChar) {
             /* Duplicate return node #4. Try simplifying control flow for better match */
-            return var_v0;
+            return cursor;
         }
         do { goto loop_1; } while (0);
     }
-    return var_v0;
+    return cursor;
 }

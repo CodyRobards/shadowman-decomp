@@ -44,7 +44,7 @@ void func_80260474(void);
 s32 task_is_active(s32);
 void decrement_actor_instance_count(s32);
 void retire_and_clear_slot_actors(void);
-void func_8029E488(ScriptActor *);
+void force_expire_effect_emitter(ScriptActor *);
 void spawn_slot_actor(s32, s32);
 void spawn_camera_particles_and_screen_fade(void);
 void retire_actor(void *);
@@ -106,7 +106,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
     case 4: {
         ScriptActor *actor = D_8007C850;
         actor->unk54 = 0;
-        func_8029E488(actor);
+        force_expire_effect_emitter(actor);
         return cmd->next;
     }
     case 5:

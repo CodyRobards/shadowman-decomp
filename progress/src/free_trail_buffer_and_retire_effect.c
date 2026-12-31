@@ -20,12 +20,12 @@ M2C_UNK finish_expired_effect(void *);                      /* extern */
  * id at +0xC) if it has one, then finishes the expired effect, which stops its looped sound and moves
  * it to the free list. Called by update_trail_effect when the effect speed reaches zero.
  */
-void free_trail_buffer_and_retire_effect(void *effect) {
+void free_trail_buffer_and_retire_effect(void *effectOwner) {
     s32 trailBufferBlockId;
 
-    trailBufferBlockId = M2C_FIELD(effect, s32 *, 0xC);
+    trailBufferBlockId = M2C_FIELD(effectOwner, s32 *, 0xC);
     if (trailBufferBlockId != 0) {
         memBlockFree(trailBufferBlockId);
     }
-    finish_expired_effect(effect);
+    finish_expired_effect(effectOwner);
 }

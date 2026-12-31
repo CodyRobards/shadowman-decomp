@@ -12,22 +12,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002C250;
+extern s32 gDisplayListRemainingUnits;
 extern s32 gDisplayListCursor;
 
-s32 alloc_display_list(s32 arg0) {
-    s32 *__base_D_800569B8;
-    s32 temp_a2;
-    s32 var_a1;
+/**
+ * Bump-allocates units 8-byte display-list words from the current frame's display-list buffer: if
+ * remainingAfterAlloc (gDisplayListRemainingUnits minus units) is at least 2, returns the old
+ * gDisplayListCursor address, advances the cursor by units*8, and stores the reduced remaining count;
+ * otherwise returns 0 without allocating.
+ */
+s32 alloc_display_list(s32 units) {
+    s32 *cursorPtr;
+    s32 remainingAfterAlloc;
+    s32 result;
 
-    temp_a2 = D_8002C250 - arg0;
-    var_a1 = 0;
-    if (temp_a2 >= 2) {
-        __base_D_800569B8 = &gDisplayListCursor;
-        var_a1 = (*__base_D_800569B8);
-        D_8002C250 = temp_a2;
-        (*__base_D_800569B8) = var_a1 + (arg0 * 8);
+    remainingAfterAlloc = gDisplayListRemainingUnits - units;
+    result = 0;
+    if (remainingAfterAlloc >= 2) {
+        cursorPtr = &gDisplayListCursor;
+        result = (*cursorPtr);
+        gDisplayListRemainingUnits = remainingAfterAlloc;
+        (*cursorPtr) = result + (units * 8);
     }
-    return var_a1;
+    return result;
 }
 

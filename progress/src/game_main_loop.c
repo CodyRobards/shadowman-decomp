@@ -17,7 +17,7 @@ typedef struct {
     s8 mode;
 } DebugPlayer;
 
-extern u32 func_801040A0(void);
+extern u32 sum_used_heap_block_sizes(void);
 extern s32 count_heap_blocks(void);
 extern void snapshot_heap_block_lists(void);
 extern void copy_tlb_page_manager_stats(DebugStats *);
@@ -32,7 +32,7 @@ extern void init_game_systems(void);
 extern void begin_frame_display_lists(void);
 extern void finish_frame_rsp_task(void);
 extern void submit_frame_rsp_task(void);
-extern void func_8021E2EC(void);
+extern void reset_frame_display_list_allocator(void);
 extern void func_8021F1E0(void);
 extern void build_node_display_list(void);
 extern void reset_sprite_queue_state(void);
@@ -95,7 +95,7 @@ void game_main_loop(void)
         void *identity;
 
         begin_frame_display_lists();
-        func_8021E2EC();
+        reset_frame_display_list_allocator();
         reset_sprite_queue_state();
         func_8021F1E0();
         poll_controller_pads();
@@ -140,13 +140,13 @@ void game_main_loop(void)
             u32 time;
             s32 rate;
             if (gCameraModeIndex == 2 || gCameraModeIndex == 5 || gCameraModeIndex == 4) {
-                time = func_801040A0() >> 10;
+                time = sum_used_heap_block_sizes() >> 10;
                 rate = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
                              time, rate, gActiveModelId, gFrameTicks);
             } else {
-                time = func_801040A0() >> 10;
+                time = sum_used_heap_block_sizes() >> 10;
                 rate = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,

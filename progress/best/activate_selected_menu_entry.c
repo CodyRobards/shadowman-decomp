@@ -3,7 +3,7 @@ extern Rec gMenuEntries[];
 extern u8 gMenuCursorIndex;
 extern u8 gMenuLevelModeMask;
 extern u8 gCurrentViewChanged;
-extern void *D_80074C44;
+extern void *gPendingView;
 extern void *gCurrentView;
 extern u8 D_0025FB78[];
 extern u8 D_0025E928[];
@@ -31,7 +31,7 @@ void activate_selected_menu_entry(s32 arg0)
         case 4: open_menu_entry_screen(gKind4MenuEntryDesc); return;
         case 5: case 16: case 17: case 28: return;
         case 29:
-          D_80074C44 = D_0025FB78;
+          gPendingView = D_0025FB78;
           gCurrentViewChanged = 1;
           gCurrentView = D_0025E928;
           return;

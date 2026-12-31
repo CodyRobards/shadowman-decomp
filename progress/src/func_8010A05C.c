@@ -25,7 +25,7 @@ extern u32 gLevelId;
 extern u8 gCameraPos[];
 
 void send_audio_sound_request(s32, s16, s32, s32);
-s32 func_80108B80(void);
+s32 is_music_playing_or_queued(void);
 s32 playSound(s16, s32, s32);
 void stop_sound_voice(s32);
 s32 flag_is_set(s32);
@@ -59,7 +59,7 @@ void func_8010A05C(void)
 
     if (D_800458F0) return;
     if (D_8001FDF2) {
-        if (func_80108B80()) return;
+        if (is_music_playing_or_queued()) return;
         send_audio_sound_request(0x14, D_8007336A, 0, 0x7F);
         D_8001FDF2 = 0;
     }
@@ -69,15 +69,15 @@ void func_8010A05C(void)
     goto Lend;
 L0:
     if (flag_is_set(0x7F)) {
-        if ((s16)D_8004DF18 != 0x14 && func_80108B80()) goto Lend;
+        if ((s16)D_8004DF18 != 0x14 && is_music_playing_or_queued()) goto Lend;
         send_audio_sound_request(0x14, 0x16, 0, 0x7F);
     } else {
-        if (func_80108B80()) goto Lend;
+        if (is_music_playing_or_queued()) goto Lend;
         send_audio_sound_request(0x14, 0x14, 0, 0x7F);
     }
     goto Lend;
 L1:
-    if (!func_80108B80()) {
+    if (!is_music_playing_or_queued()) {
         if (++D_8004E058.frames < 11) goto Lend;
         D_8004E058.frames = 0;
         if (gAreaId == 3) {
@@ -131,7 +131,7 @@ L1:
     }
     goto Lend;
 L2:
-    if (!func_80108B80()) {
+    if (!is_music_playing_or_queued()) {
         f32 position;
         if (++D_8004E058.frames < 11) goto Lend;
         position = D_8004E05C;
@@ -160,7 +160,7 @@ L2:
     }
     goto Lend;
 L3:
-    if (!D_8004E050 || func_80108B80()) goto Lend;
+    if (!D_8004E050 || is_music_playing_or_queued()) goto Lend;
     switch (D_8004E050) {
     case 1:
         break;
@@ -174,7 +174,7 @@ L3:
     D_8004E050 = 0;
     goto Lend;
 L4:
-    if (!D_8004E050 || func_80108B80()) goto Lend;
+    if (!D_8004E050 || is_music_playing_or_queued()) goto Lend;
     switch (D_8004E050) {
     case 1:
         send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
@@ -186,12 +186,12 @@ L4:
     D_8004E050 = 0;
     goto Lend;
 L5:
-    if (!D_8004E050 || func_80108B80()) goto Lend;
+    if (!D_8004E050 || is_music_playing_or_queued()) goto Lend;
     send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L6:
-    if (func_80108B80()) goto Lend;
+    if (is_music_playing_or_queued()) goto Lend;
     if (D_8004E050) {
         send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
@@ -201,20 +201,20 @@ L6:
     goto Lend;
 L7:
     if (D_8004E050) {
-        if (func_80108B80()) goto Lend;
+        if (is_music_playing_or_queued()) goto Lend;
         send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
-    } else if (flag_is_set(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
+    } else if (flag_is_set(0xA8) && (s16)D_8004DF18 == 0x1F && !is_music_playing_or_queued()) {
         send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;
 L8:
-    if (!D_8004E050 || func_80108B80()) goto Lend;
+    if (!D_8004E050 || is_music_playing_or_queued()) goto Lend;
     send_audio_sound_request(0x14, 0x39, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L19:
-    if (!D_8004E050 || func_80108B80()) goto Lend;
+    if (!D_8004E050 || is_music_playing_or_queued()) goto Lend;
     send_audio_sound_request(0x14, 0x27, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void point_in_trigger_volume(f32, f32, f32);
 void apply_actor_damage(void);
 void turn_body_yaw(f32);
-void *func_802737A4(void);
+void *get_valid_actor_target(void);
 void accumulate_actor_velocity_and_move(void);
 void update_actor_vertical_velocity(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
@@ -77,7 +77,7 @@ void func_8027FCC0(void) {
 s32 __repair_result_mode;
 
     apply_actor_damage();
-    gVerticalSpeedMode = func_802737A4();
+    gVerticalSpeedMode = get_valid_actor_target();
     if (gVerticalSpeedMode == NULL && gActor->scanTicks-- <= 0) {
         p8007AFF8 = gActor;
         p8007AFF8->scanTicks = 20;

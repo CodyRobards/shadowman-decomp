@@ -7,7 +7,7 @@ extern Triple gParticleVelBase;
 extern char D_80036C10[];
 Obj *spawn_particle(s32, s32, char *);
 void allocate_particle_pool(s32);
-void func_80260850(Obj *, s32);
+void add_object_to_entry_table(Obj *, s32);
 void update_trail_random_offsets(Obj *, f32);
 
 /**
@@ -32,7 +32,7 @@ Obj *spawn_particle_with_base_velocity(s32 templateId, f32 scale, s32 entryKey) 
     particle->unk4C = scale;
     particle->unk58 = 0;
     particle->unk5C = 0;
-    func_80260850(particle, entryKey);
+    add_object_to_entry_table(particle, entryKey);
     particle->unk58 = 0;
     particle->unk54 = *(f32 *)0x215D28;
     particle->unk50 = *(f32 *)0x215D2C;

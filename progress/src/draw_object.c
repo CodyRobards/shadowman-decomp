@@ -6,7 +6,7 @@ s32 multiply_3x4_matrices(s32, void *, s32);
 s32 multiply_matrix(void *, s32 *, void *);
 s32 anglesToMatrix(void *, void *);
 s32 buildRotationMatrix(void *, s32 *);
-void func_8025DD0C(s32, u8);
+void apply_model_alpha(s32, u8);
 void apply_model_color(s32);
 extern s32 gLoadedObject;
 extern s32 gView;
@@ -55,7 +55,7 @@ void draw_object(void *object, s32 flags, s32 arg2, s32 modelIndex)
     *((f32 *) (((char *) objectMatrix) + 0x18)) *= scale;
     *((f32 *) (((char *) objectMatrix) + 0x1C)) *= scale;
     *((f32 *) (((char *) objectMatrix) + 0x20)) *= scale;
-    func_8025DD0C(*((s32 *) (((char *) object) + 0x64)), *((u8 *) (((char *) object) + 0x70)));
+    apply_model_alpha(*((s32 *) (((char *) object) + 0x64)), *((u8 *) (((char *) object) + 0x70)));
     if (flags & 4)
     {
       apply_model_color(*((s32 *) (((char *) object) + 0x64)));

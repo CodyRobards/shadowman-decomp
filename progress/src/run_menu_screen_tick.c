@@ -20,7 +20,7 @@ extern M2C_UNK D_25FB40;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
 extern M2C_UNK *gCurrentView;
-extern M2C_UNK *D_80074C44;
+extern M2C_UNK *gPendingView;
 
 /**
  * Per-frame update for the item-select menu view (called through a view pointer, not directly): polls
@@ -32,7 +32,7 @@ void run_menu_screen_tick(void) {
     update_menu_cursor_and_selection();
     drawMenuScreen();
     if (gInputPressed & 0x2000) {
-        D_80074C44 = &gMainView;
+        gPendingView = &gMainView;
         gCurrentViewChanged = 1;
         gCurrentView = &D_25FB40;
     }

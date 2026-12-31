@@ -13,14 +13,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK for_each_flagged_object(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_2363A0;
-extern M2C_UNK gPlaneNormalY;
-extern s32 D_8005EA58;
+extern M2C_UNK D_2363A0;                                     /* maybe_add_model_contacts callback */
+extern void *gSphereQueryCenter;
+extern s32 gSphereQueryRadius;
 
-s32 gather_sphere_contacts(s32 arg0, s32 arg1) {
-    D_8005EA58 = arg0;
-    M2C_FIELD(&gPlaneNormalY, s32 *, 4) = arg1;
+/**
+ * Start a sphere collision query: stash the query center (a body or camera position) and the
+ * sphere radius (passed as f32 bits in an s32) in the query globals at 0x8005EA54/0x8005EA58,
+ * then visit every flagged object with maybe_add_model_contacts, which reads those globals and
+ * returns contacts for objects in range. Always returns 1; callers ignore the result.
+ */
+s32 gather_sphere_contacts(void *center, s32 radiusBits) {
+    gSphereQueryCenter = center;
+    gSphereQueryRadius = radiusBits;
     for_each_flagged_object(&D_2363A0);
     return 1;
 }
-

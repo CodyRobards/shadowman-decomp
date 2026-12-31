@@ -12,20 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 clamp_f32_symmetric(f32 arg0) {
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    f32 var_fv0;
+/**
+ * Clamps value symmetrically to +/-limit, where limit is the float constant stored at ROM address
+ * 0x214288: values below -limit become -limit and values above limit become limit. Used by the
+ * spawn-effect-toward-camera helpers to bound a velocity component.
+ */
+f32 clamp_f32_symmetric(f32 value) {
+    f32 limit;
+    f32 negLimit;
+    f32 clampedValue;
 
-    temp_fv0f = *(f32 *)0x214288;
-    var_fv0 = arg0;
-    temp_fv1 = -temp_fv0f;
-    if (var_fv0 < temp_fv1) {
-        var_fv0 = temp_fv1;
+    limit = *(f32 *)0x214288;
+    clampedValue = value;
+    negLimit = -limit;
+    if (clampedValue < negLimit) {
+        clampedValue = negLimit;
     }
-    if (temp_fv0f < var_fv0) {
-        var_fv0 = temp_fv0f;
+    if (limit < clampedValue) {
+        clampedValue = limit;
     }
-    return var_fv0;
+    return clampedValue;
 }
 

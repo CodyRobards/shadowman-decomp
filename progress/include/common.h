@@ -1439,3 +1439,72 @@ typedef struct ShadowmanSoundTableEntry {
     ShadowmanSoundIdRemap idRemap1;
     ShadowmanSoundIdRemap idRemap2;
 } ShadowmanSoundTableEntry;
+
+/* One hidden button-code (cheat) sequence, 12 bytes: a table of the pad codes to press
+ * in order, the gate button that must be held, and how far through the table progress is.
+ * There are two of them (gButtonCodeSequences); completing one toggles the matching
+ * gButtonCodeToggleFlags slot. See update_button_code_sequences. */
+struct ButtonCodeSequenceState {
+    s32 *codes;          /* +0x00 code table (s32 pad codes); 0xFFFF ends the sequence */
+    u32 pad04;           /* +0x04 not touched by update/reset_button_code_sequences */
+    u16 gateMask;        /* +0x08 gate button bit that must match */
+    u16 sequenceProgress; /* +0x0A index of the next expected code */
+};
+
+/* Music sequencer state at gMusicState (the layout update_music,
+ * queue_music_track and is_music_playing_or_queued share):
+ *   state         sequencer phase: 0 idle, 1 playing, 2 stopping, 3 stopping, 4 starting
+ *   sound         sound-player voice slot for the music stream
+ *   command       pending one-shot music command (MusicCommand in update_music), or NULL
+ *   stream        stream id opened for the current track
+ *   volume        applied output volume; requestedVolume is the target before
+ *                 the global volume scaling
+ *   loop          1 when the current track loops, 0 for a one-shot command track
+ *   track         track currently playing/loaded, -1 = none
+ *   queuedTrack   track queued to play next, -1 = none; queuedVolume/fadeTime/
+ *                 fadeLeft/repeats are its volume, fade-out time and remaining
+ *                 repeats (-1 = loop forever), set by queue_music_track */
+typedef struct ShadowmanMusicState {
+    u32 state;
+    s16 sound;
+    u8 pad06[2];
+    void *command;
+    s32 stream;
+    s16 volume;
+    s16 requestedVolume;
+    s16 loop;
+    s16 track;
+    s16 queuedTrack;
+    u16 queuedVolume;
+    s16 fadeTime;
+    s16 fadeLeft;
+    s16 repeats;
+} ShadowmanMusicState;
+
+/* Libultra save filter (al_save_param's setParam handler): the AudioFilter
+ * header (source at +0x00, handler at +0x04, setParam at +0x08), then the
+ * DRAM output buffer word at +0x14 that param 6 (SET_DRAM) stores into.
+ * Param 1 (AUDIO_FILTER_SET_SOURCE) stores the new source filter at +0x00. */
+#define AUDIO_FILTER_SET_DRAM 6
+typedef struct AudioSaveFilter AudioSaveFilter;
+struct AudioSaveFilter {
+    AudioFilter *source;
+    void *handler;
+    s32 (*setParam)(AudioFilter *, s32, void *);
+    u8 pad0C[8];
+    void *dram;
+};
+
+/* Stored channel command (24 bytes), the message layout queue_camera_command
+ * builds for the channel handler: type, reply, channel, then three float
+ * parameters. queue_stored_camera_command forwards channel + params from
+ * this saved copy (type/reply are rebuilt when queued).
+ * Declare `extern StoredChannelCommand gStoredChannelCommand;` locally. */
+typedef struct StoredChannelCommand {
+    s32 type;
+    s32 reply;
+    s32 channel;
+    f32 paramX;
+    f32 paramY;
+    f32 paramZ;
+} StoredChannelCommand;

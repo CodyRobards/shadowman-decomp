@@ -1,8 +1,8 @@
-extern char D_8005EA54[];
+extern char gSphereQueryRadius[];
 void add_model_contacts_near_point(s32, s32, void *);
 extern s32 D_8002D320;
 extern s32 gPlaneNormalY;
-extern s32 D_8005EA58;
+extern s32 gSphereQueryCenter;
 extern s32 gContactEntries;
 extern s32 gContactEntryCount;
 
@@ -19,7 +19,7 @@ void maybe_add_model_contacts(int unusedArg0, void *object) {
 
     objectFlags = *(u16 *)((s8 *)object + 0x7E);
     if ((objectFlags & 1) && (!(objectFlags & 0x200) || (D_8002D320 == 0))) {
-        add_model_contacts_near_point(D_8005EA58, *(s32 *)((s8 *)&D_8005EA54), object);
+        add_model_contacts_near_point(gSphereQueryCenter, *(s32 *)((s8 *)&gSphereQueryRadius), object);
         contactEntry = &gContactEntries;
         contactEntry[gContactEntryCount * 3] = -1;
     }

@@ -1,6 +1,6 @@
 extern struct { u8 pad[0x8C]; u8 a; u8 b; s32 c; } gEffectState;
-extern s32 D_8007E078;
-void func_802295E8(void);
+extern s32 gPendingNextMenuPage;
+void queue_next_menu_if_not_transitioning(void);
 void request_menu_stack_pop_or_finish(void);
 
 void func_802DAEE8(void) {
@@ -23,9 +23,9 @@ u16 func_802DEC54(u8 *p, s32 n) {
     return sum;
 }
 
-void func_802D9620(void) {
-    if (D_8007E078 != 0) {
-        func_802295E8();
+void queue_pending_next_menu_or_pop_back(void) {
+    if (gPendingNextMenuPage != 0) {
+        queue_next_menu_if_not_transitioning();
     } else {
         request_menu_stack_pop_or_finish();
     }

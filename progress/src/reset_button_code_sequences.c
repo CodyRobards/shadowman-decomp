@@ -1,11 +1,16 @@
-extern struct { char pad[0xA]; s16 f; } D_8002D270[];
+extern struct ButtonCodeSequenceState gButtonCodeSequences[];
 extern char gButtonCodeToggleFlags[];
 
+/**
+ * Clears both hidden button-code sequences: each slot's toggle flag in
+ * gButtonCodeToggleFlags and its entry's sequenceProgress in gButtonCodeSequences
+ * are reset to 0. Called from init_game_systems at startup; the sequences are then
+ * advanced by update_button_code_sequences.
+ */
 void reset_button_code_sequences(void) {
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        gButtonCodeToggleFlags[i] = 0;
-        D_8002D270[i].f = 0;
+    s32 slot;
+    for (slot = 0; slot < 2; slot++) {
+        gButtonCodeToggleFlags[slot] = 0;
+        gButtonCodeSequences[slot].sequenceProgress = 0;
     }
 }
-

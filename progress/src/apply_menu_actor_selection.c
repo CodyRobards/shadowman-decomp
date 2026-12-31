@@ -25,7 +25,7 @@ typedef struct
 extern Rec gMenuEntries[];
 extern s8 menuActorEntry[];
 extern u8 gCurrentViewChanged;
-extern s32 D_80074C44;
+extern s32 gPendingView;
 extern s32 gCurrentView;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
@@ -52,7 +52,7 @@ void apply_menu_actor_selection(void)
   s32 levelMode;
   set_pending_other_mode_l_bit_0x40();
   gCurrentViewChanged = 1;
-  gCurrentView = D_80074C44;
+  gCurrentView = gPendingView;
   call_effect_channel_handler(4, -0x7530);
   if (gMenuEntries[menuActorEntry[0]].unk0 != D_8002DBD4)
   {

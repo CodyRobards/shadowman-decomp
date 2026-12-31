@@ -13,17 +13,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
+/**
+ * Libultra heap initialisation: aligns the start address up to 16 bytes into heap+0, stores the size
+ * at heap+8, clears heap+0xC, and sets the allocation cursor at heap+4 to the aligned base. Called
+ * once by init_audio_system over the audio heap block.
+ */
+void alHeapInit(void *heap, s32 baseAddr, s32 size) {
+    s32 alignPadding;
 
-    temp_v1 = 0x10 - (arg1 & 0xF);
-    if (temp_v1 != 0x10) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);
+    alignPadding = 0x10 - (baseAddr & 0xF);
+    if (alignPadding != 0x10) {
+        M2C_FIELD(heap, s32 *, 0) = (s32) (baseAddr + alignPadding);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(heap, s32 *, 0) = baseAddr;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(heap, s32 *, 8) = size;
+    M2C_FIELD(heap, s32 *, 0xC) = 0;
+    M2C_FIELD(heap, s32 *, 4) = (s32) M2C_FIELD(heap, s32 *, 0);
 }
 

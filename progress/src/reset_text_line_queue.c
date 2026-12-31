@@ -12,23 +12,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gTextLineQueue;
+/* One queued line of the on-screen text box (4 slots in a ring, as in
+ * queue_next_text_line): text and its source node, the character offset
+ * drawn from, and the wrapped length of the next line. */
+typedef struct {
+    u8 *text;
+    void *node;
+    u32 charOffset;
+    u32 nextLineOffset;
+} TextLineQueueEntry;
+
+extern TextLineQueueEntry gTextLineQueue[];
 extern s32 gTextLineQueueDrawIndex;
 extern s32 gTextLineQueueCurrentIndex;
 
+/**
+ * Clears the text pointer and character offset of all four text-line queue slots, then resets the ring indices: draw index to 0 and current index to 3, so the next queued line lands in slot 0.
+ */
 void reset_text_line_queue(void) {
-    M2C_UNK *var_v1;
-    s32 var_a0;
+    TextLineQueueEntry *entry;
+    s32 entryIndex;
 
-    var_a0 = 0;
-    var_v1 = &gTextLineQueue;
+    entryIndex = 0;
+    entry = gTextLineQueue;
     do {
-        M2C_FIELD(var_v1, s32 *, 0) = 0;
-        M2C_FIELD(var_v1, s32 *, 8) = 0;/*__repair_loop_weight*/do {
-        var_a0 += 1;} while (0);
-        var_v1 += 4;
-    } while (var_a0 < 4);
+        entry->text = NULL;
+        entry->charOffset = 0;/*__repair_loop_weight*/do {
+        entryIndex += 1;} while (0);
+        entry += 1;
+    } while (entryIndex < 4);
     gTextLineQueueDrawIndex = 0;
     gTextLineQueueCurrentIndex = 3;
 }
-

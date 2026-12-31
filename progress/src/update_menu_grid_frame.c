@@ -21,12 +21,12 @@ extern M2C_UNK D_25E928;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
 extern M2C_UNK *gCurrentView;
-extern M2C_UNK *D_80074C44;
+extern M2C_UNK *gPendingView;
 
 /**
  * Per-frame update of the menu grid view: refreshes input state and frame timing, handles grid input
  * and draws the grid with its cursor/detail text. If pressed bit 0x2000 is set it switches away,
- * pointing D_80074C44 at D_25D6EC and gCurrentView at D_25E928 and flagging the view as changed.
+ * pointing gPendingView at D_25D6EC and gCurrentView at D_25E928 and flagging the view as changed.
  */
 void update_menu_grid_frame(void) {
     update_input_state();
@@ -34,7 +34,7 @@ void update_menu_grid_frame(void) {
     handle_menu_grid_input();
     draw_menu_grid_and_detail();
     if (gInputPressed & 0x2000) {
-        D_80074C44 = &D_25D6EC;
+        gPendingView = &D_25D6EC;
         gCurrentViewChanged = 1;
         gCurrentView = &D_25E928;
     }

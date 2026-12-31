@@ -1,11 +1,16 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct ListNode { struct ListNode *next; struct ListNode *prev; } ListNode;
 
-void move_node_to_list_tail(void *arg0, void **arg1) {
-    *(*(void ***)((char *)(arg0) + 4)) = (*(void **)((char *)(arg0) + 0));
-    (*(void ***)((char *)((*(void **)((char *)(arg0) + 0))) + 4)) = (void **) (*(void ***)((char *)(arg0) + 4));
-    (*(void **)((char *)(arg0) + 0)) = (void *) *arg1;
-    (*(void ***)((char *)(arg0) + 4)) = arg1;
-    (*(void **)((char *)(*arg1) + 4)) = arg0;
-    *arg1 = arg0;
+/**
+ * Unlinks node from its doubly-linked list (next at +0, prev at +4) and inserts it at the head
+ * slot *listHeadSlot of the destination list, whose head-word address serves as the sentinel
+ * predecessor. Callers pass the current head-slot pointers held for the actor retire/destroy
+ * queues and the sound task lists.
+ */
+void move_node_to_list_tail(ListNode *node, ListNode **listHeadSlot) {
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    node->next = *listHeadSlot;
+    node->prev = (ListNode *) listHeadSlot;
+    (*listHeadSlot)->prev = node;
+    *listHeadSlot = node;
 }
-

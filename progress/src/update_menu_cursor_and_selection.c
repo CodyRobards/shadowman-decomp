@@ -18,7 +18,7 @@ extern s32 *gCurrentView;
 extern u8 menuCursorCol;
 extern u8 menuCursorRow;
 extern u8 menuSelection;
-extern s32 *D_80074C44;
+extern s32 *gPendingView;
 extern s32 gAltViewActive;
 extern s32 gCameraModeIndex;
 extern s32 gCameraMotion;
@@ -77,12 +77,12 @@ void update_menu_cursor_and_selection(void)
         gQueuedInput = 0;
         gInputPressed = 0;
         call_effect_channel_handler(4, -0x7530);
-        D_80074C44 = &D_25D6EC;
+        gPendingView = &D_25D6EC;
         gCurrentViewChanged = 1;
         gCurrentView = &D_25FB40;
       }
     } else if (menuSelection == 0x13) {
-      D_80074C44 = &gMainView;
+      gPendingView = &gMainView;
       gCurrentViewChanged = 1;
       gCurrentView = &D_25FB40;
     }

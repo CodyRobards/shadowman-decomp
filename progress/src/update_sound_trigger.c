@@ -3,7 +3,7 @@ typedef struct { char pad[8]; S *p; } Obj;
 typedef struct { f32 x, y, z; } P;
 typedef struct { char pad0[6]; u8 unk6; char pad7[0x85]; u8 unk8C; } G;
 s32 point_inside_box(f32, f32, f32, void *);
-s32 func_80108B80(void);
+s32 is_music_playing_or_queued(void);
 void send_audio_sound_request(s32, s32, s32, s32);
 void unlink_and_free_list_node(void *);
 extern s32 gUpdateFlags, D_800458F0, gLevelId;
@@ -42,7 +42,7 @@ La:
         D_8004DF40 = zone->id;
         goto Lend;
 Lb:
-        if (func_80108B80() && (D_8004DF18 == 1 || D_8004DF18 == 0x33 || D_8004DF18 == 0x45)) {
+        if (is_music_playing_or_queued() && (D_8004DF18 == 1 || D_8004DF18 == 0x33 || D_8004DF18 == 0x45)) {
             goto Lend;
         }
 Ldef:

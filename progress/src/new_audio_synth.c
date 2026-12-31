@@ -4312,7 +4312,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         pvoice->channelKnob   = (ALFilter *)&pvoice->envmixer;
     }
 
-    func_801131C0(saveFilter, AL_FILTER_SET_SOURCE, synth->mainBus);
+    al_save_param(saveFilter, AL_FILTER_SET_SOURCE, synth->mainBus);
 
     paramArray = alloc_from_heap(0, 0,( heap ),(  config->maxUpdates ),(  sizeof(ALParam) )) ;
     synth->paramList = 0;

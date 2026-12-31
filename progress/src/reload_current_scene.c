@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x16]; s16 state; u8 pad18; s8 sceneObjectId; } S75510;
 typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 viewData[12]; } SBF58;
 typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;
 void send_audio_sound_request(s32, s16, s32, s32);
-s32 func_80108B80(void);
+s32 is_music_playing_or_queued(void);
 void waitPiDmaDone(void);
 void restore_default_camera_pointers(void);
 void free_texture_heap_slots_for_owner(s32);
@@ -50,7 +50,7 @@ extern u8 gGameMode;
  * restore_default_camera_pointers/clear_object_type_subobject_fields are reset, and any queued script state
  * is stopped (free_texture_heap_slots_for_owner) before sweep_texture_slots(1) runs.
  *
- * If no music is queued or playing (func_80108B80() == 0) the saved
+ * If no music is queued or playing (is_music_playing_or_queued() == 0) the saved
  * asset is restarted with music command 0x32, then cleared.
  * Finally the current actor's callback runs (with a second script
  * stop in game modes 4/5), and the pending entry indexed by
@@ -97,7 +97,7 @@ s32 reload_current_scene(void) {
         gScriptQueueState = 0;
     }
     sweep_texture_slots(1);
-    if (func_80108B80() == 0) {
+    if (is_music_playing_or_queued() == 0) {
         send_audio_sound_request(0x32, D_8007BF56, 1, 0x7F);
     }
     D_8007BF54 = -1;

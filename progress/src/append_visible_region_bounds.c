@@ -1,27 +1,19 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern M2C_UNK gVisibleRegionBounds;
+extern s32 *gVisibleRegionBounds[];
 extern s16 gVisibleRegionBoundsCount;
+/**
+ * Record a visible region's bounds pointer (region+0xC, passed by the BSP
+ * traversal in traverse_bsp_collect_faces/traverse_bsp_collect_all_faces):
+ * if fewer than 0x80 entries are recorded, append it at
+ * gVisibleRegionBounds[count] and bump the count. The (u16) cast on the
+ * increment is load-bearing: it is what makes the compiler reload the count
+ * unsigned (lhu) for the increment while the bounds check reads it signed (lh).
+ */
+void append_visible_region_bounds(s32 *regionBounds) {
+    s16 boundsIndex;
 
-void append_visible_region_bounds(s32 arg0) {
-    s16 temp_a1;
-
-    temp_a1 = gVisibleRegionBoundsCount;
-    if (temp_a1 < 0x80) {
+    boundsIndex = gVisibleRegionBoundsCount;
+    if (boundsIndex < 0x80) {
         gVisibleRegionBoundsCount = (u16) gVisibleRegionBoundsCount + 1;
-        (&gVisibleRegionBounds)[temp_a1] = arg0;
+        gVisibleRegionBounds[boundsIndex] = regionBounds;
     }
 }
-

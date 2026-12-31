@@ -12,23 +12,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void register_model_cache_ref(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    u32 var_v1;
-    void *var_a0;
+/**
+ * Registers callerPtr in a model-cache entry's reference array (eight s32 slots at +8 in the 0x28-byte
+ * gModelCacheEntries entry): if callerPtr is already listed, does nothing; otherwise writes it into
+ * the first empty (zero) slot so cache eviction can clear that caller later. If all eight slots hold
+ * other callers, the caller is not registered.
+ */
+void register_model_cache_ref(void *entry, s32 callerPtr) {
+    s32 refPtr;
+    u32 slotIndex;
+    void *slotPtr;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    slotPtr = entry;
+    slotIndex = 0;
 loop_1:
-    temp_v0 = M2C_FIELD(var_a0, s32 *, 8);
-    if (temp_v0 != arg1) {
-        var_v1 += 1;
-        if (temp_v0 == 0) {
-            M2C_FIELD(var_a0, s32 *, 8) = arg1;
+    refPtr = M2C_FIELD(slotPtr, s32 *, 8);
+    if (refPtr != callerPtr) {
+        slotIndex += 1;
+        if (refPtr == 0) {
+            M2C_FIELD(slotPtr, s32 *, 8) = callerPtr;
             return;
         }
-        var_a0 += 4;
-        if (var_v1 >= 8U) {
+        slotPtr += 4;
+        if (slotIndex >= 8U) {
 
         } else {
             goto loop_1;

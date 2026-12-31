@@ -1,28 +1,45 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Actor entry handed to the sequence advancers: the actor node at +8
+ * (the same +8 slot advance_actor_sequence_on_contact reads flags from). */
+typedef struct ActorSequenceEntry ActorSequenceEntry;
+typedef struct ActorSequenceNode ActorSequenceNode;
+typedef struct ActorSequenceState ActorSequenceState;
+typedef struct ActorSequenceTable ActorSequenceTable;
 
-void advance_actor_sequence(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-    void *temp_a0;
+struct ActorSequenceTable {
+    u8 pad00[8];
+    s32 count;
+};
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x68);
-    temp_v0 = M2C_FIELD(temp_a0, s32 *, 0) + 1;
-    M2C_FIELD(temp_a0, s32 *, 0) = temp_v0;
-    temp_v1 = M2C_FIELD(M2C_FIELD(temp_a0, void **, 0x10), s32 *, 8);
-    if (temp_v0 >= temp_v1) {
-        M2C_FIELD(temp_a0, s32 *, 0) = (s32) (temp_v1 - 1);
+struct ActorSequenceState {
+    s32 index;
+    u8 pad04[0xC];
+    ActorSequenceTable *table;
+};
+
+struct ActorSequenceNode {
+    u8 pad00[0x68];
+    ActorSequenceState *sequenceState;
+};
+
+struct ActorSequenceEntry {
+    u8 pad00[8];
+    ActorSequenceNode *actor;
+};
+
+/**
+ * Advances the actor's sound/sequence state by one step: the index at
+ * +0x00 of the state (reached via the entry's actor at +0x68) is
+ * incremented, and if it reaches the count at +8 of the state's table
+ * (+0x10) it is clamped back to the last entry (count - 1).
+ */
+void advance_actor_sequence(ActorSequenceEntry *entry) {
+    ActorSequenceState *sequence;
+    s32 newIndex;
+
+    sequence = entry->actor->sequenceState;
+    newIndex = sequence->index + 1;
+    sequence->index = newIndex;
+    if (newIndex >= sequence->table->count) {
+        sequence->index = sequence->table->count - 1;
     }
 }
-

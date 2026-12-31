@@ -65,7 +65,7 @@ void pop_view_matrix(f32 *);
 void multiply_3x4_matrices(f32 *, void *, void *);
 s32 transform_and_clip_vertices(u16, void *, u16, s16 *);
 void transform_instance_part_vertices(void *, void *);
-void func_802BD278(void);
+void update_area_transition_if_active(void);
 
 /**
  * Builds the transition display lists for one model instance, if any of
@@ -81,7 +81,7 @@ void func_802BD278(void);
  * the frustum), the optional instance element transform and vertex
  * lighting setup run when their conditions call for it, and
  * build_transition_display_lists() emits the lists. The camera object
- * gets an extra func_802BD278() call while its matrix is pushed.
+ * gets an extra update_area_transition_if_active() call while its matrix is pushed.
  */
 void build_transition_lists_for_instance(InstanceObject *obj, InstanceData *inst) {
     u8 combinedMtx[0x30];
@@ -117,7 +117,7 @@ void build_transition_lists_for_instance(InstanceObject *obj, InstanceData *inst
             } } while (0);
         }
         if (obj == (InstanceObject *) gCamera) {
-            func_802BD278();
+            update_area_transition_if_active();
         }
         pop_view_matrix(gView->mtx);
         if (clipAndMask == 0) {

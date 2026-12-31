@@ -1,5 +1,5 @@
 extern s32 D_80045894;
-extern s32 D_80045890;
+extern s32 gAimEvalThrottleCounter;
 extern s32 gAltViewActive;
 extern s16 gCameraMotion;
 extern s16 D_8007551A;
@@ -43,7 +43,7 @@ void update_aim_targets(void) {
     if (cyclePos >= 5) {
         D_80045894 = 0;
     }
-    D_80045890 = D_80045894;
+    gAimEvalThrottleCounter = D_80045894;
     D_8007BE98[0] = gAimTargets[0];
     D_8007BE98[1] = gAimTargets[1];
     if ((gAimTargets[0] != NULL) && (*(s16 *)((u8 *)((void **)gAimTargets[0])[0x88 / 4] + 0x16) == 0x10)) {

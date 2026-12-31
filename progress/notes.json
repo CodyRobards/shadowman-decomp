@@ -584,7 +584,7 @@
   "score_after": 300
  },
  {
-  "function": "func_80247914",
+  "function": "maybe_set_camera_target_vectors_from_object",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795225674.830976,
@@ -2206,33 +2206,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:19c835890aacd5baca9bf063f8a8eed23434acd5d4767217e0eaae0dbfa4eaf6"
  },
  {
-  "function": "func_80103298",
-  "text": "Score 1 (99.9%). The `while (1) {}` ending matches the target's `.L801032C4: j .L801032C4` self-loop, which I found by reading the target rather than a call to func_801032C4. The only remaining difference: the two zero-argument moves are `addu $a0,$zero,$zero` / `addu $a1,$a0,$zero` in the target, but `daddu` in mine (0x2d vs 0x21). Tried: int, unsigned int, and void* parameter types for the zero args; all still `daddu`. Next step: try a s32-typed zero from a variable, or `(long)` vs `(int)` casts on the zero arguments, since the difference is the add/daddu choice for the constant zero.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795491553.6511688,
-  "score_before": 500,
-  "score_after": 1,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5dc7e10ea589ca1bb4fe60871251a6dc2efa595d94e477682f03d618c5cd91b4"
- },
- {
-  "function": "func_80105EB0",
-  "text": "Not matched. Best 600 (57%). Target loads/stores at offset +4 from v0 = %lo(D_8004AEB8) (address not folded). Any C form using &D_8004AEB8 with +4 folds the offset into the symbol (%lo(D_8004AEBC)). Tried: direct offset on symbol, pointer p=(void**)&sym then p[1], char-array extern. Next step: try a struct-typed extern whose base is at 0x8004AEB8 with the pointer field at offset 4 passed through a volatile or separate pointer local.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795491573.1650143,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3f016ea0f2d5da16b808ed7d478f0d866b84ea4de83aa82675229b4b0efde61c"
- },
- {
-  "function": "func_8011B3BC",
-  "text": "Best 60 (95.7%): func_8011ACD8(arg0, arg1[3], arg2, arg1[0], arg1[1], arg1[2]) with prototype func_8011ACD8(s32 a0..a5) and signature func_8011B3BC(s32 arg0, s32 *arg1, s32 arg2). Target: addiu sp,-0x20; addu v0,a1,zero; sw ra,0x18(sp) then loads of arg1[1]/[2] stored to stack 0x10/0x14, then a1=[3], a3=[0]; arg2 passes through a2 unchanged. Only remaining diff: sw ra placed one slot later than the candidate (scheduling). Tried: local temps t4/t8 (275, worse, reorder loads); local pointer p (60, same). Next step: try a 'void *' arg1 with a cast per access, or moving the arg2 use to after the stack stores, to pull the sw ra forward.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795491573.245818,
-  "score_before": 65,
-  "score_after": 60,
-  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6d25021e2d99b3f656d7a870822f6cfe902ed5b2506ce7dcd6afc362768ee441"
- },
- {
   "function": "snap_body_to_nearest_clear_node",
   "text": "Verified saved_best 290. Local inferred_record_layout, address_temporary, operand_temporary, temporary_hoist, temporary_hoist_block tied at 290; sum_shape regressed to 435. Reordering y/z stores scored 340. Integer pointer arithmetic source tied at 290. Best remains 290/35 instructions. Mismatch: lw $a1 instead of $a0 to func_8010D28C; ordering of D_80036944 / float constant loads and final y/z calculations differs.",
   "by": "codex-gpt-6-luna-low-4",
@@ -2240,15 +2213,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fa84dbfab125ce66b1c7e87ae4f188ca03b594c8a4af7d856da55b7bab70bcaa"
- },
- {
-  "function": "func_8010A920",
-  "text": "Best score 200 (14 instructions), revision 3acee1aa960575347eee. Rewriting ternary as `if (func_80113AD0() & 0x1F) return -1; return arg0;` preserves best score. Remaining mismatch is branch mnemonic: target `bnez $v0, .L8010A948` while candidate assembles `bnel $v0, $zero, .L8010A948`, differing only branch-likely vs ordinary branch. Additional typed else/temporary variants scored no better or worse. Next step: use an equivalent control-flow form that puts `addiu $v0, $zero, -1` in the branch delay slot, perhaps explicit assignment to return temp before the branch.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795491584.266752,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8c02b8d4d8701f3f2a2524c762335d85fb086689f00f61dea31924d1305d8968"
  },
  {
   "function": "walk_heap_block_lists",
@@ -2690,7 +2654,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d634363ba80f6c7d1eb711aa2d5926f3e09e95e928312e80e4642bf939a12e5b"
  },
  {
-  "function": "func_802B71F0",
+  "function": "advance_effect_rotation_by_step",
   "text": "Best 45 (9 register-only diffs). Tried: named temporaries (several orders), operand swaps (90/50), pointer offset p=f+0x21, try_local_repairs temporary_hoist and operand-order families. None improved. Target a/b/c live in $f3/$f2/$f1, mine in $f6/$f4/$f2. Next step: try compiler_experiments flags for register pressure.",
   "by": "claude-haiku-low-1",
   "created_at": 1795494180.750928,
@@ -46384,15 +46348,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
  },
  {
-  "function": "func_80227064",
-  "text": "sscanf-style worker. Saved best 9564 (non-volatile `start` gives 9750, 715 vs 690 insns, worse). Target keeps $s7=zero/charsRead and $fp=&buffer (sp+0xd8); mine puts buffer at sp+0xdc. Different local declaration order / stack layout (buffer, end, volatile out) is the first diff. Next step: reorder locals so `end`/`out` sit below buffer, and try removing `register` from isShort.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544223.981076,
-  "score_before": 9750,
-  "score_after": 9750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "func_80276424",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft has `data definition has no type or storage class` at the extern block (typedef'd UpdateEntry/D_00212078 and the `M2C_UNK (*temp_s0)()` local). Next step: replace those with plain `extern struct {...} D_212078[]` and `void (*fn)(void)`, then compile the draft and fix the goto-heavy flow (block_53/55/92/93) into if/else.",
   "by": "claude-sonnet-high-1",
@@ -51317,14 +51272,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80227064",
-  "text": "At 120 (saved best). Everything matches except the entry: target is lbu s1; addiu s3; beqz s1 with sw a2,0x128(sp) (the args home store) in the delay slot; ours keeps sw a2 before the lbu. sched2 shows the entry lbu depending on that store (QImode load vs sp-based store), sched1 never moves leading parameter copies, so no source shape tried reaches it: without the READ_T do/while(0) fence at entry, unfenced ternary only, void ***const args, register params, local args copy, input[0], reordering charsRead/assigned init -- all no better. Keys of the 120 source: block-scoped u8 locals for the char literals the scan-set loop (']') and float do-loop ('.') compare with (the outer loop otherwise hoists them to function level: 995->335->120; decomp-repair loop_char_compare_local); scanset loop in the original while ((c = *f++) != 0 && c != close) form; break_guard_else_arm on the %c loops; s32 isSigned; unused volatile start removed, buffer[200]. Do not tidy: the READ_T fence and READ_INPUT block macros carry allocation weight.",
-  "by": "RR.manual-0c267120d04c4d0e",
-  "created_at": 1796787681.103542,
-  "score_before": 7486,
-  "score_after": 120
- },
- {
   "function": "for_each_flagged_object",
   "text": "Deep permuter: score 115 \u2192 115; 0 improvements; 3267 candidates tested; 0 cached skips; 0 rejected; 1232s elapsed. Current candidate families finished.",
   "by": "restored",
@@ -53778,15 +53725,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:2a6749474b5404c9d3cf29ddd1a27b9e2f87eef1087a1c5ffd737a27e8b90652"
  },
  {
-  "function": "func_80227064",
-  "text": "Best score 120 (rev a53fa0c7dc8e8bdb8e54; source = saved_best C). Only remaining diff is entry scheduling: target has lbu s1,(s3); addiu s3; beqz s1 with the incoming-args spill sw a2,0x128(sp) in the beqz delay slot; every candidate keeps sw a2 before the lbu and addiu in the delay slot. Tried: READ_T ternary vs if/else (if/else fixes a region but worsens overall to 1280, 15 rows), READ_T split *input/input++ (1280, identical), charsRead/assigned init reorder (150, 8 rows \u2014 closer on saves order but still wrong). sched1 fills the slot with whatever follows the branch, so the fix must move a2's home store after the READ_T expansion in the pre-sched RTL (parameter spill placement), not a scheduling order change. Next step: probe how a2's spill placement reacts to reading `args` earlier/later relative to the first READ_T (e.g. NEXT_ARG-style early deref in a never-taken branch), or check compiler_passes(sched1) pre-sched order.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796879756.418508,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "update_approach_camera",
   "text": "Best 100 (553cd41e): ONE extra insn - lui $v0,%hi(D_8007BD94) before join swc1 (target reuses $v0 hi from both arms' loads). Tried: direct +=/-= per arm 950; block-local f32 *p=&D[1] with *p=d 920; removing do-while wrapper 300 (lui $v1 instead, plus reorder). Local repairs all worse/neutral.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -54531,15 +54469,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
- },
- {
-  "function": "func_80227064",
-  "text": "Saved best a53fa0c7 = 120, only entry spill order differs. Early args==0 check scored 6945 (do not retry). Two-statement first read scored 1135 and improved entry window; adding ternary back scored 6495.\nSplit load/increment plus if(ch) charsRead++\n1135, entry window improved, sltu instead of branch",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796887742.3619843,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
   "function": "func_802234F4",
@@ -58975,14 +58904,6 @@
   "score_after": 2902
  },
  {
-  "function": "func_80227064",
-  "text": "sscanf-style formatter, 759 insns. Best verified score 120 (692 diff rows) unchanged across 185 automatic trials / 14 agents. Diff is almost entirely register-allocation and instruction scheduling ('r'/'o'), not semantics \u2014 the C is structurally close but never closes the last 120 points. First divergence: target delays `sw $a2,0x128($sp)` until AFTER `beqz $s1` (first char read), ours stores the args param in the prologue, implying the target schedules that spill from a later use rather than prologue-time. Earlier m2c note: the converter switch needs a jump table (current C uses a switch and compiles, so table exists). Separate issue: func_8011C6CC boundary (entry +4 = 0x8011C6D0) \u2014 do not conflate.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797498651.8368316,
-  "score_before": 120,
-  "score_after": 120
- },
- {
   "function": "update_ring_effect",
   "text": "Score 375 (98.8%, 16 rows). Remaining: FPU swap (temp_f20 $f20/cand $f23, temp_f23 $f23/cand $f20), missing addu $s4,$v0,$zero, reordered swc1 $f0,0x4c($s0), late sra/lui/lwc1 order. Tried addr temp (propagated away, 375), decl swap + addr cast (375), final-store swap (regressed 645). No local-repair families applicable. Saved best cde5a72d446ed65d10e2.",
   "by": "opencode-hy4-flash-12",
@@ -60046,15 +59967,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:82fec13c7914964782c0602cc13eabf43e99a48aedfb8b27bb7e8c7d417b6677"
  },
  {
-  "function": "func_80227064",
-  "text": "Only remaining diff is 4 reordered prologue instructions. Target: lbu $s1,0($s3); addiu $s3,1; beqz $s1,.L; [delay] sw $a2,0x128($sp). Candidate: sw $a2,0x128($sp) early; lbu $s1; beqz $s1; [delay] addiu $s3,1. sw $a2 is the register-argument home store for `args`. Historical `void ***savedArgs = args; #define args savedArgs` scored 1135 (worse). READ_T shape changes are scheduling-neutral. Next step: try changing the args parameter declaration/aliasing (restrict qualifier, local alias without a #define, or making the first read of args occur after READ_T) so GCC sinks the home store into the beqz delay slot.\nREAD_T macro shape variants (split pre-increment, ++charsRead, if/else form, increment-after-ternary, explicit +1); init split assigned=0;charsRead=0; local repair families structured_backedge/guard_forward_jump/branch_orientation; try_local_repairs all families\nAll READ_T/init variants held score 120 with identical output; if/else and increment-after forms scored 1280/1460 (worse); targeted repair families had no untried proposals; all-family generation errored (ValueError: substring not found)",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797518816.736986,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "func_80298AF4",
   "text": "Trail-vector update, ~450 insns. Rechecked baseline 10736. Blockers: sqrtf guard needs -fno-math-errno/-ffast-math (unavailable tools here); frame -0xC0 vs target -0xB8 from extra f0 spill; regalloc differs (add.s $f12 vs $f2, lwc1 offset order). Prior: 13 local repairs best 11466; 4 patches best 12315.\nRechecked baseline via comment patch: rechecked score 10736; first real mismatch at row 30 is sqrtf math-errno guard (sqrt.s + c.eq.s + bc1t + jal sqrtf) vs target bare sqrt.s.\nsqrt guard is GCC math-errno expansion; cannot be removed in C under fixed -O2 profile. -ffast-math probe gave 10021 (not exact). try_compiler/suggest tools are NOT available in this session, so alternate profiles cannot be tested or saved.",
   "by": "opencode-hy4-flash-13",
@@ -60821,15 +60733,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
-  "function": "func_80227064",
-  "text": "Focused run reproduced score 120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. sched2 places incoming args home store (RTL insn 8, sp+296) before the first byte load, so dbr fills the conditional slot with input increment. Struct-member read, const read, and folding first load into the ternary all tied with the same residual. Volatile parameter retained residual and altered later allocation (380). Volatile byte and pre-increment/back-index reshaped initial control flow, both worse. Frontend lacks __restrict and judge rejects inline asm. A future direction is a C shape that changes sched2 ordering of the home spill while keeping the conditional block structure and later allocation.",
-  "by": "codex-gpt-6.2-sol-xhigh-65",
-  "created_at": 1797719750.0549383,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
   "function": "math_sin",
@@ -61708,14 +61611,6 @@
   "created_at": 1798257883.99147,
   "score_before": 650,
   "score_after": 650
- },
- {
-  "function": "func_80227064",
-  "text": "120 is two rows: the store of the third parameter to its home (sw $a2,0x128) belongs in the first beqz slot, after lbu/addiu of the first read; ours is emitted first. A second pointer set inside the first read macro (ch = *input++; ap = args; ...) puts it exactly there, but ap then gets a register or its own slot (2980), not the home. Tried without gain: const input/format (no /u in the RTL), volatile, address-taken, struct-by-value and array parameter, ternary/if/block-local spellings of the first read (all reallocate assigned to the frame unless the do-while(0) stays), order of the zero initialisers.",
-  "by": "manual-ed439a98fab742dc",
-  "created_at": 1798260584.578617,
-  "score_before": 120,
-  "score_after": 120
  },
  {
   "function": "recalculate_vi_mode_ranges",
@@ -62707,15 +62602,6 @@
   "created_at": 1795546922.0718277,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_80227064",
-  "text": "Blocked on data: the 'jr' at line 140 of the assembly uses a jump table whose bytes are not in the imported game data, so the machine draft fails. The stub compile (score 68805) is a placeholder only. Next step: add the table to memory_regions.json (or the overlay's data), then regenerate the draft. The switch can be worked out by hand from the assembly in the meantime.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795546946.1382906,
-  "score_before": 68805,
-  "score_after": 68805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
   "function": "func_80290BE0",
@@ -64510,14 +64396,6 @@
   "created_at": 1795879891.3537586,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_80227064",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Claimed func_80227064 (2760 bytes, ~690 insns). Candidate is an empty stub. The machine draft fails because the jr at about line 140 of the assembly uses a jump table whose bytes are not in the imported data. Next step: add the jump table to memory_regions.json (or the overlay's data), regenerate the draft, then rebuild control flow from get_assembly before tuning.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879900.3845656,
-  "score_before": 68610,
-  "score_after": 68610
  },
  {
   "function": "update_effect_child_particle",
@@ -66568,15 +66446,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:945271fea3e533a1bbc24e80cd08ed85b2dd29c108d1d9e8ed9068b5a639643e"
  },
  {
-  "function": "func_80227064",
-  "text": "Target entry confirms signature takes input at a0, format at a1, arg2 at a2 (stored to sp+0x128 in prologue delay slot). I tried adding fixed pointer parameters; score stayed 59887 and target still emits 690 insns vs candidate 129. Earlier variadic rewrite emitted 132 and regressed to 60187. Current best restored/saved is stubby m2c draft score 59887, frame 0x108 vs target 0x120. Next step: rebuild this parser's large switch from later assembly, or redraft with actual third argument type and preserve switch control flow; current draft says jump-table data absent.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234896.2992299,
-  "score_before": 59887,
-  "score_after": 59887,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "func_80290BE0",
   "text": "Current recheck baseline score 61009, draft emits 119/702 target instructions due missing switch jump-table data (jr at +0x... resolves 25 cases into a huge body). Target frame 0x38 vs draft 0x20. Tested no-op compile; unchanged. Tried removing base pointer declaration but it failed because body still referenced __base_D_80052770, then restored; unchanged. try_local_repairs variants shared_assignment_inline, stray_global_call_argument, loop_fence_unwrap scored 61314, 61209, 61404 (all worse); retained baseline. Next step: obtain/import jtbl_215718 bytes then redraft switch cases; without jump table, repair library only touches irrelevant stub.",
   "by": "codex-gpt-6-luna-low-20",
@@ -66828,15 +66697,6 @@
   "score_before": 51664,
   "score_after": 8774,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
-  "function": "func_80227064",
-  "text": "4252983396ddc7f0252f is a full assembly-derived scanf worker and scored 14262 (79.3%, from truncated 59887). Caller supplies a pointer to its argument cursor in a2. Both jump-table bodies are reconstructed, but the exact ROM table aliases remain unverified. In particular the late probable %p entry sets base 16 and the long flag with no visible store to the signedness slot. The new candidate improves va_arg load order via `(type *)(++*args)[-1]` and uses a 200-byte scratch buffer. A volatile signedness flag scored 16320 and widened frame to 0x128; keeping only output pointer and scanset start volatile reached 14262; dropping start volatility from 16320 scored 16644. Next step: try scoping the float exponent and short-length flags separately, with a byte exponent state and direct `end++`, then compare $s6 allocation and $fp=&end. Inspect jump-table bytes if overlay data becomes available. Claim auto-released at 5/5 compiles.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262830.5225255,
-  "score_before": 59887,
-  "score_after": 14262,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
   "function": "func_80276424",
@@ -69455,15 +69315,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
-  "function": "func_80227064",
-  "text": "Best 9560 (rev 1122fc1c00b73532da82: `charsRead = (assigned = 0)` ordering + non-register isShort; target prologue is s7=assigned=0, s5=charsRead copy, fp=&end). Still frame 0x128 vs target 0x120 and end at sp+0xe0 vs 0xd8. Non-volatile `start` shrinks to end@0xdc (still 4 too high, 9740) so one extra 4-byte local slot below `end` is in mine (try dropping `volatile` on `out` or declaring `signedValue/unsignedValue/realValue` after `end`). Register roles: target wants assigned in s7 and &end in fp \u2014 mine reversed. Next step: patch `out` non-volatile, check end@0xd8.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545327.6491117,
-  "score_before": 9750,
-  "score_after": 9560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "func_80276424",
   "text": "679 insns, goto-heavy; m2c draft doesn't compile as-is (typedef'd D_00212078/UpdateEntry and `M2C_UNK (*temp_s0)(void)` give parse errors). Only a stub compiled (67517). Next step: use `extern struct { char pad0[0x60]; void (*update)(void); char pad64[8]; } D_212078[];` and `void (*fn)(void)`, restructure as if(D_80074BF4 & 1){...} if(D_80074BF4 & 2){...} func_802763B4((s16)temp_s6), then compile once to measure.",
   "by": "claude-sonnet-high-1",
@@ -70506,15 +70357,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f4cac19bd932bae2a29a5af450610f2d6ccff15114df98e99e69a4753b0a453b"
  },
  {
-  "function": "func_80227064",
-  "text": "Best a53fa0c7dc8e8bdb8e54 rechecked 120 unchanged sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. register args, void *argList cast and const member load tied same early sw. Variadic 460, &args via pointer 3120, volatile byte in do/while 365 adds andi, moving read before initialization 1335. Preserve do/while wrapper (unwrapped variants 6495+). Next investigate GCC alias dependency of incoming argument spill vs first byte load via input parameter representation.",
-  "by": "codex-gpt-6.3-astra-high-105",
-  "created_at": 1797816279.5283391,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
   "function": "math_sin",
   "text": "Default sn-n64-281 flags unchanged. Saved a2fd230c9fdae9737e0e rechecked 160 but uninitialized xx. Best initialized 175 rev 6f20e3816aec4fbc0366 attempt 30064948889: replace first y=xx with y=(xx=xarg*xarg) removing later first square, t=(f32)n; d=t; d *= *((f64 *)0x1024E8); xarg=(f32)(xarg-d) for second subtraction; xx=(f32)(p+D_1024B0[1]); s=xarg+t*xx. Only LUI in branch slot instead of nop then square then LUI, and final cvt.s.d/mul.s/add.s regs. Explicit coeff pointer identical; t*=xx 185, d*= alone 235, early return reverses branch. Explore separate final float shared with first arm polynomial cast and different branch nesting.",
   "by": "codex-gpt-6.3-astra-high-107",
@@ -71372,15 +71214,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:13cf8dc5cc8580aabe7bd8dd62f792792b21f0b8f33782519adefda844c705ba"
- },
- {
-  "function": "func_80227064",
-  "text": "Current continuation verified saved_best a53fa0c7dc8e8bdb8e54 at score 120 (compiler sn-n64-281 profile unchanged). First mismatch is candidate's sw $a2,0x128($sp) scheduled before initial lbu/beqz; target places that same store in the beqz delay slot after the first lbu and pointer increment. Local repair trials: end signedness 1085; declaration_order tied 120; char ch 9381/data jump table changed. No remaining applicable local repairs. Tried changing signature void*** args to void** alone; compilation fails because dereferences become void. Next hypothesis should adjust pointer indirection and all argument-use expressions coherently, then compare this early home-store schedule without disturbing later code.",
-  "by": "codex-gpt-6-luna-low-127",
-  "created_at": 1798002333.0624895,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
   "function": "update_contact_camera_effects",
@@ -168676,5 +168509,244 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:75cedc3b57a3f15f6fb47bc15d2010c566db3600638ffdd1db177b8bc71c9d07"
+ },
+ {
+  "function": "finish_current_sp_task",
+  "text": "Not matched. Best 600 (57%). Target loads/stores at offset +4 from v0 = %lo(D_8004AEB8) (address not folded). Any C form using &D_8004AEB8 with +4 folds the offset into the symbol (%lo(D_8004AEBC)). Tried: direct offset on symbol, pointer p=(void**)&sym then p[1], char-array extern. Next step: try a struct-typed extern whose base is at 0x8004AEB8 with the pointer field at offset 4 passed through a volatile or separate pointer local.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795491573.1650143,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3f016ea0f2d5da16b808ed7d478f0d866b84ea4de83aa82675229b4b0efde61c"
+ },
+ {
+  "function": "maybe_return_one_in_32",
+  "text": "Best score 200 (14 instructions), revision 3acee1aa960575347eee. Rewriting ternary as `if (func_80113AD0() & 0x1F) return -1; return arg0;` preserves best score. Remaining mismatch is branch mnemonic: target `bnez $v0, .L8010A948` while candidate assembles `bnel $v0, $zero, .L8010A948`, differing only branch-likely vs ordinary branch. Additional typed else/temporary variants scored no better or worse. Next step: use an equivalent control-flow form that puts `addiu $v0, $zero, -1` in the branch delay slot, perhaps explicit assignment to return temp before the branch.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795491584.266752,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8c02b8d4d8701f3f2a2524c762335d85fb086689f00f61dea31924d1305d8968"
+ },
+ {
+  "function": "perform_fft_with_precomputed_tables",
+  "text": "Best 60 (95.7%): func_8011ACD8(arg0, arg1[3], arg2, arg1[0], arg1[1], arg1[2]) with prototype func_8011ACD8(s32 a0..a5) and signature func_8011B3BC(s32 arg0, s32 *arg1, s32 arg2). Target: addiu sp,-0x20; addu v0,a1,zero; sw ra,0x18(sp) then loads of arg1[1]/[2] stored to stack 0x10/0x14, then a1=[3], a3=[0]; arg2 passes through a2 unchanged. Only remaining diff: sw ra placed one slot later than the candidate (scheduling). Tried: local temps t4/t8 (275, worse, reorder loads); local pointer p (60, same). Next step: try a 'void *' arg1 with a cast per access, or moving the arg2 use to after the stack stores, to pull the sw ra forward.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795491573.245818,
+  "score_before": 65,
+  "score_after": 60,
+  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6d25021e2d99b3f656d7a870822f6cfe902ed5b2506ce7dcd6afc362768ee441"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "sscanf-style worker. Saved best 9564 (non-volatile `start` gives 9750, 715 vs 690 insns, worse). Target keeps $s7=zero/charsRead and $fp=&buffer (sp+0xd8); mine puts buffer at sp+0xdc. Different local declaration order / stack layout (buffer, end, volatile out) is the first diff. Next step: reorder locals so `end`/`out` sit below buffer, and try removing `register` from isShort.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544223.981076,
+  "score_before": 9750,
+  "score_after": 9750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "At 120 (saved best). Everything matches except the entry: target is lbu s1; addiu s3; beqz s1 with sw a2,0x128(sp) (the args home store) in the delay slot; ours keeps sw a2 before the lbu. sched2 shows the entry lbu depending on that store (QImode load vs sp-based store), sched1 never moves leading parameter copies, so no source shape tried reaches it: without the READ_T do/while(0) fence at entry, unfenced ternary only, void ***const args, register params, local args copy, input[0], reordering charsRead/assigned init -- all no better. Keys of the 120 source: block-scoped u8 locals for the char literals the scan-set loop (']') and float do-loop ('.') compare with (the outer loop otherwise hoists them to function level: 995->335->120; decomp-repair loop_char_compare_local); scanset loop in the original while ((c = *f++) != 0 && c != close) form; break_guard_else_arm on the %c loops; s32 isSigned; unused volatile start removed, buffer[200]. Do not tidy: the READ_T fence and READ_INPUT block macros carry allocation weight.",
+  "by": "RR.manual-0c267120d04c4d0e",
+  "created_at": 1796787681.103542,
+  "score_before": 7486,
+  "score_after": 120
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Best score 120 (rev a53fa0c7dc8e8bdb8e54; source = saved_best C). Only remaining diff is entry scheduling: target has lbu s1,(s3); addiu s3; beqz s1 with the incoming-args spill sw a2,0x128(sp) in the beqz delay slot; every candidate keeps sw a2 before the lbu and addiu in the delay slot. Tried: READ_T ternary vs if/else (if/else fixes a region but worsens overall to 1280, 15 rows), READ_T split *input/input++ (1280, identical), charsRead/assigned init reorder (150, 8 rows \u2014 closer on saves order but still wrong). sched1 fills the slot with whatever follows the branch, so the fix must move a2's home store after the READ_T expansion in the pre-sched RTL (parameter spill placement), not a scheduling order change. Next step: probe how a2's spill placement reacts to reading `args` earlier/later relative to the first READ_T (e.g. NEXT_ARG-style early deref in a never-taken branch), or check compiler_passes(sched1) pre-sched order.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796879756.418508,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Saved best a53fa0c7 = 120, only entry spill order differs. Early args==0 check scored 6945 (do not retry). Two-statement first read scored 1135 and improved entry window; adding ternary back scored 6495.\nSplit load/increment plus if(ch) charsRead++\n1135, entry window improved, sltu instead of branch",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796887742.3619843,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "sscanf-style formatter, 759 insns. Best verified score 120 (692 diff rows) unchanged across 185 automatic trials / 14 agents. Diff is almost entirely register-allocation and instruction scheduling ('r'/'o'), not semantics \u2014 the C is structurally close but never closes the last 120 points. First divergence: target delays `sw $a2,0x128($sp)` until AFTER `beqz $s1` (first char read), ours stores the args param in the prologue, implying the target schedules that spill from a later use rather than prologue-time. Earlier m2c note: the converter switch needs a jump table (current C uses a switch and compiles, so table exists). Separate issue: func_8011C6CC boundary (entry +4 = 0x8011C6D0) \u2014 do not conflate.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797498651.8368316,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Only remaining diff is 4 reordered prologue instructions. Target: lbu $s1,0($s3); addiu $s3,1; beqz $s1,.L; [delay] sw $a2,0x128($sp). Candidate: sw $a2,0x128($sp) early; lbu $s1; beqz $s1; [delay] addiu $s3,1. sw $a2 is the register-argument home store for `args`. Historical `void ***savedArgs = args; #define args savedArgs` scored 1135 (worse). READ_T shape changes are scheduling-neutral. Next step: try changing the args parameter declaration/aliasing (restrict qualifier, local alias without a #define, or making the first read of args occur after READ_T) so GCC sinks the home store into the beqz delay slot.\nREAD_T macro shape variants (split pre-increment, ++charsRead, if/else form, increment-after-ternary, explicit +1); init split assigned=0;charsRead=0; local repair families structured_backedge/guard_forward_jump/branch_orientation; try_local_repairs all families\nAll READ_T/init variants held score 120 with identical output; if/else and increment-after forms scored 1280/1460 (worse); targeted repair families had no untried proposals; all-family generation errored (ValueError: substring not found)",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797518816.736986,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Focused run reproduced score 120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. sched2 places incoming args home store (RTL insn 8, sp+296) before the first byte load, so dbr fills the conditional slot with input increment. Struct-member read, const read, and folding first load into the ternary all tied with the same residual. Volatile parameter retained residual and altered later allocation (380). Volatile byte and pre-increment/back-index reshaped initial control flow, both worse. Frontend lacks __restrict and judge rejects inline asm. A future direction is a C shape that changes sched2 ordering of the home spill while keeping the conditional block structure and later allocation.",
+  "by": "codex-gpt-6.2-sol-xhigh-65",
+  "created_at": 1797719750.0549383,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "120 is two rows: the store of the third parameter to its home (sw $a2,0x128) belongs in the first beqz slot, after lbu/addiu of the first read; ours is emitted first. A second pointer set inside the first read macro (ch = *input++; ap = args; ...) puts it exactly there, but ap then gets a register or its own slot (2980), not the home. Tried without gain: const input/format (no /u in the RTL), volatile, address-taken, struct-by-value and array parameter, ternary/if/block-local spellings of the first read (all reallocate assigned to the frame unless the do-while(0) stays), order of the zero initialisers.",
+  "by": "manual-ed439a98fab742dc",
+  "created_at": 1798260584.578617,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Blocked on data: the 'jr' at line 140 of the assembly uses a jump table whose bytes are not in the imported game data, so the machine draft fails. The stub compile (score 68805) is a placeholder only. Next step: add the table to memory_regions.json (or the overlay's data), then regenerate the draft. The switch can be worked out by hand from the assembly in the meantime.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795546946.1382906,
+  "score_before": 68805,
+  "score_after": 68805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Claimed func_80227064 (2760 bytes, ~690 insns). Candidate is an empty stub. The machine draft fails because the jr at about line 140 of the assembly uses a jump table whose bytes are not in the imported data. Next step: add the jump table to memory_regions.json (or the overlay's data), regenerate the draft, then rebuild control flow from get_assembly before tuning.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879900.3845656,
+  "score_before": 68610,
+  "score_after": 68610
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Target entry confirms signature takes input at a0, format at a1, arg2 at a2 (stored to sp+0x128 in prologue delay slot). I tried adding fixed pointer parameters; score stayed 59887 and target still emits 690 insns vs candidate 129. Earlier variadic rewrite emitted 132 and regressed to 60187. Current best restored/saved is stubby m2c draft score 59887, frame 0x108 vs target 0x120. Next step: rebuild this parser's large switch from later assembly, or redraft with actual third argument type and preserve switch control flow; current draft says jump-table data absent.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234896.2992299,
+  "score_before": 59887,
+  "score_after": 59887,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "4252983396ddc7f0252f is a full assembly-derived scanf worker and scored 14262 (79.3%, from truncated 59887). Caller supplies a pointer to its argument cursor in a2. Both jump-table bodies are reconstructed, but the exact ROM table aliases remain unverified. In particular the late probable %p entry sets base 16 and the long flag with no visible store to the signedness slot. The new candidate improves va_arg load order via `(type *)(++*args)[-1]` and uses a 200-byte scratch buffer. A volatile signedness flag scored 16320 and widened frame to 0x128; keeping only output pointer and scanset start volatile reached 14262; dropping start volatility from 16320 scored 16644. Next step: try scoping the float exponent and short-length flags separately, with a byte exponent state and direct `end++`, then compare $s6 allocation and $fp=&end. Inspect jump-table bytes if overlay data becomes available. Claim auto-released at 5/5 compiles.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262830.5225255,
+  "score_before": 59887,
+  "score_after": 14262,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Best 9560 (rev 1122fc1c00b73532da82: `charsRead = (assigned = 0)` ordering + non-register isShort; target prologue is s7=assigned=0, s5=charsRead copy, fp=&end). Still frame 0x128 vs target 0x120 and end at sp+0xe0 vs 0xd8. Non-volatile `start` shrinks to end@0xdc (still 4 too high, 9740) so one extra 4-byte local slot below `end` is in mine (try dropping `volatile` on `out` or declaring `signedValue/unsignedValue/realValue` after `end`). Register roles: target wants assigned in s7 and &end in fp \u2014 mine reversed. Next step: patch `out` non-volatile, check end@0xd8.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545327.6491117,
+  "score_before": 9750,
+  "score_after": 9560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Best a53fa0c7dc8e8bdb8e54 rechecked 120 unchanged sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. register args, void *argList cast and const member load tied same early sw. Variadic 460, &args via pointer 3120, volatile byte in do/while 365 adds andi, moving read before initialization 1335. Preserve do/while wrapper (unwrapped variants 6495+). Next investigate GCC alias dependency of incoming argument spill vs first byte load via input parameter representation.",
+  "by": "codex-gpt-6.3-astra-high-105",
+  "created_at": 1797816279.5283391,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf_inner",
+  "text": "Current continuation verified saved_best a53fa0c7dc8e8bdb8e54 at score 120 (compiler sn-n64-281 profile unchanged). First mismatch is candidate's sw $a2,0x128($sp) scheduled before initial lbu/beqz; target places that same store in the beqz delay slot after the first lbu and pointer increment. Local repair trials: end signedness 1085; declaration_order tied 120; char ch 9381/data jump table changed. No remaining applicable local repairs. Tried changing signature void*** args to void** alone; compilation fails because dereferences become void. Next hypothesis should adjust pointer indirection and all argument-use expressions coherently, then compare this early home-store schedule without disturbing later code.",
+  "by": "codex-gpt-6-luna-low-127",
+  "created_at": 1798002333.0624895,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
+ },
+ {
+  "function": "sscanf",
+  "text": "PC blocker (check_for_pc): __builtin_next_arg is unknown to the 64-bit PC compiler, and its (char*) cast from the int formatString value warns on pointer size. The int parameter types and __repair_home1 home slot are match-required for the ROM variadic layout, so they stay; a PC port needs a PORT-guarded replacement for __builtin_next_arg.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798711318.4876614,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2358a823228604c87be78f8e3f0ffe5b2b098d35c1ef70c63b22ab63eb8645f8:00a7c21f8966440e02c98a8a9980d76fb9a0286087c0f8a3f8a6afa2f7b7cb8a"
+ },
+ {
+  "function": "clamp_f32_symmetric",
+  "text": "The *(f32 *)0x214288 load is a genuine 32-bit ROM address of a float constant, kept as-is for the match. On a 64-bit PC this integer-to-pointer cast warns (int to pointer of different size) and cannot be dereferenced; a port should replace it with the constant's value or a uintptr_t-based read.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798712329.9417007,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:77a36c704cb46ca05eb6d042afea62e8628df4051ddde2efa29920b865012463:ebf4d73107697744160f4315f8506372e181463a0bc34a73c6c1c5ec348a42e3"
+ },
+ {
+  "function": "spawn_game_thread_and_idle",
+  "text": "Score 1 (99.9%). The `while (1) {}` ending matches the target's `.L801032C4: j .L801032C4` self-loop, which I found by reading the target rather than a call to func_801032C4. The only remaining difference: the two zero-argument moves are `addu $a0,$zero,$zero` / `addu $a1,$a0,$zero` in the target, but `daddu` in mine (0x2d vs 0x21). Tried: int, unsigned int, and void* parameter types for the zero args; all still `daddu`. Next step: try a s32-typed zero from a variable, or `(long)` vs `(int)` casts on the zero arguments, since the difference is the add/daddu choice for the constant zero.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795491553.6511688,
+  "score_before": 500,
+  "score_after": 1,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5dc7e10ea589ca1bb4fe60871251a6dc2efa595d94e477682f03d618c5cd91b4"
+ },
+ {
+  "function": "queue_pending_next_menu_or_pop_back",
+  "text": "menuState is typed s32 in the matched C but holds the menu-state pointer (passed through in $a0 to request_menu_stack_pop_or_finish and to queue_next_menu_if_not_transitioning as arg0). Kept s32 to preserving matching declarations; PC check is clean (0 errors/warnings). Retyping to a pointer/menu-state struct type is a future header-wide change, not done here.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798713119.459336,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:77a36c704cb46ca05eb6d042afea62e8628df4051ddde2efa29920b865012463:3ecea383830db33852677982cad38c62ca6fbb04e2b8d14ff1a336b3a09185be"
+ },
+ {
+  "function": "evaluateTargetCandidateThrottled",
+  "text": "Polished and promoted: renamed D_80045890 to gAimEvalThrottleCounter, temp_v0 to counter, added description, filed in aim/. PC check clean (0 errors with m2c prelude).",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798713185.047383,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:1eb0fea111dd610a00fa96aa2d290e000817db3e1e3e4cbe7ddb1e99cdc5cc3f"
+ },
+ {
+  "function": "register_model_cache_ref",
+  "text": "callerPtr is a caller object address stored as s32 in the entry's s32 ref slots (see touch_model_cache_entry, which passes its s32 callerPtr argument and declares this prototype with s32). Kept s32 to match the matched callers' prototypes; on a 64-bit PC it would need to become a pointer-sized type together with those callers and the slot layout.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798714086.141243,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c2fa6caa326087a23915d72ebfd56615dc75a1144ebe1f55e262f01dc246ffe0:99536942d9573364319e9172f9911b4909a8aeaf99736c9dfa49be7804b8c268"
+ },
+ {
+  "function": "maybe_set_camera_target_vectors_from_object",
+  "text": "D_8007BE5C kept unnamed: it is a camera mode word (nonzero makes maybe_set_camera_target_from_object apply extra position/basis gating before setting the target, and suppresses this function entirely). Its exact meaning is used by 11 camera functions (update_camera_main etc.) and was not established here, so renaming it was left for whoever works out the camera mode.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798714995.2256553,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2e2713764f2406b156140a2b0148363e8190b51eaf4a8b1e2432771fed84676d:82dec1cd70bfb8dc55480e6fd6cd0a9ead6c87be2d192b17abc1fb26464cd58d"
+ },
+ {
+  "function": "play_sound_for_actor_type_cb",
+  "text": "PC check: 0 errors, 1 pointer-size warning - (s32) cast of entity+0x24 kept because play_sound_at's matched prototype takes s32 position; changing it was not risked against the byte match. Sound id -1 (0xFFFF as u16) is the ROM value.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798715021.441757,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2e2713764f2406b156140a2b0148363e8190b51eaf4a8b1e2432771fed84676d:f271af28a9ab0498912414b6193a4db79912a711b98f85d15bab37593b8077c8"
+ },
+ {
+  "function": "play_camera_sound_effect_7",
+  "text": "Prototypes kept as the matched M2C_UNK declarations. playSound's matched definition takes the position as s32 (transform_to_camera_space treats it as a pointer), so &gCameraPos is passed as an integer there; on a 64-bit PC that parameter in playSound itself would need to become a pointer type. The meaning of the 0x3E7 (999) argument to effect channel 7's handler was not established (other channel-7 calls pass small values such as 0x14/0x28).",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798715254.328368,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:bc96368836ed4535a48ee64fb90e45f3bb22087fcf7a196b3fced94407d9969b:471555b29f2d6cb243d6452588a615f0817b92e6fcdc269f6f16e8e23f5d81ac"
  }
 ]

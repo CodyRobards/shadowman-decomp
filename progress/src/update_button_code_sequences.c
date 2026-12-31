@@ -1,9 +1,9 @@
-extern s32 D_8002D270;
+extern s32 gButtonCodeSequences;
 extern s32 gPadPressed;
 extern u8 gButtonCodeToggleFlags[];
 
 /**
- * Advances the two hidden button-code sequences in D_8002D270 (12-byte entries: code table pointer,
+ * Advances the two hidden button-code sequences in gButtonCodeSequences (12-byte entries: code table pointer,
  * gate mask at +8, progress index at +0xA). While the entry's mask matches the caller's gate button
  * and a pad button was just pressed (gPadPressed), a correctly pressed code advances the progress;
  * completing a sequence (next code 0xFFFF) resets it and toggles that slot's byte in gButtonCodeToggleFlags, while
@@ -11,7 +11,7 @@ extern u8 gButtonCodeToggleFlags[];
  */
 void update_button_code_sequences(u32 gateButton) {
     s32 pressedCode = gPadPressed;
-    s32 *entry = &D_8002D270;
+    s32 *entry = &gButtonCodeSequences;
     u16 *progress;
     s32 index = 0;
     u32 step;

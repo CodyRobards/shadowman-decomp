@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002C250;
+extern s32 gDisplayListRemainingUnits;
 extern s32 gDisplayListCursor;
 
 void freeBuffer(s32 arg0) {
@@ -20,6 +20,6 @@ void freeBuffer(s32 arg0) {
 
     temp_v1 = gDisplayListCursor;
     gDisplayListCursor = arg0;
-    D_8002C250 += (s32) (temp_v1 - arg0) >> 3;
+    gDisplayListRemainingUnits += (s32) (temp_v1 - arg0) >> 3;
 }
 

@@ -84,7 +84,7 @@ typedef struct {
 } SpawnGlobals;
 extern SpawnGlobals gEffectState;
 s32 lookup_texture_entry(s32, s16);
-void func_80230D88(u16, SpawnModel **);
+void register_model_cache_ref_by_index(u16, SpawnModel **);
 void compute_shape_bounds(SpawnModel *, void *);
 SpawnNode *create_task(s32 *, SpawnObject *, s32, void *, s32);
 void *load_shape(s32, s32);
@@ -252,8 +252,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     obj->node->definition = &gActorInfoTable[type];
     if (resource != -1) {
         gSlotModelEntryIds[slot] = *gModelTableRomDefs[resource].ids;
-        func_80230D88(gSlotModelEntryIds[slot], &obj->model);
-        func_80230D88(gSlotModelEntryIds[slot], &obj->node->owner->model);
+        register_model_cache_ref_by_index(gSlotModelEntryIds[slot], &obj->model);
+        register_model_cache_ref_by_index(gSlotModelEntryIds[slot], &obj->node->owner->model);
     } else {
         gSlotModelEntryIds[slot] = 0xFFFF;
     }

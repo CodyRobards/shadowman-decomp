@@ -15,6 +15,11 @@ typedef s32 M2C_UNK32;
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern M2C_UNK gEntryTotals;
 
+/**
+ * Sets the default entry totals (the first two bytes of the 0x34-byte gEntryTotals block) to 0x14 and
+ * 3, but only when flag 0 is not set (flag_is_set(0) == 0). Called by reset_effect_state_by_game_mode
+ * for game modes 0 and 1, which then copy gEntryTotals[0] into the effect state.
+ */
 void set_default_entry_totals(void) {
     if (flag_is_set(0) == 0) {
         M2C_FIELD(&gEntryTotals, s8 *, 0) = 0x14;

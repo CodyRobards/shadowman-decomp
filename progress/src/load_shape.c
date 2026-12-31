@@ -1,29 +1,34 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct CachedAssetEntry CachedAssetEntry;
+struct CachedAssetEntry {
+    CachedAssetEntry *next;
+    CachedAssetEntry *prev;
+    void *data;
+    void (*loader)(CachedAssetEntry *);
+    void *archive;
+    s16 entryId;
+    u16 refCount;
+};
 
-void *func_80236594();
+typedef struct ShapeRecord {
+    char pad00[0x3E];
+    s8 stateByte;
+} ShapeRecord;
+
+CachedAssetEntry *func_80236594(void *archive, s32 entryId, void *loader);
 extern char D_23A864[];
 
-void *load_shape(s32 arg0, s32 arg1) {
-    void *temp_v0;
-    void *temp_v1;
+/**
+ * Acquires the cached shape asset for (archive, shapeIndex) and returns
+ * its data; if present, sets the byte at shape+0x3E to 2.
+ */
+void *load_shape(void *archive, s32 shapeIndex) {
+    CachedAssetEntry *assetEntry;
+    ShapeRecord *shapeData;
 
-    temp_v0 = func_80236594(arg0, arg1, D_23A864);
-    temp_v1 = M2C_FIELD(temp_v0, void **, 8);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, s8 *, 0x3E) = 2;
+    assetEntry = func_80236594(archive, shapeIndex, (void *)D_23A864);
+    shapeData = (ShapeRecord *)assetEntry->data;
+    if (shapeData != NULL) {
+        shapeData->stateByte = 2;
     }
-    return M2C_FIELD(temp_v0, void **, 8);
+    return assetEntry->data;
 }
-

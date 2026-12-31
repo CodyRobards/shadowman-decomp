@@ -15,16 +15,22 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK gMode4CameraPositionPlayer;
 extern M2C_UNK gMode4CameraTargetPlayer;
 
-void set_dual_camera_targets(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    M2C_UNK *__base_D_800751B0;
-    M2C_UNK *__base_D_80075180;
-    __base_D_80075180 = &gMode4CameraPositionPlayer;
-    M2C_FIELD(__base_D_80075180, s32 *, 0x14) = arg0;
-    M2C_FIELD(__base_D_80075180, s32 *, 0x10) = arg2;
-    __base_D_800751B0 = &gMode4CameraTargetPlayer;
-    M2C_FIELD(__base_D_800751B0, s32 *, 0x14) = arg1;
-    M2C_FIELD(__base_D_800751B0, s32 *, 0x10) = arg3;
-    M2C_FIELD(__base_D_80075180, f32 *, 0xC) = arg4;
-    M2C_FIELD(__base_D_800751B0, f32 *, 0xC) = arg5;
+/**
+ * Sets up both mode-4 camera anim players from a camera script command: gives the
+ * position player (gMode4CameraPositionPlayer) and the look-at target player
+ * (gMode4CameraTargetPlayer) their animation track (+0x14, passed as an s32),
+ * playback rate (+0x10, its float bits passed as an s32) and start time (+0xC).
+ * update_camera_mode4 advances both players each frame.
+ */
+void set_dual_camera_targets(s32 positionTrack, s32 targetTrack, s32 positionRate, s32 targetRate, f32 positionTime, f32 targetTime) {
+    M2C_UNK *positionPlayer;
+    M2C_UNK *targetPlayer;
+    positionPlayer = &gMode4CameraPositionPlayer;
+    M2C_FIELD(positionPlayer, s32 *, 0x14) = positionTrack;
+    M2C_FIELD(positionPlayer, s32 *, 0x10) = positionRate;
+    targetPlayer = &gMode4CameraTargetPlayer;
+    M2C_FIELD(targetPlayer, s32 *, 0x14) = targetTrack;
+    M2C_FIELD(targetPlayer, s32 *, 0x10) = targetRate;
+    M2C_FIELD(positionPlayer, f32 *, 0xC) = positionTime;
+    M2C_FIELD(targetPlayer, f32 *, 0xC) = targetTime;
 }
-

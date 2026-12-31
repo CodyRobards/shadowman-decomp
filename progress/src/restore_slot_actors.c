@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK restore_second_slot_actor(M2C_UNK, s32);                /* extern */
 M2C_UNK restore_first_slot_actor(M2C_UNK, s32);                /* extern */
 
-void restore_slot_actors(s32 arg0) {
-    restore_second_slot_actor(0, arg0);
-    restore_first_slot_actor(0, arg0);
+/**
+ * Restores both actor slots from the saved slot record, second slot first then first, passing
+ * restoreMode through to each and disabling the actor-7 fallback (allowFallback = 0) in both. Called
+ * by camera-slot resets and actor-slot input handling when the slots need repopulating.
+ */
+void restore_slot_actors(s32 restoreMode) {
+    restore_second_slot_actor(0, restoreMode);
+    restore_first_slot_actor(0, restoreMode);
 }
 

@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 allocZeroedBlock(s32 size, s32 alignShift, s32 unused); /* extern */
 
-void allocate_particle_effect_data(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = allocZeroedBlock(0x708, 2, 0);
+/**
+ * Lazily allocates the effect node's particle data: stores a zeroed 0x708-byte
+ * block (aligned to 1<<2) at effectNode+0x20. update_effect_nodes calls this
+ * only while that field is still null, then spawns particles from the node.
+ */
+void allocate_particle_effect_data(void *effectNode) {
+    M2C_FIELD(effectNode, s32 *, 0x20) = allocZeroedBlock(0x708, 2, 0);
 }
-

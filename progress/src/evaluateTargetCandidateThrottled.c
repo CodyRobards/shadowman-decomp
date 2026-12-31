@@ -12,17 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK evaluateTargetCandidate();                            /* extern */
-extern s32 D_80045890;
+void evaluateTargetCandidate(void *, void *);                /* extern */
+extern s32 gAimEvalThrottleCounter;
 
-void evaluateTargetCandidateThrottled(void) {
-    s32 temp_v0;
+/**
+ * Throttled wrapper around evaluateTargetCandidate, used as the per-object aim-evaluation callback: it
+ * increments gAimEvalThrottleCounter (seeded by update_aim_targets from its mod-5 cycle counter) and
+ * only when the count reaches 5 does it reset the counter to 0 and evaluate the current candidate,
+ * passing its entry and actor arguments through unchanged.
+ */
+void evaluateTargetCandidateThrottled(void *entry, void *actor) {
+    s32 counter;
 
-    temp_v0 = D_80045890 + 1;
-    D_80045890 = temp_v0;
-    if (temp_v0 >= 5) {
-        D_80045890 = 0;
-        evaluateTargetCandidate();
+    counter = gAimEvalThrottleCounter + 1;
+    gAimEvalThrottleCounter = counter;
+    if (counter >= 5) {
+        gAimEvalThrottleCounter = 0;
+        evaluateTargetCandidate(entry, actor);
     }
 }
-

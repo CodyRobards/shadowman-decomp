@@ -16,6 +16,10 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
+/**
+ * Clears the camera's slot-1 motion: calls start_motion on gCamera/gCameraMotion with motion id -1
+ * (none), start frame 0xA, and slot 1, ending any motion currently playing in that slot.
+ */
 void clear_camera_slot1_motion(void) {
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 1);
 }
