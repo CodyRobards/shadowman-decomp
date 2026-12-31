@@ -2,21 +2,27 @@
 
 void *allocate_list_node();                              /* extern */
 
-void *insert_new_object_node(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    register void *temp_v0;
+/**
+ * Allocate a node from the list-node pool and link it in immediately after the sentinel head of a
+ * doubly-linked list (listHead->next becomes the new node, whose prev points back at the head). The
+ * caller-supplied words are stored at +0x08, +0x10 and +0x18, the short at +0x14, and +0x16 is
+ * cleared. Returns the new node, or NULL if the pool is exhausted.
+ */
+void *insert_new_object_node(void **listHead, s32 field08Value, s32 field14Value, s32 field10Value, s32 field18Value) {
+    register void *newNode;
 
-    temp_v0 = allocate_list_node();
-    if (temp_v0 != NULL) {
-        (*(void **)((char *)(temp_v0) + 0)) = (void *) *arg0;
-        (*(void ***)((char *)(temp_v0) + 4)) = arg0;
-        (*(void **)((char *)(*arg0) + 4)) = temp_v0;
-        *arg0 = temp_v0;
-        (*(s16 *)((char *)(temp_v0) + 0x14)) = arg2;
-        (*(s32 *)((char *)(temp_v0) + 8)) = arg1;
-        (*(s32 *)((char *)(temp_v0) + 0x10)) = arg3;
-        (*(s16 *)((char *)(temp_v0) + 0x16)) = 0;
-        (*(s32 *)((char *)(temp_v0) + 0x18)) = arg4;
+    newNode = allocate_list_node();
+    if (newNode != NULL) {
+        (*(void **)((char *)(newNode) + 0)) = (void *) *listHead;
+        (*(void ***)((char *)(newNode) + 4)) = listHead;
+        (*(void **)((char *)(*listHead) + 4)) = newNode;
+        *listHead = newNode;
+        (*(s16 *)((char *)(newNode) + 0x14)) = field14Value;
+        (*(s32 *)((char *)(newNode) + 8)) = field08Value;
+        (*(s32 *)((char *)(newNode) + 0x10)) = field10Value;
+        (*(s16 *)((char *)(newNode) + 0x16)) = 0;
+        (*(s32 *)((char *)(newNode) + 0x18)) = field18Value;
     }
-    return temp_v0;
+    return newNode;
 }
 

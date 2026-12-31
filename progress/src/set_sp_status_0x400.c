@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sp_write_status(M2C_UNK);                     /* extern */
 
-void func_80115C70(void) {
+void set_sp_status_0x400(void) {
     sp_write_status(0x400);
 }
 

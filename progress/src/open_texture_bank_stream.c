@@ -16,7 +16,7 @@ s32 alloc_archive_entry_info(M2C_UNK *, M2C_UNK);              /* extern */
 extern s32 D_8002D1F8;
 extern M2C_UNK gTextureBankArchive;
 
-void func_8022D404(void) {
+void open_texture_bank_stream(void) {
     D_8002D1F8 = alloc_archive_entry_info(&gTextureBankArchive, 0);
 }
 

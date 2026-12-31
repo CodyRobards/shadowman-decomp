@@ -77,8 +77,8 @@ extern s32 gEffectTableIndex;
 extern f32 D_800460D8;
 extern s32 gGameArchive;
 extern s32 gMenuArchive;
-extern s32 D_8004AEB0;
-extern s32 D_8004AEB4;
+extern s32 gFrameTickCount;
+extern s32 gFrameRawTickCount;
 extern u16 D_8004DF18;
 extern s32 *gCurrentView;
 extern u8 D_80059084;
@@ -208,6 +208,6 @@ void init_game_mode(void)
   }
   open_menu_screen(D_8007DB68.ptr->unk4);
   open_menu_or_save_menu();
-  D_8004AEB0 = 0;
-  D_8004AEB4 = 0;
+  gFrameTickCount = 0;
+  gFrameRawTickCount = 0;
 }

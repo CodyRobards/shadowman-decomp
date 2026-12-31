@@ -4,7 +4,7 @@ extern char gAreaEntrySlotClaimedFlags[];
 extern char D_8004ECB4[];
 extern char D_8004ED08[];
 extern char D_8004ED0C[];
-void func_8010E86C(void)
+void reset_area_entry_slot_state(void)
 {
   char *__base_D_8004EC20;
   char *var_a0;

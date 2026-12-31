@@ -78,7 +78,7 @@ typedef struct Rec_func_8021D5A0_matrix {
     u8 pad0[0x80];
     u16 m80;
 } Rec_func_8021D5A0_matrix;
-void func_8021D5A0(void)
+void game_main_loop(void)
 {
     DebugFrame debug;
 

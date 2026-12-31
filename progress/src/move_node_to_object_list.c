@@ -3,18 +3,24 @@ typedef struct E { char pad[0x18]; u16 flags; char pad2[0x2C-0x1A]; } E;
 extern E D_203A10[];
 extern N **gObjectListHeads;
 
-void move_node_to_object_list(N *n, s32 arg1) {
-    N *h;
-    char *o = n->obj;
-    if (!(D_203A10[n->idx].flags & 0x40)) {
-        h = gObjectListHeads[arg1];
-        n->prev->next = n->next;
-        n->next->prev = n->prev;
-        n->next = h->next;
-        n->prev = h;
-        h->next->prev = n;
-        h->next = n;
+/**
+ * Moves a node to a different object list: unless the node's object-template entry
+ * (D_203A10[node->idx]) has flag 0x40 set, it unlinks the node from its doubly-linked list and inserts
+ * it right after gObjectListHeads[listIndex]; either way it records listIndex in the linked object at
+ * +0x71.
+ */
+void move_node_to_object_list(N *node, s32 listIndex) {
+    N *listHead;
+    char *object = node->obj;
+    if (!(D_203A10[node->idx].flags & 0x40)) {
+        listHead = gObjectListHeads[listIndex];
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+        node->next = listHead->next;
+        node->prev = listHead;
+        listHead->next->prev = node;
+        listHead->next = node;
     }
-    o[0x71] = arg1;
+    object[0x71] = listIndex;
 }
 

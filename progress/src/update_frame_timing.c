@@ -1,6 +1,6 @@
 extern s32 D_800458F0;
-extern s32 D_8004AEB0;
-extern s32 D_8004AEB4;
+extern s32 gFrameTickCount;
+extern s32 gFrameRawTickCount;
 extern s32 gFrameCounter;
 extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
@@ -10,7 +10,7 @@ extern f32 gEffectState;
 
 /**
  * Advances the frame counters and turns them into this frame's delta time. gFrameTicks takes the tick
- * counter D_8004AEB0 clamped to 6 (or the raw second counter D_8004AEB4 while the shared flag word
+ * counter gFrameTickCount clamped to 6 (or the raw second counter gFrameRawTickCount while the shared flag word
  * D_800458F0 is set), both counters are then reset, gFrameDelta becomes the tick count as a float and
  * is stored into the effect state's delta field, falling back to the ROM constant at 0x202150 if it
  * would be negative.
@@ -22,13 +22,13 @@ void update_frame_timing(void)
 
   gOverlayEffectAngle += 1;
   gFrameCounter += 1;
-  gFrameTicks = D_8004AEB0;
-  if (D_8004AEB0 >= 7) {
+  gFrameTicks = gFrameTickCount;
+  if (gFrameTickCount >= 7) {
     gFrameTicks = 6;
   }
-  rawTickCount = D_8004AEB4;
-  D_8004AEB4 = 0;
-  D_8004AEB0 = 0;
+  rawTickCount = gFrameRawTickCount;
+  gFrameRawTickCount = 0;
+  gFrameTickCount = 0;
   D_8005277C = rawTickCount;
   if (D_800458F0 != 0) {
     gFrameTicks = rawTickCount;

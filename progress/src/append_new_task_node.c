@@ -14,21 +14,26 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK *allocate_list_node();                           /* extern */
 
-M2C_UNK *append_new_task_node(M2C_UNK *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK *temp_v0;
+/**
+ * Allocates a task node and appends it after listTail (the end node found by create_task): links the
+ * doubly-linked +0/+4 fields, stores the initial payload word at +8, handler word at +0x10, payload id
+ * word (s16) at +0x14, zero at +0x16 and nodeSize at +0x18. Returns the new node, or NULL if
+ * allocation failed.
+ */
+M2C_UNK *append_new_task_node(M2C_UNK *listTail, s32 initialPayloadWord, s32 payloadIdWord, s32 handlerWord, s32 nodeSize) {
+    M2C_UNK *taskNode;
 
-    temp_v0 = allocate_list_node();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 0) = arg0;
-        M2C_FIELD(temp_v0, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(arg0, M2C_UNK **, 4);
-        *M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0;
-        M2C_FIELD(arg0, M2C_UNK **, 4) = temp_v0;
-        M2C_FIELD(temp_v0, s16 *, 0x14) = arg2;
-        M2C_FIELD(temp_v0, s32 *, 8) = arg1;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = arg3;
-        M2C_FIELD(temp_v0, s16 *, 0x16) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x18) = arg4;
+    taskNode = allocate_list_node();
+    if (taskNode != NULL) {
+        M2C_FIELD(taskNode, M2C_UNK **, 0) = listTail;
+        M2C_FIELD(taskNode, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(listTail, M2C_UNK **, 4);
+        *M2C_FIELD(listTail, M2C_UNK **, 4) = taskNode;
+        M2C_FIELD(listTail, M2C_UNK **, 4) = taskNode;
+        M2C_FIELD(taskNode, s16 *, 0x14) = payloadIdWord;
+        M2C_FIELD(taskNode, s32 *, 8) = initialPayloadWord;
+        M2C_FIELD(taskNode, s32 *, 0x10) = handlerWord;
+        M2C_FIELD(taskNode, s16 *, 0x16) = 0;
+        M2C_FIELD(taskNode, s32 *, 0x18) = nodeSize;
     }
-    return temp_v0;
+    return taskNode;
 }
-

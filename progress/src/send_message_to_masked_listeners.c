@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern void *D_8004AEC8;
 
-void func_80105C44(s32 arg0, M2C_UNK arg1) {
+void send_message_to_masked_listeners(s32 arg0, M2C_UNK arg1) {
     void *var_s0;
 
     var_s0 = D_8004AEC8;

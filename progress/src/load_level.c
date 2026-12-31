@@ -1,5 +1,5 @@
 s32 load_level_sound_points();
-s32 func_8010E86C();
+s32 reset_area_entry_slot_state();
 s32 lookup_texture_entry();
 s32 func_80225CD0();
 s32 func_80232DB0();
@@ -85,7 +85,7 @@ void load_level(s32 levelId) {
         func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);
     }
     reset_level_globals();
-    func_8010E86C();
+    reset_area_entry_slot_state();
     initialize_all_object_lists();
     func_802429C0();
     set_level_spawn_data();

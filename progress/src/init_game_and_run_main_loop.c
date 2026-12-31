@@ -19,16 +19,16 @@ M2C_UNK init_tlb_page_manager();                            /* extern */
 M2C_UNK init_audio_system();                            /* extern */
 M2C_UNK init_os_device_manager(M2C_UNK);                     /* extern */
 M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
-M2C_UNK func_8021D5A0(s32);                         /* extern */
-M2C_UNK func_8022D404();                            /* extern */
+M2C_UNK game_main_loop(s32);                         /* extern */
+M2C_UNK open_texture_bank_stream();                            /* extern */
 M2C_UNK init_texture_heap();                            /* extern */
 M2C_UNK init_block_heap();                            /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-extern M2C_UNK D_80027940;
+extern M2C_UNK gBootViMode;
 
-void func_80103210(s32 arg0) {
+void init_game_and_run_main_loop(s32 arg0) {
     init_os_device_manager(0xFE);
-    apply_vi_mode(&D_80027940);
+    apply_vi_mode(&gBootViMode);
     osViBlack(1);
     init_sp_task_queue_and_thread();
     init_secondary_thread();
@@ -37,7 +37,7 @@ void func_80103210(s32 arg0) {
     init_audio_system();
     init_texture_heap();
     init_block_heap();
-    func_8022D404();
-    func_8021D5A0(arg0);
+    open_texture_bank_stream();
+    game_main_loop(arg0);
 }
 

@@ -9,7 +9,7 @@ extern s32 init_stream_reader(void *, s16);
 extern s32 close_stream(s32);
 extern s32 stream_at_end(s32);
 extern void read_stream_bytes(void *, s32, s32, s32);
-extern s32 func_801052C0(void *, s16, s32);
+extern s32 find_archive_stream_by_magic(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
 extern void *allocZeroedBlock(s32, s32, s32);
 extern void *alloc_zeroed_memory(s32);
@@ -296,7 +296,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
       *auxOut = NULL;
     }
     func_80104458(archive, auxId);
-    stream = func_801052C0(archive, auxId, 0x4E534B32);
+    stream = find_archive_stream_by_magic(archive, auxId, 0x4E534B32);
     n0 = stream_read_s16(stream);
     n1 = stream_read_s16(stream);
     n2 = stream_read_s16(stream);

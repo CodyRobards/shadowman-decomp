@@ -19,7 +19,7 @@ extern s32 D_800458F0;
 extern s8 gScriptFadeActive;
 extern s32 gScriptFadeValue;
 extern s32 D_80045F80;
-extern s32 D_8004AEB4;
+extern s32 gFrameRawTickCount;
 extern u16 D_8004DF18;
 extern s32 *gCurrentView;
 extern s32 D_8006A504;
@@ -126,7 +126,7 @@ s32 init_camera_for_new_scene(void) {
     gCurrentViewChanged = 1;
     gCurrentView = &D_2D6340;
     D_8007BF40 = 0;
-    D_8004AEB4 = 0;
+    gFrameRawTickCount = 0;
     receive_reply_is_zero(&gSaveMenuState);
     func_8022B090();
     return 1;

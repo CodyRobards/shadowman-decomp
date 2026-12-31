@@ -1,5 +1,5 @@
 extern s32 gRspTaskQueue;
-void func_80105CAC(void);
+void rsp_task_on_tick_message(void);
 void func_80105D30(void);
 void finish_or_requeue_yielded_sp_task(void);
 void func_80105EB0(void);
@@ -22,7 +22,7 @@ void rsp_task_dispatch_loop(void) {
         switch ((s32)message) {
         case 1: finish_or_requeue_yielded_sp_task(); break;
         case 0: func_80105EB0(); break;
-        case 2: func_80105CAC(); break;
+        case 2: rsp_task_on_tick_message(); break;
         case 3: func_80105D30(); break;
         default: func_80105EE8(message); break;
         }

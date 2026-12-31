@@ -1,18 +1,23 @@
 extern int gTextSources[];
 int text_strcmp(int, int);
 
-unsigned register_text_source(int arg0, int arg1) {
-    unsigned r = 0;
-    unsigned i = 0;
-    int *p = gTextSources;
+/**
+ * Looks up tagName in the gTextSources table (0x4B name/value pairs); on a text_strcmp match it stores
+ * textBody in that entry's value slot and returns 1, otherwise returns 0 after scanning all entries.
+ * Called by register_text_sources_from_asset for each tagged block in an archive entry.
+ */
+unsigned register_text_source(int tagName, int textBody) {
+    unsigned found = 0;
+    unsigned index = 0;
+    int *entry = gTextSources;
     do {
-        if (text_strcmp(arg0, p[0]) == 0) {
-            p[1] = arg1;
-            r = 1;
+        if (text_strcmp(tagName, entry[0]) == 0) {
+            entry[1] = textBody;
+            found = 1;
         }
-        i++;
-        p += 2;
-    } while (i < 0x4B && r == 0);
-    return r;
+        index++;
+        entry += 2;
+    } while (index < 0x4B && found == 0);
+    return found;
 }
 

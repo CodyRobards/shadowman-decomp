@@ -16,12 +16,18 @@ extern f32 gFrameDelta;
 extern s32 D_8007BE5C;
 extern f32 gMotionImpulse;
 
-void func_8025941C(void *arg0) {
-    s32 temp_v1;
+/**
+ * Actor behaviour handler called through a table (no direct callers). When the global gate D_8007BE5C
+ * is zero, it reads the actor type (entry+8 actor, its +0x6C state word) and applies a frame-scaled
+ * camera impulse: type 1 adds gFrameDelta * rate at 0x20389C to gMotionImpulse, type 2 subtracts
+ * gFrameDelta * rate at 0x2038A0.
+ */
+void apply_actor_type_motion_impulse(void *entry) {
+    s32 actorType;
 
     if (D_8007BE5C == 0) {
-        temp_v1 = *M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 **, 0x6C);
-        switch (temp_v1) {                          /* irregular */
+        actorType = *M2C_FIELD(M2C_FIELD(entry, void **, 8), s32 **, 0x6C);
+        switch (actorType) {                          /* irregular */
         case 1:
             gMotionImpulse += gFrameDelta * *(f32 *)0x20389C;
             return;

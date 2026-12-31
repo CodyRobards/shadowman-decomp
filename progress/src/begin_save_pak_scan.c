@@ -1,23 +1,29 @@
-s32 sendMessage(void *, s32, s32);
+s32 sendMessage(void *, void *, s32);
 extern u8 D_8004638C;
 extern u8 gSineToggleQueue[];
 extern u8 D_80046380[];
 extern u8 gSaveRequest[];
 extern u8 gSaveMenuState[];
 
-void begin_save_pak_scan(s8 arg0) {
-    u8 *p;
+/**
+ * Starts a Pak slot scan for the save menu: writes a type-0 Pak request for slotIndex, posts the
+ * scan message to the Pak queue (via D_80046380 when D_8004638C is set, otherwise directly to the
+ * save-menu state queue with a NULL message), clears D_8004638C, and zeroes the scan-state fields
+ * at gSaveMenuState+0x3E0..0x3FC (save count, empty-slot count and scan counters).
+ */
+void begin_save_pak_scan(s8 slotIndex) {
+    u8 *messageQueue;
 u8 *__repair_phase_p;
     s32 z;
 
     *(s32 *)gSaveRequest = 0;
-    gSaveRequest[4] = arg0;
+    gSaveRequest[4] = slotIndex;
     if (D_8004638C != 0) {
-        p = gSineToggleQueue;
-        sendMessage(p, (s32)D_80046380, 1);
+        messageQueue = gSineToggleQueue;
+        sendMessage(messageQueue, (void *)D_80046380, 1);
     } else {
-        p = gSaveMenuState;
-        sendMessage(p, (s32)0, 1);
+        messageQueue = gSaveMenuState;
+        sendMessage(messageQueue, (void *)0, 1);
     }
     D_8004638C = 0;
     __repair_phase_p = gSaveMenuState;
@@ -30,4 +36,3 @@ u8 *__repair_phase_p;
     *(s16 *)(__repair_phase_p + 0x3FC) = 0;
     *(s16 *)(__repair_phase_p + 0x3FA) = 0;
 }
-

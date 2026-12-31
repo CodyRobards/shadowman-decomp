@@ -12,12 +12,12 @@ extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern s32 receiveMessage(OSMesgQueue *, OSMesg *, s32);
 extern volatile unsigned char gBackgroundTaskPending;
 extern OSMesgQueue gBackgroundTaskQueue;
-extern OSMesg D_800590F8;
-void func_802225D8(void)
+extern OSMesg gBackgroundTaskQueueBuffer;
+void background_task_thread_loop(void)
 {
   OSMesg msg;
   void (*f)(s32);
-  osCreateMesgQueue(&gBackgroundTaskQueue, &D_800590F8, 1);
+  osCreateMesgQueue(&gBackgroundTaskQueue, &gBackgroundTaskQueueBuffer, 1);
   for (;;)
   {
     receiveMessage(&gBackgroundTaskQueue, &msg, 1);

@@ -26,7 +26,7 @@ extern u8 *gTextureTable;
  * entry+0x1C). An entry is freed when the flags word at entry+4 has
  * low bits == 2 (the same state free_texture_table_entry acts on) and
  * the last-used frame stamp at entry+0x1C is at least 0x12D frames
- * behind gFrameCounter. Called once per frame from func_8021D5A0.
+ * behind gFrameCounter. Called once per frame from game_main_loop.
  */
 void cleanup_stale_texture_table_entries(void) {
     u8 *entry;

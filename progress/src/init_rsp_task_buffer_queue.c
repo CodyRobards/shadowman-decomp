@@ -6,17 +6,22 @@ extern Entry8021DD60 gRspTasks[];
 extern u8 gRspTaskDoneQueueMsgBuffer[];
 extern u8 gRspTaskDoneQueue[];
 
+/**
+ * During boot, allocates the zeroed buffer shared by the three RSP task slots (0x8000 bytes, or
+ * 0x20000 when RAM is larger than 4 MB), records its start/end in each slot, and creates the RSP
+ * task-done message queue with 3 message slots.
+ */
 void init_rsp_task_buffer_queue(void) {
-    s32 size = 0x8000;
+    s32 bufferSize = 0x8000;
 
     if (gRamSize > 0x400000U) {
-        size = 0x20000;
+        bufferSize = 0x20000;
     }
     {
-        s32 p = memBlockAllocZeroed(size, 4, 0);
-        gRspTasks[0].start = p;
-        p += size;
-        gRspTasks[0].end = p;
+        s32 bufferStart = memBlockAllocZeroed(bufferSize, 4, 0);
+        gRspTasks[0].start = bufferStart;
+        bufferStart += bufferSize;
+        gRspTasks[0].end = bufferStart;
     }
     gRspTasks[1].start = gRspTasks[0].start;
     gRspTasks[2].start = gRspTasks[0].start;

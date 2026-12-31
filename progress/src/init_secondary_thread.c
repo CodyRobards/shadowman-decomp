@@ -7,7 +7,7 @@ extern s32 gSecondaryThreadWorkspace;
 
 /**
  * Sets up and starts a secondary thread during boot (called by
- * func_80103210 after the SP task queue thread is started). Inside the
+ * init_game_and_run_main_loop after the SP task queue thread is started). Inside the
  * gSecondaryThreadWorkspace blob it: stores 0x96 at +0x4B8 and a
  * 0xDEADBEEF sentinel at +0x100 (the bottom of the new thread's stack),
  * creates a message queue at +0x338 backed by the buffer at +0x350

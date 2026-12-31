@@ -1,4 +1,4 @@
-extern unsigned char D_8002D4A0;
+extern unsigned char gTimedStateGlobalCounter;
 extern int tick_countdown_timer(void *);
 extern void complete_state_transition(void *);
 int func_80243920(unsigned *arg0) {
@@ -7,7 +7,7 @@ int func_80243920(unsigned *arg0) {
         break;
     case 1:
         if (tick_countdown_timer(arg0) != 0) {
-            D_8002D4A0 = 7;
+            gTimedStateGlobalCounter = 7;
             arg0[2] = 3;
         }
         break;

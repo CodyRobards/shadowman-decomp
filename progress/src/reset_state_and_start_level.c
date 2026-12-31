@@ -42,7 +42,7 @@ extern u16 gScreenHeight;
 extern s32 gFallingObjectState;
 extern s32 D_80030C50;
 extern s8 D_80031211;
-extern s32 D_8004AEB4;
+extern s32 gFrameRawTickCount;
 extern s16 D_8004DF40;
 extern u8 D_8004DF48;
 extern s16 D_8004E050;
@@ -99,7 +99,7 @@ void reset_state_and_start_level(void) {
     if (D_8004DF48 != 0) {
         D_8004DF48 = 0;
     }
-    D_8004AEB4 = 0;
+    gFrameRawTickCount = 0;
     start_screen_fade(5, 0x19, 0, 0, 0);
 }
 

@@ -12,7 +12,7 @@ extern char gSoundNameIdTable[];
 extern u32 D_8002D170;
 extern s32 D_8002D174;
 extern char gSoundArchive[];
-extern s32 D_8004AEB4;
+extern s32 gFrameRawTickCount;
 extern u8 D_8007DB7A;
 /**
  * Finds the named RIFF sound in the entry table, scans its chunks for the TIME value (storing it, or
@@ -66,7 +66,7 @@ void load_sound_by_name(s32 unusedArg, void *filename)
     close_stream(streamReader);
     D_8002D170 = timeValue;
     D_8002D174 = 0;
-    D_8004AEB4 = 0;
+    gFrameRawTickCount = 0;
     lowercase_string_in_place(nameCursor);
     if ((*((u8 *) (0 + ((char *) nameCursor)))) == 0x64)
     {

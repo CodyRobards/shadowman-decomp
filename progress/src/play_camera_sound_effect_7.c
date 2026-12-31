@@ -16,7 +16,7 @@ M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK gCameraPos;
 
-void func_8026070C(void) {
+void play_camera_sound_effect_7(void) {
     playSound(0xD0, &gCameraPos, 0);
     call_effect_channel_handler(7, 0x3E7);
 }
