@@ -2511,16 +2511,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_80282304",
-  "text": "func_80282304 (48 bytes): best 220 (81.6%). Own C with the same calls scores 220; the diff is order: target loads the two float args (lui/lwc1 at 0x214BAC/0x214BB0) and lui $a2 BEFORE the frame setup (addiu sp,-0x18; sw ra; jal func_802823C4; nop; lw ra; jr; addiu sp). Mine puts the frame first. Likely a boundary issue: the leading five instructions may belong to a different function or a shared prologue. Suggest get_boundary_evidence / report_boundary before more C tries. Next step: check whether the 5 leading loads are the tail of the previous function.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795494032.5583134,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Target loads the two float globals from 0x214BB4/0x214BB8 via lui $at + lwc1 offsets (not $v0 lui-to-%lo form), then a2=0x42820000 and a jal to func_802823C4 inside a frame 0x18. The extern-float version scored 870 (worse than saved 220). The frame/prologue ordering in the target starts with the loads before addiu $sp, which suggests the loads are a shared prefix with the neighbouring function at 0x80282348 (label .L80282348). Next step: check whether func_80282334 is a fallthrough into a label; try the candidate as the tail of a function that starts at 0x80282348, or report_boundary.",
   "by": "claude-haiku-low-4",
   "created_at": 1795494045.6392307,
@@ -2538,7 +2529,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:47b0e6b18f1e83c455d0312692bdff0026041c174dba4702c82b406b01e3a69d"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_80282364 (48 bytes): same shape as func_80282304. Five leading instructions load two float args from 0x214BBC/0x214BC0 and lui $a2,0x4282, then a label .L80282378 (= +0x14) starts the frame setup, jal func_802823C4, and epilogue. The 0x14 label is reached from outside, so the real body starts at +0x14 and the loads are likely a stub or the tail of the previous function. Recommend a boundary review before C attempts. Not compiled further this claim.",
   "by": "claude-haiku-low-1",
   "created_at": 1795494047.0625966,
@@ -2564,7 +2555,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2c065f10085dac977553249ad22d8654dcc27a838b029e14c217ef7ec2087990"
  },
  {
-  "function": "func_80282394",
+  "function": "spawn_body_effect_variant_4",
   "text": "Best score 220: void func_80282394(void) { func_802823C4(*(f32 *)0x214BC4, *(f32 *)0x214BC8, 0x425C0000); } with extern prototype `void func_802823C4(f32, f32, s32);`. Remaining diff: target has `lui $a2,0x425c` hoisted before the frame setup (addiu sp / sw ra / jal, with the nop after jal); ours emits the lui after the jal's delay slot. Tried: local `s32 k = 0x425C0000` (no change). Next step: try a float-typed third-argument or a call through a different prototype so the constant is materialised earlier, or check whether the constant is a literal-pool float.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494114.647741,
@@ -8627,16 +8618,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47b0e6b18f1e83c455d0312692bdff0026041c174dba4702c82b406b01e3a69d"
  },
  {
-  "function": "func_80282304",
-  "text": "Rechecked saved baseline 220/12 instructions. Target has a 5-instruction pre-call setup (load two float args into fa0/fa1 and materialize 0x4282 in a2) before stack frame allocation; compiler call expression emits frame allocation first and places a2 load after argument loads. Explicit local temporaries for x/y/z compiled but produced same score and same order; repair batch call-wrapping scored worse (280), prototype type change same. No verified improvement. Likely compiler's outgoing-call/frame scheduling is the boundary; target appears hand-scheduled or generated under different source/compiler constraints.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570535.8667257,
-  "score_before": 550,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Saved candidate rechecked 165. Target same pre-frame float argument loads / immediate setup then frame allocation; saved candidate still mismatches scheduling. Local call one-shot wrapper scored worse (225). Prior handoff tested extern-float form at 870 and many permutations; no verified improvement. Preserve best 165.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795570552.8594368,
@@ -8645,7 +8627,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Baseline rechecked 220/12 instructions. Not compiled again: previous handoff already has numerous equivalent attempts and says the first +0x14 block is external-entry stub/setup, while ordinary C compilation prologues before argument loads. Target offsets 0x214BBC/0x214BC0; candidate calls same callee with same args. Preserve best; requires source model for entry label / assembly-style leading setup, likely not reachable in ordinary C.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795570566.9908762,
@@ -8653,7 +8635,7 @@
   "score_after": 220
  },
  {
-  "function": "func_80282394",
+  "function": "spawn_body_effect_variant_4",
   "text": "Ordinary C baseline and local repairs retain score 220; target includes distinctive movn $zero,$zero,$s0 and tge $zero,$sp,409 from prior inspection, not expressible through normal C. Recent local scope variants worsened to 280; typed callee variant unchanged. Treat as likely handwritten assembly.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795570597.187207,
@@ -9576,7 +9558,7 @@
   "score_after": 1200
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Not matched. Tried s32 third parameter instead of long long for 0x42820000: score 220 (no better than saved 165). Target has no extra addiu $a2,$zero,0, so the third argument is a 32-bit value in $a2. Leftover diff is frame setup order (addiu $sp before the float loads vs. after). Next step: try placing the float loads before a local frame by using a 0x18-byte local in the wrapper.",
   "by": "claude-haiku-low-8",
   "created_at": 1795577907.1739388,
@@ -9594,21 +9576,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
-  "function": "func_80282394",
+  "function": "spawn_body_effect_variant_4",
   "text": "Prior notes say the target contains movn $zero,$zero,$s0 and tge $zero,$sp,409, which normal C cannot express. Best saved C scores 220 with the lui $a2 hoist unresolved. Not re-measured this session. Suspected hand-written assembly; confirm the movn/tge rows before accepting not_c.",
   "by": "claude-haiku-low-9",
   "created_at": 1795577982.504297,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "func_80282304",
-  "text": "Cannot get closer from this side: best is 165 (long-long third arg, which adds an `addiu $a2,$zero,0` the target lacks); s32 third arg gives 220; the local-variable variant gives 165 too. The target's frame setup comes after the lui/lwc1 loads and a trailing nop, which points to a boundary or call-wrapping question rather than a C expression. Next step: report_boundary / get_boundary_evidence on the 48-byte extent before further C edits.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795577985.8142645,
-  "score_before": 220,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
  },
  {
   "function": "init_effect_and_play_sound",
@@ -9656,7 +9629,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "Cannot get closer from C: the target's first 5 instructions (two float loads from 0x214BBC/0x214BC0 and `lui $a2,0x4282`) sit before the frame setup, and the +0x14 label is entered from outside, so the function looks like an entry stub the body-only C cannot reproduce. Two compiles tried: unsigned long long third arg 165 (best), unsigned int third arg 220 (worse). Next step: check report_boundary / whether the stub starts at +0x14 before further C work.",
   "by": "claude-haiku-low-11",
   "created_at": 1795578084.664002,
@@ -10333,15 +10306,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:3ca9a1b46f5ab035ac8803481c3ab64463960bc104a7e4e35a3e014b4ad67b9c"
  },
  {
-  "function": "func_80282304",
-  "text": "Current best restored from saved revision 5c0bf5f1024bdb7f3204 (100, rechecked), source uses third arg float loaded through *(float*)0x42820000; target materializes raw 0x4282 into $a2 with lui and has no following load. This leaves one extra lw $a2,($a2) at row 5; all other rows match. Tried volatile f32 locals plus s32 third arg (818, spills/frame -0x28), direct numeric s32 constant (220; target instruction order/register pattern but setup is later than target), unsigned long long and union bitcast (same 100 diff), repeated float-load expression (same 100 diff). Target order: loads f12/f14, lui a2, then stack frame; saved best has frame setup before argument setup. Next experiment: determine declaration/argument form that represents raw 0x42820000 as the third argument without dereferencing 0x42820000, while preserving the target's pre-frame argument evaluation; perhaps a typed integer constant cast through a float union or compiler-accepted bitcast builtin.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795581516.6036208,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
   "function": "divide64",
   "text": "No verified repair achieved. Restored saved_best revision 4227c2f51f1a2ffe35bf (historical 31690, not rechecked); current candidate compiles from stubs scored 34375 after two distinct redrafts, all at only 21/353 instructions, so those were uninformative. Exact evidence: target maps D_00102E00 at 0x00102E00 (resolve_addresses unknown, retain spelling D_00102E00 from assembly). Target entry branches on arg2, then unsigned compares arg0 and arg3; target normalized division block uses lookup shift then divu/mflo stages. Draft's arg2==0 arm incorrectly computes 1U/arg2 when arg3==0 and has empty correction branches; its final arg2!=0 branch also has empty quotient correction logic and MULTU_HI undeclared. Similar signed function func_8011CA54 at 96% uses quotient correction decrement branches and a separate sign/carry flow; func_8011DB54 has similar unsigned structure with 2-word output. Next attempt should start from saved_best and repair a single target block at a time, especially empty correction branches / accidental division by zero. No reusable verified repair established.",
   "by": "codex-gpt-6-luna-low-4",
@@ -10351,7 +10315,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Target float argument loads precede frame allocation. Current C emits stack adjustment before float loads. Tested call_one_shot_scope local wrapper; score worsened 220 to 280, baseline retained. Historical best reported 100 differs from rechecked 220 under current inputs.\nwrapped call in do-while(0), scored 280 vs baseline 220; no improvement\nBaseline retained",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795581622.0051687,
@@ -10360,7 +10324,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "Current candidate rechecked at 165. Target has five entry instructions before .L80282378: two global float loads and lui $a2,0x4282; candidate emits stack frame first, an extra addiu $a2,$zero,0, and lui in $a3. This appears to be an externally-entered interior-label stub; function body C cannot naturally account for duplicated entry path. Same source/literal has prior attempts; no new better source found.\nRecompiled saved candidate; score 165, 13 candidate insns vs 12 target. Literal remains wide unsigned long long; target still gets extra zero instruction and $a3 placement.\nNo improvement; underlying divergence is entry block before shared .L80282378 body",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795581672.0605888,
@@ -10378,7 +10342,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2e814b128bc676acc59a21b13ee8f554ed7d30551e41356f648c90512049a53e"
  },
  {
-  "function": "func_80282394",
+  "function": "spawn_body_effect_variant_4",
   "text": "Target assembly is a 5-instruction global-load/constant entry prelude followed by a shared interior label at +0x14 and conventional call/return body. C candidate matches body but cannot arrange the entry loads before frame setup; even wide third arg generates extra addiu a2,zero,0 and puts lui into a3. Rechecked score 165, same as historical best. Resembles neighboring wrappers.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795581741.942914,
@@ -16922,22 +16886,13 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Current saved best 100 rechecked; exact same source had already been tried several times. An explicit u32 integer third arg scored 220; volatile float improved that to 165 but still inserted a load from 0x42820000. Changing prototype to s32 caused 480 with truncation and reordered parameter materialization. Target uses lui $a2,0x4282 directly, then frame setup; matching source needs an integer constant whose ABI/inlining avoids an extra float load. Next step: test a volatile integer lvalue or macro/cast that produces the high-half constant directly without a memory load, keeping third parameter type as float and the first two float loads unchanged.\ncurrent best source rechecked 100; exact repeat; u32 arg=220; volatile float=165; s32 arg=480\ninteger third arg creates extra load or truncation; volatile float improved vs u32 but does not match target lui $a2",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795671435.221931,
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
- },
- {
-  "function": "func_80282304",
-  "text": "Restored saved_best and tried its only local repair family, call_one_shot_scope: wrapping the call in do/while(0) scored 220 versus saved baseline 100. Earlier changing third arg and prototype to s32 0x4282 scored 360; it emitted addiu instead of target lui 0x4282. Saved candidate remains score 100; diagnostic showed an inserted lw $a2,($a2) in that variant. Need continue because the only repair exhausted and alternatives were worse.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795671469.2131584,
-  "score_before": 360,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
  },
  {
   "function": "apply_camera_local_offset",
@@ -16967,7 +16922,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "49? Function extent 48 bytes, historical candidates confuse prologue with stub. Stuck at 165; local scope wrapper worsened.\nRechecked baseline and tried one-shot call scope wrapper; score 225 vs 165.\nNo improvement; target appears to begin with externally-entered stub instructions before +0x14 body.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795671654.0305521,
@@ -17675,7 +17630,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence shows the claimed 48-byte range exactly starts at the actual in-range wrapper at 0x80282364: absolute float loads and lui a2 precede a normal frame/call/return, whose final delay slot is at 0x80282394. The earlier duplicated wrapper at 0x80282344 ends at 0x80282364; the next symbol func_80282394 begins immediately after. No incomplete extent warning. This is a legitimate wrapper; suspect source/prototype/codegen mismatch, not a cut boundary.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795675041.295758,
@@ -17859,15 +17814,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
-  "function": "func_80282304",
-  "text": "Best is saved candidate 5c0bf5f1024bdb7f3204, rechecked score 100: float callee signature and third arg *(float*)0x42820000 leaves one extra lw through $a2; target only lui $a2,0x4282. Integer signature with 0x4282 scored 360 and used addiu; integer 0x42820000 scored 220 but emitted lui 0x4282 followed by ori 0x400 (wrong); float signature with integer literal scored 250 and emitted lui 0x4685 / ori 0x400 due float conversion. Next step: investigate supported literal/union or address constant expression that keeps the float signature but causes raw upper-half 0x4282 materialization into $a2, likely argument coercion/bit reinterpretation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795676476.47911,
-  "score_before": 360,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
  },
  {
   "function": "format_convert",
@@ -19119,15 +19065,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bd209b5747539a18f7885ede9ba36b432454071058eaaf030704b975f0b3a386"
  },
  {
-  "function": "func_80282304",
-  "text": "Target is a non-tail call with a 0x18 frame (sw $ra,0x10($sp), jal, nop delay slot, lw $ra, jr, addiu sp). Tried: s32 third arg with 0x42820000 (220, emits lui only but no frame, so the call became a tail call); 16-byte pad (363, frame 0x28, wrong); capturing the return value with a dummy if (220, same shape). The frame is missing in every variant, so the compiler is emitting a tail call. Saved best 100 (float third arg) is still the best.\ns32 third arg, return-value capture, 16-byte pad\nno variant produced the 0x18 non-tail frame; pad adds 0x10 on top of a 0x18 frame, so do not use it",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795685997.2095926,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
   "function": "compute_slerp_sin_weight",
   "text": "Hoisting arg0*arg0 before arg1*arg1 with a separate temp for the square (revision 046cabd40fe2): score unchanged at 430. The first mul still lands in $f0/$f4, not the target's $f3.\nNo improvement; saved best 430 unchanged. Previous agents also reached 430 repeatedly.",
   "by": "claude-haiku-low-1",
@@ -19305,7 +19242,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:734d88704eb16aa221ce086d9c5b82a4a90e075bb9e90864614f3bbd4c28600c"
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Not matched. Best 100 (rev d8dc3d956bf23361c77d); judged 5+ times. Only diff: the candidate emits an extra `lw $a2,($a2)` for `*(float *)0x42820000`, while the target uses `lui $a2,0x428` (the constant is passed as an integer, not loaded). Tried in earlier sessions: u32 third arg (220), volatile float (165), s32 prototype (480), do-while wrapper (280). Next step: pass the third argument as the literal address-constant 0x42820000 through a float-typed parameter of a cast-free prototype, i.e. func_802823C4(f32, f32, s32) with a literal 0x42820000 in the call.",
   "by": "claude-haiku-low-2",
   "created_at": 1795687082.7749407,
@@ -23088,7 +23025,7 @@
   "score_after": 6644
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "Not matched. Best stays 100 (saved). This session: (s32)0x42820000 third arg scored 220; the diff is a frame/order issue: target has addiu sp,-0x18 / sw ra / jal / nop / lw ra / jr / addiu sp, with lui $a2,0x4282 in the delay-slot area, while candidate schedules lui before the prologue. Next step: try declaring the third arg as a float local staged in a nested block (`f32 k; k = ...`) or try a `u32 k = 0x42820000;` local before the call to force lui after the frame setup.",
   "by": "claude-haiku-low-6",
   "created_at": 1795726623.93378,
@@ -24739,7 +24676,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "Best stays 165 (saved C). Tried unsigned long long with ULL literal (165, no change) and unsigned int (220, worse). Target's first five instructions are the float loads and lui $a2; the claimed 48-byte range may start in a stub that is not C-shaped. Next step: check boundary evidence before spending more compiles; if it is a stub, report_boundary.",
   "by": "claude-haiku-low-4",
   "created_at": 1795806134.3592126,
@@ -24918,7 +24855,7 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6e9d0f49b4fac0b2e2e7be8171e98c56a9ec759f5b2ecaa98233ab873fc6122a"
  },
  {
-  "function": "func_80282334",
+  "function": "spawn_body_effect_variant_2",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; relying on earlier notes. Only the call and the third-argument constant differ, and the target's `lui $a2,0x4282` is an integer immediate, not a float load. Next step: test a single compile with the third argument passed as the integer-typed value of 0x42820000 via an explicit `s32` local (`s32 k = 0x42820000; func_802823C4(..., *(f32*)&k)`), checking that no extra `lw` appears.",
   "by": "claude-haiku-low-3",
   "created_at": 1795807367.225723,
@@ -26872,7 +26809,7 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c65de651a08bf57b06df543ef479760749cb07b97390cce05852a7ecf7592578"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "Boundary looks suspect, not a C problem. The 48-byte range at 0x80282364 starts with two lwc1 loads from 0x214BBC/0x214BC0 plus lui $a2,0x4282, then a frame/jal func_802823C4/epilogue that is duplicated at 0x80282378 (+0x14, a jump target from elsewhere). get_boundary_evidence reports no incomplete-end warning, so the entry may be right and the stub simply unmatchable as C. Best saved score 165 (f4b828431b35); 220 from the last trial. Not compiled again this session.\n32-bit third arg instead of volatile unsigned long long\nscore 220, worse than saved best 165",
   "by": "claude-haiku-low-2",
   "created_at": 1795831279.9005518,
@@ -29827,7 +29764,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f1f8dc60cb25ada105b8b3ffb14747ed1f4c25010cb408fa994a46badc8d71a5"
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "Tried the saved wrapper (165, 64-bit volatile third arg) and a u32 third-arg variant (220, worse). The target has a frame (addiu sp,-0x18), lui $a2 without a stack-free tail, and a trailing nop, which doesn't fit a plain call wrapper. Likely the claimed range/start is wrong (see the duplicate wrapper at 0x80282344 in the earlier notes). Next step: have boundary review confirm the start at 0x80282364 before more C attempts.",
   "by": "claude-haiku-low-3",
   "created_at": 1795929234.3463676,
@@ -33604,7 +33541,7 @@
   "score_after": 3250
  },
  {
-  "function": "func_80282364",
+  "function": "spawn_body_effect_at_fixed_offset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5): not compiled. Agree with the earlier handoff that the 48-byte range looks suspect: the entry has a stack frame (addiu sp,-0x18), an extra `addiu $a2,$zero,0` and a tail duplicated near 0x80282378. Not worked on; recommend boundary review before further C attempts.",
   "by": "claude-haiku-low-9",
   "created_at": 1795968055.2729764,
@@ -168310,6 +168247,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:9a9d0dcb24b3de227e6bc1e3d81c4ceffabc07a95ee95036dce9442b6d8e6d78:413be2badefa96c1546aecafc4ea3a6c32a26ce9bb25ac39fea69961b4b0753c"
  },
  {
+  "function": "memBlockAlloc",
+  "text": "Best 340 (func_80103660(arg0,arg1,0,0) after `if (arg1==0) return 0`). Target layout: beqz a1 -> return 0; bnez a0 -> shared jal tail-call; a0==0 path sets v0=0 and falls into the same jal. Tried passing arg2 through (575), and a separate r=0 variable (705); both worse. Next step: try a version where the a0 test is written as a shared tail, e.g. `if (arg1 == 0 || arg0 == 0)` with the call duplicated in a second branch, to get the beqz/bnez pair.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795491460.9653943,
+  "score_before": 405,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89976460e90d5fdddcf40b7a826c2a9b344d891a208ca6dc16f387b095368128"
+ },
+ {
   "function": "reset_text_queue_step",
   "text": "PC check clean (0 errors/warnings). stepAddress/return are s32 holding a step pointer (addiu +4) - kept verbatim from matched C; retyping to a pointer was not risked against the byte match.",
   "by": "opencode-muse-ember-1.1-5",
@@ -168786,12 +168732,102 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:1a50ea779cda4e19721eb151fa24e45d287c50535542e1cfc555b40722d95bc0"
  },
  {
-  "function": "memBlockAlloc",
-  "text": "Best 340 (func_80103660(arg0,arg1,0,0) after `if (arg1==0) return 0`). Target layout: beqz a1 -> return 0; bnez a0 -> shared jal tail-call; a0==0 path sets v0=0 and falls into the same jal. Tried passing arg2 through (575), and a separate r=0 variable (705); both worse. Next step: try a version where the a0 test is written as a shared tail, e.g. `if (arg1 == 0 || arg0 == 0)` with the call duplicated in a second branch, to get the beqz/bnez pair.",
+  "function": "apply_camera_water_level",
+  "text": "Readable + matched. Renamed D_80073348 -> gPendingCameraWater (struct {float waterLevel; s32 inWater;}) and clearer func_8025349C -> clear_pending_camera_water. In update_frame_phase1: process zones, then apply (flag==1 publishes gCameraInWater=1 and gWaterLevel), later clear both words. Writer of the pending probe result not found by symbol search (only these 2 functions reference the symbol directly; may be written via a containing struct base). check_for_pc: 0 errors / 0 pointer-size warnings. Filed in camera/.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798716957.7505019,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:22aeeea50ad54baba942a2bd6675034b180cc74945a4ba599b8fc27d554c8d37:27e68b4e7c4c0dcf7460c0e4c3252babff37a6e94b123d264718f94ab78b1278"
+ },
+ {
+  "function": "set_current_actor",
+  "text": "PC check clean (0 errors/warnings with whole C). Cast caveat: gActor/gSavedActor are declared int in this file but hold ShadowmanActorNode* on console (word at body+0x6C); kept int+((int*)body)[27] to preserve matching load \u2014 a typed Body struct with a pointer member at +0x6C is the proper PC fix if a future rewrite still matches.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798716965.7481296,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:22aeeea50ad54baba942a2bd6675034b180cc74945a4ba599b8fc27d554c8d37:1e64969b1ac7c27762181206702afedb7db3127e68edaf095ac1db151cc23f75"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "func_80282304 (48 bytes): best 220 (81.6%). Own C with the same calls scores 220; the diff is order: target loads the two float args (lui/lwc1 at 0x214BAC/0x214BB0) and lui $a2 BEFORE the frame setup (addiu sp,-0x18; sw ra; jal func_802823C4; nop; lw ra; jr; addiu sp). Mine puts the frame first. Likely a boundary issue: the leading five instructions may belong to a different function or a shared prologue. Suggest get_boundary_evidence / report_boundary before more C tries. Next step: check whether the 5 leading loads are the tail of the previous function.",
   "by": "claude-haiku-low-1",
-  "created_at": 1795491460.9653943,
-  "score_before": 405,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89976460e90d5fdddcf40b7a826c2a9b344d891a208ca6dc16f387b095368128"
+  "created_at": 1795494032.5583134,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Rechecked saved baseline 220/12 instructions. Target has a 5-instruction pre-call setup (load two float args into fa0/fa1 and materialize 0x4282 in a2) before stack frame allocation; compiler call expression emits frame allocation first and places a2 load after argument loads. Explicit local temporaries for x/y/z compiled but produced same score and same order; repair batch call-wrapping scored worse (280), prototype type change same. No verified improvement. Likely compiler's outgoing-call/frame scheduling is the boundary; target appears hand-scheduled or generated under different source/compiler constraints.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570535.8667257,
+  "score_before": 550,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Cannot get closer from this side: best is 165 (long-long third arg, which adds an `addiu $a2,$zero,0` the target lacks); s32 third arg gives 220; the local-variable variant gives 165 too. The target's frame setup comes after the lui/lwc1 loads and a trailing nop, which points to a boundary or call-wrapping question rather than a C expression. Next step: report_boundary / get_boundary_evidence on the 48-byte extent before further C edits.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795577985.8142645,
+  "score_before": 220,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Current best restored from saved revision 5c0bf5f1024bdb7f3204 (100, rechecked), source uses third arg float loaded through *(float*)0x42820000; target materializes raw 0x4282 into $a2 with lui and has no following load. This leaves one extra lw $a2,($a2) at row 5; all other rows match. Tried volatile f32 locals plus s32 third arg (818, spills/frame -0x28), direct numeric s32 constant (220; target instruction order/register pattern but setup is later than target), unsigned long long and union bitcast (same 100 diff), repeated float-load expression (same 100 diff). Target order: loads f12/f14, lui a2, then stack frame; saved best has frame setup before argument setup. Next experiment: determine declaration/argument form that represents raw 0x42820000 as the third argument without dereferencing 0x42820000, while preserving the target's pre-frame argument evaluation; perhaps a typed integer constant cast through a float union or compiler-accepted bitcast builtin.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795581516.6036208,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Restored saved_best and tried its only local repair family, call_one_shot_scope: wrapping the call in do/while(0) scored 220 versus saved baseline 100. Earlier changing third arg and prototype to s32 0x4282 scored 360; it emitted addiu instead of target lui 0x4282. Saved candidate remains score 100; diagnostic showed an inserted lw $a2,($a2) in that variant. Need continue because the only repair exhausted and alternatives were worse.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795671469.2131584,
+  "score_before": 360,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Best is saved candidate 5c0bf5f1024bdb7f3204, rechecked score 100: float callee signature and third arg *(float*)0x42820000 leaves one extra lw through $a2; target only lui $a2,0x4282. Integer signature with 0x4282 scored 360 and used addiu; integer 0x42820000 scored 220 but emitted lui 0x4282 followed by ori 0x400 (wrong); float signature with integer literal scored 250 and emitted lui 0x4685 / ori 0x400 due float conversion. Next step: investigate supported literal/union or address constant expression that keeps the float signature but causes raw upper-half 0x4282 materialization into $a2, likely argument coercion/bit reinterpretation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795676476.47911,
+  "score_before": 360,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Target is a non-tail call with a 0x18 frame (sw $ra,0x10($sp), jal, nop delay slot, lw $ra, jr, addiu sp). Tried: s32 third arg with 0x42820000 (220, emits lui only but no frame, so the call became a tail call); 16-byte pad (363, frame 0x28, wrong); capturing the return value with a dummy if (220, same shape). The frame is missing in every variant, so the compiler is emitting a tail call. Saved best 100 (float third arg) is still the best.\ns32 third arg, return-value capture, 16-byte pad\nno variant produced the 0x18 non-tail frame; pad adds 0x10 on top of a 0x18 frame, so do not use it",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795685997.2095926,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
+ },
+ {
+  "function": "begin_actor_attack",
+  "text": "Already polished and matching (revision d4edaea98bc1976782e8): attackState rename + description applied; claim errored with 'progress changed' but candidate shows it landed at score 0, so releasing the stale claim.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798717260.995695,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:22aeeea50ad54baba942a2bd6675034b180cc74945a4ba599b8fc27d554c8d37:fa8cb252c690d84c45ef4bb0b0df162712c7cc927857cbd81b5f7f61c557e6a4"
+ },
+ {
+  "function": "spawn_body_effect_variant_1",
+  "text": "Readable + matched. Table wrapper (0 direct callers) for spawn_effect_from_body(localX, dropY, localZ): localX/dropY from ROM constants 0x214BAC/0x214BB0 (segment not loaded in project, values unknown, casts kept per project precedent), localZ=65.0f. Named variant_1 by address order vs existing spawn_body_effect_variant_2 (0x214BB4/0x214BB8, 65.0f); unnamed siblings at 0x80282364/0x80282394 likely variant_3/4. check_for_pc: 0 errors / 0 pointer-size warnings. Filed in effects/.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798717308.4422703,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:22aeeea50ad54baba942a2bd6675034b180cc74945a4ba599b8fc27d554c8d37:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
  }
 ]

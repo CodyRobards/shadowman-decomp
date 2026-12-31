@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern s32 gCurrentModelColor;
 
-void set_model_color(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    gCurrentModelColor = (arg1 << 0x18) | ((arg2 & 0xFF) << 0x10) | ((arg3 & 0xFF) << 8) | (arg0 & 0xFF);
+/**
+ * Packs the four channel bytes into gCurrentModelColor as an RGBA word (red in the top byte, alpha in
+ * the low byte). apply_model_color later copies this word into every vertex of the next model drawn,
+ * so effects call this first to tint particles and models.
+ */
+void set_model_color(s32 alpha, s32 red, s32 green, s32 blue) {
+    gCurrentModelColor = (red << 0x18) | ((green & 0xFF) << 0x10) | ((blue & 0xFF) << 8) | (alpha & 0xFF);
 }
 

@@ -83,7 +83,7 @@ void play_random_actor_anim_until_done(s32, void *, s32);
 s32 play_sequential_actor_anim_until_done(s32, void *, s32);
 void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
-s32 func_80275244(ActorState *);
+s32 current_actor_mode3_and_ptr_set(ActorState *);
 void try_play_actor_attack_anim(s32, s32, s32);
 s32 current_actor_list_contains_id(s16);
 void start_attack_turn_if_yaw_off_target(void);
@@ -166,7 +166,7 @@ Lcase4:
     actor = gActor;
     { 
  remaining_web = ~0x8000; sep_remaining_web = (actor->unk44) & remaining_web; remaining_web = sep_remaining_web; actor->unk44 = remaining_web; }
-    ready = func_80275244(actor);
+    ready = current_actor_mode3_and_ptr_set(actor);
     do { if (ready == 1) {
         updated = advance_actor_to_target_node(4);
         if (updated == ready && (u8)current_actor_list_contains_id(gActor->unk16) == updated) {

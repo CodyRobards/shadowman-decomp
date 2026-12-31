@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gPendingCameraWater;
 
-void func_8025349C(void) {
+void clear_pending_camera_water(void) {
     M2C_FIELD(&gPendingCameraWater, s32 *, 0) = 0;
     M2C_FIELD(&gPendingCameraWater, s32 *, 4) = 0;
 }
