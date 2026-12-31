@@ -2104,9 +2104,15 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('    u8 *obj;', '    u32 obj;')
         text = text.replace('FLD(D_80075518.obj,', 'FLD((u8 *)(unsigned long)D_80075518.obj,')
     if name == 'func_802C30D8':
+        text = text.replace('Sub_30D8 *data;', 'u32 data;')
+        text = text.replace('D_80075518.data->unk410', '((Sub_30D8 *)(unsigned long)D_80075518.data)->unk410')
+        text = text.replace('D_80075518.data->unk40C', '((Sub_30D8 *)(unsigned long)D_80075518.data)->unk40C')
         text = text.replace('Sub_30D8 *unk30;', 'u32 unk30;')
         text = text.replace('D_80075518.unk30->', '((Sub_30D8 *)(unsigned long)D_80075518.unk30)->')
     if name == 'func_802C3274':
+        text = text.replace('State802C3274 *entries;', 'u32 entries;')
+        text = text.replace('D_80075518.entries->unk410', '((State802C3274 *)(unsigned long)D_80075518.entries)->unk410')
+        text = text.replace('D_80075518.entries->unk40C', '((State802C3274 *)(unsigned long)D_80075518.entries)->unk40C')
         text = text.replace('    State802C3274 *state;', '    u32 state;')
         text = text.replace('D_80075518.state->', '((State802C3274 *)(unsigned long)D_80075518.state)->')
     if name == 'func_802401D0':
@@ -2178,6 +2184,13 @@ void func_80232E84(u8 *arg0, s32 arg1) {
     if name == 'func_8026F6BC':
         text = text.replace('typedef struct { u8 pad0[0x64]; void *unk64; u8 pad68[0x18]; s32 unk80; } Obj;',
                             'typedef struct { u8 pad0[0x64]; u32 unk64; u8 pad68[0x18]; s32 unk80; } Obj;')
+        text = text.replace('typedef struct { u8 pad0[0x64]; void *shape; u8 pad68[0x18]; s32 unk80; } Obj;',
+                            'typedef struct { u8 pad0[0x64]; u32 shape; u8 pad68[0x18]; s32 unk80; } Obj;')
+        text = text.replace('Sub *motionData;', 'u32 motionData;')
+        text = text.replace('D_8006A4FC->shape = func_8023A1D0(D_212078[weaponIndex].file, D_212078[weaponIndex].anim);',
+                            'D_8006A4FC->shape = (u32)(unsigned long)func_8023A1D0(D_212078[weaponIndex].file, D_212078[weaponIndex].anim);')
+        text = text.replace('Sub *motionData = D_8007AFF8->motionData;', 'Sub *motionData = (Sub *)(unsigned long)D_8007AFF8->motionData;')
+        text = text.replace('func_8023CD3C(motionData->indexSource, D_8006A4FC->shape);', 'func_8023CD3C(motionData->indexSource, (void *)(unsigned long)D_8006A4FC->shape);')
         text = text.replace('typedef struct { u8 pad0[0x10C]; Sub *unk10C; } Actor;',
                             'typedef struct { u8 pad0[0x10C]; u32 unk10C; } Actor;')
         text = text.replace('D_8006A4FC->unk64 = func_8023A1D0(D_212078[arg0].file, D_212078[arg0].anim);',
@@ -2232,6 +2245,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
                             'LRec *rec = (LRec *)(unsigned long)obj->rec;')
         text = text.replace('verts = rec->verts;',
                             'verts = (u8 *)(unsigned long)rec->verts;')
+        text = text.replace('vertCursor = rec->verts;',
+                            'vertCursor = (u8 *)(unsigned long)rec->verts;')
     if name == 'func_80224240':
         text = text.replace('    u8 pad0[0x14];\n    Vtx224 *verts;',
                             '    u8 pad0[0x14];\n    u32 verts;')
@@ -2358,10 +2373,16 @@ void func_80232E84(u8 *arg0, s32 arg1) {
                             'ent = (Ent *)(unsigned long)((Obj *)(unsigned long)D_8002DBD0[arg1].obj)->ent;')
         text = text.replace('ent->model->flags', '((Model *)(unsigned long)ent->model)->flags')
     if name == 'func_802C4700':
+        text = text.replace('typedef struct { s16 motionIndex0;', 'typedef struct { char pad00[4]; u16 flags; char pad06[0x32]; } Tab518_4700;\ntypedef struct { s16 motionIndex0;')
+        text = text.replace('struct { char pad00[4]; u16 flags; char pad06[0x32]; } *motionTable;', 'u32 motionTable;')
+        text = text.replace('D_80075518.motionTable[', '((Tab518_4700 *)(unsigned long)D_80075518.motionTable)[')
         text = text.replace('typedef struct { s16 pad0; s16 pad2; char pad[0x2C]; struct { char p[4]; u16 flags; char q[0x32]; } *tab; } S518;',
                             'typedef struct { char p[4]; u16 flags; char q[0x32]; } Tab518;\ntypedef struct { s16 pad0; s16 pad2; char pad[0x2C]; u32 tab; } S518;')
         text = text.replace('D_80075518.tab[', '((Tab518 *)(unsigned long)D_80075518.tab)[')
     if name == 'func_802C24F0':
+        text = text.replace('#define AIM_RANGE_OBJ(x) (*(O802C24F0 **)(x))', '#define AIM_RANGE_OBJ(x) ((O802C24F0 *)(unsigned long)*(u32 *)(unsigned long)(x))')
+        text = text.replace('if (D_209890[D_80074BB0].aimRangeOverride == 0) { extern O802C24F0 *D_2177F4; return D_2177F4->rangePerUnit * D_2177F4->rangeScale; }',
+            'if (D_209890[D_80074BB0].aimRangeOverride == 0) { extern unsigned int D_2177F4; return ((O802C24F0 *)(unsigned long)D_2177F4)->rangePerUnit * ((O802C24F0 *)(unsigned long)D_2177F4)->rangeScale; }')
         text = text.replace('#define OBJ(x) (*(O802C24F0 **)(x))',
                             '#define OBJ(x) ((O802C24F0 *)(unsigned long)(*(u32 *)(unsigned long)(x)))')
         text = text.replace('if (D_00209890[D_80074BB0].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }',
@@ -2390,6 +2411,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('D_8007BDE8.b != NULL', 'D_8007BDE8.b != 0')
         text = text.replace('ent = ((volatile Sel296C *)&D_8007BDE8)->cur;',
                             'ent = (Ent296C *)(unsigned long)((volatile Sel296C *)&D_8007BDE8)->cur;')
+        text = text.replace('previousTarget = ((volatile Sel296C *)&D_8007BDE8)->cur;',
+                            'previousTarget = (Ent296C *)(unsigned long)((volatile Sel296C *)&D_8007BDE8)->cur;')
         text = text.replace('D_8007BDE8.cur = NULL;', 'D_8007BDE8.cur = 0;')
     if name == 'func_802D9924':
         text = text.replace('    MenuItem *next;\n    MenuItem *previous;',
@@ -2408,6 +2431,9 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('owner->menu->selected', '((MenuList *)(unsigned long)owner->menu)->selected')
         text = text.replace('item = item->next;', 'item = (MenuItem *)(unsigned long)item->next;')
     if name == 'func_802C1DA0':
+        text = text.replace('    Ent *entries;\n', '    u32 entries;\n')
+        text = text.replace('D_80075518.entries[D_80075518.firstEntry]', '((Ent *)(unsigned long)D_80075518.entries)[D_80075518.firstEntry]')
+        text = text.replace('D_80075518.entries[D_80075518.secondEntry]', '((Ent *)(unsigned long)D_80075518.entries)[D_80075518.secondEntry]')
         text = text.replace('    Ent *ents;\n', '    u32 ents;\n')
         text = text.replace('D_80075518.ents[', '((Ent *)(unsigned long)D_80075518.ents)[')
     if name == 'func_802C6C1C':
@@ -2489,6 +2515,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
             _new = '(*(f32 *)(unsigned long)(*(u32 *) (((char *) var_v1) + %s)))' % _hx
             text = text.replace(_old, _new)
     if name == 'func_80232310':
+        text = text.replace('void *model;', 'u32 model;')
+        text = text.replace('model = ((Arg0 *) object)->model;', 'model = (void *)(unsigned long)((Arg0 *) object)->model;')
         text = text.replace('void *m64;', 'u32 m64;')
         text = text.replace('temp_a0 = ((Arg0 *) arg0)->m64;',
                             'temp_a0 = (void *)(unsigned long)((Arg0 *) arg0)->m64;')
@@ -2515,7 +2543,17 @@ void func_80232E84(u8 *arg0, s32 arg1) {
     if name == 'func_802383C0':
         text = text.replace('*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C)',
                             '*(s32 *)((unsigned long)*(volatile u32 *)(arg0 + 0x64) + 0x3C)')
+        text = text.replace('*(s32 *)(*(u8 **)(instance + 0x64) + 0x3C)',
+                            '*(s32 *)((unsigned long)*(volatile u32 *)(instance + 0x64) + 0x3C)')
     if name == 'func_8023EB4C':
+        text = text.replace('&inst->srcElems[row->vtx]', '&((Elem8023EB4C *)(unsigned long)inst->srcElems)[row->vtx]')
+        text = text.replace('&inst->srcElems[childFirstVert]', '&((Elem8023EB4C *)(unsigned long)inst->srcElems)[childFirstVert]')
+        text = text.replace('childBase = &info->children[childStart];', 'childBase = &((Child8023EB4C *)(unsigned long)info->children)[childStart];')
+        text = text.replace('Row8023EB4C *parts;', 'u32 parts;')
+        text = text.replace('Child8023EB4C *children;', 'u32 children;')
+        text = text.replace('Mtx8023EB4C *mtx;', 'u32 mtx;')
+        text = text.replace('Model8023EB4C *info;', 'u32 info;')
+        text = text.replace('Elem8023EB4C *srcElems;', 'u32 srcElems;')
         text = text.replace('typedef struct { s32 unk0[2]; Row8023EB4C *rows; Child8023EB4C *children; } Model8023EB4C;',
                             'typedef struct { s32 unk0[2]; u32 rows; u32 children; } Model8023EB4C;')
         text = text.replace('    Mtx8023EB4C *mtx;\n    s32 unk44;\n    Model8023EB4C *model;\n    Elem8023EB4C *src;',
@@ -2553,6 +2591,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('child = &info->children[part->childStart];',
                             'child = (Child8023E2AC *)(unsigned long)info->children + part->childStart;')
     if name == 'func_802691D0':
+        text = text.replace('*D_80075AA8.texturePalette', '*(int *)(unsigned long)D_80075AA8.texturePalette')
+        text = text.replace('int *texturePalette;', 'u32 texturePalette;')
         text = text.replace('struct S { float x, y; int pad[2]; int *p; char pad2[0x57]; unsigned char b; };',
                             'struct S { float x, y; int pad[2]; unsigned int p; char pad2[0x57]; unsigned char b; };')
         text = text.replace('*D_80075AA8.p', '*(int *)(unsigned long)D_80075AA8.p')
@@ -2572,10 +2612,13 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('Tex9374 *fC;', 'u32 fC;')
         text = text.replace('D_80075AA8.fC->fC', '((Tex9374 *)(unsigned long)D_80075AA8.fC)->fC')
     if name == 'func_802694BC':
+        text = text.replace('Tex94BC *fC;', 'u32 fC;')
+        text = text.replace('D_80075AA8.fC->texture0', '((Tex94BC *)(unsigned long)D_80075AA8.fC)->texture0')
         text = text.replace('typedef struct { s32 f0; f32 f4; s32 f8; Tex94BC *fC; u8 pad10[0x5B]; u8 f6B; u8 pad6C[0x1C]; s32 f88; } S94BC;',
                             'typedef struct { s32 f0; f32 f4; s32 f8; u32 fC; u8 pad10[0x5B]; u8 f6B; u8 pad6C[0x1C]; s32 f88; } S94BC;')
         text = text.replace('D_80075AA8.fC->f0', '((Tex94BC *)(unsigned long)D_80075AA8.fC)->f0')
     if name == 'func_80268FE4':
+        text = text.replace('Q *q; char pad2[0x54];', 'u32 q; char pad2[0x54];')
         text = text.replace('typedef struct { char pad[4]; char *q; } Q;',
                             'typedef struct { char pad[4]; unsigned int q; } Q;')
         text = text.replace('typedef struct { f32 x, y; char pad[8]; Q *q; char pad2[0x54]; s32 n; } S;',
@@ -2600,6 +2643,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
     if name == 'func_8024A970':
         text = text.replace('goto *(void *)jtbl_202E18[state->unk_00];',
             '{ static void *const pc_jt[6] = { &&case_0, &&case_1, &&case_2, &&case_3, &&case_5, &&case_4 }; goto *pc_jt[state->unk_00]; }')
+        text = text.replace('goto *(void *)jtbl_202E18[sequence->stage];',
+            '{ static void *const pc_jt[6] = { &&case_0, &&case_1, &&case_2, &&case_3, &&case_5, &&case_4 }; goto *pc_jt[sequence->stage]; }')
     if name == 'func_8024FDB0':
         text = text.replace('goto *jtbl_203168[D_8002DC88];',
             '{ static void *const pc_jt[5] = { &&end, &&case_a, &&case_b, &&end, &&case_c }; goto *pc_jt[D_8002DC88]; }')
@@ -2611,6 +2656,8 @@ void func_80232E84(u8 *arg0, s32 arg1) {
                 'E':'case_e','G':'case_e','e':'case_e','f':'case_e','g':'case_e',
                 'n':'case_n','p':'case_p','s':'case_s','%':'case_percent'}
         entries = ', '.join('&&' + cmap.get(chr(0x25 + i), 'case_default') for i in range(84))
+        text = text.replace("goto *jtbl_1026B8[spec - '%'];",
+            "{ static void *const pc_jt[84] = { " + entries + " }; goto *pc_jt[spec - '%']; }")
         text = text.replace("goto *jtbl_1026B8[code - '%'];",
             "{ static void *const pc_jt[84] = { " + entries + " }; goto *pc_jt[code - '%']; }")
     if name == 'func_80278130':
@@ -2624,9 +2671,17 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         entries = ', '.join('&&' + labels[k] for k in m)
         text = text.replace('goto *jtbl_2150D0[state];',
             '{ static void *const pc_jt[22] = { ' + entries + ' }; goto *pc_jt[state]; }')
+        text = text.replace('goto *jtbl_2150D0[brainState];',
+            '{ static void *const pc_jt[22] = { ' + entries + ' }; goto *pc_jt[brainState]; }')
     if name == 'func_802B7760':
         t1 = ['a_3','a_2','a_2','a_1','a_1','a_1','a_4','a_3','a_3','a_3','a_3']
         t2 = ['b_3','b_1','b_1','b_2','b_2','b_2','b_4','b_3','b_3','b_3','b_3']
+        text = text.replace('goto *firstJumpTable[tableIndex];',
+            '{ static void *const pc_t1[11] = { ' + ', '.join('&&'+x for x in t1) + ' }; goto *pc_t1[tableIndex]; }')
+        text = text.replace('goto *secondJumpTable[tableIndex];',
+            '{ static void *const pc_t2[11] = { ' + ', '.join('&&'+x for x in t2) + ' }; goto *pc_t2[tableIndex]; }')
+        text = text.replace('firstJumpTable = jtbl_217CB0;', '')
+        text = text.replace('secondJumpTable = jtbl_217CE0;', '')
         text = text.replace('goto *t1[idx];',
             '{ static void *const pc_t1[11] = { ' + ', '.join('&&'+x for x in t1) + ' }; goto *pc_t1[idx]; }')
         text = text.replace('goto *t2[idx];',
@@ -2651,6 +2706,7 @@ void func_80232E84(u8 *arg0, s32 arg1) {
         text = text.replace('D_8005E9EC->dest', '(Dest *)(unsigned long)D_8005E9EC->dest')
         text = text.replace('D_8005E9EC->model', '(Model *)(unsigned long)D_8005E9EC->model')
     if name == 'func_802D1834':
+        text = text.replace('Inner *model = D_8007BEF0[i].model;', 'Inner *model = (Inner *)(unsigned long)D_8007BEF0[i].model;')
         text = text.replace('Inner *p;', 'u32 p;')
         text = text.replace('D_8007BEF0[i].p;', '(Inner *)(unsigned long)D_8007BEF0[i].p;')
         text = text.replace('D_8007BEF0[i].p->', '((Inner *)(unsigned long)D_8007BEF0[i].p)->')
@@ -2675,17 +2731,29 @@ void func_80232E84(u8 *arg0, s32 arg1) {
     if name == 'func_80233B0C':
         text = text.replace('Tree22 *trees; Node28 *nodes;', 'u32 trees; u32 nodes;')
         text = text.replace('Ent12 *ents;', 'u32 ents;').replace('Ent6 *verts;', 'u32 verts;')
+        text = text.replace('Ent12 *entities;', 'u32 entities;')
+        text = text.replace('&D_80061A10->entities[', '&((Ent12 *)(unsigned long)D_80061A10->entities)[')
         text = text.replace('&D_8005E9F0->nodes[', '&((Node28 *)(unsigned long)D_8005E9F0->nodes)[')
         text = text.replace('&D_80061A10->ents[', '&((Ent12 *)(unsigned long)D_80061A10->ents)[')
         text = text.replace('&D_80061A10->verts[', '&((Ent6 *)(unsigned long)D_80061A10->verts)[')
         text = text.replace('D_8005E9F0->trees[', '((Tree22 *)(unsigned long)D_8005E9F0->trees)[')
     if name == 'func_802D0868':
         text = text.replace('  A *a;\n  B *b;', '  u32 a;\n  u32 b;')
+        text = text.replace('  A *model;\n  B *dest;', '  u32 model;\n  u32 dest;')
+        text = re.sub(r'D_8007BEF0\[(i|i_arm)\]\.model->', r'((A *)(unsigned long)D_8007BEF0[\1].model)->', text)
+        text = re.sub(r'D_8007BEF0\[(i|i_arm)\]\.dest->', r'((B *)(unsigned long)D_8007BEF0[\1].dest)->', text)
         text = text.replace('(*(A *volatile *)&D_8007BEF0[i].a)->', '((A *)(unsigned long)D_8007BEF0[i].a)->')
         text = text.replace('(*(A *volatile *)&D_8007BEF0[i_arm].a)->', '((A *)(unsigned long)D_8007BEF0[i_arm].a)->')
         text = re.sub(r'D_8007BEF0\[(i|i_arm)\]\.a->', r'((A *)(unsigned long)D_8007BEF0[\1].a)->', text)
         text = re.sub(r'D_8007BEF0\[(i|i_arm)\]\.b->', r'((B *)(unsigned long)D_8007BEF0[\1].b)->', text)
     if name == 'func_80245898':
+        text = text.replace('void **ownerOut', 'u32 *ownerOut')
+        text = text.replace('*ownerOut = temp_v1;', '*ownerOut = (u32)(unsigned long)temp_v1;')
+        text = text.replace('*ownerOut = temp_v1_2;', '*ownerOut = (u32)(unsigned long)temp_v1_2;')
+        text = text.replace('node = *D_8002D494;', 'node = (void *)(unsigned long)*(u32 *)(unsigned long)D_8002D494;')
+        text = text.replace('node = *D_8002D498;', 'node = (void *)(unsigned long)*(u32 *)(unsigned long)D_8002D498;')
+        text = text.replace('node = *D_8002D490;', 'node = (void *)(unsigned long)*(u32 *)(unsigned long)D_8002D490;')
+        text = text.replace('node = *var_t0;', 'node = (void *)(unsigned long)*var_t0;')
         text = text.replace('void **arg1', 'u32 *arg1')
         text = text.replace('void **var_t0;', 'u32 *var_t0;')
         text = text.replace('var_v0 = *D_8002D494;', 'var_v0 = (void *)(unsigned long)*(u32 *)(unsigned long)D_8002D494;')
@@ -2766,6 +2834,8 @@ static Node *pc3959c_head(s32 idx) {
     return (Node *)(unsigned long)head->next;
 }''')
         text = text.replace('n = *(Node **)((void **)D_80030C58)[D_8002D2B4];', 'n = pc3959c_head(D_8002D2B4);')
+        text = text.replace('node = *(Node **)((void **)D_80030C58)[D_8002D2B4];', 'node = pc3959c_head(D_8002D2B4);')
+        text = text.replace('node = *(Node **)((void **)D_80030C58)[extraListIds[i]];', 'node = pc3959c_head(extraListIds[i]);')
         text = text.replace('node = (Node *)*D_8002E0A0;', 'node = (Node *)(unsigned long)D_8002E0A0;')
         text = text.replace('n = *(Node **)((void **)D_80030C58)[s[i]];', 'n = pc3959c_head(s[i]);')
         text = text.replace('s = D_80030C54 + (D_8002D2B4 << 3);',
@@ -2778,6 +2848,9 @@ static Node *pc3959c_head(s32 idx) {
     if name == 'func_802D1C9C':
         text = text.replace('typedef struct { u8 pad[8]; void (*unk8)(s32); u8 padC[8]; } SC440;',
                             'typedef struct { u8 pad[8]; u32 unk8; u8 padC[8]; } SC440;')
+        text = text.replace('typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;',
+                            'typedef struct { u8 pad[8]; u32 callback; u8 padC[8]; } SC440;')
+        text = text.replace('cb = D_8007C440[D_800458F4].callback;', 'cb = (void (*)(s32))(unsigned long)D_8007C440[D_800458F4].callback;')
         text = text.replace('cb = ((SC440 *)(unsigned long)*(u32 *)(&D_8007C440))[D_800458F4].unk8;',
                             'cb = (void (*)(s32))(unsigned long)((SC440 *)(unsigned long)*(u32 *)(&D_8007C440))[D_800458F4].unk8;')
     if name == 'func_802C074C':
@@ -2786,11 +2859,16 @@ static Node *pc3959c_head(s32 idx) {
     if name == 'func_80230698':
         text = text.replace('func_80104980(id, obj, D_8004ADE8, D_8004AE18);',
             'func_80104980(id, obj, D_8004ADE8, D_8004AE18);\n            { extern void pc_fixup_words(void *, unsigned int); pc_fixup_words(obj, (unsigned int)func_80104BC0(D_8004ADE8, id)); }')
+        text = text.replace('func_80104980(assetId, assetEntries, D_8004ADE8, D_8004AE18);',
+            'func_80104980(assetId, assetEntries, D_8004ADE8, D_8004AE18);\n            { extern void pc_fixup_words(void *, unsigned int); pc_fixup_words(assetEntries, (unsigned int)func_80104BC0(D_8004ADE8, assetId)); }')
     if name == 'func_80230AA8':
         text = text.replace('typedef struct { u16 a; u16 b; u8 *data; } E230AA8;',
                             'typedef struct { u16 a; u16 b; u32 data; } E230AA8;')
+        text = text.replace('typedef struct { u16 ownerId; u16 blockCount; u8 *block; } E230AA8;',
+                            'typedef struct { u16 ownerId; u16 blockCount; u32 block; } E230AA8;')
     if name == 'func_80240418':
         text = text.replace('    Obj418 *unk64;', '    u32 unk64;')
+        text = text.replace('    Obj418 *model;', '    u32 model;')
     if name == 'func_802BE3D8':
         text = text.replace('    FrameDamping *damping;\n} FrameObject;', '    u32 damping;\n} FrameObject;')
         text = text.replace('D_80075518.damping->', '((FrameDamping *)(unsigned long)D_80075518.damping)->')
@@ -2800,6 +2878,11 @@ static Node *pc3959c_head(s32 idx) {
         text = text.replace('    void *m88;\n} Rec_func_802BE3D8_D_8007BDEC;', '    u32 m88;\n} Rec_func_802BE3D8_D_8007BDEC;')
         text = text.replace('    void *m64;\n} Rec_func_802BE3D8_temp_s2;', '    u32 m64;\n} Rec_func_802BE3D8_temp_s2;')
     if name == 'func_802D5668':
+        text = text.replace('entry->node->unkC', '((Node802D5668 *)(unsigned long)entry->node)->unkC')
+        text = text.replace('    u8 pad0[0xC];\n    Info802D5668 *unkC;', '    u8 pad0[0xC];\n    u32 unkC;')
+        text = text.replace('    u8 *text;\n    Node802D5668 *node;', '    u32 text;\n    u32 node;')
+        text = text.replace('func_802D5620(CUR.text)', 'func_802D5620((u8 *)(unsigned long)CUR.text)')
+        text = text.replace('func_802D5864(CUR.node, CUR.text + CUR.unkC);', 'func_802D5864((Node802D5668 *)(unsigned long)CUR.node, (u8 *)(unsigned long)CUR.text + CUR.unkC);')
         text = text.replace('    Info802D5668 *unkC;\n} Node802D5668;', '    u32 unkC;\n} Node802D5668;')
         text = text.replace('    Node802D5668 *unk4;\n    u32 unk8;', '    u32 unk4;\n    u32 unk8;')
         text = text.replace('func_802D5864(CUR.unk4, CUR.unk0 + CUR.unkC);',
@@ -2859,6 +2942,8 @@ static Node *pc3959c_head(s32 idx) {
         text = text.replace('extern char *D_8005E9F0;', 'extern unsigned int D_8005E9F0;')
         text = text.replace('p = (*((char **) (D_8005E9F0 + 8))) + (idx * 0x28);',
             'p = (char *)(unsigned long)*(u32 *)(unsigned long)(((char *)(unsigned long)D_8005E9F0) + 8) + (idx * 0x28);')
+        text = text.replace('sector = (*((char **) (D_8005E9F0 + 8))) + (sectorIndex * 0x28);',
+            'sector = (char *)(unsigned long)*(u32 *)(unsigned long)(((char *)(unsigned long)D_8005E9F0) + 8) + (sectorIndex * 0x28);')
     if name == 'func_802688E8':
         text = text.replace('  u8 *bits;\n} LvlL;', '  u32 bits;\n} LvlL;')
         text = text.replace('D_8005E9F0->bits[', '((u8 *)(unsigned long)D_8005E9F0->bits)[')
@@ -2927,6 +3012,9 @@ static Node *pc3959c_head(s32 idx) {
         text = text.replace('ent->fn();', '((void (*)(void))(unsigned long)ent->fn)();')
         text = text.replace('event->fn();', '((void (*)(void))(unsigned long)event->fn)();')
     if name == 'func_802685F4':
+        text = text.replace('struct E { s32 modelData; struct O *object; void *config; };',
+                            'struct E { s32 modelData; u32 object; u32 config; };')
+        text = text.replace('o = D_80044EB0.slots[i].object;', 'o = (struct O *)(unsigned long)D_80044EB0.slots[i].object;')
         text = text.replace('struct E { s32 id; struct O *obj; s32 c; };',
                             'struct E { s32 id; unsigned int obj; s32 c; };')
         text = text.replace('o = D_80044EB0.ent[i].obj;',
@@ -2936,6 +3024,11 @@ static Node *pc3959c_head(s32 idx) {
         text = text.replace('entries = D_80075518.entries;',
                             'entries = (MotionEntry *)(unsigned long)D_80075518.entries;')
     if name == 'func_8023DD00':
+        text = text.replace('typedef struct { u8 p0[8]; Link *link; u8 p1[0x1C]; void (*callback)(void); s16 seq; s16 loopMode; u8 p2[8]; } Anim;',
+                            'typedef struct { u8 p0[8]; u32 link; u8 p1[0x1C]; u32 callback; s16 seq; s16 loopMode; u8 p2[8]; } Anim;')
+        text = text.replace('typedef struct { u8 p0[8]; s16 *length; } Seq;',
+                            'typedef struct { u8 p0[8]; u32 length; } Seq;')
+        text = text.replace('anim->callback();', '((void (*)(void))(unsigned long)anim->callback)();')
         text = text.replace('s16 *seqLength = motions->seqs[seq].length;',
             's16 *seqLength = ((Seq *)(unsigned long)motions->seqs)[seq].length;')
         text = text.replace('s32 seq = motions->anims[motions->ids[i]].seq;',
@@ -2968,8 +3061,12 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
 }''')
         text = text.replace('func_80266BA4(*D_80030C5C[D_8002D2B4], arg0, arg1);',
                             'func_80266BA4(pc66d_head(D_80030C5C, D_8002D2B4), arg0, arg1);')
+        text = text.replace('func_80266BA4(*D_80030C5C[D_8002D2B4], flags, callback);',
+                            'func_80266BA4(pc66d_head(D_80030C5C, D_8002D2B4), flags, callback);')
         text = text.replace('func_80266BA4(*D_80030C58[D_8002D2B4], arg0, arg1);',
                             'func_80266BA4(pc66d_head(D_80030C58, D_8002D2B4), arg0, arg1);')
+        text = text.replace('func_80266BA4(*D_80030C58[D_8002D2B4], flags, callback);',
+                            'func_80266BA4(pc66d_head(D_80030C58, D_8002D2B4), flags, callback);')
     if name == 'func_80242BDC':
         text = text.replace('s32 (*check)(O80242BDC *);', 'u32 check;')
         text = text.replace('S80242BDC *unk84; S80242BDC *unk88;', 'u32 unk84; u32 unk88;')
@@ -2983,9 +3080,13 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('e->check(', '((s32 (*)(O80242BDC *))(unsigned long)e->check)(')
         text = text.replace('trigger->check(', '((s32 (*)(O80242BDC *))(unsigned long)trigger->check)(')
     if name == 'func_802BC4F0':
+        text = text.replace('AimEntry *entries;', 'u32 entries;')
+        text = text.replace('state->entries[', '((AimEntry *)(unsigned long)state->entries)[')
         text = text.replace('Entry_802BC4F0 *entries;', 'u32 entries;')
+        text = text.replace('Ent802BC8F0 *entries;', 'u32 entries;')
         text = text.replace('arg2->entries[', '((Entry_802BC4F0 *)(unsigned long)arg2->entries)[')
     if name == 'func_802BC8F0':
+        text = text.replace('D_80075518.entries[', '((Ent802BC8F0 *)(unsigned long)D_80075518.entries)[')
         text = text.replace('typedef struct { s16 ids[2]; u16 level; u8 pad6[0x2A]; Ent802BC8F0 *ents; } S80075518;',
                             'typedef struct { s16 ids[2]; u16 level; u8 pad6[0x2A]; u32 ents; } S80075518;')
         text = text.replace('D_80075518.ents[', '((Ent802BC8F0 *)(unsigned long)D_80075518.ents)[')
@@ -2994,6 +3095,8 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('D_80075518.entries[idx]', '((E2F4 *)(unsigned long)D_80075518.entries)[idx]')
         text = text.replace('D_80075518.entries[entryIndex]', '((E2F4 *)(unsigned long)D_80075518.entries)[entryIndex]')
     if name == 'func_802BCA28':
+        text = text.replace('Obj802BCA28 *entries;', 'u32 entries;')
+        text = text.replace('D_80075518.entries->ents[', '((Obj802BCA28 *)(unsigned long)D_80075518.entries)->ents[')
         text = text.replace('Obj802BCA28 *unk44;', 'u32 unk44;')
         text = text.replace('D_80075518.unk44->', '((Obj802BCA28 *)(unsigned long)D_80075518.unk44)->')
     if name == 'func_802BCB58':
@@ -3035,6 +3138,14 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_802BA800':
         text = text.replace('typedef struct { u8 pad0[0x18]; s16 *verts; NormBA800 *norms; IdxBA800 *idx; } MeshBA800;',
                             'typedef struct { u8 pad0[0x18]; u32 verts; u32 norms; u32 idx; } MeshBA800;')
+        text = text.replace('typedef struct { u8 pad0[0x18]; s16 *verts; NormBA800 *planes; IdxBA800 *vertexIndices; } MeshBA800;',
+                            'typedef struct { u8 pad0[0x18]; u32 verts; u32 planes; u32 vertexIndices; } MeshBA800;')
+        text = text.replace('normal = &D_80061A10->planes[face->planeIndex];',
+                            'normal = &((NormBA800 *)(unsigned long)D_80061A10->planes)[face->planeIndex];')
+        text = text.replace('edgeEnd = &D_80061A10->vertexIndices[face->firstVertex];',
+                            'edgeEnd = &((IdxBA800 *)(unsigned long)D_80061A10->vertexIndices)[face->firstVertex];')
+        text = text.replace('edgeStart = &D_80061A10->vertexIndices[face->firstVertex];',
+                            'edgeStart = &((IdxBA800 *)(unsigned long)D_80061A10->vertexIndices)[face->firstVertex];')
         text = text.replace('    verts = D_80061A10->verts;',
                             '    verts = (s16 *)(unsigned long)D_80061A10->verts;')
         text = text.replace('n = &D_80061A10->norms[face->normal];',
@@ -3124,11 +3235,20 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_802D10F0':
         text = text.replace('typedef struct { char pad[0x20]; Inner *p; char pad2[0x4]; } Ent;',
                             'typedef struct { char pad[0x20]; u32 p; char pad2[0x4]; } Ent;')
+        text = text.replace('typedef struct { char pad[0x20]; Inner *model; char pad2[0x4]; } Ent;',
+                            'typedef struct { char pad[0x20]; u32 model; char pad2[0x4]; } Ent;')
+        text = text.replace('D_8007BEF0[entryIndex].model->', '((Inner *)(unsigned long)D_8007BEF0[entryIndex].model)->')
         text = text.replace('D_8007BEF0[entryIndex].p->f3E',
                             '((Inner *)(unsigned long)D_8007BEF0[entryIndex].p)->f3E')
         text = text.replace('D_8007BEF0[arg0].p->f3E',
                             '((Inner *)(unsigned long)D_8007BEF0[arg0].p)->f3E')
     if name == 'func_8023A208':
+        text = text.replace('    u8 *unk40;', '    u32 unk40;')
+        text = text.replace('    u8 *block2Data;', '    u32 block2Data;')
+        text = text.replace('    u8 *block3Data;', '    u32 block3Data;')
+        text = text.replace('    u8 *block4Data;', '    u32 block4Data;')
+        text = text.replace('func_80104EC4(package->block4Data, size4, 1, stream);',
+                            'func_80104EC4((void *)(unsigned long)package->block4Data, size4, 1, stream);')
         text = text.replace('pkg->headerC', 'pkg->unkC')
         text = text.replace('package->headerC', 'package->unkC')
         text = text.replace('pkg->headerE', 'pkg->unkE')
@@ -3154,6 +3274,7 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('u32 maskt : 8; void *pal; void *image; } LTex;',
                             'u32 maskt : 8; u32 pal; u32 image; } LTex;')
     if name == 'func_80228A8C':
+        text = text.replace('framePixels = D_8002C114[(D_8002C240 + 1) % 2];', 'framePixels = (u16 *)(unsigned long)D_8002C114[(D_8002C240 + 1) % 2];')
         text = text.replace('typedef struct { s32 pad; Ent8A *ent; } Mid8A;',
                             'typedef struct { s32 pad; u32 ent; } Mid8A;')
         text = text.replace('typedef struct { s32 pad; Mid8A *mid; } Root8A;',
@@ -3171,6 +3292,8 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('    char *names[6];', '    u32 names[6];')
         text = text.replace('name = D_800309F0[arg0].names[D_8007DC06];',
                             'name = (char *)(unsigned long)D_800309F0[arg0].names[D_8007DC06];')
+        text = text.replace('name = D_800309F0[levelId].names[D_8007DC06];',
+                            'name = (char *)(unsigned long)D_800309F0[levelId].names[D_8007DC06];')
     if name == 'func_802296C4':
         text = text.replace('typedef struct {\n    void *ptr;\n    u32 type;\n} Val;',
                             'typedef struct {\n    u32 ptr;\n    u32 type;\n} Val;')
@@ -3211,6 +3334,8 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
                             'line = (TextLine *)(unsigned long)line->next;')
     if name == 'func_8022A7EC':
         text = text.replace('    void *data;\n  void *pal;', '    u32 data;\n  u32 pal;')
+        text = text.replace('  SprImg *img;\n  struct SprNode *next;', '  u32 img;\n  u32 next;')
+        pass  # replaced by two-line pattern above
         text = text.replace('    SprImg *img;', '    u32 img;')
         text = text.replace('    struct SprNode *next;', '    u32 next;')
         text = text.replace('img = node->img;', 'img = (SprImg *)(unsigned long)node->img;')
@@ -3219,6 +3344,9 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
                             '(void *)(unsigned long)img->data, (img->flags & 1) ? (void *)(unsigned long)img->pal : NULL,')
         text = text.replace('node = node->next;', 'node = (SprNode *)(unsigned long)node->next;')
     if name == 'func_80229BF8':
+        text = text.replace('Node9BF8 *stack[10];', 'u32 stack[10];')
+        text = text.replace('Node9BF8 *cur;', 'u32 cur;')
+        text = text.replace('Node9BF8 *next;', 'u32 next;')
         text = text.replace('typedef struct { Node9BF8 *stack[10]; Node9BF8 *cur; u8 unk2C[4]; Node9BF8 *next; s16 sp; u16 flags; s16 alpha; } Obj9BF8;',
                             'typedef struct { u32 stack[10]; u32 cur; u8 unk2C[4]; u32 next; s16 sp; u16 flags; s16 alpha; } Obj9BF8;')
         text = text.replace('Node9BF8 *n = o->next;', 'Node9BF8 *n = (Node9BF8 *)(unsigned long)o->next;')
@@ -3226,17 +3354,25 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('Node9BF8 *node = o->cur;', 'Node9BF8 *node = (Node9BF8 *)(unsigned long)o->cur;')
         text = text.replace('node = o->next;', 'node = (Node9BF8 *)(unsigned long)o->next;')
     if name == 'func_80229EDC':
+        text = text.replace('struct N *next;', 'u32 next;')
         text = text.replace('    struct N *next;', '    u32 next;')
         text = text.replace('    N *first;', '    u32 first;')
         text = text.replace('arg1 = arg1->next;', 'arg1 = (N *)(unsigned long)arg1->next;')
         text = text.replace('arg1 = arg0->first;', 'arg1 = (N *)(unsigned long)arg0->first;')
     if name == 'func_8022954C':
+        text = text.replace('void (*pageCancelFn)(void) = *(void (**)(void))(*(char **)((char *)menuState + 0x28) + 0x24);',
+            'void (*pageCancelFn)(void) = (void (*)(void))(unsigned long)*(u32 *)((unsigned long)*(u32 *)((char *)menuState + 0x28) + 0x24);')
         text = text.replace('    void (*fn)(void) = *(void (**)(void))(*(char **)((char *)arg0 + 0x28) + 0x24);',
                             '    void (*fn)(void) = (void (*)(void))(unsigned long)*(u32 *)(unsigned long)(*(u32 *)((char *)arg0 + 0x28) + 0x24);')
     if name == 'func_8022961C':
+        text = text.replace('fn = *(void (**)(void *))((char *)arg1 + 0x2C);',
+            'fn = (void (*)(void *))(unsigned long)*(u32 *)((char *)arg1 + 0x2C);')
         text = text.replace('    fn = *(void (**)(void *))((char *)arg1 + 0x2C);',
                             '    fn = (void (*)(void *))(unsigned long)*(u32 *)((char *)arg1 + 0x2C);')
     if name == 'func_80109318':
+        text = text.replace('entry->idRemap1(soundId)', '((s16 (*)(s16))(unsigned long)entry->idRemap1)(soundId)')
+        text = text.replace('entry->idRemap2(soundId)', '((s16 (*)(s16))(unsigned long)entry->idRemap2)(soundId)')
+        text = text.replace('SoundIdRemap idRemap1; SoundIdRemap idRemap2;', 'u32 idRemap1; u32 idRemap2;')
         text = text.replace('typedef struct { s32 unk0; Cb80109318 cb1; Cb80109318 cb2; } E80109318;',
                             'typedef struct { s32 unk0; u32 cb1; u32 cb2; } E80109318;')
         text = text.replace('            arg0 = e->cb1(arg0);',
@@ -3244,8 +3380,13 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('            arg0 = e->cb2(arg0);',
                             '            arg0 = ((Cb80109318)(unsigned long)e->cb2)(arg0);')
     if name == 'func_80108EEC':
+        text = text.replace('D_80044EB0.ent[i].object->', '((Obj *)(unsigned long)D_80044EB0.ent[i].object)->')
         text = text.replace('typedef struct { u8 pad0[0x1C]; u8 *unk1C; } Dat;',
                             'typedef struct { u8 pad0[0x1C]; u32 unk1C; } Dat;')
+        text = text.replace('typedef struct { u8 pad0[0x1C]; u8 *data1C; } Dat;',
+                            'typedef struct { u8 pad0[0x1C]; u32 data1C; } Dat;')
+        text = text.replace('typedef struct { Dat *modelData; Obj *object; Cfg *unk8; } Ent;',
+                            'typedef struct { u32 modelData; u32 object; u32 unk8; } Ent;')
         text = text.replace('typedef struct { u8 pad0[0xC]; u8 *unkC; } Sub;',
                             'typedef struct { u8 pad0[0xC]; u32 unkC; } Sub;')
         text = text.replace('s32 unk80; u8 pad84[4]; Sub *unk88; } Obj;',
@@ -3254,6 +3395,10 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
                             'typedef struct { u32 unk0; u32 unk4; u32 unk8; } Ent;')
         text = text.replace('if (D_80044EB0.ent[i].unk0 == (Dat *)-1)',
                             'if (D_80044EB0.ent[i].unk0 == 0xFFFFFFFFu)')
+        text = text.replace('if (D_80044EB0.ent[i].modelData == (Dat *)-1)',
+                            'if (D_80044EB0.ent[i].modelData == 0xFFFFFFFFu)')
+        text = text.replace('cfg = D_80044EB0.ent[i].unk8;', 'cfg = (Cfg *)(unsigned long)D_80044EB0.ent[i].unk8;')
+        text = text.replace('D_80061A10 = D_80044EB0.ent[i].modelData;', 'D_80061A10 = (Dat *)(unsigned long)D_80044EB0.ent[i].modelData;')
         text = text.replace('c = D_80044EB0.ent[i].unk8;',
                             'c = (Cfg *)(unsigned long)D_80044EB0.ent[i].unk8;')
         text = text.replace('D_80061A10 = D_80044EB0.ent[i].unk0;',
@@ -3276,6 +3421,9 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_802217EC':
         text = text.replace('typedef struct { u16 w; u8 y; u8 h; void *image; } Glyph;',
                             'typedef struct { u16 w; u8 y; u8 h; u32 image; } Glyph;')
+        text = text.replace('typedef struct { u16 width; u8 yOffset; u8 height; void *image; } Glyph;',
+                            'typedef struct { u16 width; u8 yOffset; u8 height; u32 image; } Glyph;')
+        text = text.replace('image = font->glyphs[glyphIndex].image;', 'image = (void *)(unsigned long)font->glyphs[glyphIndex].image;')
         text = text.replace('image = font->glyphs[ch].image;',
                             'image = (void *)(unsigned long)font->glyphs[ch].image;')
         text = text.replace('D_8002C260[font->u.head.is8bit != 0]',
@@ -3283,9 +3431,15 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_80221614':
         text = text.replace('D_8002C260[*(s32 *)arg0 < zero_cmp]',
                             'D_8002C260[(((*(u8 *)arg0) & 0x80) != 0)]')
+        text = text.replace('D_8002C260[*(s32 *)font < zero]',
+                            'D_8002C260[(((*(u8 *)font) & 0x80) != 0)]')
     if name == 'func_80229840':
         text = text.replace('    void *unk_00;\n    u32 unk_04;\n    u8 unk_08[0x14];\n    f32 (*unk_1C)(f32);',
                             '    u32 unk_00;\n    u32 unk_04;\n    u8 unk_08[0x14];\n    u32 unk_1C;')
+        text = text.replace('    void *destination;', '    u32 destination;')
+        text = text.replace('    f32 (*transform)(f32);', '    u32 transform;')
+        text = re.sub(r'\*(u8|s8|u16|s16|u32|s32|u64|s64|f32) \)item->destination', r'*(\1 *)(unsigned long)item->destination', text)
+        text = text.replace('value = item->transform(value);', 'value = ((f32 (*)(f32))(unsigned long)item->transform)(value);')
         text = text.replace('if (arg0->unk_1C != NULL) value = arg0->unk_1C(value);',
                             'if (arg0->unk_1C != 0) value = ((f32 (*)(f32))(unsigned long)arg0->unk_1C)(value);')
         text = text.replace('*(u8 *)arg0->unk_00', '*(u8 *)(unsigned long)arg0->unk_00')
@@ -3317,10 +3471,15 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('for (p = a->head; p != 0 && p != a->tail; p = p->next) {',
                             'for (p = (N *)(unsigned long)a->head; p != 0 && (u32)(unsigned long)p != a->tail; p = (N *)(unsigned long)p->next) {')
     if name == 'func_802D3F68':
+        text = text.replace('typedef struct { s32 p0,p1; O *object; s32 p3,p4; } T;', 'typedef struct { s32 p0,p1; u32 object; s32 p3,p4; } T;')
+        text = text.replace('object=D_80045930[stepIn_in->idx].object;', 'object=(O *)(unsigned long)D_80045930[stepIn_in->idx].object;')
         text = text.replace('O *o; s32 p3,p4;', 'u32 o; s32 p3,p4;')
         text = text.replace('o=D_80045930[arg0_in_in->idx].o;',
                             'o=(O *)(unsigned long)D_80045930[arg0_in_in->idx].o;')
     if name == 'func_802D6340':
+        text = text.replace('Cmd *(*handler)(Cmd *);', 'u32 handler;')
+        text = text.replace('D_2188A0[D_8007BF58.unk36C->handlerIndex].handler(D_8007BF58.unk36C)',
+            '((Cmd *(*)(Cmd *))(unsigned long)D_2188A0[D_8007BF58.unk36C->handlerIndex].handler)(D_8007BF58.unk36C)')
         text = text.replace('typedef struct { s32 unk0; Cmd *(*func)(Cmd *); } CmdEntry;',
                             'typedef struct { s32 unk0; u32 func; } CmdEntry;')
         text = text.replace('    u8 pad0[4]; s32 *unk4; u8 pad8[0x33C];',
@@ -3331,6 +3490,8 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('*D_8007BF58.unk4', '*(s32 *)(unsigned long)D_8007BF58.unk4')
         text = text.replace('D_8007BF58.unk36C->', '((Cmd *)(unsigned long)D_8007BF58.unk36C)->')
     if name == 'func_802D1F64':
+        text = text.replace('func_80104980(assetId, (s32)scriptBuffer, (s32)archive, (s32)&D_8004AE18);',
+            'func_80104980(assetId, (s32)scriptBuffer, (s32)archive, (s32)&D_8004AE18);\n    { extern void pc_fixup_payload(void *, unsigned int); pc_fixup_payload(scriptBuffer, (unsigned int)func_80104BC0(archive, assetId)); }')
         text = text.replace('typedef struct { s32 *head; s32 *count; } Hd802D1F64;',
                             'typedef struct { unsigned int head; unsigned int count; } Hd802D1F64;')
         text = text.replace('*D_8007BF58.count', '*(s32 *)(unsigned long)D_8007BF58.count')
@@ -3340,6 +3501,7 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('CameraObject *object;', 'u32 object;')
         text = text.replace('D_80075518.object->', '((CameraObject *)(unsigned long)D_80075518.object)->')
     if name == 'func_80262ED8':
+        text = text.replace('goto *D_0020DD40[cameraMode];', 'goto *dummy[cameraMode];')
         text = text.replace('static void *dummy[] = {&&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7};',
                             'static void *dummy[] = {&&Lcase1, &&Lcase7, &&Lcase0, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6};')
         text = text.replace('goto *D_0020DD40[mode];', 'goto *dummy[mode];')
@@ -3397,14 +3559,22 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('Zone *zones;', 'unsigned int zones;')
         text = text.replace('Zone *z = D_8005E9F0->zones;',
                             'Zone *z = (Zone *)(unsigned long)D_8005E9F0->zones;')
+        text = text.replace('Zone *zone = D_8005E9F0->zones;',
+                            'Zone *zone = (Zone *)(unsigned long)D_8005E9F0->zones;')
     if name == 'func_80234CE8':
         text = text.replace('s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1)',
                             's32 func_80234CE8(Vec_80234CE8 *arg0, f32 arg1)')
+        text = text.replace('s32 func_80234CE8(Vec_80234CE8 *centre, s32 radius)',
+                            's32 func_80234CE8(Vec_80234CE8 *centre, f32 radius)')
         text = text.replace('    s32 unk_0C;\n} Pos_80234CE8;',
                             '    f32 unk_0C;\n} Pos_80234CE8;')
     if name == 'func_8023641C':
         text = text.replace('s32 func_8023641C(s32 arg0, s32 arg1)',
                             's32 func_8023641C(s32 arg0, f32 arg1)')
+        text = text.replace('s32 func_8023641C(void *center, s32 radiusBits)',
+                            's32 func_8023641C(void *center, f32 radiusBits)')
+        text = text.replace('M2C_FIELD(&D_8005EA50, s32 *, 4) = radiusBits;',
+                            '*(f32 *)((s8 *)&D_8005EA50 + 4) = radiusBits;')
         text = text.replace('M2C_FIELD(&D_8005EA50, s32 *, 4) = arg1;',
                             '*(f32 *)((s8 *)&D_8005EA50 + 4) = arg1;')
     if name == 'func_802363A0':
@@ -3412,7 +3582,12 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
                             'void func_80235470(s32, f32, void *);')
         text = text.replace('func_80235470(D_8005EA58, *(s32 *)((s8 *)&D_8005EA54), arg1);',
                             'func_80235470(D_8005EA58, *(f32 *)((s8 *)&D_8005EA54), arg1);')
+        text = text.replace('func_80235470(D_8005EA58, *(s32 *)((s8 *)&D_8005EA54), object);',
+                            'func_80235470(D_8005EA58, *(f32 *)((s8 *)&D_8005EA54), object);')
     if name == 'func_80235470':
+        text = text.replace('contactOut->obj = D_80061A10;', 'contactOut->obj = (u32)(unsigned long)D_80061A10;')
+        text = text.replace('contactOut->node = node;', 'contactOut->node = (u32)(unsigned long)node;')
+        text = text.replace('contactOut->owner = owner;', 'contactOut->owner = (u32)(unsigned long)owner;')
         text = text.replace('Node47 *nodes;', 'u32 nodes;')
         text = text.replace('typedef struct { u8 pad0[0xC]; Sph47 s; Node47 *nodes; u8 pad18[4]; Pln47 *planes; u8 pad20[0x10]; u16 count; } Obj47;',
                             'typedef struct { u8 pad0[0xC]; Sph47 s; u32 nodes; u8 pad18[4]; u32 planes; u8 pad20[0x10]; u16 count; } Obj47;')
@@ -3420,6 +3595,7 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;',
                             'typedef struct { u32 obj; u32 owner; u32 node; } Hit47;')
         text = text.replace('s = &owner->obj->s;', 's = &((Obj47 *)(unsigned long)owner->obj)->s;')
+        text = text.replace('boundsSphere = &owner->obj->s;', 'boundsSphere = &((Obj47 *)(unsigned long)owner->obj)->s;')
         text = text.replace('boundsSphere = &owner->obj->s;', 'boundsSphere = &((Obj47 *)(unsigned long)owner->obj)->s;')
         text = text.replace('D_80061A10 = owner->obj;',
                             'D_80061A10 = (Obj47 *)(unsigned long)owner->obj;')
@@ -3434,6 +3610,12 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('out->owner = owner;',
                             'out->owner = (u32)(unsigned long)owner;')
     if name == 'func_80235FD8':
+        text = text.replace('plane = &D_80061A10->planes[poly->plane];',
+                            'plane = &((Plane5FD8 *)(unsigned long)D_80061A10->planes)[poly->plane];')
+        text = text.replace('typedef struct { u8 pad00[0x1C]; Plane5FD8 *planes; u8 pad20[0x1C]; u16 flags; } Inst5FD8;',
+                            'typedef struct { u8 pad00[0x1C]; u32 planes; u8 pad20[0x1C]; u16 flags; } Inst5FD8;')
+        text = text.replace('typedef struct { Inst5FD8 *model; Obj5FD8 *transform; Poly5FD8 *poly; } Ent5FD8;',
+                            'typedef struct { u32 model; u32 transform; Poly5FD8 *poly; } Ent5FD8;')
         text = text.replace('typedef struct { u8 pad0[0x1C]; Plane5FD8 *planes; u8 pad20[0x1C]; u16 flags; } Inst5FD8;',
                             'typedef struct { u8 pad0[0x1C]; u32 planes; u8 pad20[0x1C]; u16 flags; } Inst5FD8;')
         text = text.replace('typedef struct { Inst5FD8 *inst; Obj5FD8 *obj; Poly5FD8 *poly; } Ent5FD8;',
@@ -3451,6 +3633,12 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
         text = text.replace('func_8023641C(&D_8007558C, D_800453D8);',
                             'func_8023641C(&D_8007558C, *(f32 *)(&D_800453D8));')
     if name == 'func_802316D4':
+        text = text.replace('    Grp316D4 *groups;', '    u32 groups;')
+        text = text.replace('    Vtx316D4 *verts;', '    u32 verts;')
+        text = text.replace('    Tri316D4 *tris;', '    u32 tris;')
+        text = text.replace('Grp316D4 *group = model->groups;', 'Grp316D4 *group = (Grp316D4 *)(unsigned long)model->groups;')
+        text = text.replace('Tri316D4 *groupTris = &model->tris[group->firstTri];', 'Tri316D4 *groupTris = &((Tri316D4 *)(unsigned long)model->tris)[group->firstTri];')
+        text = text.replace('Vtx316D4 *vertices = model->verts;', 'Vtx316D4 *vertices = (Vtx316D4 *)(unsigned long)model->verts;')
         text = text.replace('  Grp316D4 *groups;\n  Vtx316D4 *verts;\n  u8 pad1C[4];\n  Tri316D4 *tris;',
                             '  u32 groups;\n  u32 verts;\n  u8 pad1C[4];\n  u32 tris;')
         text = text.replace('  Grp316D4 *g = m->groups;',
@@ -3462,6 +3650,8 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_80231380':
         text = text.replace('*((s16 **) (((char *) arg0) + 0x18))',
                             '(s16 *)(unsigned long)*(u32 *)((u8 *)arg0 + 0x18)')
+        text = text.replace('*((s16 **) (((char *) shape) + 0x18))',
+                            '(s16 *)(unsigned long)*(u32 *)((u8 *)shape + 0x18)')
     if name == 'func_802387D8':
         text = text.replace('typedef struct { u8 unk0[0x28]; Vtx387D8 *verts; u8 unk2C[0xE]; u16 count; } Model387D8;',
                             'typedef struct { u8 unk0[0x28]; u32 verts; u8 unk2C[0xE]; u16 count; } Model387D8;')
@@ -3793,6 +3983,7 @@ def generate():
     for p in (PROG/'include').glob('*.h'):
         text = sanitize_header(p.read_text(errors='replace'))
         text = _apply_renames(text, global_map)
+        text = text.replace('    void *data;\n    u32 valueType;\n} TextValueRef;', '    u32 data;\n    u32 valueType;\n} TextValueRef;')
         if p.name == 'common.h':
             # our header edit added a PORT-only memcpy declaration; remove it so local declarations don't conflict
             text = text.replace('void *memcpy(void *, const void *, unsigned long);\n', '')
