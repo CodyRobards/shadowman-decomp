@@ -54,8 +54,8 @@ void draw_trail_effect(Effect *effect) {
     Vtx *v;
     Vtx *q;
     Trail *trail;
-    s32 n;
-    u32 i;
+    s32 segments;
+    u32 quad;
     u32 count;
     u8 alpha;
     u8 r, g, b;
@@ -95,8 +95,8 @@ void draw_trail_effect(Effect *effect) {
     if (trail == NULL) {
         return;
     }
-    n = trail->count - 1;
-    if (n <= 0) {
+    segments = trail->count - 1;
+    if (segments <= 0) {
         return;
     }
     p0.x = trail->points[0][0].x - effect->origin.x;
@@ -106,19 +106,19 @@ void draw_trail_effect(Effect *effect) {
     p1.y = trail->points[1][0].y - effect->origin.y;
     p1.z = trail->points[1][0].z - effect->origin.z;
     count = 0;
-    for (i = 0; i < n; i++, count += 4) {
+    for (quad = 0; quad < segments; quad++, count += 4) {
         ribbonVerts[count].x = p0.x;
         ribbonVerts[count].y = p0.y;
         ribbonVerts[count].z = p0.z;
         ribbonVerts[count + 1].x = p1.x;
         ribbonVerts[count + 1].y = p1.y;
         ribbonVerts[count + 1].z = p1.z;
-        p0.x = trail->points[0][i + 1].x - effect->origin.x;
-        p0.y = trail->points[0][i + 1].y - effect->origin.y;
-        p0.z = trail->points[0][i + 1].z - effect->origin.z;
-        p1.x = trail->points[1][i + 1].x - effect->origin.x;
-        p1.y = trail->points[1][i + 1].y - effect->origin.y;
-        p1.z = trail->points[1][i + 1].z - effect->origin.z;
+        p0.x = trail->points[0][quad + 1].x - effect->origin.x;
+        p0.y = trail->points[0][quad + 1].y - effect->origin.y;
+        p0.z = trail->points[0][quad + 1].z - effect->origin.z;
+        p1.x = trail->points[1][quad + 1].x - effect->origin.x;
+        p1.y = trail->points[1][quad + 1].y - effect->origin.y;
+        p1.z = trail->points[1][quad + 1].z - effect->origin.z;
         ribbonVerts[count + 2].x = p1.x;
         ribbonVerts[count + 2].y = p1.y;
         ribbonVerts[count + 2].z = p1.z;
@@ -131,54 +131,54 @@ void draw_trail_effect(Effect *effect) {
     r = effect->life / effect->lifeMax * 78.5f;
     g = effect->life / effect->lifeMax * 127.5f;
     b = effect->life / effect->lifeMax * 180.0f;
-    dr = r / n;
-    dg = g / n;
-    db = b / n;
+    dr = r / segments;
+    dg = g / segments;
+    db = b / segments;
     g0 = 0;
     r0 = 0;
     r1 = r;
     g1 = g;
     b1 = b;
-    for (i = 0; i < count; i += 4) {
-        if (i == 1) {
+    for (quad = 0; quad < count; quad += 4) {
+        if (quad == 1) {
             r0 = r;
             g0 = g;
             b1 = b;
         }
-        ribbonVerts[i].flag = 0;
-        ribbonVerts[i].s = 0;
-        ribbonVerts[i].t = (s32)(t * gLoadedObject->height) << 6;
-        ribbonVerts[i].r = 0;
-        ribbonVerts[i].g = r0;
-        ribbonVerts[i].b = g0;
-        ribbonVerts[i].a = b1;
-        ribbonVerts[i + 1].flag = 0;
-        ribbonVerts[i + 1].s = gLoadedObject->width << 6;
-        ribbonVerts[i + 1].t = (s32)(t * gLoadedObject->height) << 6;
-        ribbonVerts[i + 1].r = 0;
-        ribbonVerts[i + 1].g = r0;
-        ribbonVerts[i + 1].b = g0;
-        ribbonVerts[i + 1].a = b1;
+        ribbonVerts[quad].flag = 0;
+        ribbonVerts[quad].s = 0;
+        ribbonVerts[quad].t = (s32)(t * gLoadedObject->height) << 6;
+        ribbonVerts[quad].r = 0;
+        ribbonVerts[quad].g = r0;
+        ribbonVerts[quad].b = g0;
+        ribbonVerts[quad].a = b1;
+        ribbonVerts[quad + 1].flag = 0;
+        ribbonVerts[quad + 1].s = gLoadedObject->width << 6;
+        ribbonVerts[quad + 1].t = (s32)(t * gLoadedObject->height) << 6;
+        ribbonVerts[quad + 1].r = 0;
+        ribbonVerts[quad + 1].g = r0;
+        ribbonVerts[quad + 1].b = g0;
+        ribbonVerts[quad + 1].a = b1;
         t += dt;
-        if (i == trail->count - 2) {
+        if (quad == trail->count - 2) {
             g1 = 0;
             r1 = 0;
             b1 = 0;
         }
-        ribbonVerts[i + 2].flag = 0;
-        ribbonVerts[i + 2].s = gLoadedObject->width << 6;
-        ribbonVerts[i + 2].t = (s32)(t * gLoadedObject->height) << 6;
-        ribbonVerts[i + 2].r = 0;
-        ribbonVerts[i + 2].g = r1;
-        ribbonVerts[i + 2].b = g1;
-        ribbonVerts[i + 2].a = b1;
-        ribbonVerts[i + 3].flag = 0;
-        ribbonVerts[i + 3].s = 0;
-        ribbonVerts[i + 3].t = (s32)(t * gLoadedObject->height) << 6;
-        ribbonVerts[i + 3].r = 0;
-        ribbonVerts[i + 3].g = r1;
-        ribbonVerts[i + 3].b = g1;
-        ribbonVerts[i + 3].a = b1;
+        ribbonVerts[quad + 2].flag = 0;
+        ribbonVerts[quad + 2].s = gLoadedObject->width << 6;
+        ribbonVerts[quad + 2].t = (s32)(t * gLoadedObject->height) << 6;
+        ribbonVerts[quad + 2].r = 0;
+        ribbonVerts[quad + 2].g = r1;
+        ribbonVerts[quad + 2].b = g1;
+        ribbonVerts[quad + 2].a = b1;
+        ribbonVerts[quad + 3].flag = 0;
+        ribbonVerts[quad + 3].s = 0;
+        ribbonVerts[quad + 3].t = (s32)(t * gLoadedObject->height) << 6;
+        ribbonVerts[quad + 3].r = 0;
+        ribbonVerts[quad + 3].g = r1;
+        ribbonVerts[quad + 3].b = g1;
+        ribbonVerts[quad + 3].a = b1;
         r -= dr;
         g -= dg;
         b -= db;

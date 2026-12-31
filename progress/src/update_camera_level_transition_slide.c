@@ -54,6 +54,13 @@ extern void *play_sound_at(Vec50 *, s32, u16);
 extern void stop_sound(void *);
 extern void reload_current_scene(void);
 
+/**
+ * Slides the camera into a level transition on levels 6, 7, 8 and 10: state 1 waits for the camera
+ * slot selection, state 4 snapshots the actors and starts the level entry, state 2 coasts with the
+ * saved velocity clamped to the ROM limits, and state 3 (arriving from the matching previous
+ * level/area) springs the camera back to its saved position until its velocity settles, then restores
+ * the actors, stops the transition sound and reloads the scene.
+ */
 void update_camera_level_transition_slide(Actor50 *arg0) {
     Table50 table = D_20321C;
     Entity50 *entity = arg0->entity;
@@ -65,13 +72,13 @@ void update_camera_level_transition_slide(Actor50 *arg0) {
     s32 mode;
     f32 x;
     f32 z;
-    f32 after;
+    f32 afterDistSq;
     f32 min;
 f32 __repair_phase_min;
     f32 max;
-    f32 scale;
-    f32 radius;
-    f64 epsilon;
+    f32 springScale;
+    f32 arrivalRadiusSq;
+    f64 velocityEpsilon;
 
     switch (gLevelId) {
     case 6: index = 0; break;
@@ -184,18 +191,18 @@ f32 __repair_phase_min;
         min += z * z;
         i = 0;
         if (gFrameTicks > 0) {
-            scale = *(f32 *)0x203260;
+            springScale = *(f32 *)0x203260;
             max = *(f32 *)0x203264;
             __repair_phase_min = *(f32 *)0x203268;
             do {
-                x = (state->saved.x - entity->position.x) * scale;
+                x = (state->saved.x - entity->position.x) * springScale;
                 entity->velocity.x = x;
                 if (max < x)
                     entity->velocity.x = max;
                 else if (x < __repair_phase_min)
                     entity->velocity.x = __repair_phase_min;
                 entity->position.x += entity->velocity.x;
-                z = (state->saved.z - entity->position.z) * scale;
+                z = (state->saved.z - entity->position.z) * springScale;
                 entity->velocity.z = z;
                 if (max < z)
                     entity->velocity.z = max;
@@ -207,13 +214,13 @@ f32 __repair_phase_min;
         }
         x = state->saved.x - entity->position.x;
         z = state->saved.z - entity->position.z;
-        after = x * x + z * z;
-        radius = *(f32 *)0x20326C;
-        if (radius < min && after <= radius)
+        afterDistSq = x * x + z * z;
+        arrivalRadiusSq = *(f32 *)0x20326C;
+        if (arrivalRadiusSq < min && afterDistSq <= arrivalRadiusSq)
             playSound(0x187, &entity->position, 0);
-        epsilon = *(f64 *)0x203270;
-        if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
-            __builtin_fabs((f64)entity->velocity.x) < epsilon) {
+        velocityEpsilon = *(f64 *)0x203270;
+        if (__builtin_fabs((f64)entity->velocity.z) < velocityEpsilon &&
+            __builtin_fabs((f64)entity->velocity.x) < velocityEpsilon) {
             entity->position = state->saved;
             restore_snapshot_actor_positions(entity, state);
             for (i = 7; i >= 0; i--)

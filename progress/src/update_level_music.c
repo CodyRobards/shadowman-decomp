@@ -38,7 +38,7 @@ static void *const jtbl_100730[20] = {
     (void *)0x0010A5CC, (void *)0x0010A3C0, (void *)0x0010A1C0, (void *)0x0010A160
 };
 
-void func_8010A05C(void)
+void update_level_music(void)
 {
     static void *keep[] = { &&L0, &&L1, &&L2, &&L3, &&L4, &&L5, &&L6, &&L7, &&L8, &&L19 };
     if (!D_8004DF42.active) {

@@ -68,7 +68,13 @@ void refresh_actor_home_node(void);
 
 #define WRAP(a) if (a < 0.0f) { a += 360.0f; } if (a > 360.0f) { a -= 360.0f; }
 
-void func_8028D6A0(void)
+/**
+ * Actor brain update for a home-guarding actor: applies damage, plays a periodic sound on a timer,
+ * then (in active states) records aim points, turns the body toward the camera or its home node and
+ * integrates body force. Its state switch idles, applies its weapon model, guards or attacks from the
+ * home node, or picks a random node to attack.
+ */
+void update_actor_home_guard_brain(void)
 {
     f32 dist;
     f32 turn;

@@ -78,6 +78,12 @@ void func_80293208(EventState *);
 void *spawn_debris_particle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void clear_slot_actors(s32);
 
+/**
+ * Timed in-game event driven by a camera override. State 1 starts the camera motion, two sounds and
+ * the linked visual effect; state 2 cycles effect channels on a timer, and depending on the state
+ * values either bursts debris toward the camera or plays the alternate camera motion, then fades the
+ * screen out before ending. Returns 0 when finished or aborted, 1 while the event is still running.
+ */
 s32 update_timed_camera_event(EventState *event)
 {
     EventActor *actor = event->actor;

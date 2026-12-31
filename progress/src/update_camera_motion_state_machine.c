@@ -41,6 +41,12 @@ s32 camera_path_clear(void);
 f32 trace_horiz_clearance(void *);
 f32 trace_vert_clearance(void *);
 
+/**
+ * Per-frame camera-motion state machine (called via a table): probes horizontal and vertical clearance
+ * at the camera position ('first'/'second' clearance results, zeroed when an actor slot is busy), then
+ * starts/switches camera motions in response to blocked/clear probes, entry flags, and held/pressed
+ * input bits (0x80 latch, bit 0, bit 1).
+ */
 void update_camera_motion_state_machine(void) {
     s32 first = (s32)trace_horiz_clearance(gCameraPos);
     s32 second = (s32)trace_vert_clearance(gCameraPos);

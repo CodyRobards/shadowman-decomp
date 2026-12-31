@@ -42,6 +42,12 @@ extern u32 D_80074C40;
 extern MenuState gEffectState;
 extern u8 menuLanguage;
 
+/**
+ * Draws the menu entry grid for one frame: a full-screen background quad, the highlighted cursor icon
+ * (white when the selected entry is available in the current level mode, red otherwise), the selected
+ * entry's detail/help text (alternating on a 360-tick timer while no pad button is held), and up to 30
+ * entry icons in a 5x6 grid (dimmed when unavailable in this mode).
+ */
 void draw_menu_grid_and_detail(void) {
     Color color;
     char text[256];

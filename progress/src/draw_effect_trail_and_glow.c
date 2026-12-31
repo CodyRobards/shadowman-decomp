@@ -70,7 +70,14 @@ extern s32 D_8002C804;
 extern Tex802B D_80036B9C;
 extern Vec3f_802B *gView;
 
-void func_802B1F74(Obj802B *arg0)
+/**
+ * Draw callback for a trail effect (called via a table): first draws a life-scaled glow model at the
+ * object's position when an effect object can be acquired, then builds a textured, vertex-coloured
+ * ribbon strip from the object's circular 12-point trail (colour channels fade with remaining/total
+ * life) and emits it. Locals: top/bot are the ribbon edges, k its half-width offset, idx/nv the
+ * trail/vertex cursors.
+ */
+void draw_effect_trail_and_glow(Obj802B *arg0)
 {
     f32 top[3];
     f32 bot[3];

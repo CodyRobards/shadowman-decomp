@@ -54,7 +54,7 @@ static inline u32 divide(f32 a, f32 b) {
     return a;
 }
 
-void func_802AB484(Effect *effect) {
+void draw_effect_head_and_trails(Effect *effect) {
     Trails *trails = effect->trails;
     Render render;
     Vec high;

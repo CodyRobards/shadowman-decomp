@@ -118,6 +118,13 @@ extern Ai2830 *gSavedActor;
 extern void *gActorObjectLookupTable[];
 extern u8 D_8007B0A8;
 
+/**
+ * Spawns an actor of the given type at a position/rotation: rejects spawns blocked by flags or state
+ * values, allocates the object and its AI state, loads its shape/model/animation and streamed tables,
+ * starts its initial motion, optionally takes a script, creates its task (recording it in a type slot
+ * for some types), and links the AI state to the object. Returns the new AI state, or NULL if the
+ * spawn is suppressed.
+ */
 void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5)
 {
     f32 v[3];

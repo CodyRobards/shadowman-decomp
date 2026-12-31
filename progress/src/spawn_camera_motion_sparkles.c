@@ -42,14 +42,20 @@ vertex -> x = ( s32 ) ( point -> x - camera -> x ) ;
 vertex -> y = ( s32 ) ( point -> y - camera -> y ) ;
 vertex -> z = ( s32 ) ( point -> z - camera -> z ) ;
 }
+/**
+ * Spawns camera-motion sparkle effects at 18 emitter points (transform_motion_point of each
+ * D_80036AA8[emitter] entry): two randomly jittered sprites per emitter using texture acquired with id
+ * 0x1C, plus three randomly rotated textured quads per emitter (texture id 2) built as camera-facing
+ * vertex quads with white 50%-alpha colour, queued once all four corners are set.
+ */
 void spawn_camera_motion_sparkles ( void ) {
 EffectVector947 point , origin , angles , rotated ;
 f32 matrix [ 3 ] [ 3 ] ;
 f32 size = * ( f32 * ) 0x215850 ;
 f32 span = * ( f32 * ) 0x215854 ;
-s32 part = 17 ;
+s32 emitter = 17 ;
 EffectVertex947 * vertex ;
-EffectTexture947 * texture_1 ;
+EffectTexture947 * spriteTex ;
 EffectTexture947 * texture_2 ;
 f32 zero = 0.0f ;
 volatile f32 framePad ;
@@ -58,16 +64,16 @@ float temp ;
 do {
 gLoadedObject [ 0 ] = acquireObject ( 0x1C ) ;
 if ( gLoadedObject [ 0 ] != NULL ) {
-transform_motion_point ( gCameraMotion , * D_80036AA8 [ part ] , & gParticleVelBase , & origin ) ;
+transform_motion_point ( gCameraMotion , * D_80036AA8 [ emitter ] , & gParticleVelBase , & origin ) ;
 count = 2 ;
 do {
 point = origin ;
 point . x += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . y += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . z += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-texture_1 = gLoadedObject [ 0 ] ;
-if ( texture_1 != NULL ) {
-spawnSprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , texture_1 ) ;
+spriteTex = gLoadedObject [ 0 ] ;
+if ( spriteTex != NULL ) {
+spawnSprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , spriteTex ) ;
 }
 }
 while ( -- count > 0 ) ;
@@ -155,7 +161,7 @@ vertex += 4 ;
 }
 while ( count > 0 ) ;
 }
-while ( -- part >= 0 ) ;
+while ( -- emitter >= 0 ) ;
 }
 
 

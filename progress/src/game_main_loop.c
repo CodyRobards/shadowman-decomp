@@ -33,7 +33,7 @@ extern void begin_frame_display_lists(void);
 extern void finish_frame_rsp_task(void);
 extern void submit_frame_rsp_task(void);
 extern void reset_frame_display_list_allocator(void);
-extern void func_8021F1E0(void);
+extern void reset_display_nodes(void);
 extern void build_node_display_list(void);
 extern void reset_sprite_queue_state(void);
 extern void render_sprite_queue(void);
@@ -63,10 +63,10 @@ extern u8 gBackgroundTaskPending;
 extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
 extern void (*gCurrentView)(void);
-extern f32 D_80052780[16], gCurrentFadeValue, D_800527C4;
+extern f32 D_80052780[16], gCurrentFadeValue, gNearClipPlane;
 extern s32 gRspTaskDoneQueue;
 extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
-typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
+typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } FrameRenderData; extern FrameRenderData D_80053888[];
 extern s32 gPendingOtherModeLMask;
 extern Vec3f *gView;
 extern s32 gCameraModeIndex;
@@ -74,15 +74,26 @@ extern DebugPlayer gCamera;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
 
-typedef struct Rec_func_8021D5A0_matrix {
+typedef struct MatrixHeader80 {
     u8 pad0[0x80];
     u16 m80;
-} Rec_func_8021D5A0_matrix;
+} MatrixHeader80;
+
+/**
+ * The game's main loop, entered once from init_game_and_run_main_loop
+ * and never returning. Each frame it begins a new display list, polls
+ * the controllers, emits the viewport/scissor and projection commands
+ * for the current framebuffer, calls the current view's draw function
+ * (gCurrentView) and the node/sprite renderers, optionally prints the
+ * heap/camera debug HUD (system flag 1) and TLB timing stats (flag
+ * 0x10), finishes and submits the RSP task (waiting for pending tasks
+ * instead when the view changed), and throttles the frame rate.
+ */
 void game_main_loop(void)
 {
     DebugFrame debug;
 
-    D_800527C4 = 15.0f;
+    gNearClipPlane = 15.0f;
     gCurrentFadeValue = 20000.0f;
     gActionButtonMap = gActionButtonPresets[D_80000326];
     init_game_systems();
@@ -91,19 +102,19 @@ void game_main_loop(void)
 
     for (;;) {
         f32 aspect;
-        Rec_func_8021D5A0_matrix *matrix;
-        void *identity;
+        MatrixHeader80 *matrix;
+        void *fixedIdentity;
 
         begin_frame_display_lists();
         reset_frame_display_list_allocator();
         reset_sprite_queue_state();
-        func_8021F1E0();
+        reset_display_nodes();
         poll_controller_pads();
         D_80052760 = 0;
         gPendingOtherModeLMask &= ~0x3F;
 
-        gCmd(gDisplayListPosLayer0++, 0xDE000000, (u32)&D_8002C120);
-        gCmd(gDisplayListPosLayer0++, 0xDC080008, (u32)&gViewport);
+        gCmd(gDisplayListPosLayer0++, 0xDE000000, (uintptr_t)&D_8002C120);
+        gCmd(gDisplayListPosLayer0++, 0xDC080008, (uintptr_t)&gViewport);
         gCmd(gDisplayListPosLayer0++, 0xED000000,
              (((s32)(gScreenWidth * (4.0f)) & 0xFFF) << 12) |
              ((s32)(gScreenHeight * (4.0f)) & 0xFFF));
@@ -112,16 +123,16 @@ void game_main_loop(void)
         aspect = (f32)gScreenWidth / gScreenHeight;
         make_perspective_projection_matrix(D_80053888[gFrameBufferIndex].proj,
                       (s16 *)&D_80053888[gFrameBufferIndex].persp,
-                      90.0f / aspect, aspect, D_800527C4, gCurrentFadeValue, 1.0f);
+                      90.0f / aspect, aspect, gNearClipPlane, gCurrentFadeValue, 1.0f);
         convert_float_matrix_to_fixed(D_80053888[gFrameBufferIndex].proj, &D_80053888[gFrameBufferIndex]);
 
         gCmd(gDisplayListPosLayer0++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
-        gCmd(gDisplayListPosLayer0++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
+        gCmd(gDisplayListPosLayer0++, 0xDA380007, (uintptr_t)&D_80053888[gFrameBufferIndex]);
         make_diagonal_scale_float_matrix(D_80052780, 1.0f, 1.0f, -1.0f);
-        identity = alloc_fixed_matrix();
-        convert_float_matrix_to_fixed(D_80052780, identity);
+        fixedIdentity = alloc_fixed_matrix();
+        convert_float_matrix_to_fixed(D_80052780, fixedIdentity);
 
-        gCmd(gDisplayListPosLayer0++, 0xDA380003, (u32)identity);
+        gCmd(gDisplayListPosLayer0++, 0xDA380003, (uintptr_t)fixedIdentity);
         gCmd(gDisplayListPosLayer0++, 0xE3000A01, 0);
         gCmd(gDisplayListPosLayer0++, 0xD7000002, 0x80008000);
         gCmd(gDisplayListPosLayer0++, 0xFC121824, 0xFF33FFFF);
@@ -137,20 +148,20 @@ void game_main_loop(void)
         func_80230AA0();
 
         if (gSystemFlags & 1) {
-            u32 time;
-            s32 rate;
+            u32 heapUsedKb;
+            s32 heapBlockCount;
             if (gCameraModeIndex == 2 || gCameraModeIndex == 5 || gCameraModeIndex == 4) {
-                time = sum_used_heap_block_sizes() >> 10;
-                rate = count_heap_blocks();
+                heapUsedKb = sum_used_heap_block_sizes() >> 10;
+                heapBlockCount = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
-                             time, rate, gActiveModelId, gFrameTicks);
+                             heapUsedKb, heapBlockCount, gActiveModelId, gFrameTicks);
             } else {
-                time = sum_used_heap_block_sizes() >> 10;
-                rate = count_heap_blocks();
+                heapUsedKb = sum_used_heap_block_sizes() >> 10;
+                heapBlockCount = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
-                             time, rate, gCamera.mode, gFrameTicks);
+                             heapUsedKb, heapBlockCount, gCamera.mode, gFrameTicks);
             }
             if (gBackgroundTaskPending != 0) {
                 sprintf(debug.position, D_20002C, debug.position);

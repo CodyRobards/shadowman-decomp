@@ -68,7 +68,7 @@ void set_mode2_camera_position_and_target(Vec5724C *, Vec5724C *, Vec5724C *);
 #define F5724C(addr) (*(f32 *)(addr))
 #define D5724C(addr) (*(f64 *)(addr))
 
-void func_8025724C(Node5724C *self)
+void update_linked_platform_movement(Node5724C *self)
 {
     Instance5724C *obj;
     State5724C *state;

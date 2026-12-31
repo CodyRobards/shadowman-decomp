@@ -16,7 +16,7 @@ extern s32 D_80058E00;
 extern s32 gDisplayNodeListHead;
 extern s32 gDisplayEntryCount;
 
-void func_8021F1E0(void) {
+void reset_display_nodes(void) {
     D_80058E00 = 0;
     gDisplayNodeListHead = 0;
     gDisplayEntryCount = 0;

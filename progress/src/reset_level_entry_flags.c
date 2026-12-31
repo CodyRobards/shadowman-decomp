@@ -15,7 +15,7 @@ extern s8 gAimYawLimits;
  * same-level branch). Sets the aim-yaw-limits flag and the four flag bytes
  * reset_level_globals also sets (D_8007AFA4 gates area-entry slot 2 and
  * D_8007AFE2 slot 0 in find_area_entry_at_camera; D_8007AFBC selects the
- * level-1 music sting in func_8010A05C), clears the six area-entry slot
+ * level-1 music sting in update_level_music), clears the six area-entry slot
  * claimed flags so entries can trigger again, and clears D_8007AFE0 (the
  * levels 3/0x13 rotation-sound suppression flag read by
  * start_object_rotation). On levels 3 and 0x13 it also moves the kind-1
