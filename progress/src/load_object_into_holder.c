@@ -62,7 +62,7 @@ void load_float_points();
 s8 stream_read_u8();
 s16 stream_read_s16();
 s32 stream_read_u32();
-void func_8023A208();
+void load_texture_package();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
 extern s32 gLevelStream;
@@ -106,7 +106,7 @@ void load_object_into_holder(Holder *arg0, u8 arg1) {
     r = init_stream_reader(arg0->m10, arg0->m14);
     tag = stream_read_u32(r);
     if (tag == 0x454D7063) {
-        func_8023A208(arg0, r);
+        load_texture_package(arg0, r);
         return;
     }
     switch (tag) {

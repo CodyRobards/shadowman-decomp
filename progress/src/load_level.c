@@ -2,7 +2,7 @@ s32 load_level_sound_points();
 s32 reset_area_entry_slot_state();
 s32 lookup_texture_entry();
 s32 init_face_chain_and_scale_matrix();
-s32 func_80232DB0();
+s32 load_level_model_asset();
 s32 refresh_view_camera_matrices();
 s32 insert_new_object_node();
 s32 mark_texture_entry_for_reload();
@@ -68,7 +68,7 @@ extern s32 D_80075510;
 void load_level(s32 levelId) {
     gLevelId = levelId;
     gTextureEntries = lookup_texture_entry(gLevels[levelId].unkC, gLevels[levelId].unk16);
-    func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
+    load_level_model_asset(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     init_viewports_and_camera_ranges();
     refresh_view_camera_matrices(gMode1Camera);

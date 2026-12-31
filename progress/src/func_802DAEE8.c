@@ -8,7 +8,7 @@ void func_802DAEE8(void) {
     gEffectState.b = 1;
 }
 
-void func_802DAF20(void) {
+void set_game_mode_4_and_setup_variant_2(void) {
     gEffectState.a = 4;
     gEffectState.b = 0;
     gEffectState.c = 2;

@@ -9,7 +9,7 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 gInputHeld, D_800458C8, gFrameTicks, gActiveModel, gTraceResult, gTraceMode;
+extern s32 gInputHeld, gCameraYawTraceTimer, gFrameTicks, gActiveModel, gTraceResult, gTraceMode;
 extern s32 gActorSlots[];
 extern Collision gSweepState;
 extern Player gCameraMotion;
@@ -42,8 +42,8 @@ void func_802CB1D8(void) {
 
     left = (s32)trace_horiz_clearance(pos);
     right = (s32)trace_vert_clearance(pos);
-    D_800458C8 += gFrameTicks;
-    if (D_800458C8 >= 0x3D) {
+    gCameraYawTraceTimer += gFrameTicks;
+    if (gCameraYawTraceTimer >= 0x3D) {
         Vec3 *fromPtr = &from;
         f32 dy = *(f32 *)0x218684;
         f32 dz = *(f32 *)0x218688;
@@ -65,7 +65,7 @@ void func_802CB1D8(void) {
         to.z += model->pos.z;
         from = *pos;
         from.y += dy;
-        D_800458C8 = 0;
+        gCameraYawTraceTimer = 0;
         hit = trace_line_mode1(&from, &to, 1.0f);
         gActiveModel = gSweepState.hit;
         object = gSweepState.object;

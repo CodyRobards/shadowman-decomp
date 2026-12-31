@@ -31,7 +31,7 @@ static __inline__ void rotate7484(Vec7484 *out, Vec7484 *v, Mtx7484 *mtx) {
  * (gWeaponEmitter.bone), and dir becomes pos plus the emitter dir
  * rotated by that bone's matrix and scaled by the ROM constant at
  * 0x214FF8. Called at the end of the scripted-actor update
- * (func_802869E0).
+ * (tick_script_actor_behavior).
  */
 void update_current_actor_emitter_points(void) {
     f32 scale;

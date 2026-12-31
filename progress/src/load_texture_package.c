@@ -33,33 +33,43 @@ typedef struct {
     { Gfx *_g = (Gfx *)(pkt); \
       _g->w0 = _SHIFTL(0xF0, 24, 8); _g->w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10); }
 
+/* Holder handed in by load_object_into_holder: the loaded package is
+ * stored at +8 (the same slot the model path fills with its object). */
 typedef struct {
     u8 pad00[8];
     void *result;
-} LoadObjectA208;
+} TexturePackageHolder;
 
+/* Texture package allocated by load_texture_package: a header (four
+ * stream s16s at +0xC..+0x12 whose meaning is not yet traced, and a
+ * flags word at +0x3C seeded with 0xF in its top half) followed by four
+ * data blocks; block1..3 are carved out of the stream data and block4
+ * (the separately sized tail block) follows them 16-byte aligned. */
 typedef struct {
     u8 pad00[0xC];
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
-    u16 unk12;
+    u16 headerC;
+    u16 headerE;
+    u16 header10;
+    u16 header12;
     u8 pad14[0x28];
     union {
         u16 half;
         u32 word;
-    } unk3C;
-    u8 *unk40;
-    u8 *unk44;
-    u8 *unk48;
-    u8 *unk4C;
-} PackageA208;
+    } flags;
+    u8 *block1Data;
+    u8 *block2Data;
+    u8 *block3Data;
+    u8 *block4Data;
+} TexturePackage;
 
+/* One Gfx patch record stored in the stream: rewrite the display-list
+ * commands at byte offset `offset` (relative to the data start) for the
+ * texture gLoadedObject[index], in the form `kind` selects. */
 typedef struct {
     u8 index;
     u8 kind;
     u16 offset;
-} PatchA208;
+} GfxPatch;
 
 typedef struct {
     u32 pad0;
@@ -69,10 +79,10 @@ typedef struct {
     u8 maskt;
     void *tlut;
     void *image;
-} TextureA208;
-extern TextureA208 *gLoadedObject;
+} LoadedTexture;
+extern LoadedTexture *gLoadedObject;
 
-PackageA208 *memBlockAllocZeroed(s32, s32, s32);
+TexturePackage *memBlockAllocZeroed(s32, s32, s32);
 void close_stream(s32);
 s32 stream_get_saved_pos(s32);
 void read_stream_bytes(void *, s32, s32, s32);
@@ -80,8 +90,19 @@ s32 stream_read_u8(s32);
 s32 stream_read_s16(s32);
 void stream_read_u32(s32);
 
-void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
-    PatchA208 patch;
+/**
+ * Loads an "EMpc" texture package (the tag load_object_into_holder
+ * dispatches here): reads a word, four block sizes (the first three
+ * form the data allowance, the fourth is a tail block), four header
+ * s16s and a flags byte from the stream, allocates the package, streams
+ * the three data blocks and the tail block in, then reads a table of
+ * Gfx patch records and rewrites the display-list commands at each
+ * record's offset to load the referenced gLoadedObject texture (kinds
+ * 10/14 load the image block; kinds 3/7 also load a 16-entry TLUT).
+ * The package is stored in holder->result and the stream closed.
+ */
+void load_texture_package(TexturePackageHolder *holder, s32 stream) {
+    GfxPatch patch;
     s32 base;
     s32 count;
     s32 total;
@@ -96,49 +117,49 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     u8 *texels;
     u8 *ptr;
     Gfx *gfx;
-    TextureA208 *tex;
-    PackageA208 *pkg;
+    LoadedTexture *tex;
+    TexturePackage *pkg;
 
-    stream_read_u32(handle);
-    size1 = (u16)stream_read_s16(handle);
+    stream_read_u32(stream);
+    size1 = (u16)stream_read_s16(stream);
     total = size1 + 0x58;
-    size2 = (u16)stream_read_s16(handle);
+    size2 = (u16)stream_read_s16(stream);
     total += size2;
-    size3 = (u16)stream_read_s16(handle);
+    size3 = (u16)stream_read_s16(stream);
     total += size3;
     total = (total + 0xF) & ~0xF;
-    size4 = (u16)stream_read_s16(handle);
+    size4 = (u16)stream_read_s16(stream);
     mask = ~7;
     pkg = memBlockAllocZeroed(total + size4, 3, 0);
     texels = (u8 *)(((u32)pkg + 0x5B) & mask);
     ptr = texels;
     if (size1 != 0) {
-        pkg->unk40 = ptr;
+        pkg->block1Data = ptr;
         ptr += size1;
     }
     if (size2 != 0) {
-        pkg->unk44 = ptr;
+        pkg->block2Data = ptr;
         ptr += size2;
     }
     if (size3 != 0) {
-        pkg->unk48 = ptr;
+        pkg->block3Data = ptr;
         ptr += size3;
     }
-    pkg->unkC = stream_read_s16(handle);
-    pkg->unkE = stream_read_s16(handle);
-    pkg->unk10 = stream_read_s16(handle);
-    pkg->unk12 = stream_read_s16(handle);
+    pkg->headerC = stream_read_s16(stream);
+    pkg->headerE = stream_read_s16(stream);
+    pkg->header10 = stream_read_s16(stream);
+    pkg->header12 = stream_read_s16(stream);
     ptr = (u8 *)(((u32)ptr + 0xF) & ~0xF);
-    pkg->unk4C = ptr;
-    pkg->unk3C.half = 0xF;
-    x = stream_read_u8(handle);
-    pkg->unk3C.word = (((pkg->unk3C.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
-    count = (u8)stream_read_u8(handle);
-    base = stream_get_saved_pos(handle);
-    read_stream_bytes(texels, size1 + size2 + size3, 1, handle);
-    read_stream_bytes(pkg->unk4C, size4, 1, handle);
+    pkg->block4Data = ptr;
+    pkg->flags.half = 0xF;
+    x = stream_read_u8(stream);
+    pkg->flags.word = (((pkg->flags.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
+    count = (u8)stream_read_u8(stream);
+    base = stream_get_saved_pos(stream);
+    read_stream_bytes(texels, size1 + size2 + size3, 1, stream);
+    read_stream_bytes(pkg->block4Data, size4, 1, stream);
     while (count--) {
-        read_stream_bytes(&patch, 4, 1, handle);
+        read_stream_bytes(&patch, 4, 1, stream);
 patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
         tex = &gLoadedObject[patch.index];
         switch (patch.kind) {
@@ -179,6 +200,6 @@ patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
             break;
         }
     }
-    arg0->result = pkg;
-    close_stream(handle);
+    holder->result = pkg;
+    close_stream(stream);
 }

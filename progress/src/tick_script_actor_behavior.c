@@ -91,14 +91,20 @@ static inline void distSq(Vec3 *a, Vec3 *b, Vec3 *d, f32 *out)
     *out = d->x * d->x + d->y * d->y + d->z * d->z;
 }
 
-void func_802869E0(void)
+/**
+ * Per-frame tick for the current script actor: gated by flag 0x8A, it resolves the actor from gActor's
+ * halves, updates ground contact, damage and line of sight, then switches on gActor->mode (0, 1, 2,
+ * 12, 13, 14, 20) to play animations, steer, retire or start a level entry, before clamp-turning and
+ * advancing the body and updating emitter points. Called through a table with no direct callers known.
+ */
+void tick_script_actor_behavior(void)
 {
     void *anims[2];
     Vec3 home = { 20700.0f, 2900.0f, -2300.0f };
     Vec3 d;
-    f32 dist;
-    u16 snd;
-    void *next;
+    f32 distSqVal;
+    u16 soundEntry;
+    void *nextAnim;
 
     if (flag_is_set(0x8A) == 0) {
         if (D_800458F0 == 1) {
@@ -143,9 +149,9 @@ void func_802869E0(void)
         update_script_actor_line_of_sight_yaw(gCurrentScriptActor);
     }
     if (gActor->mode != 0 && gActor->mode != 0xE && gActor->mode != 0xD) {
-        snd = find_entry_at_body_by_kind(5);
-        if (snd != 0xFFFF) {
-            gCurrentScriptActor->field2C = snd;
+        soundEntry = find_entry_at_body_by_kind(5);
+        if (soundEntry != 0xFFFF) {
+            gCurrentScriptActor->field2C = soundEntry;
             set_actor_state(0x14);
         }
         if (gCurrentScriptActor->field138 != 0 && gCurrentScriptActor->anim->data != D_80034B38 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
@@ -166,9 +172,9 @@ void func_802869E0(void)
                     func_8010D1A0(gCurrentScriptActor);
                     anims[0] = D_800349C4;
                     anims[1] = D_80034A14;
-                    next = pick_random_candidate_entry(gCurrentScriptActor, anims, 2);
-                    if (next != NULL) {
-                        prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->animBC, next);
+                    nextAnim = pick_random_candidate_entry(gCurrentScriptActor, anims, 2);
+                    if (nextAnim != NULL) {
+                        prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->animBC, nextAnim);
                     }
                 }
             }
@@ -181,8 +187,8 @@ void func_802869E0(void)
         switch (D_8007B1E4) {
         case 0:
             prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->anim74, D_80034858);
-            distSq(&gBody->pos, &home, &d, &dist);
-            if (dist > 570025.0f) {
+            distSq(&gBody->pos, &home, &d, &distSqVal);
+            if (distSqVal > 570025.0f) {
                 D_8007B1E4 = 2;
             } else {
                 D_8007B1E4++;

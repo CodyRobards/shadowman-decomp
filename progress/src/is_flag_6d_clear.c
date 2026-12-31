@@ -12,14 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80075F50;
-extern M2C_UNK gEffectState;
+s32 flag_is_set(M2C_UNK);                         /* extern */
 
-void func_802DAF00(void) {
-    M2C_UNK *__base_D_8007DB78;
-    __base_D_8007DB78 = &gEffectState;
-    M2C_FIELD(__base_D_8007DB78, s8 *, 0x8C) = 1;
-    M2C_FIELD(__base_D_8007DB78, s8 *, 0x8D) = 1;
-    D_80075F50 = 0;
+/**
+ * Returns whether game flag 0x6D is clear (flag_is_set(0x6D) == 0).
+ */
+s32 is_flag_6d_clear(void) {
+    return flag_is_set(0x6D) == 0;
 }
 

@@ -53,7 +53,7 @@ M2C_UNK update_camera_motion_entry4();                            /* extern */
 M2C_UNK update_camera_motion_aim_angles();                            /* extern */
 M2C_UNK draw_camera_contact_slot_items();                            /* extern */
 M2C_UNK update_directional_light_shadow_fade();                            /* extern */
-M2C_UNK func_802BD70C();                            /* extern */
+M2C_UNK resolve_camera_contacts();                            /* extern */
 M2C_UNK check_camera_transition_entries();                   /* extern */
 M2C_UNK update_camera_room_at_position(f32, f32, f32);               /* extern */
 M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
@@ -476,7 +476,7 @@ block_19:
             M2C_FIELD(&gCameraOffset, f32 *, 8) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 8) - (M2C_FIELD(&gCameraOffset, f32 *, 8) * *(f32 *)0x218184));
             update_camera_motion_impulse();
             update_camera_follow();
-            func_802BD70C();
+            resolve_camera_contacts();
             if (gCameraMotionMode & 0x400) {
                 if (gApproachActor != NULL) {
                     temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88);
