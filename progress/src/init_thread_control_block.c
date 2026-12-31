@@ -1,0 +1,47 @@
+extern s32 __osDisableInt(void);
+extern void __osRestoreInt(s32);
+extern u8 D_0011821C[];
+typedef struct Thread {
+    struct Thread *next;
+    s32 priority;
+    void *queue;
+    struct Thread *allNext;
+    u16 state, flags;
+    s32 id, fp;
+    u8 pad1C[0x1C];
+    s64 a0;
+    u8 pad40[0xB0];
+    s64 sp;
+    u8 padF8[8];
+    s64 ra;
+    u8 pad108[0x10];
+    u32 sr, pc;
+    u8 pad120[8];
+    u32 rcp, fpcsr;
+} Thread;
+extern Thread *D_800285DC;
+void init_thread_control_block(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 priority) {
+    s64 sp = (s64)stack - 16;
+    s64 argument = arg;
+    s32 mask;
+    Thread **activeQueue;
+    thread->ra = (s32)D_0011821C;
+    thread->id = id;
+    thread->next = 0;
+    thread->queue = 0;
+    thread->pc = entry;
+    thread->a0 = argument;
+    thread->sr = 0x0400FF03;
+    thread->rcp = 0x3F;
+    thread->fpcsr = 0x01000800;
+    thread->fp = 0;
+    thread->state = 1;
+    thread->flags = 0;
+    thread->priority = priority;
+    thread->sp = sp;
+    mask = __osDisableInt();
+    activeQueue = &D_800285DC;
+    thread->allNext = *activeQueue;
+    *activeQueue = thread;
+    do { __osRestoreInt(mask); } while (0);
+}

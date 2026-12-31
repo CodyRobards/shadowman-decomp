@@ -124246,15 +124246,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
  },
  {
-  "function": "init_thread_control_block",
-  "text": "Session attempt (haiku-low), no match. Three compiles, none better than saved best 2960: (a) draft with duplicate stores removed scored 3260; (b) arg3/D_0011821C computations hoisted to the top scored 3440; (c) saved-draft store set with the duplicate pair removed scored 3440 (same diff as b). The 0x0400FF03 constant is rebuilt twice (lui/ori) where the target reuses $a0, and the target's `move $t1,$a3` x3, `sra $t0,$a3,0x1f`, and `addiu $a0,$a0,%lo(D_0011821C)` rows are missing from every variant. Why not closer now: the remaining gap is a block-level ordering/temp-lifetime problem that these store-only edits do not touch. Next step: rebuild the C from the target's first 8 instructions (move/sra/lui/addiu of D_0011821C into $a0, then move $v1,$a0) as explicit temps, then add the stores; compile once before any other change.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795662478.0240128,
-  "score_before": 3260,
-  "score_after": 3260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
   "function": "init_vi_display_registers",
   "text": "Session 4 (haiku low): tried base = &D_80027720[0] with D_80027720 as array (revision 4e10d7131557a58c377f). Still 3180, identical to before. The target loads &D_80027720 into $s0 at the very top (lui/addiu) and keeps base in $s0 for the whole function, before the D_80027784 store. Our draft reloads the address per use. Target also loads D_80000300 right after the $s0 setup, before the D_80027784 store, and our if-chain lands later. Next step: make base the first statement, read D_80000300 into a local before the D_80027784 store, then compare. Do not repeat the plain address swap.",
   "by": "claude-haiku-low-31",
@@ -124452,15 +124443,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
  },
  {
-  "function": "init_thread_control_block",
-  "text": "Best 1565 (53 insns vs 54), no match. Found that the 0x38, 0x100 and 0xF0 stores are s64 fields: *(s64*)(b+0x38)=arg3; *(s64*)(b+0x100)=(s32)D_0011821C; *(s64*)(b+0xF0)=(s64)arg4-0x10. The old draft's duplicated stores were wrong. Remaining diff is register allocation and order. The target sign-extends arg3 and D_0011821C into t1/t0/v1/v0 early and puts the 0x400FF03 and 0x1000800 constants in $a0/$a3. It also loads 0x28/0x2c($sp) late, where mine loads them early. The target materializes &D_800285DC with an explicit lui/addiu into $v1, then uses lw/sw 0($v1). Mine folds to %lo(sym)($a0). Tried without a gain: local s64 temporaries (1690), D_800285DC as an array with a local pointer (1565, same). Next step: restore the 1565 revision and run try_local_repairs on it, or make the D_800285DC address a separate statement before the call, kept alive as a local.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796171188.9813273,
-  "score_before": 2581,
-  "score_after": 1565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
   "function": "set_thread_priority",
   "text": "Current compiler rechecked revision 9a12ac4d42ef5870cb54 at 600. Null-path symbolic pointer cast/volatile cast unchanged, numeric address 890, volatile globals 660. Residual includes two missing instructions, notably explicit root address low-half addiu. Next step: test whether sourcing D_800285D8 through a signed constant offset from the address of D_800285E0 forces separate address formation.",
   "by": "codex-gpt-6.2-sol-low-2",
@@ -124627,305 +124609,6 @@
   "score_before": 1005,
   "score_after": 1005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "osCreateThread (libultra). Only residual (score 400): target materializes &D_800285DC (__osActiveQueue) via lui+addiu then lw/sw 0($v1); sn-n64-281 folds %lo into both. Store order is not the issue (libultra order t->tlnext=Q; Q=t gives identical output). Pointer local q=&D_800285DC, volatile q, (u32)&D|0 cast, dummy mask use: all identical output. Likely libultra compiled with another compiler/profile.\npointer local q=&D_800285DC; libultra store order; volatile q; (u32) cast of address; dummy mask use\nunchanged output, score 400; lw/sw keep %lo fold",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796636525.6003342,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] libultra osCreateThread. Proposed set_aside_sdk (see proposal). Only residual in the natural C is the __osActiveQueue address form: target `lui v1,%hi; addiu v1,v1,%lo; lw a0,0(v1); sw s0,0(v1)`, ours `lui v1,%hi; lw a0,%lo(v1); sw s0,%lo(v1)`. One addiu difference; everything else (frame, sr/rcp/fpcsr constants, sp/ra setup, __osDisableInt/__osRestoreInt sequence) matches. Tried historically: pointer local, volatile, casts, mask use, store order - all identical output.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796715826.5166728,
-  "score_before": 400,
-  "score_after": 400
- },
- {
-  "function": "init_thread_control_block",
-  "text": "libultra osCreateThread. Rechecked: score 400, only residual is __osActiveQueue address materialization (target lui+addiu then lw/sw 0($v1); sn-n64-281 folds %lo into both memory ops). Tried the last untested idea, extern Thread *D_800285DC[1] with [0] accesses: identical output. This is the SDK build's address-splitting profile, not a C spelling issue; the set_aside_sdk proposal stands. Everything else (frame, constants, store order) matches.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796716824.349068,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "libultra osCreateThread shape; best 400, sole residual target `lui/addiu $v1,%hi/%lo(D_800285DC); lw $a0,0($v1); sw $s0,0($v1)` vs ours offset-folded `lw/sw %lo($v1)` (53 vs 54 insns). Tried this session: local `Thread **qq=&D_800285DC; head=*qq; *qq=thread;` (400, qq optimized away) and array form `extern Thread *D_800285DC[]; D_800285DC[0]` (400, also folded). GCC 281 insists on hi/lo offset folding for a known symbol address; ROM materializes full address \u2014 SDK/original-TU build difference. Prior set_aside_sdk proposal stands. Next step: second-model review of existing set_aside_sdk proposal; or try accessing queue through a runtime pointer variable (e.g. a field of an extern struct) if SDK set-aside is rejected.\nqq=&D_800285DC local pointer (400) and extern array D_800285DC[0] form (400)\nboth fold to %lo-offset lw/sw; no score change",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796742591.3100965,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: residual is SDK -mno-split-addresses style profile (target lui+addiu $v1 then lw/sw 0($v1) vs sn64 %lo folding), 37 compiles/11 agents at 400 with 1 distinct diff; extensive variants in notes (headp/qq locals, volatile, array forms) all fold. Existing set_aside_sdk proposal stands; next step is profile/SDK review, not C spelling.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761806.5602696,
-  "score_before": 400,
-  "score_after": 400
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Cannot get closer in C: sole residual (target lui/addiu $v1,%hi/%lo then lw/sw 0($v1) vs folded %lo) persists across qq/headp locals, volatile, array form, and this session's integer-address cast (1565). 37 prior compiles/11 agents at 400 agree. This is an SDK compiler-profile range (-mno-split-addresses); set_aside_sdk proposal already stands. Next step: profile investigation, do not retry C spellings.\ninteger-address cast spelling (1565); prior qq/volatile/array (400)\n1565 vs best 400; address still folded to %lo($s1)",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796762756.0604386,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Deep permuter: score 400 \u2192 355; 1 improvements; 4416 candidates tested; 0 cached skips; 0 rejected; 2598s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796779773.2194512,
-  "score_before": 400,
-  "score_after": 355
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Re-compiled the unchanged candidate (revision 48b6fcd8b9e7b217f45e): still 3565, no effect. Target begins with `move $t1,$a3`, `sra $t0,$a3,0x1f`, `lui $a0,%hi(D_0011821C)`, while candidate emits `lui $t2,0x400`/`ori 0xff03` first. Stores to 0x100/0x104 and the D_800285DC swap also differ in order. Next step: restructure the leading statements so the arg3 sign and D_0011821C address are computed first (the 0x0400FF03 constant stored at 0x118 should come later), then recheck.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795493800.7362363,
-  "score_before": 3565,
-  "score_after": 3565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Compiled the saved candidate once: score 3565 (33.9%), target 54 insns vs 51. Target starts with `move $t1,$a3; sra $t0,$a3,0x1f; lui/addiu $a0 = D_0011821C; move $v1,$a0; sra $v0,$a0,0x1f`, and only then the 0x400FF03 stores. The candidate emits the 0x0400FF03 and 0x01000800 constants first, so the structure is wrong, not just registers. Tried: resubmitting the candidate (no change). Next step: rewrite so the D_0011821C address and arg3/arg4 sign computations come before the constant stores. Next: keep the 0x100/0x104 stores first and move the 0x118/0x128/0x12C constant stores after them.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795552518.3942976,
-  "score_before": 3565,
-  "score_after": 3565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Saved best rechecked score 3565 (51 candidate vs 54 target). Candidate emits constant setup before computing D_0011821C pointer/sign and stores, unlike target which begins by preserving arg3 in t1/t0 and building D_0011821C address before constants. Added void arg uses/types no effect. Tried wrong substitution of field constant with func call: score worsened to 4908; restoring saved candidate recovered 3565. Remaining clearly structural/order issue and D_800285DC global accesses currently use relocation form instead of target load/store through base pointer. Next experiment: rewrite assignments in target instruction order, explicitly materializing D_0011821C address and sign extension before populating constants; use pointer lvalue for D_800285DC to encourage addiu/lw/sw form.\nFresh baseline compile, void arg reference, typed u32 constant, called helper in field initializer; final restored saved best.\nNo change except bad helper substitution regressed to 4908; saved best 3565.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561088.0431526,
-  "score_before": 3565,
-  "score_after": 3565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile (low effort session). Saved best 3565 is unchanged. Next step per handoff: reorder the draft so the D_0011821C address is built and the arg3 sign is computed before the 0x0400FF03/0x01000800 constant stores, and load D_800285DC into a register before the store to arg0+0xC.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795575059.6933584,
-  "score_before": 3565,
-  "score_after": 3565
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Rechecked best improved 3565\u21923380\u21923100\u21922960 after moving arg3 sign/store and D_0011821C stores before constants, then moving D_800285DC load into arg0+0xC before updating global. Reading back stored constant for call regressed to 3400; address cast pointer subtraction tied at 2960. Current source has duplicated sign/address stores due prior edits but compiles 2960; avoid assumptions around dupes until checking exact current candidate. Large mismatch remains (50 rows), target starts preserving arg3, materializes D_0011821C in $a0, uses sw zero and D_800285DC load. Next step: recover saved best 8e320373415e2d9db2c2 if desired and inspect target assembly exactly; attempt typed local pointer/address-sign derivation or struct overlay for fields 0x100/0x104 to encourage target store sequence.\nReordered sign/address computations ahead of constant stores (3565\u21923380, then 3380\u21923100); load global D_800285DC then store pointer field before updating global (3100\u21922960). Replaced raw address cast with pointer subtraction tied 2960; reading back constant regressed 3400.\nBest 2960 remains. Still ~50 differing rows, including target initial arg3 preservation/address calculation, constant register setup, and global load/store tail.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795583510.3551984,
-  "score_before": 3565,
-  "score_after": 2960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved draft (saved 2960) has duplicated stores to arg0+0x38, +0x3C, +0x100, +0x104 and the 0x118/0x128/0x12C constants repeated; clean those up first. Residual at last check: lui/addiu for D_800285DC scheduled before lw/sw into arg0+0xC, and the sw order around __osRestoreInt. Next step: remove the duplicate stores, keep only the first block, then recompile.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795591724.2996335,
-  "score_before": 2960,
-  "score_after": 2960
- },
- {
-  "function": "init_thread_control_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session ended on a low effort budget. The saved draft (2960) still has duplicated stores to arg0+0x38, +0x3C, +0x100, +0x104 and repeated 0x118/0x128/0x12C constants; deduplicate them first, then compile. Residual: lui/addiu for D_800285DC should come before the lw/sw into arg0+0xC, and the sw order around __osRestoreInt needs checking. Next step: remove the duplicate stores and compile once to see the new score.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795627756.377708,
-  "score_before": 2960,
-  "score_after": 2960
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Stopping this session on low effort budget. Not matched. Saved best 2960 is the one to restore (get_candidate base=saved_best). The deduplicated draft scored 3440 and the diff is structural: the target computes arg3 sign, the D_0011821C address and the sign of arg0 before the first store, and reuses $a0 for the 0x0400FF03 constant. Next step: hoist those computations to temporaries at the top and keep one 0x0400FF03 local, then compile once against saved_best.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795672262.6697934,
-  "score_before": 3260,
-  "score_after": 3260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Rechecked the inherited best at 2960; duplicate source compile reproduced its diff. Target begins by preparing arg3 and D_0011821C address/sign before stores; candidate instead begins stores and later materializes constants, and uses distinct $t2/$t4 for constants. Historical notes report similar hoisting attempts scored worse (3440). No better candidate was found.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795674991.4183915,
-  "score_before": 3260,
-  "score_after": 2960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Inherited best 2795 is historical; recompiling a deduplicated-store rewrite scored 3095, and removing the first repeated global/arg3 stores scored 3530. The saved draft has major allocation/order differences: target keeps arg3 in t1, derives its sign in t0, forms the D_0011821C address in a0 and its sign in v0; candidate does not. Next step: reconstruct with explicit s32 temp for arg3, pointer temp for D_0011821C, and restore original interrupt disable/restore calls shown by the machine draft rather than the mismatched helper calls.\nDeduplicating duplicate stores regressed to 3095; deleting first repeated block scored 3530.\nTarget prologue is only 3 instructions and keeps arg0 in s0; candidate's extra repeated stores produce 49 instructions and severe order/register mismatch.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681189.6956658,
-  "score_before": 2795,
-  "score_after": 2795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Tried the saved-draft rewrite this session (score 3135, worse than saved best 2795). Target has move $t1,$a3 x3 and sra $t0,$a3,0x1f near the start; candidate lacks them. Also target's lui/addiu D_0011821C precedes the stores; candidate loads it late. Next step: restore saved_best (2795) and dedupe the repeated stores to +0x38/+0x3C/+0x100/+0x104 by hoisting arg3 into an s32 temp before the first store block.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795687741.9945433,
-  "score_before": 2795,
-  "score_after": 2795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Releasing now. Deduplicated draft scored 3095 (saved best 2795 is better), so this C path is not closer. Start from saved_best (get_candidate base=\"saved_best\") and read the store order from get_assembly(focus=\"mismatch\"); do not remove the duplicate stores blindly. Next step: compare the first 12 target rows (move $t1,$a3; sra $t0,$a3,0x1f; lui/addiu D_0011821C; move $v1,$a0) against the saved candidate.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795722382.7867322,
-  "score_before": 3800,
-  "score_after": 3095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Deduplicated the saved draft's repeated stores (arg0+0x38/0x3C/0x100/0x104, 0x118/0x128/0x12C) and compiled once: 2680, slightly worse than saved best 2675. Diff is mostly ordering/registers around D_0011821C and D_800285DC: target uses `move $s0,$a0` x3 and `addiu $a0,$a0,%lo(D_0011821C)` x2 where ours emits lui/daddiu into $v1; target has `sra $t0,$a3,0x1f` and `sw $zero,($s0)` early. Next step: restore saved_best (746a72080d1d) and reorder the arg0 stores so the D_800285DC lui/addiu precedes the lw/sw into arg0+0xC.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795808658.2124283,
-  "score_before": 2675,
-  "score_after": 2675,
-  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Cannot get closer from this draft in the remaining budget: the deduplicated version scored 2680, worse than saved best 2675, and the diff is a reordering of the whole block (target starts with sw $s0,0x10($sp) and move $s0,$a0, then the D_0011821C lui/addiu and sra sign words; my version puts them later). Next step: restore saved_best (2675), move the D_0011821C address and sign-word computations to the top of the function, and test loading the 0x0400FF03 / 0x01000800 constants into $a0/$a3 via temporaries.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795830841.474863,
-  "score_before": 2680,
-  "score_after": 2680,
-  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Session (claude-haiku-5-5): deduplicated the saved draft (removed the repeated stores to +0x38/+0x3C/+0x100/+0x104 and the duplicate 0x118/0x128/0x12C stores), and tried it once (rev c5bd852bdcf881ff340d): 2680, worse than saved best 2245. The target keeps the first stores interleaved with the address setup (sw $s0,0x10($sp), move $s0,$a0, sra $t0,$a3,0x1f, lui/addiu D_0011821C before the constant stores), and the draft reorders them. Next step: keep the saved draft's store order and only remove the duplicate stores, then recompile; do not touch the D_800285DC block until the prologue order matches.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795930623.4842646,
-  "score_before": 2245,
-  "score_after": 2245,
-  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Released after one verified structural trial at 2245, unchanged from best. Trial showed explicit struct layout altered address constants to 64-bit daddiu and reg allocation, losing match. Target entry proves O32 stack args at sp+0x28/0x2c, s0 frame base, and split pointer hi/lo + signed upper word. Better next attempt should retain byte-offset pointer C and declare helper calls/global types to force N64-ish pointer arithmetic? No twin found.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796074245.3800354,
-  "score_before": 2245,
-  "score_after": 2245,
-  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Verified improvement 1565\u2192460 with typed Thread member stores ordered as in target and global publication before allNext store, then 408 at rev 48e28f5decd97fba76ca by introducing an early unused s64 sp initializer (changes allocation). Explicit Thread **q and volatile global both scored 460 from pre-initializer baseline. Next step: at 408 use sp at the final stack store and measure scheduling/registers; separately inspect assembler profile for collapsed %lo loads/stores.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796187771.7834089,
-  "score_before": 1565,
-  "score_after": 408,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Two non-improving variants, both worse than the saved 408 draft: (1) dropping the s64 argument/sp locals (thread->a0 = arg direct) -> 1040; (2) keeping the sp local but with cleanup s64 only -> 1040 (no change). The 408 draft's early s64 sp initializer is what gives the best allocation; keep it. Open residual: the 0x18 frame (lw $ra at 0x14($sp)) and the lui/addiu D_0011821C ordering. Next step: from the 408 draft, try moving the thread->ra store after the sr/rcp/fpcsr stores to test whether that shifts the frame layout.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195258.812756,
-  "score_before": 408,
-  "score_after": 408,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Tried dropping the unused s64 sp local and using the direct thread->sp store: 460 (worse than saved 408). The 0x18 vs 0x20 frame residual is not fixed by removing the sp local. Saved 408 draft remains best.\ndrop s64 sp local, direct thread->sp = stack-16\n460, worse; t-register allocation flipped",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196217.9268577,
-  "score_before": 408,
-  "score_after": 408,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Best saved 400 (92.5%), from the cleaned candidate. Residual: target does `addiu $v1,$v1,%lo(D_800285DC)` then `lw $a0,($v1)` / `sw $s0,($v1)`; ours uses `lw/sw ...%lo(D_800285DC)($v1)` directly. Tried a `Thread **slot = &D_800285DC;` local: worse (1565). Next step: restore saved_best and try a separate `Thread **slot` load with the head read placed before the thread->ra store, rather than via the pointer alias.\npointer alias Thread **slot = &D_800285DC\nscore 1565, worse than saved best 400",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796233369.4765658,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "claude-haiku-low-37: rechecked saved candidate 891827e6: score 400 (verified). Residual: target computes `addiu $v1,$v1,%lo(D_800285DC)` once, then `lw $a0,($v1)` and `sw $s0,($v1)`; ours folds %lo into each access. Not tried further this session (claim maximum reached). Next step (untested): write the head read as `Thread **slot = &D_800285DC;` and read/write through *slot, keeping the saved C otherwise, and check the store order.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234312.8802595,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Tried field statement reorder/store lifetime local repair variants; all 3 remained score 400. Current candidate has three address mismatches: target explicitly computes %lo(D_800285DC) after lui then uses lw/sw at zero displacement; candidate folds relocation into lw/sw. Need another lvalue expression forcing address materialization.\nReordered field stores and changed store-value lifetime; all local repair variants stayed at score 400.\nMismatch remains global address formation: target explicitly adds %lo(D_800285DC) to the lui-built base, then uses zero-displacement lw/sw; candidate folds %lo into both accesses.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796280981.6316586,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Rechecked inherited C and compiled it: score 400 (54 target insns vs 53 ours), no improvement. Remaining precise mismatch: target does `lui v1,%hi(D_800285DC); addiu v1,v1,%lo(D_800285DC); lw a0,0(v1); sw s0,0(v1)`, whereas candidate folds low relocation into `lw/sw %lo(D_800285DC)(v1)`. Edits to field ordering and exact repeated source found no instruction change; preserve saved best. Next step: model D_800285DC as a volatile typed pointer object or access its address through a volatile pointer local to force full address materialization before dereference/store.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796312750.9056635,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Session 13:00, 4 compiles, best 400 (54 target vs 53 ours). Only residual: target materializes D_800285DC with `lui $v1,%hi; addiu $v1,$v1,%lo` then `lw $a0,0($v1); sw $s0,0($v1)`; ours folds both accesses to `%lo(D_800285DC)($v1)`. Tried: baseline direct global 400; `Thread **headp = &D_800285DC` live at entry 1565 (extra spill, frame 0x20); uninitialized headp declaration only 400; `headp=&D_800285DC; head=*headp; *headp=thread` after mask call 400 (identical diff, 15+ prior agents reached it); `Thread **volatile headp` 443 (frame 0x20, extra reloads). Next step: find a source form that forces a non-folded full-address materialization without a live pointer (e.g. typed alias/offset cast that preserves symbol and zero offsets), or accept 400; do not retry live or volatile headp.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796497397.3941445,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Baseline 400, only diff: target materializes &D_800285DC (lui $v1; addiu $v1,%lo; lw $a0,0($v1); sw $s0,0($v1)), ours folds to lw/sw %lo(D_800285DC)($v1) (53 vs 54 insns). Tried this session: local Thread**headp=&D_800285DC assigned after __osDisableInt call then *headp load/store = still 400 (compiler folds symbolic address); *(Thread* volatile*)&D_800285DC accesses = 400; *(&D_800285DC) = 400; try_local_repairs families (scaffold_strip 1040, parameter_carriers 400, member_store_declaration_order not better) - no address-materialization family. Handoff history: headp live at entry = 1565 (extra spill, frame 0x20). Next step ideas: make the address a genuine runtime value without extra insns - e.g. declare D_800285DC as a struct/array or access via a pointer variable whose value is not a known constant (check shared header for how other matched functions access this global; a matched twin using lui+addiu+0($v1) on D_800285DC would show the idiom). search_notes/find_similar for 'materialize' idioms in this project.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796511729.842109,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Baseline 400 (54 vs 53 insns); only D_800285DC address formation differs (target lui+addiu then lw/sw 0($v1), ours folds %lo into both). Tried this session, all identical 400: (u32)&D casts, u8-array/zero-offset aliases, D_800285DC[1], extern u8[] cast. Register asm(\"$v1\") rejected pre-compile. Prior: live headp 1565, after-call headp 400, volatile 443. Restored saved_best 3e98b835f81d45317a5c.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796543246.0219133,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "init_thread_control_block",
-  "text": "Deep permuter: score 400 \u2192 355; 1 improvements; 4416 candidates tested; 0 cached skips; 0 rejected; 2598s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673369",
-  "created_at": 1796779773.2194512,
-  "score_before": 400,
-  "score_after": 355
  },
  {
   "function": "fx_save_buffer",
@@ -169758,5 +169441,340 @@
   "score_before": 1135,
   "score_after": 720,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Session attempt (haiku-low), no match. Three compiles, none better than saved best 2960: (a) draft with duplicate stores removed scored 3260; (b) arg3/D_0011821C computations hoisted to the top scored 3440; (c) saved-draft store set with the duplicate pair removed scored 3440 (same diff as b). The 0x0400FF03 constant is rebuilt twice (lui/ori) where the target reuses $a0, and the target's `move $t1,$a3` x3, `sra $t0,$a3,0x1f`, and `addiu $a0,$a0,%lo(D_0011821C)` rows are missing from every variant. Why not closer now: the remaining gap is a block-level ordering/temp-lifetime problem that these store-only edits do not touch. Next step: rebuild the C from the target's first 8 instructions (move/sra/lui/addiu of D_0011821C into $a0, then move $v1,$a0) as explicit temps, then add the stores; compile once before any other change.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795662478.0240128,
+  "score_before": 3260,
+  "score_after": 3260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Best 1565 (53 insns vs 54), no match. Found that the 0x38, 0x100 and 0xF0 stores are s64 fields: *(s64*)(b+0x38)=arg3; *(s64*)(b+0x100)=(s32)D_0011821C; *(s64*)(b+0xF0)=(s64)arg4-0x10. The old draft's duplicated stores were wrong. Remaining diff is register allocation and order. The target sign-extends arg3 and D_0011821C into t1/t0/v1/v0 early and puts the 0x400FF03 and 0x1000800 constants in $a0/$a3. It also loads 0x28/0x2c($sp) late, where mine loads them early. The target materializes &D_800285DC with an explicit lui/addiu into $v1, then uses lw/sw 0($v1). Mine folds to %lo(sym)($a0). Tried without a gain: local s64 temporaries (1690), D_800285DC as an array with a local pointer (1565, same). Next step: restore the 1565 revision and run try_local_repairs on it, or make the D_800285DC address a separate statement before the call, kept alive as a local.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796171188.9813273,
+  "score_before": 2581,
+  "score_after": 1565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "osCreateThread (libultra). Only residual (score 400): target materializes &D_800285DC (__osActiveQueue) via lui+addiu then lw/sw 0($v1); sn-n64-281 folds %lo into both. Store order is not the issue (libultra order t->tlnext=Q; Q=t gives identical output). Pointer local q=&D_800285DC, volatile q, (u32)&D|0 cast, dummy mask use: all identical output. Likely libultra compiled with another compiler/profile.\npointer local q=&D_800285DC; libultra store order; volatile q; (u32) cast of address; dummy mask use\nunchanged output, score 400; lw/sw keep %lo fold",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796636525.6003342,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] libultra osCreateThread. Proposed set_aside_sdk (see proposal). Only residual in the natural C is the __osActiveQueue address form: target `lui v1,%hi; addiu v1,v1,%lo; lw a0,0(v1); sw s0,0(v1)`, ours `lui v1,%hi; lw a0,%lo(v1); sw s0,%lo(v1)`. One addiu difference; everything else (frame, sr/rcp/fpcsr constants, sp/ra setup, __osDisableInt/__osRestoreInt sequence) matches. Tried historically: pointer local, volatile, casts, mask use, store order - all identical output.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796715826.5166728,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "libultra osCreateThread. Rechecked: score 400, only residual is __osActiveQueue address materialization (target lui+addiu then lw/sw 0($v1); sn-n64-281 folds %lo into both memory ops). Tried the last untested idea, extern Thread *D_800285DC[1] with [0] accesses: identical output. This is the SDK build's address-splitting profile, not a C spelling issue; the set_aside_sdk proposal stands. Everything else (frame, constants, store order) matches.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796716824.349068,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "libultra osCreateThread shape; best 400, sole residual target `lui/addiu $v1,%hi/%lo(D_800285DC); lw $a0,0($v1); sw $s0,0($v1)` vs ours offset-folded `lw/sw %lo($v1)` (53 vs 54 insns). Tried this session: local `Thread **qq=&D_800285DC; head=*qq; *qq=thread;` (400, qq optimized away) and array form `extern Thread *D_800285DC[]; D_800285DC[0]` (400, also folded). GCC 281 insists on hi/lo offset folding for a known symbol address; ROM materializes full address \u2014 SDK/original-TU build difference. Prior set_aside_sdk proposal stands. Next step: second-model review of existing set_aside_sdk proposal; or try accessing queue through a runtime pointer variable (e.g. a field of an extern struct) if SDK set-aside is rejected.\nqq=&D_800285DC local pointer (400) and extern array D_800285DC[0] form (400)\nboth fold to %lo-offset lw/sw; no score change",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796742591.3100965,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: residual is SDK -mno-split-addresses style profile (target lui+addiu $v1 then lw/sw 0($v1) vs sn64 %lo folding), 37 compiles/11 agents at 400 with 1 distinct diff; extensive variants in notes (headp/qq locals, volatile, array forms) all fold. Existing set_aside_sdk proposal stands; next step is profile/SDK review, not C spelling.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761806.5602696,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Cannot get closer in C: sole residual (target lui/addiu $v1,%hi/%lo then lw/sw 0($v1) vs folded %lo) persists across qq/headp locals, volatile, array form, and this session's integer-address cast (1565). 37 prior compiles/11 agents at 400 agree. This is an SDK compiler-profile range (-mno-split-addresses); set_aside_sdk proposal already stands. Next step: profile investigation, do not retry C spellings.\ninteger-address cast spelling (1565); prior qq/volatile/array (400)\n1565 vs best 400; address still folded to %lo($s1)",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796762756.0604386,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Deep permuter: score 400 \u2192 355; 1 improvements; 4416 candidates tested; 0 cached skips; 0 rejected; 2598s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796779773.2194512,
+  "score_before": 400,
+  "score_after": 355
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Re-compiled the unchanged candidate (revision 48b6fcd8b9e7b217f45e): still 3565, no effect. Target begins with `move $t1,$a3`, `sra $t0,$a3,0x1f`, `lui $a0,%hi(D_0011821C)`, while candidate emits `lui $t2,0x400`/`ori 0xff03` first. Stores to 0x100/0x104 and the D_800285DC swap also differ in order. Next step: restructure the leading statements so the arg3 sign and D_0011821C address are computed first (the 0x0400FF03 constant stored at 0x118 should come later), then recheck.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795493800.7362363,
+  "score_before": 3565,
+  "score_after": 3565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Compiled the saved candidate once: score 3565 (33.9%), target 54 insns vs 51. Target starts with `move $t1,$a3; sra $t0,$a3,0x1f; lui/addiu $a0 = D_0011821C; move $v1,$a0; sra $v0,$a0,0x1f`, and only then the 0x400FF03 stores. The candidate emits the 0x0400FF03 and 0x01000800 constants first, so the structure is wrong, not just registers. Tried: resubmitting the candidate (no change). Next step: rewrite so the D_0011821C address and arg3/arg4 sign computations come before the constant stores. Next: keep the 0x100/0x104 stores first and move the 0x118/0x128/0x12C constant stores after them.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795552518.3942976,
+  "score_before": 3565,
+  "score_after": 3565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Saved best rechecked score 3565 (51 candidate vs 54 target). Candidate emits constant setup before computing D_0011821C pointer/sign and stores, unlike target which begins by preserving arg3 in t1/t0 and building D_0011821C address before constants. Added void arg uses/types no effect. Tried wrong substitution of field constant with func call: score worsened to 4908; restoring saved candidate recovered 3565. Remaining clearly structural/order issue and D_800285DC global accesses currently use relocation form instead of target load/store through base pointer. Next experiment: rewrite assignments in target instruction order, explicitly materializing D_0011821C address and sign extension before populating constants; use pointer lvalue for D_800285DC to encourage addiu/lw/sw form.\nFresh baseline compile, void arg reference, typed u32 constant, called helper in field initializer; final restored saved best.\nNo change except bad helper substitution regressed to 4908; saved best 3565.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561088.0431526,
+  "score_before": 3565,
+  "score_after": 3565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile (low effort session). Saved best 3565 is unchanged. Next step per handoff: reorder the draft so the D_0011821C address is built and the arg3 sign is computed before the 0x0400FF03/0x01000800 constant stores, and load D_800285DC into a register before the store to arg0+0xC.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795575059.6933584,
+  "score_before": 3565,
+  "score_after": 3565
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Rechecked best improved 3565\u21923380\u21923100\u21922960 after moving arg3 sign/store and D_0011821C stores before constants, then moving D_800285DC load into arg0+0xC before updating global. Reading back stored constant for call regressed to 3400; address cast pointer subtraction tied at 2960. Current source has duplicated sign/address stores due prior edits but compiles 2960; avoid assumptions around dupes until checking exact current candidate. Large mismatch remains (50 rows), target starts preserving arg3, materializes D_0011821C in $a0, uses sw zero and D_800285DC load. Next step: recover saved best 8e320373415e2d9db2c2 if desired and inspect target assembly exactly; attempt typed local pointer/address-sign derivation or struct overlay for fields 0x100/0x104 to encourage target store sequence.\nReordered sign/address computations ahead of constant stores (3565\u21923380, then 3380\u21923100); load global D_800285DC then store pointer field before updating global (3100\u21922960). Replaced raw address cast with pointer subtraction tied 2960; reading back constant regressed 3400.\nBest 2960 remains. Still ~50 differing rows, including target initial arg3 preservation/address calculation, constant register setup, and global load/store tail.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795583510.3551984,
+  "score_before": 3565,
+  "score_after": 2960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved draft (saved 2960) has duplicated stores to arg0+0x38, +0x3C, +0x100, +0x104 and the 0x118/0x128/0x12C constants repeated; clean those up first. Residual at last check: lui/addiu for D_800285DC scheduled before lw/sw into arg0+0xC, and the sw order around __osRestoreInt. Next step: remove the duplicate stores, keep only the first block, then recompile.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795591724.2996335,
+  "score_before": 2960,
+  "score_after": 2960
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session ended on a low effort budget. The saved draft (2960) still has duplicated stores to arg0+0x38, +0x3C, +0x100, +0x104 and repeated 0x118/0x128/0x12C constants; deduplicate them first, then compile. Residual: lui/addiu for D_800285DC should come before the lw/sw into arg0+0xC, and the sw order around __osRestoreInt needs checking. Next step: remove the duplicate stores and compile once to see the new score.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795627756.377708,
+  "score_before": 2960,
+  "score_after": 2960
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Stopping this session on low effort budget. Not matched. Saved best 2960 is the one to restore (get_candidate base=saved_best). The deduplicated draft scored 3440 and the diff is structural: the target computes arg3 sign, the D_0011821C address and the sign of arg0 before the first store, and reuses $a0 for the 0x0400FF03 constant. Next step: hoist those computations to temporaries at the top and keep one 0x0400FF03 local, then compile once against saved_best.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795672262.6697934,
+  "score_before": 3260,
+  "score_after": 3260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Rechecked the inherited best at 2960; duplicate source compile reproduced its diff. Target begins by preparing arg3 and D_0011821C address/sign before stores; candidate instead begins stores and later materializes constants, and uses distinct $t2/$t4 for constants. Historical notes report similar hoisting attempts scored worse (3440). No better candidate was found.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795674991.4183915,
+  "score_before": 3260,
+  "score_after": 2960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Inherited best 2795 is historical; recompiling a deduplicated-store rewrite scored 3095, and removing the first repeated global/arg3 stores scored 3530. The saved draft has major allocation/order differences: target keeps arg3 in t1, derives its sign in t0, forms the D_0011821C address in a0 and its sign in v0; candidate does not. Next step: reconstruct with explicit s32 temp for arg3, pointer temp for D_0011821C, and restore original interrupt disable/restore calls shown by the machine draft rather than the mismatched helper calls.\nDeduplicating duplicate stores regressed to 3095; deleting first repeated block scored 3530.\nTarget prologue is only 3 instructions and keeps arg0 in s0; candidate's extra repeated stores produce 49 instructions and severe order/register mismatch.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681189.6956658,
+  "score_before": 2795,
+  "score_after": 2795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Tried the saved-draft rewrite this session (score 3135, worse than saved best 2795). Target has move $t1,$a3 x3 and sra $t0,$a3,0x1f near the start; candidate lacks them. Also target's lui/addiu D_0011821C precedes the stores; candidate loads it late. Next step: restore saved_best (2795) and dedupe the repeated stores to +0x38/+0x3C/+0x100/+0x104 by hoisting arg3 into an s32 temp before the first store block.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795687741.9945433,
+  "score_before": 2795,
+  "score_after": 2795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Releasing now. Deduplicated draft scored 3095 (saved best 2795 is better), so this C path is not closer. Start from saved_best (get_candidate base=\"saved_best\") and read the store order from get_assembly(focus=\"mismatch\"); do not remove the duplicate stores blindly. Next step: compare the first 12 target rows (move $t1,$a3; sra $t0,$a3,0x1f; lui/addiu D_0011821C; move $v1,$a0) against the saved candidate.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795722382.7867322,
+  "score_before": 3800,
+  "score_after": 3095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Deduplicated the saved draft's repeated stores (arg0+0x38/0x3C/0x100/0x104, 0x118/0x128/0x12C) and compiled once: 2680, slightly worse than saved best 2675. Diff is mostly ordering/registers around D_0011821C and D_800285DC: target uses `move $s0,$a0` x3 and `addiu $a0,$a0,%lo(D_0011821C)` x2 where ours emits lui/daddiu into $v1; target has `sra $t0,$a3,0x1f` and `sw $zero,($s0)` early. Next step: restore saved_best (746a72080d1d) and reorder the arg0 stores so the D_800285DC lui/addiu precedes the lw/sw into arg0+0xC.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795808658.2124283,
+  "score_before": 2675,
+  "score_after": 2675,
+  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Cannot get closer from this draft in the remaining budget: the deduplicated version scored 2680, worse than saved best 2675, and the diff is a reordering of the whole block (target starts with sw $s0,0x10($sp) and move $s0,$a0, then the D_0011821C lui/addiu and sra sign words; my version puts them later). Next step: restore saved_best (2675), move the D_0011821C address and sign-word computations to the top of the function, and test loading the 0x0400FF03 / 0x01000800 constants into $a0/$a3 via temporaries.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795830841.474863,
+  "score_before": 2680,
+  "score_after": 2680,
+  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Session (claude-haiku-5-5): deduplicated the saved draft (removed the repeated stores to +0x38/+0x3C/+0x100/+0x104 and the duplicate 0x118/0x128/0x12C stores), and tried it once (rev c5bd852bdcf881ff340d): 2680, worse than saved best 2245. The target keeps the first stores interleaved with the address setup (sw $s0,0x10($sp), move $s0,$a0, sra $t0,$a3,0x1f, lui/addiu D_0011821C before the constant stores), and the draft reorders them. Next step: keep the saved draft's store order and only remove the duplicate stores, then recompile; do not touch the D_800285DC block until the prologue order matches.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795930623.4842646,
+  "score_before": 2245,
+  "score_after": 2245,
+  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Released after one verified structural trial at 2245, unchanged from best. Trial showed explicit struct layout altered address constants to 64-bit daddiu and reg allocation, losing match. Target entry proves O32 stack args at sp+0x28/0x2c, s0 frame base, and split pointer hi/lo + signed upper word. Better next attempt should retain byte-offset pointer C and declare helper calls/global types to force N64-ish pointer arithmetic? No twin found.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796074245.3800354,
+  "score_before": 2245,
+  "score_after": 2245,
+  "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Verified improvement 1565\u2192460 with typed Thread member stores ordered as in target and global publication before allNext store, then 408 at rev 48e28f5decd97fba76ca by introducing an early unused s64 sp initializer (changes allocation). Explicit Thread **q and volatile global both scored 460 from pre-initializer baseline. Next step: at 408 use sp at the final stack store and measure scheduling/registers; separately inspect assembler profile for collapsed %lo loads/stores.",
+  "by": "codex-gpt-6.2-sol-low-2",
+  "created_at": 1796187771.7834089,
+  "score_before": 1565,
+  "score_after": 408,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Two non-improving variants, both worse than the saved 408 draft: (1) dropping the s64 argument/sp locals (thread->a0 = arg direct) -> 1040; (2) keeping the sp local but with cleanup s64 only -> 1040 (no change). The 408 draft's early s64 sp initializer is what gives the best allocation; keep it. Open residual: the 0x18 frame (lw $ra at 0x14($sp)) and the lui/addiu D_0011821C ordering. Next step: from the 408 draft, try moving the thread->ra store after the sr/rcp/fpcsr stores to test whether that shifts the frame layout.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195258.812756,
+  "score_before": 408,
+  "score_after": 408,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Tried dropping the unused s64 sp local and using the direct thread->sp store: 460 (worse than saved 408). The 0x18 vs 0x20 frame residual is not fixed by removing the sp local. Saved 408 draft remains best.\ndrop s64 sp local, direct thread->sp = stack-16\n460, worse; t-register allocation flipped",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196217.9268577,
+  "score_before": 408,
+  "score_after": 408,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Best saved 400 (92.5%), from the cleaned candidate. Residual: target does `addiu $v1,$v1,%lo(D_800285DC)` then `lw $a0,($v1)` / `sw $s0,($v1)`; ours uses `lw/sw ...%lo(D_800285DC)($v1)` directly. Tried a `Thread **slot = &D_800285DC;` local: worse (1565). Next step: restore saved_best and try a separate `Thread **slot` load with the head read placed before the thread->ra store, rather than via the pointer alias.\npointer alias Thread **slot = &D_800285DC\nscore 1565, worse than saved best 400",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796233369.4765658,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "claude-haiku-low-37: rechecked saved candidate 891827e6: score 400 (verified). Residual: target computes `addiu $v1,$v1,%lo(D_800285DC)` once, then `lw $a0,($v1)` and `sw $s0,($v1)`; ours folds %lo into each access. Not tried further this session (claim maximum reached). Next step (untested): write the head read as `Thread **slot = &D_800285DC;` and read/write through *slot, keeping the saved C otherwise, and check the store order.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234312.8802595,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Tried field statement reorder/store lifetime local repair variants; all 3 remained score 400. Current candidate has three address mismatches: target explicitly computes %lo(D_800285DC) after lui then uses lw/sw at zero displacement; candidate folds relocation into lw/sw. Need another lvalue expression forcing address materialization.\nReordered field stores and changed store-value lifetime; all local repair variants stayed at score 400.\nMismatch remains global address formation: target explicitly adds %lo(D_800285DC) to the lui-built base, then uses zero-displacement lw/sw; candidate folds %lo into both accesses.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796280981.6316586,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Rechecked inherited C and compiled it: score 400 (54 target insns vs 53 ours), no improvement. Remaining precise mismatch: target does `lui v1,%hi(D_800285DC); addiu v1,v1,%lo(D_800285DC); lw a0,0(v1); sw s0,0(v1)`, whereas candidate folds low relocation into `lw/sw %lo(D_800285DC)(v1)`. Edits to field ordering and exact repeated source found no instruction change; preserve saved best. Next step: model D_800285DC as a volatile typed pointer object or access its address through a volatile pointer local to force full address materialization before dereference/store.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796312750.9056635,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Session 13:00, 4 compiles, best 400 (54 target vs 53 ours). Only residual: target materializes D_800285DC with `lui $v1,%hi; addiu $v1,$v1,%lo` then `lw $a0,0($v1); sw $s0,0($v1)`; ours folds both accesses to `%lo(D_800285DC)($v1)`. Tried: baseline direct global 400; `Thread **headp = &D_800285DC` live at entry 1565 (extra spill, frame 0x20); uninitialized headp declaration only 400; `headp=&D_800285DC; head=*headp; *headp=thread` after mask call 400 (identical diff, 15+ prior agents reached it); `Thread **volatile headp` 443 (frame 0x20, extra reloads). Next step: find a source form that forces a non-folded full-address materialization without a live pointer (e.g. typed alias/offset cast that preserves symbol and zero offsets), or accept 400; do not retry live or volatile headp.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796497397.3941445,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Baseline 400, only diff: target materializes &D_800285DC (lui $v1; addiu $v1,%lo; lw $a0,0($v1); sw $s0,0($v1)), ours folds to lw/sw %lo(D_800285DC)($v1) (53 vs 54 insns). Tried this session: local Thread**headp=&D_800285DC assigned after __osDisableInt call then *headp load/store = still 400 (compiler folds symbolic address); *(Thread* volatile*)&D_800285DC accesses = 400; *(&D_800285DC) = 400; try_local_repairs families (scaffold_strip 1040, parameter_carriers 400, member_store_declaration_order not better) - no address-materialization family. Handoff history: headp live at entry = 1565 (extra spill, frame 0x20). Next step ideas: make the address a genuine runtime value without extra insns - e.g. declare D_800285DC as a struct/array or access via a pointer variable whose value is not a known constant (check shared header for how other matched functions access this global; a matched twin using lui+addiu+0($v1) on D_800285DC would show the idiom). search_notes/find_similar for 'materialize' idioms in this project.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796511729.842109,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Baseline 400 (54 vs 53 insns); only D_800285DC address formation differs (target lui+addiu then lw/sw 0($v1), ours folds %lo into both). Tried this session, all identical 400: (u32)&D casts, u8-array/zero-offset aliases, D_800285DC[1], extern u8[] cast. Register asm(\"$v1\") rejected pre-compile. Prior: live headp 1565, after-call headp 400, volatile 443. Restored saved_best 3e98b835f81d45317a5c.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796543246.0219133,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "Deep permuter: score 400 \u2192 355; 1 improvements; 4416 candidates tested; 0 cached skips; 0 rejected; 2598s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673369",
+  "created_at": 1796779773.2194512,
+  "score_before": 400,
+  "score_after": 355
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "SDK split-address residual only (see next_experiment). Saved-best f450=355 CSE-folds allNext; correct-load rev4131672a=400, sole diff lui/addiu+lw/sw0(v1) vs %lo(v1). Prior: qq/volatile/array/int-cast all fold; permuter+37 compiles exhausted. Existing set_aside_sdk proposal stands.\nReorder allNext load before head store (400); -mno-split-addresses 505; gcc2.8.1 variants/kmc/272-0004/ido worse; search_flags: project flags best.\nOld-head load recovered; only addiu/lw/sw0(v1) vs %lo(v1) remains.",
+  "by": "opencode-muse-ember-1.1-13",
+  "created_at": 1798754224.4820144,
+  "score_before": 3800,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
+ },
+ {
+  "function": "init_thread_control_block",
+  "text": "libultra osCreateThread; sole diff is address form at D_800285DC (__osActiveQueue): target lui/addiu %lo into $v1 then lw/sw 0($v1), candidate folds %lo into lw/sw offsets (score 355, rev f450266f03d6973d6bb9). Tried this session: -mno-split-addresses diagnostic 360 (no exact), int-cast pointer *(Thread**)(s32)&D (355 identical), volatile pointer local slot (463), volatile-pointer cast (455). Prior agents: qq/volatile/array folds, -mno-split-addresses on older rev 505, other compilers worse, permuter+37 compiles exhausted. Existing set_aside_sdk proposal stands; original is likely SDK asm (osCreateThread.S).",
+  "by": "opencode-muse-ember-1.1-13",
+  "created_at": 1798755146.0050385,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  }
 ]
