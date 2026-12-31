@@ -2040,15 +2040,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2601c226120c28a14980545a23afda56d8a7fa1d9ead5902ad69760196415fb4"
  },
  {
-  "function": "__floatdidf",
-  "text": "Best candidate 1795, revision 63903925e277e5b23074 (same assembly also at other revisions). Tried local repairs constant_local and temporary_hoist; no change. Preserved structure computes abs-adjusted x/y, scales by 1e-9, then combines; still differs at function prologue/control flow and register assignment. The compile emits .rdata relocations instead of target constants at 0x103040/48/50; read_data says those addresses are not in a loaded ROM part. Literal spelling changes and redundant dx*1.0 did not improve. One hex-float syntax experiment failed under SN64. Next experiment: inspect global/data map for the 0x103040 constant addresses, and see if references should be declared as absolute symbols or resolved through another segment; then compile the original arithmetic structure.\nLocal constant/temp repairs and equivalent 1e-9 literal spellings retained 1795; generating .rdata relocation constants causes unresolved address warnings.\nNo score improvement; target uses direct loads from 0x103040, 0x103048, 0x103050 while candidate emits .rdata references.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795492652.2191572,
-  "score_before": 1955,
-  "score_after": 1795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "sound_volume_for_distance",
   "text": "Rechecked baseline 5. Explicit threshold and reversal no change; volatile scored 995; changing later multiply order scored 10; reassign constant target reg scored 225. Alternate compiler scored 505.\nSaved best remains 5; one operand-order mismatch. At 12/20 no improvement.",
   "by": "codex-gpt-6-luna-low-4",
@@ -6936,15 +6927,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a9d910c99d207ffca9bb71d925d154ad74607a2a1bd5a1549380454c20d831ad"
  },
  {
-  "function": "__floatdidf",
-  "text": "Saved best remains verified at score 1605. Resubmitted same original source; target has unusual hand-optimized 34-insn shape: args copied to a2/a3, bgez a2 with delay-slot clearing a1, then negation/carry adjustment; conversion via sra/mfc1/cvt.d.w. C-style branch rewrites scored 1990 and 1805. Explicit IEEE hex double constants replacing decimal 1e-9 returned score 1605 and removed one apparent concern, but linker still shows .rdata relocations at offsets 0/8/10, not mapped to ROM. search_flags found project flags equal best (also O3, G8, debug variants). Need resolve constants likely 0x103040/48/50 ROM data mapping, then reproduce register/branch shape.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795554307.399175,
-  "score_before": 1605,
-  "score_after": 1605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "check_camera_shake_on_motion_segment",
   "text": "Tried the saved volatile-u64 signature baseline, which recompiled at score 100 with one extra addiu a3,$zero,0. Tried local repair families (call arity, independent initialization reorder, address temporary, temporary hoist, store run move, frame padding) with no improvement; removing a helper argument failed compilation because its declaration requires four args. The prior 120 source remains worse.\nCurrent signature and call structure; local repairs and one shortened helper call attempt.\nScore 100 baseline retained, one extra a3=0 remains; no better score.",
   "by": "codex-gpt-6-luna-low-1",
@@ -8614,14 +8596,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "__floatdidf",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim does not sit idle. Saved best (1575 per latest note) is a long-double/f64 mixed draft whose control flow differs at the prologue. Next step: start from the 1575 candidate and check whether the target's a2/a3 argument copies need the sign handling expressed via unsigned casts.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795572842.76861,
-  "score_before": 1575,
-  "score_after": 1575
- },
- {
   "function": "destroy_queued_objects",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (session stopped early). No prior notes checked.",
   "by": "claude-haiku-low-3",
@@ -9899,15 +9873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:fd91733219cf90e9d3235c8f7f51830f4f6dda572700c518cbb71da4820cb927"
  },
  {
-  "function": "__floatdidf",
-  "text": "Compiled the inherited candidate with the f64 constant branches simplified: score 1680, worse than saved best 1575. Linker reports unresolved .rdata+0x0 and +0x8 for the 4294967296.0 and 0.000000001 constants. Target starts with move $a2,$a0 / move $a3,$a1 and a bgez on a2, which the C does not reproduce.\nSimplified f64 candidate with the two conditional 2^32 adds, no loop.\nScore 1680 (worse than saved 1575); unresolved .rdata constants at +0x0 and +0x8.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795581092.6574702,
-  "score_before": 1680,
-  "score_after": 1680,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "process_pending_level_transition",
   "text": "Saved best rechecked at 75; all 50 instructions align except instruction scheduling/registers around the byte store and two loads. Target computes `lui $v0,%hi(D_80075F21)`, `lbu $v1,7($s0)`, `lui $s1,%hi(D_80074BB0)`, then `sb $v1,...($v0)`, followed by `lw $v1,($s0)` and compare against global. Volatile store trial tied at 75. Removing temp=t->a worsened to 210; nested-scope local repairs scored 345/210; no useful improvement. One malformed branch patch failed compilation.",
   "by": "codex-gpt-6-luna-low-4",
@@ -10129,15 +10094,6 @@
   "score_before": 1050,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:e5848e4775adfbe4e8bacd81b901fb0d62dc4389ebd1c0a34a01a20ee428d8c7"
- },
- {
-  "function": "__floatdidf",
-  "text": "Blocked, not closer: the linker cannot resolve the f64 constants (.rdata+0x0/+0x8/+0x10 unresolved vs ROM 0x103040/0x103048/0x103050), so every compile carries the same data-reference mismatch regardless of control flow. Saved best 1575 (get_candidate base=saved_best) is the starting point. Next step: resolve the constant symbols at 0x103040-0x103050 first, then retry the control-flow match (move $a2,$a0 / move $a3,$a1 prologue and the bgez on the high word).\nflattened f64 candidate with inlined constant branches\nscore 1595, no better than saved best 1575; unresolved .rdata constant relocations",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795582541.0004992,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "spawn_falling_particle",
@@ -10960,15 +10916,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:6cd2af6cc191b2e8f6c4bd06fb4f3fe408a602e6312ddffabd7fda764b4d07c3"
- },
- {
-  "function": "__floatdidf",
-  "text": "Blocked on linker: f64 constants at ROM 0x103040/0x103048/0x103050 are unresolved (.rdata+0x0/0x8/0x10), so every compile carries a data-reference mismatch. Current candidate (rev cc584ff7b2552e951268) scores 1595; saved best 1575. Control flow also differs: target moves a0/a1 into a2/a3 first and does the negate/borrow with a2. Next step: resolve the constant symbols at those addresses before tuning control flow.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795584933.6276221,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "add_to_sprite_gauge_clamped",
@@ -11981,15 +11928,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
  },
  {
-  "function": "__floatdidf",
-  "text": "Cannot get closer until the linker resolves the f64 constants at ROM 0x103040/0x103048/0x103050 (.rdata+0x0/0x8/0x10 unresolved). This is a project data-symbol issue, not a C issue. Next step: resolve those constant symbols, then re-tune control flow (copy a0/a1 to a2/a3, negate with a2).\nCompiled the inherited candidate at low effort; linker data-reference mismatch on .rdata+0x0/0x8/0x10 persists.\nScore unchanged at 1595 (saved best 1575).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795589080.5312798,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "update_anim_frame_events",
   "text": "Recompiled the inherited candidate: 930, same diff. Target reads idx with lhu after the flags branch, ours reads it with lh at entry. Diff reached 13 times by 8 agents already.\nNo improvement. Remaining diff is the idx load width and the lhu placement, which the inherited notes say has been tried repeatedly.",
   "by": "claude-haiku-low-10",
@@ -12834,15 +12772,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:1ddd4b070d38b2bcf949f05d60decb3fb9be38dd1d7789327bcb3475437c9d1c"
  },
  {
-  "function": "__floatdidf",
-  "text": "Blocked by the project, not by C. Compiled the inherited candidate (revision 94cc44f92f31e247213e, 1595, saved best 1575 is still better). The linker reports .rdata+0x0, +0x8 and +0x10 as having no address in the ROM code, which matches the f64 constants at ROM 0x103040/0x103048/0x103050. Until those constant symbols resolve, the diff can't show the real control-flow differences. Next step: resolve those three constant symbols in the project data definitions, then restore saved_best and re-tune: copy a0/a1 to a2/a3 first, use the unsigned negate, and compare the sra/mtc1 block.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795619244.5426977,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "draw_acquired_effect_object",
   "text": "Stuck at saved best 1406 (revision b369fb8068128d68ac6e). Tried this session: re-measured saved candidate (unchanged, 1406); moved sp90/sp74/sp80/sp10 ahead of sp28 (declaration reorder) -> 1546, worse. Earlier agents: pad[0x40] kept at 1406; 0x10-int padding -> 1651. Residual is stack-slot layout only: target frame 0xA8 (s0 at 0xA0, ra at 0xA4, scratch word at 0x90), candidate frame 0x68. Next step: from saved 1406, change only the sp10 buffer size or position to move the scratch word toward 0x90; do not reorder sp28/sp74 again.",
   "by": "claude-haiku-low-2",
@@ -13301,15 +13230,6 @@
   "score_before": 1850,
   "score_after": 1850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1e68e76f9457e4832508f2876cfd481da4d836d5d099c81a127a560d641dd4cd"
- },
- {
-  "function": "__floatdidf",
-  "text": "Cannot get closer without resolving the constant symbols: the linker reports .rdata+0x0/0x8/0x10 with no ROM address, so the f64 constants at 0x103040/0x103048/0x103050 cannot be referenced. Score 1400 is the limit until that is solved. Next step: resolve those constants (see proposal #30064771080), then retune the 64-bit negate block.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795622481.2164037,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "emit_weapon_effect_toward_raised_camera_position",
@@ -14504,14 +14424,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "__floatdidf",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on constants, not tuned: the f64 literals at 0x103040/0x103048/0x103050 in .rdata have no ROM address the linker can reference (earlier handoff: score 1400 is the ceiling until that is solved). Current candidate (44785d327722ae4f58f2) is the unchanged draft. Next step: resolve those rodata constants (proposal #30064771080) before retuning the 64-bit negate block.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795651857.7021222,
-  "score_before": 1380,
-  "score_after": 1380
- },
- {
   "function": "prepare_pif_controller_read",
   "text": "Plateau at saved best 616 (rev 2d0beb07db4bd68167b5). Target loads D_8004EDEC through a materialized pointer (lui t0/addiu t0, then lbu a1,(t0) for the entry test and lbu v0,(t0) in the loop), keeps $a3 as both the 0x3C-store base and the copy-loop pointer, and puts constant 1 in $v0 (reused for e.b[1]). The saved best instead uses lui t1 + lbu %lo(D_8004EDEC)(t1), $a1 for constant 1, and $t0 for i. Tried this session: swapping e.b[1]/e.b[2] source order -> 980; six declaration orders with `u8 *cnt = &D_8004EDEC` and `i < *cnt` -> all 1353. Prior agents: cnt pointer 1204/1319/1353, read-once s32 bound 1001, explicit *(s32*) 0x3C store 811. None improved. m2c draft uses s8 arg0/globals and `if (D_8004EDEC != 0) do {...} while (i < D_8004EDEC);` with var_a3 as base; that shape has not been compiled from a clean candidate.\nbyte-store order swap; u8* count pointer with all six local declaration orders; earlier agents' cnt pointer and read-once bound\nscores 980 and 1353 respectively; saved best remains 616, no new diff at that score",
   "by": "opencode-hy4-flash-free-10",
@@ -15089,15 +15001,6 @@
   "score_before": 775,
   "score_after": 775,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
- },
- {
-  "function": "__floatdidf",
-  "text": "Best candidate 1400 (rechecked this session; saved best 1380). Blocker: the three f64 constants at 0x103040/0x103048/0x103050 in .rdata. The linker reports \"your code refers to .rdata+0x0/0x8/0x10 where the ROM's code has no address\", so the literal-based C can't match. Not solvable by changing instructions. Tried this session: restructured the hi<0 fixup and the dx/dy adds with the same literals; no improvement. The remaining diff after the rodata issue is register and order (move $a2,$a0 / move $a3,$a1 at the top, sra $v1/$v0 around the sign split). Next step: resolve how the ROM references those three doubles (see proposal #30064771080) before tuning registers.\nsame-literal restructuring of the sign fixup and dx/dy adds\nno improvement, score stayed at 1400",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795656048.8280778,
-  "score_before": 1400,
-  "score_after": 1400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "update_anim_frame_events",
@@ -16283,15 +16186,6 @@
   "score_before": 465,
   "score_after": 465,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:bc070eaf2ea7c21e2c13f630926100ff628958dfef48bbe7de8479f35f849f46"
- },
- {
-  "function": "__floatdidf",
-  "text": "Blocker solved: the f64 constants at 0x103040/0x103048/0x103050 must be written as *(f64 *)0x103040 etc. Named externs gave .rdata relocation errors. Score went 1400 -> 500 (revision 9f70c1b7713e23f14e48, linker clean). Remaining diffs: register allocation and branch shape. Target copies arg0/arg1 into $a2/$a3 up front (move $a2,$a0; move $a3,$a1) and does sra for the hi/lo sign split; my draft uses bgez on $a0/$a1 directly. Next step: restructure the neg block to take a copy of hi/lo first (s32 h = arg0; s32 l = arg1) and test with compile_patch.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795668234.9024947,
-  "score_before": 1400,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "maybe_spawn_camera_joint_particle",
@@ -17480,15 +17374,6 @@
   "score_after": 16595
  },
  {
-  "function": "__floatdidf",
-  "text": "claude-haiku-low-8: Two compiles, both score 500, no change. Tried: (1) the saved candidate as-is; (2) hi/lo/neg declared up front and assigned in separate statements, neg=0 kept. Both give the same diff: the target first copies arg0/arg1 into $a2/$a3 (move $a2,$a0; move $a3,$a1) and negates in place there, and uses $a1 as the neg flag, while the candidate reads $a0/$a1 directly. Next step (untested): make the 64-bit negate operate on unsigned copies, e.g. `u32 h = arg0; u32 l = arg1;` then `l = -l; h = -h - (l != 0);` and keep neg as a separate s32 declared after them, then compile once to see whether the copies appear first.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795676458.9554036,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "format_convert",
   "text": "Cannot get closer from C alone: the switch dispatch goes through the jump table at 0x1026B8 (632-byte .bss datum with no ROM bytes available), so the `jr` cannot be drafted and `goto *jtbl_1026B8[b]` leaves GCC with no case bodies (saved best 27067, revision 49f97062bd74b5a188ba). My probe at 111bc00064a936ab0be8 failed to compile on the shared header's declarations, and I did not fix it since the table blocks the function anyway. Next step: load the ROM bytes covering 0x1026B8 (or confirm the entries) so the table can be declared with real case labels, then retry the switch from the saved 27067 candidate.",
   "by": "claude-haiku-low-11",
@@ -17733,15 +17618,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ddd4b070d38b2bcf949f05d60decb3fb9be38dd1d7789327bcb3475437c9d1c"
- },
- {
-  "function": "__floatdidf",
-  "text": "Not matched; saved best 500 (rev 9f70c1b7713e23f14e48). This session: the saved source was rechecked (500). A u32 lo variant with (s32)lo<0 scored 1100 (worse, and the ROM's rdata address for 0x103050 became a .rdata reference). Residual: the target copies arg0/arg1 into $a2/$a3 and negates in place (`negu $a3`, `negu $a2`), with sra 0 / sra 0x1f on the negated high word, which suggests the 64-bit value is handled as a s64 pair with a sign split. Next step: untested, write the negation as a 64-bit operation on a local s64 built from (hi, lo) and compare allocation.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795678731.4122357,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "emit_selected_weapon_effect_toward_camera",
@@ -18433,15 +18309,6 @@
   "score_before": 280,
   "score_after": 265,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c3ba0ee9b8f6b99a246c71b7a04d32c62f83ba339e6e6bf6573c02386d22d9e9"
- },
- {
-  "function": "__floatdidf",
-  "text": "Rechecked inherited score 500. Tried reconstructing a signed s64 fixed-point value from two s32 args; compile error corrected, then score 1585. Tried changing signature to one s64 arg; score 510, 34 instructions, but target's initial a2/a3 copies and bgez a2 remain different. Three local repair variants were score-neutral. Best remains 500; target starts with move a2,a0 / move a3,a1 then tests a2, while two-s32 signature uses a0 directly; single-s64 signature adds shifts and routes through v0.\nRechecked inherited score 500; s64 reconstruction scored 1585; s64 signature scored 510; local repairs neutral.\nNo improvement. Target begins with arg copies into a2/a3, absent in both candidate signatures.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795684049.3624368,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "actor_start_anim12",
@@ -19442,15 +19309,6 @@
   "created_at": 1795692353.0694156,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "__floatdidf",
-  "text": "Best remains saved score 500 (rev 9101952a4e7540d8787a, two s32 args, two-statement negate). Tried the proposed s64 reconstruction ((s64)hi<<32 | lo, then split): score 1715, worse; the compiler emits extra move/or/sra chains and does not reproduce the target's bgez/beqz pattern. Also earlier: single s64 arg gives 510; local repairs neutral. Next step: start from saved best and change only the initial a2/a3 copy structure (move $a2,$a0 / move $a3,$a1 before the sign test), untested.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795692365.5739093,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "process_sound_event_queue",
@@ -23942,15 +23800,6 @@
   "score_before": 4760,
   "score_after": 1495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b3a38ad2c1846e58d8baceb3264212056565b2fa8524b944035cd3362c189278"
- },
- {
-  "function": "__floatdidf",
-  "text": "Fresh SN64 compile confirms candidate score 465, matching inherited best. Tried harmless temp hoists, collapsing negate statements, local repair families (all unchanged); the previously tested s64 prototype worsened to 1715. Target starts with copies arg0/arg1 into a2/a3, branches on a2 with zeroing a1 in delay slot, then two-word negation; candidate instead branches directly on a0 and never preserves original pair. Next experiment: restructure C around explicit s32 hi=arg0 and lo=arg1 temporaries whose live ranges extend through float conversion, then control where sra sign-extension feeds conversions.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795802834.912857,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "spawn_particle",
@@ -29145,15 +28994,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
  },
  {
-  "function": "__floatdidf",
-  "text": "claude-haiku-5-5: compiled the saved best under sn-n64-281 (465, unchanged, 86%). Tried an s64 hi/lo negate (rev 345c6fddefc145942c4e): 3930, worse. It pulls in a __floatdidf libcall the target does not use, so the s64 conversion is a dead end. Inherit saved best 465 (rev 9f70c1b7713e23f14e48). Remaining diff: the target copies arg0/arg1 into $a2/$a3 and negates the pair with sltu borrow before the sra $v1,$a2,0 / sra $v0,$a2,0x1f conversion; ours negates $a1 and $v0 on the wrong pair. Next step (untested): keep the 32-bit hi/lo split from the 465 source, but assign the negate result back into $a2 (not a new local) so the copy happens before the bgez.\ns64 hi/lo negate (3930, dead end: __floatdidf libcall)\nworse, reverted to saved best 465",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795927381.2605171,
-  "score_before": 2640,
-  "score_after": 465,
-  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "spawn_single_muzzle_effect_at_camera",
   "text": "Stuck at 1035 (78.4%). Target uses bare signed `div $zero,$v0,$s0` with no zero guard; every `%` on a variable divisor here emits divu + bnez/break 7. Same blocker as func_80291F6C. Next step: find a source form that makes the compiler drop the guard (see share_knowledge tip on divide guards).",
   "by": "claude-haiku-low-9",
@@ -33084,14 +32924,6 @@
   "score_after": 680
  },
  {
-  "function": "__floatdidf",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch but not worked (claude-haiku-low-10); no compiles, no findings.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967633.4152071,
-  "score_before": 465,
-  "score_after": 465
- },
- {
   "function": "func_80232DB4",
   "text": "Not matchable as a separate function. The target (0x80232DB4-0x80232DCC) has no frame allocation at its start: `lui $a2` and `sw $ra` run with $sp already adjusted by the caller, and it ends with `addiu $sp,$sp,0x18` + `jr $ra`. Every C form compiles with a leading `addiu $sp,$sp,-0x18`, so the start is a secondary entry into the tail of func_80232DA4 (its `j func_85EE3C14` delay slot at 0x80232DB0 falls through here). Confirmed via get_assembly. Suggested: treat 0x80232DB4 as a label inside func_80232DA4 for boundary review. No further C attempts recommended.",
   "by": "claude-haiku-low-10",
@@ -34054,15 +33886,6 @@
   "score_before": 1140,
   "score_after": 185,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
- },
- {
-  "function": "__floatdidf",
-  "text": "Recompiled the saved best source and verified score 465 unchanged. Also tested the source with the mapped SN64 GCC 2.8.1 profile via try_compiler; score 500, worse. No better candidate found. Main remaining issue is early register/control-flow shape: target copies args to a2/a3 before sign handling and uses explicit sra sign-extension before float conversion; current source compiles directly from a0/a1. Moving on rather than repeat the stalled saved variants.\nRechecked saved source at 465; tried mapped SN64 GCC profile with score 500.\nNo improvement; saved best still score 465. Main differences are target argument copies and explicit sign-extension before converting ints to doubles.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796072376.3964443,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "destroy_queued_objects",
@@ -35360,15 +35183,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "__floatdidf",
-  "text": "64-bit argument with manual signed half conversions scored 545; compiler SN64 trial on saved C scored 500. Saved best 465 retains separate words. Next investigate compiler profile and 64-bit argument ABI.",
-  "by": "codex-gpt-6.1-terra-6",
-  "created_at": 1796102640.1506739,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "init_si_queue_and_wait",
   "text": "Rechecked score 200. MIPS2 and MIPS3 mgp32 trials both 200; scaffold removal 616, fence 260. Saved source contains an artificial identical-arm branch and ignored pure attribute; seek plausible source.\nMIPS2/mgp32 and local scaffold changes\n200 unchanged for flags; scaffold removal 616 and fence 260",
   "by": "codex-gpt-6.1-terra-7",
@@ -35583,15 +35397,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
  },
  {
-  "function": "__floatdidf",
-  "text": "Target begins move a2,a0; move a3,a1; sign-tests a2, then clears a1, negates a3/a2, computes borrow with sltu, and sets a1=1 for negative input. Later final branch is directly `beqz a1` before neg.d. Baseline m2c source score 480 and good float-address loads. Casting hi/lo unsigned caused linker `.rdata` refs and score 1080. Reusing arg1 as sign flag improved to 685 but led to extra jump and wrong register allocation. Next step: reproduce the target's pair normalization exactly with unsigned arithmetic and preserve low part in a3 / sign flag in a1.\nSaved best recheck 480. Baseline same. Existing signed hi/lo source retained score 480; unsigned hi/lo caused rdata relocations and scored 1080; assigning negation flag to arg1 improved to 685 but introduced branch/jump and register-layout diffs. Local temporary hoist variants had no effect.\nDirectly reusing arg1 as final sign flag caused output to store sign in a1-like carrier but did not match overall. Target does copy args into a2/a3 and uses a1 as final flag.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796152586.4795773,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
   "function": "charge_or_commit_actor_attack",
   "text": "Compiled once with extern f32 D_214230/34/38/3C instead of *(f32*)addr casts: score 1920, worse than saved best (cast version). Externs emit lui $v0/%hi reloc instead of target's `lui $at,0x21; lwc1 $f1,0x4230($at)` \u2014 absolute-address casts are right for those constants. Remaining diff is scheduling/regalloc around the D_8007AFF8 reloads. Next step: try_local_repairs on the saved-best (cast) revision d892c010bd3e20c0e4e9.",
   "by": "claude-sonnet-5-5-4",
@@ -35669,15 +35474,6 @@
   "created_at": 1796166040.7265499,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "__floatdidf",
-  "text": "Likely libgcc __floatdidf. Variants tried this session: (f64)(s64)arg0 gives a jal __floatdidf (3650). An s64 hi local with s32 casts gave 910 at the exact 34 insns, but the compiler sign-extends a $a0 copy into $a2/$a3. `(f64)(s64)hi` on an s32 hi gave 705 with 30 insns. Neither beat the saved best of 480. The target keeps the args in place ($a2/$a3, flag in $a1) and does `sra $v1,$a2,0` / `sra $v0,$a2,0x1f` after the negate. Next step: declare the params as s64-pair-style `s32 hi, s32 lo` modified in place (no separate locals) and take dx from `(f64)(s32)hi` only after the if block.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796166118.727178,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "store_value_in_slot_pair",
@@ -36159,15 +35955,6 @@
   "created_at": 1796187441.4115853,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "__floatdidf",
-  "text": "Library review proposed for likely __floatdidf. Baseline verified 480. Signed s64 union initializer splitting O32 argument words scored 580 (adds 8-byte frame). Register sign and swapping final sum tied 480; early sign predicate 675. If review dismissed: try a by-value two-word struct parameter to split O32 argument words without a local union stack slot.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796187447.8096957,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "func_8011B5DC",
@@ -169750,6 +169537,219 @@
   "score_before": 995,
   "score_after": 220,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Best candidate 1795, revision 63903925e277e5b23074 (same assembly also at other revisions). Tried local repairs constant_local and temporary_hoist; no change. Preserved structure computes abs-adjusted x/y, scales by 1e-9, then combines; still differs at function prologue/control flow and register assignment. The compile emits .rdata relocations instead of target constants at 0x103040/48/50; read_data says those addresses are not in a loaded ROM part. Literal spelling changes and redundant dx*1.0 did not improve. One hex-float syntax experiment failed under SN64. Next experiment: inspect global/data map for the 0x103040 constant addresses, and see if references should be declared as absolute symbols or resolved through another segment; then compile the original arithmetic structure.\nLocal constant/temp repairs and equivalent 1e-9 literal spellings retained 1795; generating .rdata relocation constants causes unresolved address warnings.\nNo score improvement; target uses direct loads from 0x103040, 0x103048, 0x103050 while candidate emits .rdata references.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795492652.2191572,
+  "score_before": 1955,
+  "score_after": 1795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Saved best remains verified at score 1605. Resubmitted same original source; target has unusual hand-optimized 34-insn shape: args copied to a2/a3, bgez a2 with delay-slot clearing a1, then negation/carry adjustment; conversion via sra/mfc1/cvt.d.w. C-style branch rewrites scored 1990 and 1805. Explicit IEEE hex double constants replacing decimal 1e-9 returned score 1605 and removed one apparent concern, but linker still shows .rdata relocations at offsets 0/8/10, not mapped to ROM. search_flags found project flags equal best (also O3, G8, debug variants). Need resolve constants likely 0x103040/48/50 ROM data mapping, then reproduce register/branch shape.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795554307.399175,
+  "score_before": 1605,
+  "score_after": 1605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim does not sit idle. Saved best (1575 per latest note) is a long-double/f64 mixed draft whose control flow differs at the prologue. Next step: start from the 1575 candidate and check whether the target's a2/a3 argument copies need the sign handling expressed via unsigned casts.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795572842.76861,
+  "score_before": 1575,
+  "score_after": 1575
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Compiled the inherited candidate with the f64 constant branches simplified: score 1680, worse than saved best 1575. Linker reports unresolved .rdata+0x0 and +0x8 for the 4294967296.0 and 0.000000001 constants. Target starts with move $a2,$a0 / move $a3,$a1 and a bgez on a2, which the C does not reproduce.\nSimplified f64 candidate with the two conditional 2^32 adds, no loop.\nScore 1680 (worse than saved 1575); unresolved .rdata constants at +0x0 and +0x8.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795581092.6574702,
+  "score_before": 1680,
+  "score_after": 1680,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Blocked, not closer: the linker cannot resolve the f64 constants (.rdata+0x0/+0x8/+0x10 unresolved vs ROM 0x103040/0x103048/0x103050), so every compile carries the same data-reference mismatch regardless of control flow. Saved best 1575 (get_candidate base=saved_best) is the starting point. Next step: resolve the constant symbols at 0x103040-0x103050 first, then retry the control-flow match (move $a2,$a0 / move $a3,$a1 prologue and the bgez on the high word).\nflattened f64 candidate with inlined constant branches\nscore 1595, no better than saved best 1575; unresolved .rdata constant relocations",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795582541.0004992,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Blocked on linker: f64 constants at ROM 0x103040/0x103048/0x103050 are unresolved (.rdata+0x0/0x8/0x10), so every compile carries a data-reference mismatch. Current candidate (rev cc584ff7b2552e951268) scores 1595; saved best 1575. Control flow also differs: target moves a0/a1 into a2/a3 first and does the negate/borrow with a2. Next step: resolve the constant symbols at those addresses before tuning control flow.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795584933.6276221,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Cannot get closer until the linker resolves the f64 constants at ROM 0x103040/0x103048/0x103050 (.rdata+0x0/0x8/0x10 unresolved). This is a project data-symbol issue, not a C issue. Next step: resolve those constant symbols, then re-tune control flow (copy a0/a1 to a2/a3, negate with a2).\nCompiled the inherited candidate at low effort; linker data-reference mismatch on .rdata+0x0/0x8/0x10 persists.\nScore unchanged at 1595 (saved best 1575).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795589080.5312798,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Blocked by the project, not by C. Compiled the inherited candidate (revision 94cc44f92f31e247213e, 1595, saved best 1575 is still better). The linker reports .rdata+0x0, +0x8 and +0x10 as having no address in the ROM code, which matches the f64 constants at ROM 0x103040/0x103048/0x103050. Until those constant symbols resolve, the diff can't show the real control-flow differences. Next step: resolve those three constant symbols in the project data definitions, then restore saved_best and re-tune: copy a0/a1 to a2/a3 first, use the unsigned negate, and compare the sra/mtc1 block.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795619244.5426977,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Cannot get closer without resolving the constant symbols: the linker reports .rdata+0x0/0x8/0x10 with no ROM address, so the f64 constants at 0x103040/0x103048/0x103050 cannot be referenced. Score 1400 is the limit until that is solved. Next step: resolve those constants (see proposal #30064771080), then retune the 64-bit negate block.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795622481.2164037,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on constants, not tuned: the f64 literals at 0x103040/0x103048/0x103050 in .rdata have no ROM address the linker can reference (earlier handoff: score 1400 is the ceiling until that is solved). Current candidate (44785d327722ae4f58f2) is the unchanged draft. Next step: resolve those rodata constants (proposal #30064771080) before retuning the 64-bit negate block.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795651857.7021222,
+  "score_before": 1380,
+  "score_after": 1380
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Best candidate 1400 (rechecked this session; saved best 1380). Blocker: the three f64 constants at 0x103040/0x103048/0x103050 in .rdata. The linker reports \"your code refers to .rdata+0x0/0x8/0x10 where the ROM's code has no address\", so the literal-based C can't match. Not solvable by changing instructions. Tried this session: restructured the hi<0 fixup and the dx/dy adds with the same literals; no improvement. The remaining diff after the rodata issue is register and order (move $a2,$a0 / move $a3,$a1 at the top, sra $v1/$v0 around the sign split). Next step: resolve how the ROM references those three doubles (see proposal #30064771080) before tuning registers.\nsame-literal restructuring of the sign fixup and dx/dy adds\nno improvement, score stayed at 1400",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795656048.8280778,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Blocker solved: the f64 constants at 0x103040/0x103048/0x103050 must be written as *(f64 *)0x103040 etc. Named externs gave .rdata relocation errors. Score went 1400 -> 500 (revision 9f70c1b7713e23f14e48, linker clean). Remaining diffs: register allocation and branch shape. Target copies arg0/arg1 into $a2/$a3 up front (move $a2,$a0; move $a3,$a1) and does sra for the hi/lo sign split; my draft uses bgez on $a0/$a1 directly. Next step: restructure the neg block to take a copy of hi/lo first (s32 h = arg0; s32 l = arg1) and test with compile_patch.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795668234.9024947,
+  "score_before": 1400,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "claude-haiku-low-8: Two compiles, both score 500, no change. Tried: (1) the saved candidate as-is; (2) hi/lo/neg declared up front and assigned in separate statements, neg=0 kept. Both give the same diff: the target first copies arg0/arg1 into $a2/$a3 (move $a2,$a0; move $a3,$a1) and negates in place there, and uses $a1 as the neg flag, while the candidate reads $a0/$a1 directly. Next step (untested): make the 64-bit negate operate on unsigned copies, e.g. `u32 h = arg0; u32 l = arg1;` then `l = -l; h = -h - (l != 0);` and keep neg as a separate s32 declared after them, then compile once to see whether the copies appear first.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795676458.9554036,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Not matched; saved best 500 (rev 9f70c1b7713e23f14e48). This session: the saved source was rechecked (500). A u32 lo variant with (s32)lo<0 scored 1100 (worse, and the ROM's rdata address for 0x103050 became a .rdata reference). Residual: the target copies arg0/arg1 into $a2/$a3 and negates in place (`negu $a3`, `negu $a2`), with sra 0 / sra 0x1f on the negated high word, which suggests the 64-bit value is handled as a s64 pair with a sign split. Next step: untested, write the negation as a 64-bit operation on a local s64 built from (hi, lo) and compare allocation.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795678731.4122357,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Rechecked inherited score 500. Tried reconstructing a signed s64 fixed-point value from two s32 args; compile error corrected, then score 1585. Tried changing signature to one s64 arg; score 510, 34 instructions, but target's initial a2/a3 copies and bgez a2 remain different. Three local repair variants were score-neutral. Best remains 500; target starts with move a2,a0 / move a3,a1 then tests a2, while two-s32 signature uses a0 directly; single-s64 signature adds shifts and routes through v0.\nRechecked inherited score 500; s64 reconstruction scored 1585; s64 signature scored 510; local repairs neutral.\nNo improvement. Target begins with arg copies into a2/a3, absent in both candidate signatures.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795684049.3624368,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Best remains saved score 500 (rev 9101952a4e7540d8787a, two s32 args, two-statement negate). Tried the proposed s64 reconstruction ((s64)hi<<32 | lo, then split): score 1715, worse; the compiler emits extra move/or/sra chains and does not reproduce the target's bgez/beqz pattern. Also earlier: single s64 arg gives 510; local repairs neutral. Next step: start from saved best and change only the initial a2/a3 copy structure (move $a2,$a0 / move $a3,$a1 before the sign test), untested.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795692365.5739093,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Fresh SN64 compile confirms candidate score 465, matching inherited best. Tried harmless temp hoists, collapsing negate statements, local repair families (all unchanged); the previously tested s64 prototype worsened to 1715. Target starts with copies arg0/arg1 into a2/a3, branches on a2 with zeroing a1 in delay slot, then two-word negation; candidate instead branches directly on a0 and never preserves original pair. Next experiment: restructure C around explicit s32 hi=arg0 and lo=arg1 temporaries whose live ranges extend through float conversion, then control where sra sign-extension feeds conversions.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795802834.912857,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "claude-haiku-5-5: compiled the saved best under sn-n64-281 (465, unchanged, 86%). Tried an s64 hi/lo negate (rev 345c6fddefc145942c4e): 3930, worse. It pulls in a __floatdidf libcall the target does not use, so the s64 conversion is a dead end. Inherit saved best 465 (rev 9f70c1b7713e23f14e48). Remaining diff: the target copies arg0/arg1 into $a2/$a3 and negates the pair with sltu borrow before the sra $v1,$a2,0 / sra $v0,$a2,0x1f conversion; ours negates $a1 and $v0 on the wrong pair. Next step (untested): keep the 32-bit hi/lo split from the 465 source, but assign the negate result back into $a2 (not a new local) so the copy happens before the bgez.\ns64 hi/lo negate (3930, dead end: __floatdidf libcall)\nworse, reverted to saved best 465",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795927381.2605171,
+  "score_before": 2640,
+  "score_after": 465,
+  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch but not worked (claude-haiku-low-10); no compiles, no findings.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967633.4152071,
+  "score_before": 465,
+  "score_after": 465
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Recompiled the saved best source and verified score 465 unchanged. Also tested the source with the mapped SN64 GCC 2.8.1 profile via try_compiler; score 500, worse. No better candidate found. Main remaining issue is early register/control-flow shape: target copies args to a2/a3 before sign handling and uses explicit sra sign-extension before float conversion; current source compiles directly from a0/a1. Moving on rather than repeat the stalled saved variants.\nRechecked saved source at 465; tried mapped SN64 GCC profile with score 500.\nNo improvement; saved best still score 465. Main differences are target argument copies and explicit sign-extension before converting ints to doubles.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796072376.3964443,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "64-bit argument with manual signed half conversions scored 545; compiler SN64 trial on saved C scored 500. Saved best 465 retains separate words. Next investigate compiler profile and 64-bit argument ABI.",
+  "by": "codex-gpt-6.1-terra-6",
+  "created_at": 1796102640.1506739,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Target begins move a2,a0; move a3,a1; sign-tests a2, then clears a1, negates a3/a2, computes borrow with sltu, and sets a1=1 for negative input. Later final branch is directly `beqz a1` before neg.d. Baseline m2c source score 480 and good float-address loads. Casting hi/lo unsigned caused linker `.rdata` refs and score 1080. Reusing arg1 as sign flag improved to 685 but led to extra jump and wrong register allocation. Next step: reproduce the target's pair normalization exactly with unsigned arithmetic and preserve low part in a3 / sign flag in a1.\nSaved best recheck 480. Baseline same. Existing signed hi/lo source retained score 480; unsigned hi/lo caused rdata relocations and scored 1080; assigning negation flag to arg1 improved to 685 but introduced branch/jump and register-layout diffs. Local temporary hoist variants had no effect.\nDirectly reusing arg1 as final sign flag caused output to store sign in a1-like carrier but did not match overall. Target does copy args into a2/a3 and uses a1 as final flag.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796152586.4795773,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Likely libgcc __floatdidf. Variants tried this session: (f64)(s64)arg0 gives a jal __floatdidf (3650). An s64 hi local with s32 casts gave 910 at the exact 34 insns, but the compiler sign-extends a $a0 copy into $a2/$a3. `(f64)(s64)hi` on an s32 hi gave 705 with 30 insns. Neither beat the saved best of 480. The target keeps the args in place ($a2/$a3, flag in $a1) and does `sra $v1,$a2,0` / `sra $v0,$a2,0x1f` after the negate. Next step: declare the params as s64-pair-style `s32 hi, s32 lo` modified in place (no separate locals) and take dx from `(f64)(s32)hi` only after the if block.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796166118.727178,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
+ },
+ {
+  "function": "__floatdidf",
+  "text": "Library review proposed for likely __floatdidf. Baseline verified 480. Signed s64 union initializer splitting O32 argument words scored 580 (adds 8-byte frame). Register sign and swapping final sum tied 480; early sign predicate 675. If review dismissed: try a by-value two-word struct parameter to split O32 argument words without a local union stack slot.",
+  "by": "codex-gpt-6.2-sol-low-2",
+  "created_at": 1796187447.8096957,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
   "function": "__floatdidf",
