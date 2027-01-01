@@ -28,7 +28,7 @@ void osCreateMesgQueue(void *, void *, s32);
  * priority while the thread control block is built, then start the device
  * thread at threadPriority with its stack, VI display registers set up,
  * and restore the caller's priority and interrupt mask. */
-void init_os_device_manager(s32 threadPriority) {
+void func_80115EA0(s32 threadPriority) {
     u32 savedInterruptMask;
     s32 savedPriority;
     s32 currentPriority;
