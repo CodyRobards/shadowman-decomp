@@ -105,40 +105,43 @@ static inline void flushVertices(MeshVtx *v, DLCmd *g, u32 n)
 static inline void loadImage(DLCmd **gp, s32 tex, s16 last, s32 mode)
 {
     DLCmd *g = *gp;
+    MeshImage *img;
 
     if (tex == last) {
         return;
     }
     if (mode == 1) {
-        if (last != -1 && (gLoadedObject[tex].u.word & 0xFFFF0000) == (gLoadedObject[last].u.word & 0xFFFF0000)) {
-            SetTextureImage(g++, 0, 3, 1, gLoadedObject[tex].image);
+        if (last != -1 && (img = &gLoadedObject[tex], (img->u.word & 0xFFFF0000) == (gLoadedObject[last].u.word & 0xFFFF0000))) {
+            SetTextureImage(g++, 0, 3, 1, img->image);
             NoOpCmd(g++, 0xE6);
-            LoadBlock(g++, 7, 0, 0, gLoadedObject[tex].u.b.w * gLoadedObject[tex].u.b.h - 1, CALC_DXT(gLoadedObject[tex].u.b.w, 4));
+            LoadBlock(g++, 7, 0, 0, img->u.b.w * img->u.b.h - 1, CALC_DXT(img->u.b.w, 4));
         } else {
-            SetTile(g++, 0, 3, 0, 0, 7, 0, 0, gLoadedObject[tex].u.b.mt, 0, 0, gLoadedObject[tex].u.word >> 8, 0);
-            SetTile(g++, 0, 3, (gLoadedObject[tex].u.b.w * 2 + 7) >> 3, 0, 0, 0, 0, gLoadedObject[tex].u.b.mt, 0, 0, gLoadedObject[tex].u.word >> 8, 0);
-            SetTileSize(g++, 0, 0, 0, (gLoadedObject[tex].u.b.w - 1) << 2, (gLoadedObject[tex].u.b.h - 1) << 2);
-            SetTextureImage(g++, 0, 3, 1, gLoadedObject[tex].image);
+            img = &gLoadedObject[tex];
+            SetTile(g++, 0, 3, 0, 0, 7, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
+            SetTile(g++, 0, 3, (img->u.b.w * 2 + 7) >> 3, 0, 0, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
+            SetTileSize(g++, 0, 0, 0, (img->u.b.w - 1) << 2, (img->u.b.h - 1) << 2);
+            SetTextureImage(g++, 0, 3, 1, img->image);
             NoOpCmd(g++, 0xE6);
-            LoadBlock(g++, 7, 0, 0, gLoadedObject[tex].u.b.w * gLoadedObject[tex].u.b.h - 1, CALC_DXT(gLoadedObject[tex].u.b.w, 4));
+            LoadBlock(g++, 7, 0, 0, img->u.b.w * img->u.b.h - 1, CALC_DXT(img->u.b.w, 4));
         }
     } else {
-        if (last != -1 && (gLoadedObject[tex].u.word & 0xFFFF0000) == (gLoadedObject[last].u.word & 0xFFFF0000)) {
-            SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].image);
+        if (last != -1 && (img = &gLoadedObject[tex], (img->u.word & 0xFFFF0000) == (gLoadedObject[last].u.word & 0xFFFF0000))) {
+            SetTextureImage(g++, 0, 2, 1, img->image);
             NoOpCmd(g++, 0xE6);
-            LoadBlock(g++, 7, 0, 0, ((gLoadedObject[tex].u.b.w * gLoadedObject[tex].u.b.h + 3) >> 2) - 1, CALC_DXT_4b(gLoadedObject[tex].u.b.w));
+            LoadBlock(g++, 7, 0, 0, ((img->u.b.w * img->u.b.h + 3) >> 2) - 1, CALC_DXT_4b(img->u.b.w));
             NoOpCmd(g++, 0xE7);
             SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].pal);
             NoOpCmd(g++, 0xE6);
             LoadTLUTCmd(g++, 6, 15);
         } else {
-            SetTile(g++, 0, 2, 0, 0, 7, 0, 0, gLoadedObject[tex].u.b.mt, 0, 0, gLoadedObject[tex].u.word >> 8, 0);
-            SetTile(g++, 0, 0, ((gLoadedObject[tex].u.b.w >> 1) + 7) >> 3, 0, 0, 0, 0, gLoadedObject[tex].u.b.mt, 0, 0, gLoadedObject[tex].u.word >> 8, 0);
-            SetTileSize(g++, 0, 0, 0, (gLoadedObject[tex].u.b.w - 1) << 2, (gLoadedObject[tex].u.b.h - 1) << 2);
+            img = &gLoadedObject[tex];
+            SetTile(g++, 0, 2, 0, 0, 7, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
+            SetTile(g++, 0, 0, ((img->u.b.w >> 1) + 7) >> 3, 0, 0, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
+            SetTileSize(g++, 0, 0, 0, (img->u.b.w - 1) << 2, (img->u.b.h - 1) << 2);
             SetTile(g++, 0, 0, 0, 0x100, 6, 0, 0, 0, 0, 0, 0, 0);
-            SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].image);
+            SetTextureImage(g++, 0, 2, 1, img->image);
             NoOpCmd(g++, 0xE6);
-            LoadBlock(g++, 7, 0, 0, ((gLoadedObject[tex].u.b.w * gLoadedObject[tex].u.b.h + 3) >> 2) - 1, CALC_DXT_4b(gLoadedObject[tex].u.b.w));
+            LoadBlock(g++, 7, 0, 0, ((img->u.b.w * img->u.b.h + 3) >> 2) - 1, CALC_DXT_4b(img->u.b.w));
             NoOpCmd(g++, 0xE7);
             SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].pal);
             NoOpCmd(g++, 0xE6);
@@ -222,6 +225,7 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
     MeshVtx *start;
     s16 lastTex;
     u8 count;
+    s32 tex;
     lastTex = -1;
     count = 32;
     batch = NULL;
@@ -236,8 +240,9 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
                 batch = gfx++;
                 start = vtx;
             }
-            loadImage(&gfx, face->material, lastTex, mode);
-            lastTex = face->material;
+            tex = face->material;
+            loadImage(&gfx, tex, lastTex, mode);
+            lastTex = tex;
             if (fixed) {
                 addFaceFixed(&gfx, &vtx, mesh, face, count);
             } else {

@@ -170271,5 +170271,32 @@
   "score_before": 3420,
   "score_after": 3420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Score 1055 faithful baseline (revision on SHIFTL macros, flushVertices(MeshVtx *v, DLCmd *g, u32 n) with both calls (start,batch,count)): only 78 diff rows, all allocation/copy shape. Remaining diffs vs target: (1) extra andi $v0,$v0,0xff from u8 mode promotion in prologue; (2) batch in $s0 + gamma in $s1, target swapped ($s1=batch, $s0=gamma); (3) target has move $a1,$s1 at both flushes and move $a1,$t4 (tex) before loadImage compare, ours coalesces param copies away; (4) extra lbu reload of face->material for lastTex store (target reuses tex reg). WARNING: saved_best score 1035 is an UNFAITHFUL mixed state (final flush call swapped) that flips batch/gamma allocation by accident; do not treat it as the base \u2014 faithful form scores 1055 with both (g,v) and (v,g) signatures. Tried and rejected: loadImage mode/tex type changes, main mode s32, batch assignment/declaration order, flush n u8 (1085), flush-as-macro (1085), static non-inline flush/loadImage (not inlined by judge), donor CMD macros (1055 neutral), inline texture in main (frame shrinks 0x50->0x48, mode slot gone), tex locals block/function/register (1510), lut local (5510), sv/bg temps at final flush (neutral, coalesced). Next hypotheses: reproduce target's a-reg param copies (call-frame-like inlining), remove andi without shrinking frame, flip batch/gamma priority faithfully.",
+  "by": "opencode-muse-ember-1.1-32",
+  "created_at": 1798825620.313564,
+  "score_before": 1620,
+  "score_after": 1035,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 58 differing rows (48 register, 2 operand, 4 reordered, 1 inserted, 3 deleted; advisory).\nTarget: move $t8, $a3\nCandidate: move $t7, $a3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $s3, 0x60($sp)\n  = lbu $v0, 0x67($sp)\nr T: move $t8, $a3 | C: move $t7, $a3\n  = sw $s4, 0x38($sp)\n  = addiu $s4, $zero, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-muse-ember-1.1-29",
+  "created_at": 1798825831.2093651,
+  "score_before": 1035,
+  "score_after": 760,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Best 760 restored. Left: extra andi on mode; face $t7 vs $t8 and &gfx $t8 vs $t7 swap; img $t3 vs $a2 in reuse branches; flush missing move $a1,$s1.",
+  "by": "opencode-muse-ember-1.1-29",
+  "created_at": 1798825968.7903886,
+  "score_before": 760,
+  "score_after": 760,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  }
 ]
