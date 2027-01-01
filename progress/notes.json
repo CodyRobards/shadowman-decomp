@@ -169678,5 +169678,58 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
+ },
+ {
+  "function": "func_80117D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary reported again: real end 0x80117DE4 (jr $s2 at 0x80117DDC + delay nop). Trailing block 0x80117DE4+ is func_80117720 tail / handwritten $k0 code unreachable from D18 entry (bne back to 0x80117CE8). Do not burn compiles on current 260-byte extent. After boundary approval, main body is a simple OS event-message queue enqueue (load msg ptr at gOsEventMessages+arg0, check head count<capacity, modulo store, dequeue+func_80117FB8 if waiters); machine draft in candidates is structurally right but needs avoiding void-value warning.",
+  "by": "opencode-muse-ember-1.1-42",
+  "created_at": 1798830980.2690396,
+  "score_before": 2915,
+  "score_after": 2915
+ },
+ {
+  "function": "func_80111470",
+  "text": "Missing jump-table blocker, released per project instruction. Dispatch 0x8011153C-54C: lui $at,0x10; lw $v0,0x21F0($at); jr $v0 => table at 0x001021F0 unknown/unmapped (resolve_addresses confirms). This claim: try_local_repairs(rev 0adc9066) branch_orientation variant scored 1565 (worse), baseline retained 850; linker diagnostic unchanged: refers to .rdata+0x0 where ROM has no address. First mismatch rows also prologue $s6/save order vs $s0. Do not burn more compiles until table data is loaded for this unit; then rejudge candidate C (structurally complete cases 0,11-16,default).",
+  "by": "opencode-muse-ember-1.1-42",
+  "created_at": 1798831068.7801874,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "660 base (rev b3c4b7d6aaa3251674d9): 710 + mode1-nonreuse img shadow decl. img split in mode0-nonreuse =1460 bad. Correct tail flush (start,batch; any sig/alias/pkt/macro/batch-first-init) always rotates to ~1405/945: both-correct flush sites trigger global rotation; swapped tail is allocation-closest. Macro loadImage shrinks frame (1810). register keywords, decl-order, img spelling, tex-direct, neutral combos: asm-identical 660. count s32=2210, tex s32 param=710, killing tex var=1220 (face t9/face+6 t6 swap). Remaining diffs: face t7 vs t8 + &gfx t8 vs t6/t7, caller tex t6 + andi vs tex t4/a1, mode entry andi, flush pkt a1 copy missing both sites, reuse img a2 vs t3 + addu order, third pkt a3 vs a2 in reuse.",
+  "by": "opencode-muse-ember-1.1-44",
+  "created_at": 1798831359.098825,
+  "score_before": 710,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802CF620",
+  "text": "Score10 baseline (rev 27036820077dc75a0713): only diff is HALO move $s0,$v0 vs candidate $s2 (temp_a1 shared STRC+HALO). Any HALO split (temp_s0_5/temp_s0/temp_s0_14/temp_s0_10/fresh block var) fixes HALO to $s0 but flips STRC sll chain $a1->$a2 (10 rows, score50); inverse split (STRC/inner=temp_s0_14 rev eb42f1cf6d3ad61e9b5d, HALO=temp_a1) also 50 same flip. Tried no-ops: addu operand swap (15 alone, operand order row), eliminate temp_a0 via M2C_FIELD stores, (x*5)<<3 spelling, swap temp_s0_7/gActiveModel assignment order, move temp_a1 copy earlier. Tried bad: do{}while(0) wrap temp_s0_7 set=400; move m24 store after copy=595 (sll $a3); swap m24/m1C stores=255; move gActiveModel store after temp_a0 stores=560/725 with HALO; local repairs on inverse (dead_copy_source temp_s0_7=0 etc) all stay 50 same 10 rows; HALO var temp_s0_2=1505. Next untried: declaration-order moves (temp_s0_7/temp_a1 pseudo numbering), statement permutations of STRC stores other than m24/gActiveModel moves.\n\nUpdate: HALO split (any var) fixes HALO $s0 but flips STRC sll chain $a1->$a2 (10 rows score50); inverse split same. KEY: do{temp_a1=temp_s0_7;}while(0) on split candidate (rev c9fb1729755c0ea361da, score160) flips chain back to $a1 and CL reload to $a2 (alloc priority via loop-depth weight), but sched1 loop-boost schedules the copy early (row382 vs target388) and AO load gets $a1 (target $a2) with lui late: only 9 diff rows 378-391, chain/HALO correct. Adding do-wrap on m6C store (rev 3edbb264e2b776d71b18, score365) AO gets $v1, still copy early. Moving wrapped copy after m6C/m64 stores (c9fb base, score500): copy lands target spot, chain ok, but AO pointer gets $a0 and stores precede LS load/jal. Wraps elsewhere catastrophic: temp_s0_7 set wrap=400, temp_a0 computation wrap=530, inner VERT temp_a1-use wrap=400/440 (temp_a1 priority cliff vs temp_s0_5 $s0 - do not raise temp_a1 weight more). Untried: priority boost for temp_s0_7/temp_a1 that does not loop-boost the copy insn in sched1, or AO-load-before-copy scheduling with LS load first ($a0) so AO=$a2. Decl order, addu swap, temp_a0 elim, (x*5)<<3, store swaps (m20/m24=30 alone/65 combo, m24 later=595/255), gActiveModel later=560/725, local repairs (merges/dead_copy) all no-op or worse.",
+  "by": "opencode-muse-ember-1.1-45",
+  "created_at": 1798831426.7644916,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
+ },
+ {
+  "function": "func_80289A40",
+  "text": "Best verified this run: 3540 (revision 17cfc940f3dd9e785755, down from inherited 4625). Wins: (1) switch1 cases2-4 use float temps + temp_v0_2 index var between loads (both weapon loads before stores, both *108 computations); (2) case3 explicit set_actor_state(1)+noop(-1)+goto block_23 (cross-jumps to block_22 tail, +280); (3) case10 m2C store via temp_ret AFTER update_object_rotation_matrix(gBody) (store lands in jal delay slot, +95); (4) claimed==0 tail via temp_v1_3=gActor pointer var (+145); keep temp_v0_4 intermediate in var_s0 block (neutral, harmless). DEAD ENDS (do not retry): temps without index var (4840), call interleaved between assignments (5255), volatile index reload (4655), store-between-loads (4255), index var before first load / var1-var2 chains (4350, coalesced), weapon pointer vars w1/w2 (neutral), storeB4 between load34 and idxcopy (4265, scheduler won't hoist). Remaining first diff row247: cases2-4 allocation candidate lw $a1/lui $a0/lbu $v1 vs target lw $a2/lui $a1/lbu $v0 plus missing move $a0,$v0 idxcopy x3 - allocator coalesces every idx-copy form tried; target both-loads-after-both-computations order also not reproduced (candidate first float load still early). Other leftovers: case23 inner switch lacks target beq==1 check (explicit case1 -> slti range check 4235; if-else chain 4325 - both worse; keep switch), distance dx/dz regs (sequential form 3705/4075 worse, temp rename neutral), var_s0 move $s0,$v0 missing (temp forms coalesce to sltu $s0), lui literal-hi rows (lui $a0,0x8008 x2, lui $v0,0x8005) - absolute-address casts catastrophically break scheduling (6115), do not use. Signatures: keep candidate protos (forward (s32,s32,s32), noop (s32), trace_floor_height f32(s32,s32,s32), try_record_actor_aim s32(s8,f32)) - they match caller register setup; matched definitions differ ((void) stubs) but changing breaks arg setup. Linker diag re D_002151C0 jump table + .rdata+0x18 present in all builds, baseline-inherited.",
+  "by": "opencode-muse-ember-1.1-43",
+  "created_at": 1798831563.9214146,
+  "score_before": 4625,
+  "score_after": 3540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "660 floor, 100+ attempts. Real diffs: extra andi x2 (mode spill, tex compare); flush sites missing move $a1,$s1 pkt copy; face $t8/$t7, img $a2/$t3 regalloc. Local repairs exhausted on rev b3c4b7d6aaa3251674d9.",
+  "by": "opencode-muse-ember-1.1-42",
+  "created_at": 1798831608.4084327,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  }
 ]

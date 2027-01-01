@@ -116,7 +116,7 @@ static inline void loadImage(DLCmd **gp, u8 tex, s16 last, s32 mode)
             NoOpCmd(g++, 0xE6);
             LoadBlock(g++, 7, 0, 0, img->u.b.w * img->u.b.h - 1, CALC_DXT(img->u.b.w, 4));
         } else {
-            img = &gLoadedObject[tex];
+            MeshImage *img = &gLoadedObject[tex];
             SetTile(g++, 0, 3, 0, 0, 7, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
             SetTile(g++, 0, 3, (img->u.b.w * 2 + 7) >> 3, 0, 0, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
             SetTileSize(g++, 0, 0, 0, (img->u.b.w - 1) << 2, (img->u.b.h - 1) << 2);
