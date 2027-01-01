@@ -286,13 +286,14 @@ void func_80289A40(void) {
                             turn_body_yaw(*(f32 *)0x2151E4);
                             send_audio_sound_request(0, 0xB, 1, 0x7F);
                             set_flag(0x69);
-                            temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
-                            temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
+                            temp_v1_3 = gActor;
+                            temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) temp_v1_3)->m40)];
+                            temp_v0_2 = ((Rec_func_80289A40_gActor *) temp_v1_3)->m40;
                             temp_wp2 = &gWeaponInfo[temp_v0_2];
                             temp_fv0_9 = (f32) temp_wp1->m34;
                             temp_fv0f = (f32) temp_wp2->m1C;
-                            (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0_9;
-                            (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0f;
+                            (((Rec_func_80289A40_gActor *) temp_v1_3)->mB4) = temp_fv0_9;
+                            (((Rec_func_80289A40_gActor *) temp_v1_3)->mB8) = temp_fv0f;
                             set_actor_state(1);
                         }
                     }
