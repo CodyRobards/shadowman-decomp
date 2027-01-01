@@ -95,7 +95,7 @@ void free_buffer(s32);
       _g->w0 = SHIFTL(0x06, 24, 8) | TRI_W1(a, b, c); \
       _g->w1 = TRI_W1(d, e, f); }
 
-static inline void flushVertices(DLCmd *g, MeshVtx *v, u8 n)
+static inline void flushVertices(DLCmd *g, MeshVtx *v, u32 n)
 {
     DLCmd *_g = (DLCmd *)g;
     _g->w0 = SHIFTL(0x01, 24, 8) | SHIFTL(n, 12, 8) | SHIFTL(n, 1, 7);
@@ -129,6 +129,10 @@ static inline void loadImage(DLCmd **gp, s32 tex, s16 last, s32 mode)
             SetTextureImage(g++, 0, 2, 1, img->image);
             NoOpCmd(g++, 0xE6);
             LoadBlock(g++, 7, 0, 0, ((img->u.b.w * img->u.b.h + 3) >> 2) - 1, CALC_DXT_4b(img->u.b.w));
+            NoOpCmd(g++, 0xE7);
+            SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].pal);
+            NoOpCmd(g++, 0xE6);
+            LoadTLUTCmd(g++, 6, 15);
         } else {
             img = &gLoadedObject[tex];
             SetTile(g++, 0, 2, 0, 0, 7, 0, 0, img->u.b.mt, 0, 0, img->u.word >> 8, 0);
@@ -138,11 +142,11 @@ static inline void loadImage(DLCmd **gp, s32 tex, s16 last, s32 mode)
             SetTextureImage(g++, 0, 2, 1, img->image);
             NoOpCmd(g++, 0xE6);
             LoadBlock(g++, 7, 0, 0, ((img->u.b.w * img->u.b.h + 3) >> 2) - 1, CALC_DXT_4b(img->u.b.w));
+            NoOpCmd(g++, 0xE7);
+            SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].pal);
+            NoOpCmd(g++, 0xE6);
+            LoadTLUTCmd(g++, 6, 15);
         }
-        NoOpCmd(g++, 0xE7);
-        SetTextureImage(g++, 0, 2, 1, gLoadedObject[tex].pal);
-        NoOpCmd(g++, 0xE6);
-        LoadTLUTCmd(g++, 6, 15);
     }
     *gp = g;
 }
@@ -196,7 +200,7 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
         p = &gTransitionPoints[idx->pos];
         __builtin_sn_round_w_s_to(v->x, p->x);
         __builtin_sn_round_w_s_to(v->y, p->y);
-        v->z = (s32)p->z;
+        __builtin_sn_round_w_s_to(v->z, p->z);
         v->flag = 0;
         v->s = uvs[idx->uv].s;
         v->t = uvs[idx->uv].t;
@@ -217,14 +221,13 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
 
 MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face, s32 nfaces, u8 mode, u8 fixed)
 {
-    DLCmd *batch;
+    register DLCmd *batch;
     MeshVtx *start;
     s16 lastTex;
     u8 count;
-    u8 tex;
-    batch = NULL;
     lastTex = -1;
     count = 32;
+    batch = NULL;
 
     for (; nfaces != 0; nfaces--, face++) {
         if (!(face->flags & 4) && (*(u16 *)face & 0x80)) {
@@ -236,9 +239,8 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
                 batch = gfx++;
                 start = vtx;
             }
-            tex = face->material;
-            loadImage(&gfx, tex, lastTex, mode);
-            lastTex = tex;
+            loadImage(&gfx, face->material, lastTex, mode);
+            lastTex = face->material;
             if (fixed) {
                 addFaceFixed(&gfx, &vtx, mesh, face, count);
             } else {
@@ -248,7 +250,8 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
         }
     }
     {
-        DLCmd *_g = gfx++;
+        DLCmd *_g;
+        _g = gfx++;
         _g->w0 = 0xD8380002;
         _g->w1 = 0x40;
     }

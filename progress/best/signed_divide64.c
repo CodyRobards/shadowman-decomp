@@ -1,4 +1,3 @@
-/* adapted from similar verified C in divide64 in Shadowman (matched), with its names changed by decompdecomp */
 extern unsigned char D_00102C00[];
 
 #define CLZ(count, x) do { \
@@ -45,22 +44,28 @@ extern unsigned char D_00102C00[];
 
 typedef union { u64 ll; struct { u32 high; u32 low; } s; } DIu;
 
-/**
- * Software 64-bit division (the compiler's divdi3 runtime helper): normalises the divisor with a
- * leading-zero count from D_00102C00, runs two 32-bit divisions through UDIV, and corrects the high
- * quotient with a 64-bit multiply.
- */
-s64 signed_divide64(u64 n, u64 d) {
+s64 signed_divide64(s64 n, s64 d) {
     DIu nn, dd;
     u32 d1, d0, n1, n0;
     u32 q0, q1, b, bm;
     DIu ww;
+    s32 sign;
+    u64 un, ud;
     u32 temp;
     u32 n2;
     u32 n2_b2;
 
-    nn.ll = n;
-    dd.ll = d;
+    sign = 0;
+    if (n < 0) {
+        n = -n;
+        sign = -1;
+    }
+    if (d < 0) {
+        d = -d;
+        sign = ~sign;
+    }
+    nn.ll = (u64)n;
+    dd.ll = (u64)d;
     d0 = dd.s.low;
     n0 = nn.s.low;
     n1 = nn.s.high;
@@ -132,7 +137,8 @@ s64 signed_divide64(u64 n, u64 d) {
         do { ww.s.low = q0; } while (0);
     }
     ww.s.high = q1;
+    if (sign != 0) {
+        ww.ll = -ww.ll;
+    }
     return (s64)ww.ll;
 }
-
-

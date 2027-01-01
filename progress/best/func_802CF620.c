@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -41,7 +41,7 @@ void stream_lighting_and_fade_data(s32); /* matched callee */
 s32 stream_read_packed_bytes(u8 *); /* matched callee */
 M2C_UNK debug_trace_stub(M2C_UNK *, s32, s32);      /* extern */
 M2C_UNK stream_read_s16(s32);                       /* extern */
-s32 stream_read_u32();                /* extern */
+s32 stream_read_u32(s32, ...);
 M2C_UNK stream_seek_to();  /* extern */
 extern M2C_UNK D_00218880;
 extern f32 D_8002D330;
@@ -55,7 +55,12 @@ extern s32 gCurrentLevel;
 extern s32 gHighestModelEntryIndex;
 extern s32 gLevelId;
 extern s32 gLevelStream;
-extern M2C_UNK gLevels;
+typedef struct {
+    char pad0[0x30];
+    u8 m30;
+    char pad31[3];
+} Rec_gLevels;
+extern Rec_gLevels gLevels[];
 extern s32 gLightColorCount;
 extern s32 gModelEntries;
 extern void **gObjectList;
@@ -141,7 +146,7 @@ typedef struct {
     s32 m64;
     s32 m68;
     s32 m6C;
-    s8 m70;
+    u8 m70;
     char pad71[0xF];
     s32 m80;
 } Rec_func_802CF620_gActiveObject;
@@ -192,7 +197,6 @@ void func_802CF620(void *arg0) {
     s32 temp_s0_12;
     s32 temp_s0_13;
     s32 temp_s0_14;
-    s32 temp_s0_15;
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 temp_s0_4;
@@ -230,6 +234,7 @@ void func_802CF620(void *arg0) {
     void *temp_a0;
     void *temp_a3;
     void *temp_v1;
+    Rec_func_802CF620_D_8007BF00 *temp_p;
 
     rebuild_gamma_lut();
     D_8005E9C0 = 0;
@@ -254,27 +259,26 @@ void func_802CF620(void *arg0) {
         stream_read_u32(gLevelStream);
         stream_read_u32(gLevelStream);
         stream_read_u32(gLevelStream);
-        temp_s4 = temp_s2 * 0x12;
+        temp_s6_2 = temp_s6 * 0x10;
         temp_s0_2 = stream_read_u32(gLevelStream);
         temp_fp = stream_read_u32(gLevelStream);
         stream_read_u32(gLevelStream);
         stream_read_u32(gLevelStream);
-        temp_s6_2 = temp_s6 * 0x10;
         stream_read_u32(gLevelStream);
         sp2C = stream_read_u32(gLevelStream);
         sp30 = stream_read_u32(gLevelStream);
         sp24 = stream_read_u32(gLevelStream);
         sp28 = stream_read_u32(gLevelStream);
         temp_v0_2 = stream_read_u32(gLevelStream);
-        temp_s3 = temp_s1 * 6;
+        temp_s4 = temp_s2 * 0x12;
         D_800458E0 = temp_s0_2 + 0x1E;
         sp3C = temp_v0_2;
+        temp_s3 = temp_s1 * 6;
         D_8007BEF8.m0 = mem_block_alloc_zeroed(temp_s3, 2, 0);
-        temp_v0_3 = mem_block_alloc_zeroed(temp_s4, 2, 0);
         sp40 = temp_s6_2;
-        D_8007BF00.m0 = temp_v0_3;
-        temp_s0_3 = temp_s5 * 6;
+        D_8007BF00.m0 = mem_block_alloc_zeroed(temp_s4, 2, 0);
         D_8007BF08.m0 = mem_block_alloc_zeroed(temp_s6_2, 2, 0);
+        temp_s0_3 = temp_s5 * 6;
         D_8007BF10.m0 = mem_block_alloc_zeroed(temp_s0_3, 2, 0);
         D_8007BF18.m0 = mem_block_alloc_zeroed(D_800458E0 * 0x5C, 2, 0);
         D_8007BF20.m0 = mem_block_alloc_zeroed(temp_fp, 2, 0);
@@ -286,7 +290,8 @@ void func_802CF620(void *arg0) {
         sp48 = temp_t0_2;
         D_8007BF30.m0 = mem_block_alloc_zeroed(temp_t0_2, 2, 0);
         D_8007BEF8.m4 = mem_block_alloc_zeroed(temp_s3, 2, 0);
-        D_8007BF00.m4 = mem_block_alloc_zeroed(temp_s4, 2, 0);
+        temp_p = &D_8007BF00;
+        temp_p->m4 = mem_block_alloc_zeroed(temp_s4, 2, 0);
         D_8007BF08.m4 = mem_block_alloc_zeroed(sp40, 2, 0);
         D_8007BF10.m4 = mem_block_alloc_zeroed(temp_s0_3, 2, 0);
         D_8007BF18.m4 = mem_block_alloc_zeroed(D_800458E0 * 0x5C, 2, 0);
@@ -297,14 +302,8 @@ void func_802CF620(void *arg0) {
         temp_v0_4 = mem_block_alloc_zeroed(temp_s0_4, 2, 0);
         gModelEntries = temp_v0_4;
         set_mem((s8 *) temp_v0_4, 0, temp_s0_4);
-        var_v1 = 0;
-        if (sp3C != 0) {
-            var_a0 = 0;
-            do {
-                var_v1 += 1;
-                M2C_FIELD((var_a0 + gModelEntries), s8 *, 0x1C) = -1;
-                var_a0 += 0x28;
-            } while (var_v1 < (u32) sp3C);
+        for (var_v1 = 0; var_v1 < (u32) sp3C; var_v1++) {
+            ((s8 *) gModelEntries)[var_v1 * 0x28 + 0x1C] = -1;
         }
         if (sp2C != 0) {
             sp34 = mem_block_alloc_zeroed(sp2C, 2, 0);
@@ -316,267 +315,247 @@ void func_802CF620(void *arg0) {
         } else {
             sp38 = 0;
         }
-loop_11:
-        if (stream_get_saved_pos((void *) gLevelStream) < sp18) {
+        while (stream_get_saved_pos((void *) gLevelStream) < sp18) {
             temp_v0_5 = stream_read_u32(gLevelStream);
-            if (temp_v0_5 != 0x53465821) {
-                if (temp_v0_5 <= 0x53465821) {
-                    if (temp_v0_5 != 0x48414C4F) {
-                        if (temp_v0_5 <= 0x48414C4F) {
-                            if (temp_v0_5 != 0x414E5458) {
-                                goto block_95;
-                            }
+            switch (temp_v0_5) {
+            case 0x53435452:
+                D_8005E9C0 += 1;
+                temp_s6_3 = stream_read_u32(gLevelStream);
+                temp_s0_5 = stream_read_u32(gLevelStream);
+                debug_trace_stub(&D_00218880, temp_s6_3, sp3C - 1);
+                gActiveObject = alloc_object();
+                gCurrentLevel = mem_block_alloc_zeroed(0x34, 2, 0);
+                temp_v0_6 = mem_block_alloc_zeroed(0x54, 2, 0);
+                temp_s0_7 = temp_s6_3 * 0x28;
+                gActiveModel = temp_v0_6;
+                temp_a0 = temp_s0_7 + gModelEntries;
+                (((Rec_func_802CF620_temp_a0 *) temp_a0)->m20) = temp_v0_6;
+                (((Rec_func_802CF620_temp_a0 *) temp_a0)->m24) = (s32) gCurrentLevel;
+                (((Rec_func_802CF620_temp_a0 *) temp_a0)->m1C) = -1;
+                (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3E) = 0;
+                temp_a1 = temp_s0_7;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m6C) = (s32) gCurrentLevel;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m64) = (s32) gActiveModel;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m24) = (f32) stream_read_u32(gLevelStream);
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m28) = (f32) stream_read_u32(gLevelStream);
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m2C) = (f32) stream_read_u32(gLevelStream);
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m18) = 0;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m1C) = 0;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m20) = 0;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m80) = (s32) gTextureEntries;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m68) = 0;
+                (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m70) = 255;
+                copy_matrix_3x4(&D_8002D330, (f32 *) (gActiveObject + 0x34));
+                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m0) = temp_s6_3;
+                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m10) = 0;
+                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m18) = 0;
+                (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3C) = 5;
+                sp20 = insert_new_object_node(sp20, (s32) gActiveObject, 0, 0, 0x80);
+                sp1C = (stream_get_saved_pos((void *) gLevelStream) + temp_s0_5) - 0x10;
+                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) = 0;
+                while (stream_get_saved_pos((void *) gLevelStream) < sp1C) {
+                    temp_v0_8 = stream_read_u32(gLevelStream);
+                    switch (temp_v0_8) {
+                    case 0x56455254:
+                        temp_s0_13 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m32) = temp_s0_13;
+                        temp_s0_13 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 8) = stream_get_saved_pos((void *) gLevelStream);
+                        stream_seek_to(gLevelStream, temp_s0_13 - 4, 1);
+                        break;
+                    case 0x46414345:
+                        temp_s0_5 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m30) = temp_s0_5;
+                        temp_s0_5 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0xC) = stream_get_saved_pos((void *) gLevelStream);
+                        stream_seek_to(gLevelStream, temp_s0_5 - 4, 1);
+                        break;
+                    case 0x55564E56:
+                        temp_v0_13 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m36) = temp_v0_13;
+                        temp_v0_13 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0) = stream_get_saved_pos(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s8 *, 0x1D) = 0;
+                        stream_seek_to(gLevelStream, temp_v0_13 - 4, 1);
+                        break;
+                    case 0x55564E4E:
+                        temp_v0_12 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m36) = temp_v0_12;
+                        temp_v0_12 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0) = stream_get_saved_pos(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s8 *, 0x1D) = 1;
+                        stream_seek_to(gLevelStream, temp_v0_12 - 4, 1);
+                        break;
+                    case 0x55565F43:
+                        temp_s0_11 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m38) = temp_s0_11;
+                        temp_s0_11 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x14) = stream_get_saved_pos((void *) gLevelStream);
+                        stream_seek_to(gLevelStream, temp_s0_11 - 4, 1);
+                        break;
+                    case 0x564E5F43:
+                        if (!(gLevels[gLevelId].m30 & 1)) {
+                            s32 temp_vn;
+                            temp_vn = stream_read_u32(gLevelStream);
+                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3A) = temp_vn;
+                            temp_vn = stream_read_u32(gLevelStream);
+                            M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x18) = stream_get_saved_pos((void *) gLevelStream);
+                            stream_seek_to(gLevelStream, temp_vn - 4, 1);
+                        } else {
                             stream_read_u32(gLevelStream);
-                            load_palette_cycle_slots();
+                            stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                        }
+                        break;
+                    case 0x564E5F4E:
+                        if (gLevels[gLevelId].m30 & 1) {
+                            temp_s0_12 = stream_read_u32(gLevelStream);
+                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3A) = temp_s0_12;
+                            temp_s0_12 = stream_read_u32(gLevelStream);
+                            M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x18) = stream_get_saved_pos((void *) gLevelStream);
+                            stream_seek_to(gLevelStream, temp_s0_12 - 4, 1);
                         } else {
-                            if (temp_v0_5 != 0x53435452) {
-                                goto block_95;
-                            }
-                            D_8005E9C0 += 1;
-                            temp_s6_3 = stream_read_u32(gLevelStream);
-                            temp_s0_5 = stream_read_u32(gLevelStream);
-                            debug_trace_stub(&D_00218880, temp_s6_3, sp3C - 1);
-                            gActiveObject = alloc_object();
-                            gCurrentLevel = mem_block_alloc_zeroed(0x34, 2, 0);
-                            temp_v0_6 = mem_block_alloc_zeroed(0x54, 2, 0);
-                            temp_a1 = temp_s6_3 * 0x28;
-                            gActiveModel = temp_v0_6;
-                            temp_a0 = temp_a1 + gModelEntries;
-                            (((Rec_func_802CF620_temp_a0 *) temp_a0)->m1C) = -1;
-                            (((Rec_func_802CF620_temp_a0 *) temp_a0)->m20) = temp_v0_6;
-                            (((Rec_func_802CF620_temp_a0 *) temp_a0)->m24) = (s32) gCurrentLevel;
-                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3E) = 0;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m6C) = (s32) gCurrentLevel;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m64) = (s32) gActiveModel;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m24) = (f32) stream_read_u32(gLevelStream, temp_a1, gActiveObject);
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m28) = (f32) stream_read_u32(gLevelStream);
-                            temp_v0_7 = stream_read_u32(gLevelStream);
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m70) = 0xFF;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m2C) = (f32) temp_v0_7;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m18) = 0;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m1C) = 0;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m20) = 0;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m80) = (s32) gTextureEntries;
-                            (((Rec_func_802CF620_gActiveObject *) gActiveObject)->m68) = 0;
-                            copy_matrix_3x4(&D_8002D330, (f32 *) (gActiveObject + 0x34));
-                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m0) = temp_s6_3;
+                            stream_read_u32(gLevelStream);
+                            stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                        }
+                        break;
+                    case 0x434F4546:
+                        temp_s0_6 = stream_read_u32(gLevelStream);
+                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m34) = temp_s0_6;
+                        temp_s0_6 = stream_read_u32(gLevelStream);
+                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 4) = stream_get_saved_pos((void *) gLevelStream);
+                        stream_seek_to(gLevelStream, temp_s0_6 - 4, 1);
+                        break;
+                    case 0x4E56524F:
+                        if (gLevels[gLevelId].m30 & 1) {
+                            temp_s0_8 = stream_read_u32(gLevelStream);
+                            stream_read_u32(gLevelStream);
+                            stream_seek_to(gLevelStream, temp_s0_8 - 4, 1);
+                        } else {
+                            stream_read_u32(gLevelStream);
+                            stream_read_u32(gLevelStream);
+                            stream_lighting_and_fade_data(temp_s6_3);
+                        }
+                        break;
+                    case 0x4E4F4445:
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E) = stream_read_u32(gLevelStream);
+                        stream_read_u32(gLevelStream);
+                        temp_v0_10 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E) * 0x22, 2, 0);
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m4) = temp_v0_10;
+                        stream_level_bsp_nodes((void *) temp_v0_10, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E));
+                        break;
+                    case 0x4C454146:
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20) = stream_read_u32(gLevelStream);
+                        stream_read_u32(gLevelStream);
+                        temp_v0_11 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20) * 0x28, 2, 0);
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m8) = temp_v0_11;
+                        stream_level_records((void *) temp_v0_11, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20));
+                        break;
+                    case 0x44424F58:
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) = stream_read_u32(gLevelStream);
+                        stream_read_u32(gLevelStream);
+                        temp_v0_9 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) * 0x1C, 2, 0);
+                        (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->mC) = temp_v0_9;
+                        stream_level_dboxes((void *) temp_v0_9, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22));
+                        break;
+                    case 0x534C4954:
+                        if (gLevels[gLevelId].m30 & 1) {
+                            stream_read_s16(gLevelStream);
+                            stream_read_s16(gLevelStream);
+                            stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                        } else {
+                            M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x10) = stream_get_saved_pos((void *) gLevelStream);
+                            stream_read_s16(gLevelStream);
+                            stream_read_s16(gLevelStream);
+                            temp_a1_2 = stream_read_u32(gLevelStream) - 4;
                             (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m10) = 0;
-                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m18) = 0;
-                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3C) = 5;
-                            sp20 = insert_new_object_node(sp20, (s32) gActiveObject, 0, 0, 0x80);
-                            sp1C = (stream_get_saved_pos((void *) gLevelStream) + temp_s0_5) - 0x10;
-                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) = 0;
-loop_27:
-                            if (stream_get_saved_pos((void *) gLevelStream) < sp1C) {
-                                temp_v0_8 = stream_read_u32(gLevelStream);
-                                if (temp_v0_8 != 0x534B5931) {
-                                    if (temp_v0_8 <= 0x534B5931) {
-                                        if (temp_v0_8 != 0x4C454146) {
-                                            if (temp_v0_8 <= 0x4C454146) {
-                                                if (temp_v0_8 != 0x44424F58) {
-                                                    if (temp_v0_8 <= 0x44424F58) {
-                                                        if (temp_v0_8 != 0x434F4546) {
-                                                            goto block_84;
-                                                        }
-                                                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m34) = stream_read_u32(gLevelStream);
-                                                        temp_s0_6 = stream_read_u32(gLevelStream);
-                                                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 4) = stream_get_saved_pos((void *) gLevelStream);
-                                                        stream_seek_to(gLevelStream, temp_s0_6 - 4, 1);
-                                                    } else {
-                                                        if (temp_v0_8 != 0x46414345) {
-                                                            goto block_84;
-                                                        }
-                                                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m30) = stream_read_u32(gLevelStream);
-                                                        temp_s0_7 = stream_read_u32(gLevelStream);
-                                                        M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0xC) = stream_get_saved_pos((void *) gLevelStream);
-                                                        stream_seek_to(gLevelStream, temp_s0_7 - 4, 1);
-                                                    }
-                                                } else {
-                                                    (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) = stream_read_u32(gLevelStream);
-                                                    stream_read_u32(gLevelStream);
-                                                    temp_v0_9 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22) * 0x1C, 2, 0);
-                                                    (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->mC) = temp_v0_9;
-                                                    stream_level_dboxes((void *) temp_v0_9, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m22));
-                                                }
-                                            } else if (temp_v0_8 != 0x4E56524E) {
-                                                if (temp_v0_8 <= 0x4E56524E) {
-                                                    if (temp_v0_8 != 0x4E4F4445) {
-                                                        goto block_84;
-                                                    }
-                                                    (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E) = stream_read_u32(gLevelStream);
-                                                    stream_read_u32(gLevelStream);
-                                                    temp_v0_10 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E) * 0x22, 2, 0);
-                                                    (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m4) = temp_v0_10;
-                                                    stream_level_bsp_nodes((void *) temp_v0_10, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1E));
-                                                } else if (temp_v0_8 != 0x4E56524F) {
-                                                    if (temp_v0_8 != 0x50565332) {
-                                                        goto block_84;
-                                                    }
-                                                    stream_read_u32(gLevelStream);
-                                                    stream_read_u32(gLevelStream);
-                                                    sp34 = stream_level_record_masks(sp34);
-                                                } else {
-                                                    if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-                                                        temp_s0_8 = stream_read_u32(gLevelStream);
-                                                        stream_read_u32(gLevelStream);
-                                                        var_a1 = temp_s0_8 - 4;
-                                                        goto block_86;
-                                                    }
-                                                    goto block_82;
-                                                }
-                                            } else if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-block_82:
-                                                stream_read_u32(gLevelStream);
-                                                stream_read_u32(gLevelStream);
-                                                stream_lighting_and_fade_data(temp_s6_3);
-                                            } else {
-                                                temp_s0_9 = stream_read_u32(gLevelStream);
-                                                stream_read_u32(gLevelStream);
-                                                var_a1 = temp_s0_9 - 4;
-                                                goto block_86;
-                                            }
-                                        } else {
-                                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20) = stream_read_u32(gLevelStream);
-                                            stream_read_u32(gLevelStream);
-                                            temp_v0_11 = mem_block_alloc_zeroed((((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20) * 0x28, 2, 0);
-                                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m8) = temp_v0_11;
-                                            stream_level_records((void *) temp_v0_11, (s32) (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m20));
-                                        }
-                                    } else if (temp_v0_8 != 0x55564E56) {
-                                        if (temp_v0_8 <= 0x55564E56) {
-                                            if (temp_v0_8 != 0x534C4954) {
-                                                if (temp_v0_8 <= 0x534C4954) {
-                                                    if (temp_v0_8 != 0x534C494E) {
-                                                        goto block_84;
-                                                    }
-                                                    if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-                                                        goto block_80;
-                                                    }
-                                                    goto block_84;
-                                                }
-                                                if (temp_v0_8 != 0x55564E4E) {
-                                                    goto block_84;
-                                                }
-                                                (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m36) = stream_read_u32(gLevelStream);
-                                                temp_s0_10 = stream_read_u32(gLevelStream);
-                                                temp_v0_12 = stream_get_saved_pos((void *) gLevelStream);
-                                                temp_a3 = temp_a1 + gModelEntries;
-                                                (((Rec_func_802CF620_temp_a3 *) temp_a3)->m1D) = 1;
-                                                (((Rec_func_802CF620_temp_a3 *) temp_a3)->m0) = temp_v0_12;
-                                                stream_seek_to(gLevelStream, temp_s0_10 - 4, 1, temp_a3);
-                                            } else {
-                                                if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-                                                    stream_read_s16(gLevelStream);
-                                                    stream_read_s16(gLevelStream);
-                                                    goto block_85;
-                                                }
-block_80:
-                                                M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x10) = stream_get_saved_pos((void *) gLevelStream);
-                                                stream_read_s16(gLevelStream);
-                                                stream_read_s16(gLevelStream);
-                                                temp_a1_2 = stream_read_u32(gLevelStream) - 4;
-                                                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m10) = 0;
-                                                (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1C) = 0;
-                                                stream_seek_to(gLevelStream, temp_a1_2, 1);
-                                            }
-                                        } else if (temp_v0_8 != 0x56455254) {
-                                            if (temp_v0_8 <= 0x56455254) {
-                                                if (temp_v0_8 != 0x55565F43) {
-                                                    goto block_84;
-                                                }
-                                                (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m38) = stream_read_u32(gLevelStream);
-                                                temp_s0_11 = stream_read_u32(gLevelStream);
-                                                M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x14) = stream_get_saved_pos((void *) gLevelStream);
-                                                stream_seek_to(gLevelStream, temp_s0_11 - 4, 1);
-                                            } else {
-                                                if (temp_v0_8 != 0x564E5F43) {
-                                                    if (temp_v0_8 != 0x564E5F4E) {
-                                                        goto block_84;
-                                                    }
-                                                    if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-                                                        goto block_68;
-                                                    }
-                                                    goto block_84;
-                                                }
-                                                if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-block_84:
-                                                    stream_read_u32(gLevelStream);
-block_85:
-                                                    var_a1 = stream_read_u32(gLevelStream) - 4;
-block_86:
-                                                    stream_seek_to(gLevelStream, var_a1, 1);
-                                                } else {
-block_68:
-                                                    (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m3A) = stream_read_u32(gLevelStream);
-                                                    temp_s0_12 = stream_read_u32(gLevelStream);
-                                                    M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x18) = stream_get_saved_pos((void *) gLevelStream);
-                                                    stream_seek_to(gLevelStream, temp_s0_12 - 4, 1);
-                                                }
-                                            }
-                                        } else {
-                                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m32) = stream_read_u32(gLevelStream);
-                                            temp_s0_13 = stream_read_u32(gLevelStream);
-                                            M2C_FIELD((temp_a1 + gModelEntries), s32 *, 8) = stream_get_saved_pos((void *) gLevelStream);
-                                            stream_seek_to(gLevelStream, temp_s0_13 - 4, 1);
-                                        }
-                                    } else {
-                                        (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m36) = stream_read_u32(gLevelStream);
-                                        temp_s0_14 = stream_read_u32(gLevelStream);
-                                        temp_v0_13 = stream_get_saved_pos((void *) gLevelStream);
-                                        temp_v1 = temp_a1 + gModelEntries;
-                                        (((Rec_func_802CF620_temp_v1 *) temp_v1)->m1D) = 0;
-                                        (((Rec_func_802CF620_temp_v1 *) temp_v1)->m0) = temp_v0_13;
-                                        stream_seek_to(gLevelStream, temp_s0_14 - 4, 1);
-                                    }
-                                } else {
-                                    stream_read_u32(gLevelStream);
-                                    stream_read_u32(gLevelStream);
-                                    sp38 = stream_read_packed_bytes((u8 *) sp38);
-                                }
-                                goto loop_27;
-                            }
-                            allocate_level_entry_masks();
-                            allocate_level_mask_buffer();
-                            (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m12) = 0;
+                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1C) = 0;
+                            stream_seek_to(gLevelStream, temp_a1_2, 1);
                         }
-                    } else {
-                        temp_s0_15 = stream_read_u32(gLevelStream);
+                        break;
+                    case 0x50565332:
                         stream_read_u32(gLevelStream);
-                        load_light_color_table(gLevelStream, (u32) temp_s0_15);
-                    }
-                } else if (temp_v0_5 != 0x53545854) {
-                    if (temp_v0_5 <= 0x53545854) {
-                        if (temp_v0_5 != 0x534E4453) {
-
+                        stream_read_u32(gLevelStream);
+                        sp34 = stream_level_record_masks(sp34);
+                        break;
+                    case 0x534B5931:
+                        stream_read_u32(gLevelStream);
+                        stream_read_u32(gLevelStream);
+                        sp38 = stream_read_packed_bytes((u8 *) sp38);
+                        break;
+                    case 0x534C494E:
+                        if (gLevels[gLevelId].m30 & 1) {
+                            M2C_FIELD((temp_a1 + gModelEntries), s32 *, 0x10) = stream_get_saved_pos((void *) gLevelStream);
+                            stream_read_s16(gLevelStream);
+                            stream_read_s16(gLevelStream);
+                            temp_a1_2 = stream_read_u32(gLevelStream) - 4;
+                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m10) = 0;
+                            (((Rec_func_802CF620_gCurrentLevel *) gCurrentLevel)->m1C) = 0;
+                            stream_seek_to(gLevelStream, temp_a1_2, 1);
                         } else {
-                            gSoundPointsOffset = stream_get_saved_pos((void *) gLevelStream);
+                            stream_read_u32(gLevelStream);
+                            stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
                         }
-                        goto block_96;
-                    }
-                    if (temp_v0_5 != 0x564E5F4E) {
-                        goto block_95;
-                    }
-                    if (M2C_FIELD(((gLevelId * 0x34) + &gLevels), u8 *, 0x30) & 1) {
-                        stream_read_u32(gLevelStream);
-                        stream_read_u32(gLevelStream);
-                        stream_fill_color24_records(gShadeTable, D_8005E9DC);
-                    } else {
-block_95:
-block_96:
+                        break;
+                    case 0x4E56524E:
+                        if (gLevels[gLevelId].m30 & 1) {
+                            stream_read_u32(gLevelStream);
+                            stream_read_u32(gLevelStream);
+                            stream_lighting_and_fade_data(temp_s6_3);
+                        } else {
+                            temp_s0_9 = stream_read_u32(gLevelStream);
+                            stream_read_u32(gLevelStream);
+                            stream_seek_to(gLevelStream, temp_s0_9 - 4, 1);
+                        }
+                        break;
+                    default:
                         stream_read_u32(gLevelStream);
                         stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                        break;
                     }
+                }
+                allocate_level_entry_masks();
+                allocate_level_mask_buffer();
+                (((Rec_func_802CF620_gActiveModel *) gActiveModel)->m12) = 0;
+                break;
+            case 0x414E5458:
+                stream_read_u32(gLevelStream);
+                load_palette_cycle_slots();
+                break;
+            case 0x564E5F4E:
+                if (gLevels[gLevelId].m30 & 1) {
+                    stream_read_u32(gLevelStream);
+                    stream_read_u32(gLevelStream);
+                    stream_fill_color24_records(gShadeTable, D_8005E9DC);
                 } else {
                     stream_read_u32(gLevelStream);
-                    stream_read_u32(gLevelStream);
-                    load_texture_animation_modes(gLevelStream);
+                    stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
                 }
-            } else {
+                break;
+            case 0x53465821:
                 stream_read_u32(gLevelStream);
                 stream_read_u32(gLevelStream);
                 read_stream_bytes((s32) &gContactCategoryTable, 0x100, 1, gLevelStream);
+                break;
+            case 0x48414C4F:
+                temp_a1 = stream_read_u32(gLevelStream);
+                stream_read_u32(gLevelStream);
+                load_light_color_table(gLevelStream, (u32) temp_a1);
+                break;
+            case 0x534E4453:
+                gSoundPointsOffset = stream_get_saved_pos((void *) gLevelStream);
+                stream_read_u32(gLevelStream);
+                stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                break;
+            case 0x53545854:
+                stream_read_u32(gLevelStream);
+                stream_read_u32(gLevelStream);
+                load_texture_animation_modes(gLevelStream);
+                break;
+            default:
+                stream_read_u32(gLevelStream);
+                stream_seek_to(gLevelStream, stream_read_u32(gLevelStream) - 4, 1);
+                break;
             }
-            goto loop_11;
         }
     }
     gHighestModelEntryIndex = sp3C - 1;

@@ -25,7 +25,7 @@ void commit_actor_attack(s32); /* matched callee */
 void copy_body_position_to_actor(void); /* matched callee */
 s32 flag_is_set(s32); /* matched callee */
 s32 force_play_actor_anim(s32, s32); /* matched callee */
-void forward_actor_sound_command(void); /* matched callee */
+void forward_actor_sound_command(s32, s32, s32); /* matched callee */
 f32 get_actor_yaw_difference(void); /* matched callee */
 int get_state_value(int); /* matched callee */
 s32 play_actor_anim(s32, s32); /* matched callee */
@@ -39,31 +39,29 @@ s32 refresh_actor_line_of_sight_if_due(void); /* matched callee */
 void refresh_body_variant(s32); /* matched callee */
 void reset_actor_action_state(void); /* matched callee */
 void send_audio_sound_request(s32, s16, s32, s32); /* matched callee */
-M2C_UNK noop_player_state_transition_hook(); /* extern */
-M2C_UNK set_actor_state(); /* extern */
+void noop_player_state_transition_hook(s32); /* extern */
+void set_actor_state(u8); /* extern */
 M2C_UNK set_flag(M2C_UNK);                          /* extern */
 M2C_UNK set_mem(M2C_UNK *, M2C_UNK, M2C_UNK);       /* extern */
 s32 set_state_if_anim_done(M2C_UNK);                /* extern */
 M2C_UNK set_state_if_anim_done_with_weapon_init(M2C_UNK); /* extern */
 M2C_UNK spawn_object(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK trace_and_record_floor_height();            /* extern */
-f32 trace_floor_height(f32, f32, f32, s32);         /* extern */
+f32 trace_floor_height(s32, s32, s32); /* extern */
 s32 trace_player_to_camera_los();                   /* extern */
 M2C_UNK transform_motion_point(void *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-s32 try_commit_actor_attack(M2C_UNK, M2C_UNK);      /* extern */
+s32 try_commit_actor_attack(s32); /* extern */
 M2C_UNK try_play_actor_anim_pair(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 try_record_actor_aim();  /* extern */
-M2C_UNK try_start_actor_attack(f32, M2C_UNK *, M2C_UNK); /* extern */
+s32 try_record_actor_aim(s8, f32); /* extern */
+s32 try_start_actor_attack(f32, s32); /* extern */
 M2C_UNK turn_body_toward_actor_yaw(M2C_UNK);        /* extern */
 M2C_UNK turn_body_yaw(f32);                         /* extern */
 M2C_UNK update_actor_airborne_flag();               /* extern */
 M2C_UNK update_actor_attack_or_move_to_goal_node(M2C_UNK); /* extern */
 M2C_UNK update_actor_lunge_attack_step();           /* extern */
-M2C_UNK update_object_rotation_matrix(); /* extern */
+void update_object_rotation_matrix(s32); /* extern */
 M2C_UNK update_weapon_model_blink(M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_203D80;
-extern M2C_UNK D_209890;
-extern M2C_UNK D_212078;
 extern M2C_UNK D_800355B0;
 extern s32 D_800458F0;
 extern s8 D_8007AFE2;
@@ -168,12 +166,26 @@ typedef struct {
     char pad0[0x1C];
     u16 m1C;
 } Rec_func_80289A40_temp_v1_3;
+typedef struct {
+    char pad0[8];
+    s16 m8;
+    char padA[0x2A];
+} LevelEntry_80289A40;
+extern LevelEntry_80289A40 gLevels[];
+typedef struct {
+    char pad0[0x1C];
+    f32 m1C;
+    char pad20[0xC];
+    f32 m2C;
+    char pad30[4];
+    f32 m34;
+    char pad38[0x34];
+} WeaponEntry_80289A40;
+extern WeaponEntry_80289A40 gWeaponInfo[];
 
 void func_80289A40(void) {
-    M2C_UNK sp18;
-    M2C_UNK sp28;
-    M2C_UNK **var_a0;
-    M2C_UNK *temp_v1_2;
+    f32 sp18[3];
+    f32 sp28[3];
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fs0_3;
@@ -192,14 +204,9 @@ void func_80289A40(void) {
     f32 temp_fv0f_4;
     f32 var_fv0f;
     s16 temp_v0;
-    s16 var_a0_2;
-    s16 var_a0_3;
-    s32 *var_v0_2;
     s32 temp_v0_5;
     s32 var_s0;
-    s32 var_v1;
-    u32 temp_ret;
-    u8 *var_v0;
+    s32 temp_ret;
     u8 temp_v0_2;
     u8 temp_v0_3;
     u8 temp_v0_4;
@@ -224,9 +231,7 @@ void func_80289A40(void) {
             temp_v0 = (u16) M2C_FIELD(&gAreaEntrySlotIds, s16 *, 0) - 1;
             switch (temp_v0) {                      /* switch 1 */
             case 0:                                 /* switch 1 */
-                var_v0 = &gAreaEntrySlotClaimedFlags;
-                if (M2C_FIELD(((gLevelId * 0x34) + &D_209890), s16 *, 8) == 0) {
-                    var_v0 = &gAreaEntrySlotClaimedFlags;
+                if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0x67) == 0) {
                         gAreaEntrySlotClaimedFlags = 1;
                         send_audio_sound_request(0, 0xB, 1, 0x7F);
@@ -234,10 +239,12 @@ void func_80289A40(void) {
                         force_play_actor_anim(3, 0);
                         (((Rec_func_80289A40_gBody *) gBody)->m28) = (f32) ((((Rec_func_80289A40_gBody *) gBody)->m28) - *(f32 *)0x2151D8);
                         reset_actor_action_state();
-                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80 & 0xFFFDFFFF);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) M2C_FIELD((((((Rec_func_80289A40_gActor *) gActor)->m40) * 0x6C) + &D_212078), f32 *, 0x34);
+                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
+                        temp_fv0_9 = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
+                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFFFDFFFF);
+                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0_9;
                         temp_fs0 = (((Rec_func_80289A40_gBody *) gBody)->m28);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB0) = trace_floor_height((((Rec_func_80289A40_gBody *) gBody)->m24), (((Rec_func_80289A40_gBody *) gBody)->m28), (((Rec_func_80289A40_gBody *) gBody)->m2C), -0x20001);
+                        (((Rec_func_80289A40_gActor *) gActor)->mB0) = trace_floor_height(*(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m24), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m28), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m2C));
                         set_actor_state(0x14);
                         (((Rec_func_80289A40_gBody *) gBody)->m28) = temp_fs0;
                         goto block_23;
@@ -245,9 +252,7 @@ void func_80289A40(void) {
                 }
                 break;
             case 1:                                 /* switch 1 */
-                var_v0 = &gAreaEntrySlotClaimedFlags;
-                if (M2C_FIELD(((gLevelId * 0x34) + &D_209890), s16 *, 8) == 0) {
-                    var_v0 = &gAreaEntrySlotClaimedFlags;
+                if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0x68) == 0) {
                         send_audio_sound_request(0, 0xB, 1, 0x7F);
                         gAreaEntrySlotClaimedFlags = 1;
@@ -255,10 +260,11 @@ void func_80289A40(void) {
                         set_flag(0x68);
                         force_play_actor_anim(3, 0);
                         (((Rec_func_80289A40_gBody *) gBody)->m28) = (f32) ((((Rec_func_80289A40_gBody *) gBody)->m28) - *(f32 *)0x2151DC);
-                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80 & 0xFFFDFFFF);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) M2C_FIELD((((((Rec_func_80289A40_gActor *) gActor)->m40) * 0x6C) + &D_212078), f32 *, 0x34);
+                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
+                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
+                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFFFDFFFF);
                         temp_fs0_2 = (((Rec_func_80289A40_gBody *) gBody)->m28);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB0) = trace_floor_height((((Rec_func_80289A40_gBody *) gBody)->m24), (((Rec_func_80289A40_gBody *) gBody)->m28), (((Rec_func_80289A40_gBody *) gBody)->m2C), gBody);
+                        (((Rec_func_80289A40_gActor *) gActor)->mB0) = trace_floor_height(*(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m24), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m28), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m2C));
                         set_actor_state(0x14);
                         (((Rec_func_80289A40_gBody *) gBody)->m28) = temp_fs0_2;
                         goto block_23;
@@ -266,11 +272,8 @@ void func_80289A40(void) {
                 }
                 break;
             case 2:                                 /* switch 1 */
-                var_v0 = &gAreaEntrySlotClaimedFlags;
-                if (M2C_FIELD(((gLevelId * 0x34) + &D_209890), s16 *, 8) == 0) {
-                    var_v0 = &gAreaEntrySlotClaimedFlags;
+                if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0xA7) != 0) {
-                        var_v0 = &gAreaEntrySlotClaimedFlags;
                         if (flag_is_set(0x69) == 0) {
                             gAreaEntrySlotClaimedFlags = 1;
                             reset_actor_action_state();
@@ -278,47 +281,37 @@ void func_80289A40(void) {
                             turn_body_yaw(*(f32 *)0x2151E4);
                             send_audio_sound_request(0, 0xB, 1, 0x7F);
                             set_flag(0x69);
-                            temp_v0_2 = (((Rec_func_80289A40_gActor *) gActor)->m40);
-                            (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) M2C_FIELD(((temp_v0_2 * 0x6C) + &D_212078), f32 *, 0x34);
-                            (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) M2C_FIELD(((temp_v0_2 * 0x6C) + &D_212078), f32 *, 0x1C);
-                            set_actor_state(1, &D_212078, gActor);
-                            var_v0 = (u8 *)0x80050000;
+                            (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
+                            (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m1C;
+                            set_actor_state(1);
                         }
                     }
                 }
                 break;
             case 3:                                 /* switch 1 */
-                var_v0 = &gAreaEntrySlotClaimedFlags;
-                if (M2C_FIELD(((gLevelId * 0x34) + &D_209890), s16 *, 8) == 0) {
-                    var_v0 = &gAreaEntrySlotClaimedFlags;
+                if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0x6A) == 0) {
                         set_flag(0x6A);
                         gAreaEntrySlotClaimedFlags = 1;
                         (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x10);
                         send_audio_sound_request(0, 0xB, 1, 0x7F);
                         reset_actor_action_state();
-                        temp_v0_3 = (((Rec_func_80289A40_gActor *) gActor)->m40);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) M2C_FIELD(((temp_v0_3 * 0x6C) + &D_212078), f32 *, 0x1C);
-                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) M2C_FIELD(((temp_v0_3 * 0x6C) + &D_212078), f32 *, 0x34);
-block_22:
-                        set_actor_state(1);
-                        noop_player_state_transition_hook(-1);
-                        goto block_23;
+                        (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m1C;
+                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
+                        goto block_22;
                     }
                 }
                 break;
             case 4:                                 /* switch 1 */
-                var_v0 = &gAreaEntrySlotClaimedFlags;
                 if (flag_is_set(0x6B) == 0) {
                     set_flag(0x6B);
                     gAreaEntrySlotClaimedFlags = 1;
                     reset_actor_action_state();
                     send_audio_sound_request(0, 0xB, 1, 0x7F);
                     set_actor_state(1);
-                    temp_v0_4 = (((Rec_func_80289A40_gActor *) gActor)->m40);
-                    (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) M2C_FIELD(((temp_v0_4 * 0x6C) + &D_212078), f32 *, 0x1C);
-                    (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) M2C_FIELD(((temp_v0_4 * 0x6C) + &D_212078), f32 *, 0x34);
-                    noop_player_state_transition_hook(-1, &D_212078, gActor);
+                    (((Rec_func_80289A40_gActor *) gActor)->mB8) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m1C;
+                    (((Rec_func_80289A40_gActor *) gActor)->mB4) = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
+                    noop_player_state_transition_hook(-1);
                     (((Rec_func_80289A40_gActor *) gActor)->mC0) = *(f32 *)(f32 *)0x2151E8;
                     (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x10);
                     goto block_23;
@@ -329,12 +322,16 @@ block_22:
                 gAreaEntrySlotClaimedFlags = 1;
                 send_audio_sound_request(0, 0xB, 1, 0x7F);
                 goto block_22;
+block_22:
+                set_actor_state(1);
+                noop_player_state_transition_hook(-1);
+                goto block_23;
             }
         } else {
 block_23:
-            var_v0 = &gAreaEntrySlotClaimedFlags;
+            ;
         }
-        if (*var_v0 == 0) {
+        if (gAreaEntrySlotClaimedFlags == 0) {
             D_8004E058.m4 = *(f32 *)(f32 *)0x2151EC;
             (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x10);
             return;
@@ -382,7 +379,7 @@ block_26:
             if (temp_fv0_2 < 0.0f) {
                 temp_ret = random_next();
                 (((Rec_func_80289A40_gActor *) gActor)->mC4) = (f32) ((temp_ret % 200) + 0xC8);
-                noop_player_state_transition_hook(-1, (M2C_UNK *) (temp_ret / 200));
+                noop_player_state_transition_hook(-1);
             }
         }
         temp_fv0f = (((Rec_func_80289A40_gBody *) gBody)->m24) - gCamera.m24;
@@ -418,20 +415,19 @@ block_26:
                     set_actor_state(0x16);
                 }
             }
-            try_start_actor_attack(M2C_FIELD((((((Rec_func_80289A40_gActor *) gActor)->m40) * 0x6C) + &D_212078), f32 *, 0x2C), &D_212078, 2);
+            try_start_actor_attack(gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m2C, 2);
             return;
         case 2:                                     /* switch 2 */
             (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFFFF7FFF);
-            if ((try_commit_actor_attack(6, 0xFFFF7FFF) & 0xFF) == 1) {
+            if ((try_commit_actor_attack(6) & 0xFF) == 1) {
                 noop_player_state_transition_hook(-1);
             } else {
                 advance_actor_to_target_node(4);
                 play_actor_anim(0xD, 0x7D);
             }
+            goto block_123;
         default:                                    /* switch 2 */
-block_123:
-            accumulate_actor_velocity_and_move();
-            break;
+            goto block_123;
         case 4:                                     /* switch 2 */
             update_actor_attack_or_move_to_goal_node(5);
             goto block_123;
@@ -444,7 +440,7 @@ block_123:
             if ((((Rec_func_80289A40_gActor *) gActor)->m3C) != 3) {
                 goto block_123;
             }
-            break;
+            return;
         case 6:                                     /* switch 2 */
             turn_body_toward_actor_yaw(0xA);
             if ((((Rec_func_80289A40_gActor *) gActor)->m3B) == 0xA) {
@@ -455,14 +451,13 @@ block_123:
             return;
         case 10:                                    /* switch 2 */
             if ((u8) (((Rec_func_80289A40_gActor *) gActor)->m38) < 6U) {
-                if ((trace_player_to_camera_los() & 0xFF) != 1) {
-                    var_a0 = (M2C_UNK **)0x80080000;
-                    if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) != 1) {
-                        goto block_85;
-                    }
+                if ((trace_player_to_camera_los() & 0xFF) == 1) {
+                    goto block_88;
+                }
+                if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) == 1) {
                     goto block_123;
                 }
-                goto block_88;
+                goto block_85;
             }
             if (((D_8004EC88.m0 == gBody) || (D_8004EC88.m4 == gBody)) && (gInputHeld & 0x01800020)) {
                 var_fv0f = (((Rec_func_80289A40_gActor *) gActor)->m84) + *(f32 *)0x215258;
@@ -476,45 +471,38 @@ block_123:
                 temp_fv0_7 = *(f32 *)0x215264;
                 (((Rec_func_80289A40_gBody *) gBody)->m1C) = var_fv0f;
                 if (!(temp_fv0_7 <= var_fv0f)) {
-                    var_v1 = (s32) var_fv0f;
-                    var_v0_2 = (s32 *)0x80070000;
+                    (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) (s32) var_fv0f;
                 } else {
-                    var_v1 = (s32) (var_fv0f - temp_fv0_7) | 0x80000000;
-                    var_v0_2 = &gBody;
+                    (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) ((s32) (var_fv0f - temp_fv0_7) | 0x80000000);
                 }
-                (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) var_v1;
-                update_object_rotation_matrix(*var_v0_2, gActor, gActor);
-                var_a0 = (M2C_UNK **)0x80080000;
+                update_object_rotation_matrix(gBody);
                 goto block_85;
             }
-            var_a0 = &gActor;
-            if ((try_record_actor_aim(2, temp_fs0_3, gActor) & 0xFF) != 1) {
+            if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) == 1) {
+                goto block_123;
+            }
 block_85:
-                M2C_FIELD(*var_a0, s8 *, 0x54) = 0xA;
-                temp_v1_2 = *var_a0;
-                temp_fv0f_4 = (((Rec_func_80289A40_temp_v1_2 *) temp_v1_2)->mB8);
-                if (temp_fv0f_4 > 0.0f) {
-                    temp_fv0_8 = temp_fv0f_4 - (f32) gFrameCounters.m4;
-                    (((Rec_func_80289A40_temp_v1_2 *) temp_v1_2)->mB8) = temp_fv0_8;
-                    if (temp_fv0_8 <= 0.0f) {
-                        (((Rec_func_80289A40_temp_v1_2 *) temp_v1_2)->mB8) = 0.0f;
+            (((Rec_func_80289A40_gActor *) gActor)->m54) = 0xA;
+            temp_fv0f_4 = (((Rec_func_80289A40_gActor *) gActor)->mB8);
+            if (temp_fv0f_4 > 0.0f) {
+                temp_fv0_8 = temp_fv0f_4 - (f32) gFrameCounters.m4;
+                (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0_8;
+                if (temp_fv0_8 <= 0.0f) {
+                    (((Rec_func_80289A40_gActor *) gActor)->mB8) = 0.0f;
 block_88:
-                        set_actor_state(0x16);
-                        goto block_123;
-                    }
+                    set_actor_state(0x16);
+                    goto block_123;
                 }
-                if ((((Rec_func_80289A40_gActor *) gActor)->m38) == 6) {
-                    if ((set_state_if_anim_done(2) & 0xFF) == 1) {
-                        force_play_actor_anim(0xD, 0x7D);
-                        return;
-                    }
-                } else if ((set_state_if_anim_done(0x18) & 0xFF) == 1) {
-                    (((Rec_func_80289A40_gActor *) gActor)->m14) = 0x14;
-                    force_play_actor_anim(3, 0x4B);
+            }
+            if ((((Rec_func_80289A40_gActor *) gActor)->m38) == 6) {
+                if ((set_state_if_anim_done(2) & 0xFF) == 1) {
+                    force_play_actor_anim(0xD, 0x7D);
                     return;
                 }
-            } else {
-                goto block_123;
+            } else if ((set_state_if_anim_done(0x18) & 0xFF) == 1) {
+                (((Rec_func_80289A40_gActor *) gActor)->m14) = 0x14;
+                force_play_actor_anim(3, 0x4B);
+                return;
             }
             break;
         case 24:                                    /* switch 2 */
@@ -547,12 +535,8 @@ block_88:
                 (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x2000);
             }
             try_play_actor_anim_pair(0xB, 0x14, 0xA);
-            if ((set_state_if_anim_done(0xD) & 0xFF) && (M2C_FIELD(((gLevelId * 0x34) + &D_209890), s16 *, 8) == 0)) {
-                var_a0_2 = 0x33;
-                if (random_next() & 0x10) {
-                    var_a0_2 = 0x32;
-                }
-                queue_sound(var_a0_2, 0x3F, 0x7FFF);
+            if ((set_state_if_anim_done(0xD) & 0xFF) && (gLevels[gLevelId].m8 == 0)) {
+                queue_sound((random_next() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
             goto block_123;
         case 13:                                    /* switch 2 */
@@ -568,17 +552,16 @@ block_88:
             temp_v1_3 = (((Rec_func_80289A40_gActor *) gActor)->m10C);
             (((Rec_func_80289A40_temp_v1_3 *) temp_v1_3)->m1C) = (u16) ((((Rec_func_80289A40_temp_v1_3 *) temp_v1_3)->m1C) | 0x60);
             (((Rec_func_80289A40_gBody *) gBody)->m10) = *(f32 *)(f32 *)0x215268;
-            temp_fv0_9 = (((Rec_func_80289A40_gActor *) gActor)->mB0);
-            if ((((Rec_func_80289A40_gBody *) gBody)->m28) < temp_fv0_9) {
+            if ((((Rec_func_80289A40_gBody *) gBody)->m28) < (((Rec_func_80289A40_gActor *) gActor)->mB0)) {
                 (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x20080);
-                (((Rec_func_80289A40_gBody *) gBody)->m28) = temp_fv0_9;
+                (((Rec_func_80289A40_gBody *) gBody)->m28) = (((Rec_func_80289A40_gActor *) gActor)->mB0);
                 (((Rec_func_80289A40_gBody *) gBody)->m10) = 0.0f;
                 (((Rec_func_80289A40_gActor *) gActor)->m54) = 0xA;
-                var_a0_3 = 0x111;
                 if ((((Rec_func_80289A40_gActor *) gActor)->m38) == 1) {
-                    var_a0_3 = 0x11E;
+                    play_sound(0x11E, gBody + 0x24, 0);
+                } else {
+                    play_sound(0x111, gBody + 0x24, 0);
                 }
-                play_sound(var_a0_3, gBody + 0x24, 0);
                 set_actor_state(2);
             }
             (((Rec_func_80289A40_gBody *) gBody)->mC) = 0;
@@ -591,28 +574,35 @@ block_88:
             set_state_if_anim_done(2);
             goto block_123;
         case 22:                                    /* switch 2 */
-            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x10000 | 0x01000000);
-            set_actor_state(4, gActor);
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x10000);
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x01000000);
+            set_actor_state(4);
             goto block_123;
         case 23:                                    /* switch 2 */
-            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80 & 0xF7FFFFFF & ~2);
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xF7FFFFFF);
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~2);
             noop_player_state_transition_hook(-1);
             temp_v0_5 = check_actor_effect_timer((s32) gActor, 6U);
-            if (temp_v0_5 != 1) {
-                if (temp_v0_5 != 0) {
-                    if (temp_v0_5 != 2) {
-
-                    } else {
-                        M2C_FIELD(&gAreaEntrySlotIds, s16 *, 0) = -1;
-                        gAreaEntrySlotClaimedFlags = 0;
-                        force_play_actor_anim(3, 0x64);
-                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80) | 0x10010) & ~2 & 0xF7FFFFFF);
-                    }
-                } else {
-                    forward_actor_sound_command();
-                }
+            switch (temp_v0_5) {
+            case 0:
+                forward_actor_sound_command(6, (s32) gActor, gBody);
+                break;
+            case 2:
+                M2C_FIELD(&gAreaEntrySlotIds, s16 *, 0) = -1;
+                gAreaEntrySlotClaimedFlags = 0;
+                force_play_actor_anim(3, 0x64);
+                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
+                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x10010);
+                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~2);
+                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xF7FFFFFF);
+                break;
+            default:
+                break;
             }
             goto block_123;
         }
+block_123:
+        accumulate_actor_velocity_and_move();
     }
 }

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798756139.8065321,
- "revision": 59113,
+ "saved_at": 1798780433.394373,
+ "revision": 59533,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -10899,8 +10899,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "98552:2148627704": {
    "vram": 2148627704,
@@ -10912,8 +10911,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "101936:2148631088": {
    "vram": 2148631088,
@@ -10925,8 +10923,7 @@
     "-O2",
     "-mgp32",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "95120:2148624272": {
    "vram": 2148624272,
@@ -10942,8 +10939,7 @@
     "-mhard-float",
     "-mfp64",
     "-mno-split-addresses"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "Compiler profiles are correct for the remaining bare-sqrt and unguarded-div functions; they use per-function overrides (-ffast-math or -mno-check-zero-division). Do not change or remove a function's compiler profile without an exact match or comparison evidence; \u201cprofile blocker\u201d is no longer a valid reason to stop on these. Boundary or missing jump-table functions: release with boundary/data evidence instead of burning C compiles. Do not propose setting aside a function just because its best score is high.",
@@ -10985,7 +10981,8 @@
   "When a float-to-u32 cast references an unmapped ROM 2^31 constant, use the target's absolute `f32` address and the explicit signed-conversion split. Preserve `if (!(limit <= value))` to obtain `c.le.s`/`bc1tl`; spelling `value < limit` yields `c.lt.s`/`bc1fl`. Prefer a plain cast where the pool symbol maps correctly.",
   "On Shadowman SN64, use `__builtin_sqrtf` for a single-precision hardware square root; generic `__builtin_sqrt` can promote to double/out-of-line. Keep that operation distinct from a ROM call named `sqrtf`: symbol `sqrtf` at `0x8011B7E0` is a two-float atan2-style routine, not scalar sqrt. Check caller float registers and callee body/prototype, and inspect linked assembly to confirm the hardware `sqrt.s` and ROM call separately.",
   "When jump-table bytes are missing, reconstruct an ordinary C `switch` from the assembly arms; enough labels establish the table size, and an `extern` jump-table stub is not a blocker. Then validate exact case values and default holes from ROM table bytes\u2014function-text score alone cannot prove the mapping.",
-  "SN64 GCC (2.7.2 and 2.8.1, -O2) rematerializes a single-set constant indirect callee into $at: lui $at; jalr $at; nop. It does not emit jalr of that constant's allocated GPR, and it never emits a second nop after jalr. A ROM sequence jalr $a0; nop; nop that is unique in the game is not reachable from a C indirect call; do not permute C to force that tail."
+  "SN64 GCC (2.7.2 and 2.8.1, -O2) rematerializes a single-set constant indirect callee into $at: lui $at; jalr $at; nop. It does not emit jalr of that constant's allocated GPR, and it never emits a second nop after jalr. A ROM sequence jalr $a0; nop; nop that is unique in the game is not reachable from a C indirect call; do not permute C to force that tail.",
+  "Shadowman: any target containing COP0 instructions (mfc0/mtc0/tlbp/tlbr) is hand-written assembly \u2014 pure C cannot emit it (briefs disallow inline asm; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s). Before spending compiles, scan the brief's target assembly for \"/* handwritten instruction */\" on COP0 ops; also treat trapping add/addi (instead of addu/addiu) as a handwritten marker. Release not_c or propose set_aside with the address list rather than attempting C."
  ],
  "knowledge_evidence": {
   "SN64 GCC: if the target shifts an index with `sllv rX,rX,$aN` where $aN holds a constant call argument, it comes from typed array indexing with struct-member deref, e.g. ((struct { s32 m; } *)table[idx])->m, not byte-offset casts. Conversely, when base[idx].member leaves the wrong `addu` destination, byte-offset pointer arithmetic `((Struct *)((u8 *)base + (idx << 4)))->member` can move the register while keeping the member access typed.": {
@@ -12679,6 +12676,28 @@
      "value": "func_80106A90 (Shadowman) tail 0x80106B10: lui $a0,0x8030; jalr $a0; nop; nop \u2014 the ONLY jalr;nop;nop in the ROM (search_rom over 2713 functions). Verified across sn-n64-281, sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as: constant, self-arg, two-arg and value-returning callees all give jalr $at + one nop; -fno-schedule-insns/-fno-schedule-insns2 add no nop. Matched twins func_80246720/func_80246834 reach jalr $a0 only via a loaded fn pointer (lw $a0,...; jalr $a0; nop) \u2014 one nop. Best C for func_80106A90 = 205 (only the tail differs); the second nop cannot come from C."
     }
    ]
+  },
+  "Shadowman: any target containing COP0 instructions (mfc0/mtc0/tlbp/tlbr) is hand-written assembly \u2014 pure C cannot emit it (briefs disallow inline asm; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s). Before spending compiles, scan the brief's target assembly for \"/* handwritten instruction */\" on COP0 ops; also treat trapping add/addi (instead of addu/addiu) as a handwritten marker. Release not_c or propose set_aside with the address list rather than attempting C.": {
+   "model": [
+    {
+     "by": "opencode-mimo-v2.6-flash-16",
+     "value": "mimo-v2.6-flash"
+    },
+    {
+     "by": "opencode-muse-ember-1.1-17",
+     "value": "muse-ember-1.1"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-mimo-v2.6-flash-16",
+     "value": "search_rom(kind=instructions, pattern=mfc0, status=matched) = 0 of 2614 matched functions contain COP0; pattern=tlbp status=matched = 0 (the single occurrence game-wide is func_80118488 @0x801184A8). The briefs for func_80118480/func_80118484/func_80118488 mark mfc0, mtc0, tlbp, tlbr \u2014 and also trapping add/addi where GCC -O2 emits addu/addiu \u2014 as \"/* handwritten instruction */\". guide(topic=sn64) documents exactly two instruction-writing intrinsics for this project: __builtin_mips_debug_break_C_L() and __builtin_sn_round_w_s(x); nothing exists for mfc0/mtc0/tlbp/tlbr, and briefs never grant INLINE ASM. Applied: set_aside for func_80118480, func_80118484, func_80118488 (one 200-byte TLB virtual\u2192physical routine at 0x80118480, entry mfc0 saves EntryHi, body probes TLB, restores EntryHi, returns phys or -1)."
+    },
+    {
+     "by": "opencode-muse-ember-1.1-17",
+     "value": "func_80117720 (0x80117720, 1528B) set_aside_sdk applied: mfc0/mtc0 Status/Cause/EPC/BadVaddr throughout, sd $k0/$k1 saves, absolute jr $k0 entry, terminal j (no jr $ra)."
+    }
+   ]
   }
  },
  "claim_order": "",
@@ -12737,9 +12756,12 @@
   "local_source_30064771403": "common_local_source_30064771403.h",
   "local_source_30064771410": "common_local_source_30064771410.h",
   "local_source_30064771421": "common_local_source_30064771421.h",
+  "local_source_30064771448": "common_local_source_30064771448.h",
   "local_source_30064771451": "common_local_source_30064771451.h",
   "local_source_30064771452": "common_local_source_30064771452.h",
   "local_source_30064771461": "common_local_source_30064771461.h",
+  "local_source_30064771465": "common_local_source_30064771465.h",
+  "local_source_30064771475": "common_local_source_30064771475.h",
   "local_source_30064771494": "common_local_source_30064771494.h",
   "local_source_30064771495": "common_local_source_30064771495.h",
   "local_source_30064771496": "common_local_source_30064771496.h",
@@ -12835,10 +12857,7 @@
   "local_source_30064773793": "common_local_source_30064773793.h",
   "local_source_42949674244": "common_local_source_42949674244.h",
   "local_source_42949674508": "common_local_source_42949674508.h",
-  "local_source_42949675337": "common_local_source_42949675337.h",
-  "local_source_30064771465": "common_local_source_30064771465.h",
-  "local_source_30064771475": "common_local_source_30064771475.h",
-  "local_source_30064771448": "common_local_source_30064771448.h"
+  "local_source_42949675337": "common_local_source_42949675337.h"
  },
  "functions": {
   "boot_game": {
@@ -15178,8 +15197,8 @@
   },
   "signed_divide64": {
    "vram": 2148649552,
-   "best_score": 2685,
-   "best_by": "autopilot"
+   "best_score": 1255,
+   "best_by": "opencode-muse-ember-1.1-13"
   },
   "func_8011CA54": {
    "vram": 2148649556,
@@ -15578,8 +15597,8 @@
   },
   "func_802234F4": {
    "vram": 2149725428,
-   "best_score": 5761,
-   "best_by": "opencode-deepseek-v4-pro-2"
+   "best_score": 3610,
+   "best_by": "opencode-muse-ember-1.1-25"
   },
   "draw_model_with_view_matrix": {
    "vram": 2149728076,
@@ -21648,8 +21667,8 @@
   },
   "func_80289A40": {
    "vram": 2150144576,
-   "best_score": 43976,
-   "best_by": "autopilot"
+   "best_score": 4765,
+   "best_by": "opencode-muse-ember-1.1-22"
   },
   "noop_player_state_transition_hook": {
    "vram": 2150148892,
@@ -25143,8 +25162,8 @@
   },
   "func_802CF620": {
    "vram": 2150430240,
-   "best_score": 70352,
-   "best_by": "autopilot"
+   "best_score": 10,
+   "best_by": "opencode-muse-ember-1.1-24"
   },
   "load_model_parts": {
    "vram": 2150434324,
@@ -26251,9 +26270,12 @@
   "start_controller_pad_read_dma": "local_source_30064771403",
   "set_controller_motor_on": "local_source_30064771410",
   "init_si_queue_and_wait": "local_source_30064771421",
+  "init_thread_control_block": "local_source_30064771448",
   "osGetTime": "local_source_30064771451",
   "osInitialize": "local_source_30064771452",
   "resume_thread": "local_source_30064771461",
+  "__osTimerServicesInit": "local_source_30064771465",
+  "func_80118230": "local_source_30064771475",
   "vformat": "local_source_30064771494",
   "format_convert": "local_source_30064771495",
   "format_number": "local_source_30064771496",
@@ -26741,14 +26763,14 @@
    "name": "func_801058D0",
    "vram": 2148554960,
    "size": 28,
-   "status": "open",
+   "status": "asm",
    "gone": true
   },
   {
    "name": "func_801058D8",
    "vram": 2148554968,
    "size": 400,
-   "status": "open",
+   "status": "asm",
    "gone": true
   },
   {
@@ -26897,7 +26919,7 @@
    "name": "func_801064A4",
    "vram": 2148557988,
    "size": 16,
-   "status": "open",
+   "status": "asm",
    "gone": true
   },
   {
@@ -27096,19 +27118,19 @@
    "name": "func_80107A9C",
    "vram": 2148563612,
    "size": 136,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80107B24",
    "vram": 2148563748,
    "size": 60,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80107B60",
    "vram": 2148563808,
    "size": 96,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "init_audio_system",
@@ -27486,7 +27508,7 @@
    "name": "func_8010B458",
    "vram": 2148578392,
    "size": 16,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_8010B468",
@@ -28826,7 +28848,7 @@
    "name": "func_80117720",
    "vram": 2148628256,
    "size": 1528,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80117D18",
@@ -28838,7 +28860,7 @@
    "name": "enqueue_running_thread_and_switch",
    "vram": 2148630044,
    "size": 412,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80117FB8",
@@ -28856,13 +28878,13 @@
    "name": "dequeue_thread",
    "vram": 2148630536,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80118020",
    "vram": 2148630560,
    "size": 528,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80118230",
@@ -28892,13 +28914,13 @@
    "name": "__osRestoreInt",
    "vram": 2148631376,
    "size": 28,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "invalidate_dcache",
    "vram": 2148631408,
    "size": 152,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "invalidate_icache",
@@ -28928,7 +28950,7 @@
    "name": "__osSetCompare",
    "vram": 2148631888,
    "size": 12,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "__osSetFpcCsr",
@@ -28946,7 +28968,7 @@
    "name": "__osSetSR",
    "vram": 2148632096,
    "size": 16,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "invalidate_cache_range",
@@ -29329,7 +29351,7 @@
    "name": "signed_divide64",
    "vram": 2148649552,
    "size": 1516,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_8011CA54",
@@ -35900,7 +35922,7 @@
    "name": "func_80272810_18ed586ae75370f8",
    "vram": 2150049808,
    "size": 24,
-   "status": "open",
+   "status": "asm",
    "gone": true
   },
   {
@@ -65623,7 +65645,7 @@
   },
   {
    "address": 2147648992,
-   "type": "OSThread *",
+   "type": "T *",
    "source": "match"
   },
   {
@@ -67653,17 +67675,17 @@
   },
   {
    "address": 2147812400,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2147812404,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
    "address": 2147812408,
-   "type": "u64",
+   "type": "s64",
    "source": "match"
   },
   {
@@ -72356,6 +72378,35 @@
    }
   },
   {
+   "name": "func_801058D0",
+   "vram": 2148554960,
+   "asm_code": "you set it aside: Absorbed internal fragment of unpack_decode (func_801058BC, 428 bytes, matched); starts mid-function and reads $v0/$t3 before setting it, so it is not a standalone C entry.",
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Absorbed internal fragment of unpack_decode (func_801058BC, 428 bytes, matched); starts mid-function and reads $v0/$t3 before setting it, so it is not a standalone C entry.",
+     "t": 1798779244.35785
+    }
+   }
+  },
+  {
+   "name": "func_801058D8",
+   "vram": 2148554968,
+   "asm_code": "you set it aside: Absorbed internal fragment of unpack_decode (func_801058BC, 428 bytes, matched); starts mid-function and reads $v0/$t3 before setting it, so it is not a standalone C entry.",
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "Absorbed internal fragment of unpack_decode (func_801058BC, 428 bytes, matched); starts mid-function and reads $v0/$t3 before setting it, so it is not a standalone C entry.",
+     "t": 1798779241.5987444
+    }
+   }
+  },
+  {
+   "name": "func_801064A4",
+   "vram": 2148557988,
+   "asm_code": "reads v0 before setting it: compiled code gets its arguments in a0-a3"
+  },
+  {
    "name": "set_tlb_entry",
    "vram": 2148563424,
    "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Ultralib TLB setter in hand-written asm: core is annotated handwritten mfc0/mtc0 (index, page mask, entryhi, entrylo0/1) and tlbwi with 4 nop waits, plus tail-branch to osUnmapTLB when (a3 & stack mask)==-1. Pure C cannot emit cop0/TLB ops; interleaved handwritten annotations on the argument masking show this is one asm routine, not compiled C.",
@@ -72394,6 +72445,112 @@
      "model": "you",
      "why": "agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Brief gives SDK identity: osUnmapTLB (ultralib). Body is solely cop0/TLB operations annotated handwritten: mfc0 $t0,$10; mtc0 index/entryhi/entrylo0/entrylo1; tlbwi with 4 nop pipeline waits; mtc0 restore; jr $ra. Pure C cannot emit mfc0/mtc0/tlbwi (M2C errors list all of them); no calls/prologue. Conclusive SDK hand-written asm.",
      "t": 1798753163.978442
+    }
+   }
+  },
+  {
+   "name": "func_80107A9C",
+   "vram": 2148563612,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Hand-written TLB refill handler (34 insns): mtc0 $v0,$0; tlbr; multiple mfc0 $v1,$5/$10/$2/$3; trapping add/addi forms all tagged handwritten. Pure C cannot emit COP0/tlbr; brief disallows inline asm. Verified in target assembly 0x80107A9C-0x80107B24.",
+     "t": 1798757942.7750745
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Hand-written TLB refill handler (34 insns): mtc0 $v0,$0; tlbr; multiple mfc0 $v1,$5/$10/$2/$3; trapping add/addi forms all tagged handwritten. Pure C cannot emit COP0/tlbr; brief disallows inline asm. Verified in target assembly 0x80107A9C-0x80107B24."
+  },
+  {
+   "name": "func_80107B24",
+   "vram": 2148563748,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: 15-insn libultra-style thread context save: lui/addiu $t0,D_8004DA40; sw $a0,0($t0); sw $sp,4($t0); sw $ra,8($t0); sw $s0-$s7,0xC-0x28($t0); jr $ra with sw $fp,0x2C($t0) in delay slot. No stack frame (no addiu $sp). Pure C cannot read $sp/$ra as values: no local is allocated to them, and harness verified register-asm variables rejected ('inline assembly is not allowed'). Best C draft (uninitialized s0-s7/fp locals + 256B array for &sp) scores 610, 465 at -O1, because it must emit addiu $sp,-0x100 and loads locals from stack instead of register stores. No direct callers (called via pointer/table) consistent with SDK thread routines in adjacent 0x80107xxx/0x80116xxx code. This is hand-written SDK asm, not a high-score C mismatch.",
+     "t": 1798755053.7820792
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: 15-insn libultra-style thread context save: lui/addiu $t0,D_8004DA40; sw $a0,0($t0); sw $sp,4($t0); sw $ra,8($t0); sw $s0-$s7,0xC-0x28($t0); jr $ra with sw $fp,0x2C($t0) in delay slot. No stack frame (no addiu $sp). Pure C cannot read $sp/$ra as values: no local is allocated to them, and harness verified register-asm variables rejected ('inline assembly is not allowed'). Best C draft (uninitialized s0-s7/fp locals + 256B array for &sp) scores 610, 465 at -O1, because it must emit addiu $sp,-0x100 and loads locals from stack instead of register stores. No direct callers (called via pointer/table) consistent with SDK thread routines in adjacent 0x80107xxx/0x80116xxx code. This is hand-written SDK asm, not a high-score C mismatch."
+  },
+  {
+   "name": "func_80107B60",
+   "vram": 2148563808,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Context-restore pair of func_80107B24 (already set aside SDK). Loads D_8004DA40 fields directly into callee-saved regs $s0-$s7, restores $sp from +4($t0) and $fp from +0x2C($t0) in jalr $a1 delay slot, loads $ra from %lo(D_8004DA48) and jr $ra; no stack frame/prologue/epilogue anywhere. Pure C cannot assign $sp/$fp or populate $s0-$s7 without prologue saves (absent), and register-asm is rejected by harness. Hand-written libultra thread context-switch asm, not a C mismatch.",
+     "t": 1798755231.931679
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Context-restore pair of func_80107B24 (already set aside SDK). Loads D_8004DA40 fields directly into callee-saved regs $s0-$s7, restores $sp from +4($t0) and $fp from +0x2C($t0) in jalr $a1 delay slot, loads $ra from %lo(D_8004DA48) and jr $ra; no stack frame/prologue/epilogue anywhere. Pure C cannot assign $sp/$fp or populate $s0-$s7 without prologue saves (absent), and register-asm is rejected by harness. Hand-written libultra thread context-switch asm, not a C mismatch."
+  },
+  {
+   "name": "func_8010B458",
+   "vram": 2148578392,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-13, opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: Bytes 9408000D 00000000 03E00008 00000000: lhu $t0,0xD($zero); nop; jr $ra; nop. No direct callers and no ROM pointer bytes (80 10 B4 58 search: 0 hits); sequence unique in ROM. Best C `return *(u16*)0xD;` scores 105 under sn-n64-281 and sn-n64-272-0001 but emits lhu $v0,0xD($zero); jr $ra; nop (3 insns). Tried diagnostically: void/volatile dead load (addiu $v0 + lhu $v0,0($v0)), local copies, struct-at-0 field, volatile+1 expression, -O0/-O1, gcc-2.7.2-kmc, IDO 5.3/7.1 \u2014 none emits a $t0 destination or the load-delay nop before a jr that never consumes the result. A dead unaligned load from absolute address 0xD discarding into $t0 has no plausible C semantics; looks like hand-written asm or an orphaned linker fragment between retire_old_audio_dma_buffers (ends 0x8010B458) and func_8010B468. / Hand-written/dead stub; no C makes it. Target: lhu $t0, 0xD($zero); nop; jr $ra; nop (16B). Evidence: (1) const-address imm($zero) loads/stores appear nowhere else in 2713 functions \u2014 unique in the game; (2) sn-n64-281 profile is correct for this unit and all 13 flag variants (-O1/-O2/-O3/-G8 etc.) were probed by earlier agents \u2014 none emit $t0 or the post-load nop (IDO 700, gcc-2.7.2-kmc/mips1 350, -O0 805); (3) best C return *(u16*)0xD gives lhu $v0;jr;nop = score 105 \u2014 remaining diff is exactly the $v0\u2192$t0 register and the missing load-delay nop; a compiler never inserts a",
+     "t": 1798754630.8670769
+    }
+   },
+   "asm_code": "a leaf function that starts in $t0 and never writes $v0/$v1: compilers take $v0/$v1 and the argument registers first (IDO $t6), so this is hand-written assembly"
+  },
+  {
+   "name": "func_80117720",
+   "vram": 2148628256,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-17), applied by opencode-muse-ember-1.1-17: Conclusive handwritten libultra exception handler, not score-based: entry 0x80117720 lui/addiu $k0,D_117730; jr $k0 (absolute jump out, real handler follows at +0x10). Throughout: mfc0 $k1,$12(Status)/mtc0, mfc0 $t0,$13(Cause),$14(EPC),BadVaddr, cfc1 $31, sd of all GPRs ($at..$ra incl $k0/$k1) to D_80050470 thread context, pokes to MI/PI/SP/DP regs D_A4300000/D_A4400010/D_A450000C/D_A4600010/D_A4800018. Ends jal func_80117D18; j func_80118020; nop with no jr $ra. Pure C (no inline asm allowed) cannot emit COP0 or $k0/$k1 saves; SN64 never allocates $k0/$k1.",
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "Handwritten exception/interrupt entry, 382 insns. Opens lui/addiu $k0,D_117730; jr $k0 (absolute jump through data not in project \u2014 no C switch emits this; jump-table data missing per m2c note, candidate stub scores 38005). Body is handwritten register save/restore to D_80050470 (mfc0 $12, sd regs), MI/PI/SP/DP register pokes (D_A4300000, D_A4400010, D_A450000C, D_A4600010, D_A4800018), and branches to func_80118020 context restore. Libultra-style OS exception handler in asm; no C generates mtc0/mfc0, eret-path, or jr-to-absolute-data. Do not burn C compiles; needs asm set-aside/boundary review. Its missing D_00117730 jump table is the first blocker even for a C switch reconstruction.",
+     "t": 1798753741.8941474
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-17), applied by opencode-muse-ember-1.1-17: Conclusive handwritten libultra exception handler, not score-based: entry 0x80117720 lui/addiu $k0,D_117730; jr $k0 (absolute jump out, real handler follows at +0x10). Throughout: mfc0 $k1,$12(Status)/mtc0, mfc0 $t0,$13(Cause),$14(EPC),BadVaddr, cfc1 $31, sd of all GPRs ($at..$ra incl $k0/$k1) to D_80050470 thread context, pokes to MI/PI/SP/DP regs D_A4300000/D_A4400010/D_A450000C/D_A4600010/D_A4800018. Ends jal func_80117D18; j func_80118020; nop with no jr $ra. Pure C (no inline asm allowed) cannot emit COP0 or $k0/$k1 saves; SN64 never allocates $k0/$k1.",
+     "t": 1798767475.5462737
+    }
+   }
+  },
+  {
+   "name": "enqueue_running_thread_and_switch",
+   "vram": 2148630044,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK/library code, hand-written assembly \u2014 no C can emit it. No-C proof: the body allocates the reserved kernel registers $k0/$k1 as scratch throughout (lw $k1,0x18($a1), sw $k1,0x12C($a1), lw $k1,0x118($a1), andi $k0,$k0,0x3F, and $k0,$k0,$t0, or $k1,$k1,$k0, sw $k1,0x128($a1), lw $k1,0x118($k0), sw $k1,0x128($a1) \u2014 the tool marks these \"/* handwritten instruction */\"); no compiler allocates $k0/$k1. It also contains mfc0 $t0,Status @0x80117E24 and cfc1 $k1,$31 (FCSR read), plus a full OSThread context save: sd $s0-$s7/$gp/$sp/$fp/$ra at thread+0x98..0x11C, sw ra at +0x11C, FPU registers saved only when (thread->sr & 0x04000000) [SR.CU1] via lui $at,0x4000000 \u2014 the classic libultra assembly enqueue-and-yield shape (mfc0 Status, set SR bit, enqueue, gate FP save on CU1, tail-jump to the switch half at func_80118020). Library origin: its unit code_80103060_018A1C is libultra C \u2014 matched neighbours send_message/receive_message/jam_message_to_queue/set_thread_priority are osSendMesg/osRecvMesg/osJamMesg/osSetThreadPriority (their matched C calls __osDisableInt/__osRestoreInt and uses OSMesgQueue/validCount/msgCount); global gRunningThread (0x800285E0, OSThread *) with adjacent D_800285C8 are the OS thread globals; D_A430000C is a hardware register. Boundary note for review: the final instruction j func_80118020 @0x80117FB4 has its delay slot addu $t9,$a0,$zero @0x80117FB8 outside the extent \u2014 di",
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK/library code, hand-written assembly \u2014 no C can emit it. No-C proof: the body allocates the reserved kernel registers $k0/$k1 as scratch throughout (lw $k1,0x18($a1), sw $k1,0x12C($a1), lw $k1,0x118($a1), andi $k0,$k0,0x3F, and $k0,$k0,$t0, or $k1,$k1,$k0, sw $k1,0x128($a1), lw $k1,0x118($k0), sw $k1,0x128($a1) \u2014 the tool marks these \"/* handwritten instruction */\"); no compiler allocates $k0/$k1. It also contains mfc0 $t0,Status @0x80117E24 and cfc1 $k1,$31 (FCSR read), plus a full OSThread context save: sd $s0-$s7/$gp/$sp/$fp/$ra at thread+0x98..0x11C, sw ra at +0x11C, FPU registers saved only when (thread->sr & 0x04000000) [SR.CU1] via lui $at,0x4000000 \u2014 the classic libultra assembly enqueue-and-yield shape (mfc0 Status, set SR bit, enqueue, gate FP save on CU1, tail-jump to the switch half at func_80118020). Library origin: its unit code_80103060_018A1C is libultra C \u2014 matched neighbours send_message/receive_message/jam_message_to_queue/set_thread_priority are osSendMesg/osRecvMesg/osJamMesg/osSetThreadPriority (their matched C calls __osDisableInt/__osRestoreInt and uses OSMesgQueue/validCount/msgCount); global gRunningThread (0x800285E0, OSThread *) with adjacent D_800285C8 are the OS thread globals; D_A430000C is a hardware register. Boundary note for review: the final instruction j func_80118020 @0x80117FB4 has its delay slot addu $t9,$a0,$zero @0x80117FB8 outside the extent \u2014 di",
+     "t": 1798754283.7436867
+    }
+   }
+  },
+  {
+   "name": "dequeue_thread",
+   "vram": 2148630536,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: Hand-written libultra SDK asm (identified in-project as __osPopThread from exceptasm.s), not game C. (1) Exhaustive compiler matrix \u2014 no C reaches it: own profile sn-n64-281 (-mips3/-mips1) = 110 (never inserts the load-delay nop, temp in $v1; 100+ attempts/67 local repairs by prior agents); sn-n64-272-0001/-970404, gcc-2.8.1-pm/-pm-sn-as = 110 (same); gcc-egcs-2.91.66/-1.1.2-4 = 310 (emits nop but adds $gp prologue, temp $v1); gcc-2.7.2-kmc -O2 = 10 (correct nop, temp $v1); ido-5.3 and ido-7.1-ncc -O2 -mips1 -G0 = 10 (correct nop, temp $a1); ido-7.1 -mips2 = 110. Both score-10 families differ ONLY in the temp register: the target's $t9 is hand-picked \u2014 GCC's allocator walks $v0,$v1..., IDO's walks $a0,$a1..., and no tested compiler/flag/version assigns $t9 to a local. register asm(\"$t9\") is rejected as inline asm, so pure C cannot name it. (2) Target's 4-insn tail (lw $t9,0($v0); sw $zero,0($v0); jr $ra; sw $t9,0($a0)) is unique in the ROM (search_rom: 1 hit). (3) Region is SDK OS asm: immediate neighbour __osRestoreInt is already status=asm, func_80118020 (context-switch) is status=asm; callers are the OS message/thread layer (receive_message, send_message, resume_thread, jam_message_to_queue). A leaf routine with an explicit mips1-era load-delay nop that the game's -mips3 compilers never emit, plus a hand-chosen $t9, is pre-assembled libultra library code.",
+     "t": 1798756423.8694773
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: Hand-written libultra SDK asm (identified in-project as __osPopThread from exceptasm.s), not game C. (1) Exhaustive compiler matrix \u2014 no C reaches it: own profile sn-n64-281 (-mips3/-mips1) = 110 (never inserts the load-delay nop, temp in $v1; 100+ attempts/67 local repairs by prior agents); sn-n64-272-0001/-970404, gcc-2.8.1-pm/-pm-sn-as = 110 (same); gcc-egcs-2.91.66/-1.1.2-4 = 310 (emits nop but adds $gp prologue, temp $v1); gcc-2.7.2-kmc -O2 = 10 (correct nop, temp $v1); ido-5.3 and ido-7.1-ncc -O2 -mips1 -G0 = 10 (correct nop, temp $a1); ido-7.1 -mips2 = 110. Both score-10 families differ ONLY in the temp register: the target's $t9 is hand-picked \u2014 GCC's allocator walks $v0,$v1..., IDO's walks $a0,$a1..., and no tested compiler/flag/version assigns $t9 to a local. register asm(\"$t9\") is rejected as inline asm, so pure C cannot name it. (2) Target's 4-insn tail (lw $t9,0($v0); sw $zero,0($v0); jr $ra; sw $t9,0($a0)) is unique in the ROM (search_rom: 1 hit). (3) Region is SDK OS asm: immediate neighbour __osRestoreInt is already status=asm, func_80118020 (context-switch) is status=asm; callers are the OS message/thread layer (receive_message, send_message, resume_thread, jam_message_to_queue). A leaf routine with an explicit mips1-era load-delay nop that the game's -mips3 compilers never emit, plus a hand-chosen $t9, is pre-assembled libultra library code."
+  },
+  {
+   "name": "func_80118020",
+   "vram": 2148630560,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Handwritten libultra context-switch asm (132 insns): mtc0 $k1,$12/$14, ld of all GPRs/FPRs from thread struct offsets 0x20..0x228 via $k0, mtlo/mthi, ctc1, interrupt-cause fixup via D_800285C8 written to 0xA430000C, eret. COP0 moves, eret, and wholesale register restore cannot be emitted by any C compiler and inline asm is rejected. Prior agent flagged most insns handwritten. SDK asm, not C mismatch.",
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "Handwritten asm context-switch (libultra-style restore): mtc0 $12/$14, ld of all GPRs/FPRs from thread struct at 0x20..0x228 via $k0, mtlo/mthi, ctc1, interrupt-cause fixup via D_800285C8 and write to 0xA430000C, eret. No C compiles to this; most insns flagged handwritten. Tail after eret (jal func_80118230 + 3 insns at 0x801181D4..) is unreachable filler/boundary overlap before func_80118230 at 0x80118230 \u2014 a person may want to trim end to after eret (0x801181E0). Called via j from enqueue_running_thread_and_switch/func_80117720 and jal from resume_thread. First ~7 insns (dequeue_thread call, gRunningThread store, state=4) are C-like but rest is asm.",
+     "t": 1798753717.9643025
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Handwritten libultra context-switch asm (132 insns): mtc0 $k1,$12/$14, ld of all GPRs/FPRs from thread struct offsets 0x20..0x228 via $k0, mtlo/mthi, ctc1, interrupt-cause fixup via D_800285C8 written to 0xA430000C, eret. COP0 moves, eret, and wholesale register restore cannot be emitted by any C compiler and inline asm is rejected. Prior agent flagged most insns handwritten. SDK asm, not C mismatch.",
+     "t": 1798755320.4346428
     }
    }
   },
@@ -72488,6 +72645,58 @@
    }
   },
   {
+   "name": "__osRestoreInt",
+   "vram": 2148631376,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra SR-restore leaf), hand-written assembly \u2014 no C can emit it. 28-byte function: mfc0 $t0,$12 (read CP0 Status), or with the $a0 argument, mtc0 $t0,$12 (write Status) \u2014 all COP0 moves tagged \"/* handwritten instruction */\" \u2014 then return. No-C proof: mfc0/mtc0 have no spelling in C; 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s; the brief does not allow inline asm; m2c failed with M2C_ERROR(/* mtc0 $t0, $12 */). Library origin: the symbol is __osRestoreInt (libultra's interrupt-mask restore, paired with __osDisableInt which the matched neighbours jam_message_to_queue/receive_message/send_message call as saveMask = __osDisableInt() / __osRestoreInt(saveMask)); it sits in the libultra timer/exception cluster with __osSetSR and __osSetCompare set aside in this same session. A prior agent's handoff already concluded the same (no compile attempted). Complete leaf, no boundary issues. Undoable from the proposals list.",
+   "verified_assembly": {
+    "name": "__osRestoreInt",
+    "names": [
+     "__osRestoreInt"
+    ],
+    "corpus": "libultra handwritten assembly",
+    "bytes": 28,
+    "target_sha256": "b6f58a0412d63a52440645623c5a49320459a39befc7ea4359a374051eceb105",
+    "reference": "https://github.com/decompals/ultralib/blob/main/src/os/interrupt.s",
+    "variant": "libultra 2.0I\u20132.0L",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "8529ad8431166b6c48d32512ec95b4f9269a14d773e987a186a9d29a61c2235f",
+    "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
+    "at": 1795488115.6902575
+   },
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "mfc0 $t0,$12 and mtc0 $t0,$12 both tagged handwritten in target asm (SR restore: or with $a0 between). Pure C cannot emit cp0 moves; libultra asm leaf. No compile attempted.",
+     "t": 1798752712.5927718
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra SR-restore leaf), hand-written assembly \u2014 no C can emit it. 28-byte function: mfc0 $t0,$12 (read CP0 Status), or with the $a0 argument, mtc0 $t0,$12 (write Status) \u2014 all COP0 moves tagged \"/* handwritten instruction */\" \u2014 then return. No-C proof: mfc0/mtc0 have no spelling in C; 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s; the brief does not allow inline asm; m2c failed with M2C_ERROR(/* mtc0 $t0, $12 */). Library origin: the symbol is __osRestoreInt (libultra's interrupt-mask restore, paired with __osDisableInt which the matched neighbours jam_message_to_queue/receive_message/send_message call as saveMask = __osDisableInt() / __osRestoreInt(saveMask)); it sits in the libultra timer/exception cluster with __osSetSR and __osSetCompare set aside in this same session. A prior agent's handoff already concluded the same (no compile attempted). Complete leaf, no boundary issues. Undoable from the proposals list.",
+     "t": 1798754715.8887682
+    }
+   }
+  },
+  {
+   "name": "invalidate_dcache",
+   "vram": 2148631408,
+   "asm_code": "you set it aside: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: Hand-written cache-maintenance leaf; no C can emit it. The 152-byte body contains cache 0x15,($t0), cache 0x11,($t0) and cache 0x1,($t0) \u2014 CACHE instructions have no spelling in C: search_rom(kind=instructions, pattern=cache, status=matched) = 0 of 2626 matched functions contain any cache instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s (nothing for cache); the brief does not allow inline asm; m2c itself fails with \"unknown instruction: cache 0x15\". Precedent: the twin invalidate_icache (same cache-op family, adjacent in the same unit) is already status=asm. The C-like skeleton (blez on nbytes, nbytes<0x2000 threshold, 16-byte alignment loop, HitInvalidate-style cache ops) is libultra osInvalDCache-shaped and is called from matched game TLB code (pi_dma_thread_entry, init_tlb_page_manager, load_archive_entry, handle_tlb_page_load_complete), but without an intrinsic no C can produce the cache ops, so it is classified plain asm like its twin. Complete function, no boundary issues. Undoable from the proposals list.",
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "All four cache instructions (0x15 x2, 0x11, 0x01) tagged handwritten in target asm; the surrounding address-range loops are ordinary C-shaped but the cache ops themselves cannot be emitted by C (no builtin in gcc-2.8.1/IDO). libultra osInvalDCache asm leaf. No compile attempted.",
+     "t": 1798752712.8238988
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: Hand-written cache-maintenance leaf; no C can emit it. The 152-byte body contains cache 0x15,($t0), cache 0x11,($t0) and cache 0x1,($t0) \u2014 CACHE instructions have no spelling in C: search_rom(kind=instructions, pattern=cache, status=matched) = 0 of 2626 matched functions contain any cache instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s (nothing for cache); the brief does not allow inline asm; m2c itself fails with \"unknown instruction: cache 0x15\". Precedent: the twin invalidate_icache (same cache-op family, adjacent in the same unit) is already status=asm. The C-like skeleton (blez on nbytes, nbytes<0x2000 threshold, 16-byte alignment loop, HitInvalidate-style cache ops) is libultra osInvalDCache-shaped and is called from matched game TLB code (pi_dma_thread_entry, init_tlb_page_manager, load_archive_entry, handle_tlb_page_load_complete), but without an intrinsic no C can produce the cache ops, so it is classified plain asm like its twin. Complete function, no boundary issues. Undoable from the proposals list.",
+     "t": 1798754814.8338675
+    }
+   }
+  },
+  {
    "name": "invalidate_icache",
    "vram": 2148631568,
    "asm_code": "you set it aside: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Both core operations are `cache 0x10,0($t0)` (0x8011843C) and `cache 0x00,0($t0)` (0x80118460), each annotated 'handwritten instruction'. search_rom for `cache` over matched functions: 0 places in 2617 matched functions \u2014 no available C compiler (SN64 GCC/IDO) emits the MIPS cache instruction from C, and no matched C spells it. The surrounding loop/align arithmetic operates directly on $t0/$t1/$at in the style of libultra cache-maintenance asm (sibling invalidate_dcache/invalidate_cache_range/osWritebackDCacheAll nearby carry the same handwritten cache ops). Hand-written assembly, not a scoring judgement.",
@@ -72536,6 +72745,41 @@
    }
   },
   {
+   "name": "__osSetCompare",
+   "vram": 2148631888,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra timer leaf), hand-written assembly \u2014 no C can emit it. The whole function is 12 bytes: mtc0 $a0,$11 (write CP0 Compare, the timer-interrupt threshold) tagged \"/* handwritten instruction */\", jr $ra, nop. No-C proof: mtc0 is a coprocessor-0 write with no spelling in C; search_rom(kind=instructions, pattern=mfc0/m... COP0, status=matched) = 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s, and the brief does not allow inline asm; m2c itself failed with M2C_ERROR(/* mtc0 $a0, $11 */). Library origin: the symbol is __osSetCompare (libultra's Compare setter) and both callers are matched libultra timer C \u2014 __osTimerInterrupt (0x801173B0, osTimer.c) and __osSetTimerIntr (0x8011754C). A prior agent's handoff already concluded the same (no C compile attempted; any C body differs in the first instruction). No boundary issues: complete leaf ending jr $ra; nop. Undoable from the proposals list.",
+   "verified_assembly": {
+    "name": "__osSetCompare",
+    "names": [
+     "__osSetCompare"
+    ],
+    "corpus": "libultra handwritten assembly",
+    "bytes": 12,
+    "target_sha256": "36d5b735ab25f9bb478700d6bf34d5e54555d915b3f13a889e07eade088947cd",
+    "reference": "https://github.com/decompals/ultralib/blob/main/src/os/setcompare.s",
+    "variant": "libultra 2.0I\u20132.0L",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "45a52d439f3884ec8260061df183179f03fd256b70133852f3addf08c5871e5d",
+    "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
+    "at": 1795488115.7264252
+   },
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "3 instructions: mtc0 $a0,$11 (tagged handwritten in target asm); jr $ra; nop. Pure C cannot emit a cp0 register-11 write (no intrinsic/builtin in these GCCs; would require inline asm, against rules here). libultra stores this as an asm leaf (__osSetCompare). No C compile attempted: any C body differs in the first instruction.",
+     "t": 1798752551.1640072
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra timer leaf), hand-written assembly \u2014 no C can emit it. The whole function is 12 bytes: mtc0 $a0,$11 (write CP0 Compare, the timer-interrupt threshold) tagged \"/* handwritten instruction */\", jr $ra, nop. No-C proof: mtc0 is a coprocessor-0 write with no spelling in C; search_rom(kind=instructions, pattern=mfc0/m... COP0, status=matched) = 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s, and the brief does not allow inline asm; m2c itself failed with M2C_ERROR(/* mtc0 $a0, $11 */). Library origin: the symbol is __osSetCompare (libultra's Compare setter) and both callers are matched libultra timer C \u2014 __osTimerInterrupt (0x801173B0, osTimer.c) and __osSetTimerIntr (0x8011754C). A prior agent's handoff already concluded the same (no C compile attempted; any C body differs in the first instruction). No boundary issues: complete leaf ending jr $ra; nop. Undoable from the proposals list.",
+     "t": 1798754386.2533386
+    }
+   }
+  },
+  {
    "name": "set_interrupt_mask",
    "vram": 2148631920,
    "not_c": {
@@ -72546,6 +72790,41 @@
     }
    },
    "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-13), applied by opencode-muse-ember-1.1-13: Ultralib __osSetIntMask-style hand-written asm: entry is annotated handwritten `mfc0 $t4,$12` (SR) and exit `mtc0 $t4,$12` with nop waits; body manipulates SR interrupt bits, D_800285C8 mask table and D_A430000C via absolute-address table lookups, no prologue/calls. Pure C cannot emit mfc0/mtc0; ROM search over all 2620 matched functions finds 0 uses of mfc0, and M2C generation fails on mtc0/mfc0. Conclusive handwritten SDK asm, not merely a high score."
+  },
+  {
+   "name": "__osSetSR",
+   "vram": 2148632096,
+   "asm_code": "you set it aside as library code: agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra Status-register leaf), hand-written assembly \u2014 no C can emit it. The whole function is 16 bytes: mtc0 $a0,$12 (write CP0 Status) tagged \"/* handwritten instruction */\", nop, jr $ra, nop. No-C proof: mtc0 is a coprocessor-0 write with no spelling in C; 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s; the brief does not allow inline asm; m2c failed with M2C_ERROR(/* mtc0 $a0, $12 */). Library origin: the symbol is __osSetSR (libultra's Status setter), the sibling of __osSetCompare at 0x80119150 set aside in this same session, in the libultra timer/exception cluster (__osTimerInterrupt, __osSetTimerIntr matched nearby); a prior agent's handoff already concluded the same (no C compile attempted). Complete leaf ending jr $ra \u2014 nop, no boundary issues. Undoable from the proposals list.",
+   "verified_assembly": {
+    "name": "__osSetSR",
+    "names": [
+     "__osSetSR"
+    ],
+    "corpus": "libultra handwritten assembly",
+    "bytes": 16,
+    "target_sha256": "8c9798aafb630c54a679991a2a686c3379687a94f8b3c8c14e5eafe1cd8cb961",
+    "reference": "https://github.com/decompals/ultralib/blob/main/src/os/setsr.s",
+    "variant": "libultra 2.0I\u20132.0L",
+    "verified": true,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "b6147d567275752d217c717b579ce8cb0af3a8ae2976494521a7fbfbd465f290",
+    "evidence": "Exact complete bytes of a verified self-contained handwritten SDK routine; no C coverage.",
+    "at": 1795488115.8047915
+   },
+   "not_c": {
+    "opencode-muse-ember-1.1-13": {
+     "model": "opencode-muse-ember-1.1",
+     "why": "mtc0 $a0,$12 (tagged handwritten in target asm); nop; jr $ra; nop. Pure C cannot emit a cp0 Status write; libultra __osSetSR is an asm leaf. No C compile attempted.",
+     "t": 1798752601.784562
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (opencode-mimo-v2.6-flash-16), applied by opencode-mimo-v2.6-flash-16: SDK code (libultra Status-register leaf), hand-written assembly \u2014 no C can emit it. The whole function is 16 bytes: mtc0 $a0,$12 (write CP0 Status) tagged \"/* handwritten instruction */\", nop, jr $ra, nop. No-C proof: mtc0 is a coprocessor-0 write with no spelling in C; 0 of 2614 matched functions contain any COP0 instruction; the only instruction-writing intrinsics documented for this project are __builtin_mips_debug_break_C_L and __builtin_sn_round_w_s; the brief does not allow inline asm; m2c failed with M2C_ERROR(/* mtc0 $a0, $12 */). Library origin: the symbol is __osSetSR (libultra's Status setter), the sibling of __osSetCompare at 0x80119150 set aside in this same session, in the libultra timer/exception cluster (__osTimerInterrupt, __osSetTimerIntr matched nearby); a prior agent's handoff already concluded the same (no C compile attempted). Complete leaf ending jr $ra \u2014 nop, no boundary issues. Undoable from the proposals list.",
+     "t": 1798754666.1557996
+    }
+   }
   },
   {
    "name": "invalidate_cache_range",
@@ -72590,6 +72869,38 @@
    }
   },
   {
+   "name": "signed_divide64",
+   "vram": 2148649552,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-c9aecee163e8416b), applied by manual-c9aecee163e8416b: libgcc __divdi3 (libgcc2.c, signed 64-bit quotient with __udiv_qrnnd-style halfword corrections and the __clz_tab lookup at 0x102C00), 379 instructions 0x8011CA50-0x8011D03B. Same opcode sequence as the __divdi3 that the app's built-in SDK digests verified in NFL Blitz 2001 (func_80045AB0), Ms. Pac-Man Maze Madness and Namco Museum 64. Its neighbours are the same library file set and already set aside as SDK: 0x8011D040, 0x8011DB50 and __udivdi3 at 0x8011D5C0. The user approved an earlier not_c verdict for the same identification. Compared here: opcodes and layout; register-level equality was not separately proven.",
+     "t": 1798259342.2020621
+    }
+   },
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
+   "verified_assembly": {
+    "name": "__divdi3",
+    "names": [
+     "__divdi3"
+    ],
+    "corpus": "libgcc C runtime",
+    "bytes": 1516,
+    "target_sha256": "a7e25e632615e67f5aed505eb607800000b77d7b5562e6b3a2d22557c35df982",
+    "reference": "",
+    "variant": "libgcc build A",
+    "from_c": true,
+    "linked_exact": true,
+    "evidence": "libgcc 64-bit division helper (libgcc2.c __udivmoddi4 inlined): the whole body matches a known build with exactly its fourteen relocations; runtime library code, excluded from C matching by the library setting.",
+    "verified": false,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "4afbba8124f2650c8503f20a78275347bd91eb7e2467f4c75511cbfe546c998b",
+    "at": 1798771023.8607483
+   }
+  },
+  {
    "name": "signed_remainder64",
    "vram": 2148651072,
    "not_c": {
@@ -72618,7 +72929,7 @@
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
     "fingerprint": "abee7044b0b30e722b42e1865427c73e12bbaeb8aea2f2b9024a12a33f8f0124",
-    "at": 1798752331.5196452
+    "at": 1798771023.9334393
    }
   },
   {
@@ -72650,8 +72961,13 @@
     "verification_method": "builtin-sdk-digest",
     "alias_schema": 1,
     "fingerprint": "fe128401bdc6712d0561b42f8bd0cfc097135312c2b7e195ac5fb02ec7aae9e0",
-    "at": 1798752094.8802798
+    "at": 1798771023.9148707
    }
+  },
+  {
+   "name": "func_80272810_18ed586ae75370f8",
+   "vram": 2150049808,
+   "asm_code": "reads v1 before setting it: compiled code gets its arguments in a0-a3"
   },
   {
    "name": "func_8028C494",
