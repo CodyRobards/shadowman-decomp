@@ -169904,5 +169904,57 @@
   "created_at": 1798836309.2108998,
   "score_before": 745,
   "score_after": 745
+ },
+ {
+  "function": "func_80111470",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Missing jump table at 0x001021F0: read_data reports not in loaded ROM part, resolve size-0 D_001021F0, get_data_unit bogus 72B .bss jtbl[18] no ROM bytes. Target switch: lui $at,0x10; addu $at,$v0; lw $v0,0x21F0($at); jr $v0 vs candidate %hi(?.rdata) relocation. Score 745 on rev 2b4eb4b9. Per project instruction, release missing-jump-table instead of burning C compiles until slice imports the 72B table.",
+  "by": "opencode-muse-ember-1.1-58",
+  "created_at": 1798836864.7536204,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_80111470",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Missing jump table at 0x001021F0 (switch target: lui $at,0x10; addu $at,$v0; lw $v0,0x21F0($at); jr $v0). Verified this session: resolve_addresses shows D_001021F0 size 0 data; read_data says not in a loaded part of ROM (72B requested). Candidate rev 2b4eb4b96dd2fc09d77e score 745 vs candidate %hi(.rdata). Per project instruction, boundary/missing jump-table functions are released with boundary/data evidence instead of burning C compiles. Needs ROM segment split / jump table recovered before C can match.\nresolve_addresses 0x001021F0 => D_001021F0 size0; read_data 0x001021F0 len72 => not in loaded ROM part. No C compiles spent per project instruction.\nNo compile; historical best 745 on rev 2b4eb4b9 unchanged.",
+  "by": "opencode-muse-ember-1.1-free-16",
+  "created_at": 1798838402.1830666,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_802234F4",
+  "text": "660 floor re-verified on rev b3c4b7d6aaa3251674d9. Remaining diffs (49 rows): 2 extra andi (mode spill sw 0x18, tex compare move $a1), missing move $a1,$s1 pkt copy at flush sites, global regalloc rotation (face $t8 vs $t7, img $a2 vs $t3, gfx-addr $t6 vs $t8). This session retested via compile_variants: loadImage tex s32 param=710, main tex u8=1100, loadImage mode u8=1861, main mode s32=824 \u2014 all worse than 660, baseline retained. Matched twin emit_mesh_display_list uses CMD(pkt,...) macro with literal words; prior agents already tried macro/correct-flush variants (rotate to ~945-1405). Callers pass mode/fixed as full words (sw 0x14/0x18) but callee lbu loads, so u8 params are correct.",
+  "by": "opencode-muse-ember-1.1-free-16",
+  "created_at": 1798838474.19248,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Session tries (of 40): baseline660 b3c4. tail-flush correct order=1405. tex-param s32=710 (kills tex andi, mode andi remains at entry spill). +mode-param u8=2042 (frame shrinks 0x48). main mode s32=6455. donor-order addFaceFixed decls=660 identical. FlushCmd macro both sites correct=1435 (insn count ok, rotation worse).\nNo-tex-local (loadImage(face->material)+lastTex=face->material): face $t9, face+6 $t6 (target $t8/$t9), param copy appears as andi $a1,$t4,0xff score1220; +tex param s32 score985 but copy recoaleses (beq $t4,$a0, move $a1,$t4 missing).\nTarget loadImage: tex local temp $t4 (lbu material) AND param copy $a1 (move) both live; lastTex store after uses $t4. img target $a2 (reuse branches) vs candidate $t3; packet temp3 target $a3 vs cand $a2. Flush sites target move $a1,$s1 + w0 in $a0; candidate stores via $s1, w0 in $v0.\nFrame must stay 0x50: mode word slot 0x18 required -> loadImage mode param s32 needed in helper form.\n\nSession (20/40 tries used, best still baseline 660 b3c4):\n- tail correct alone=1405; +tex-param-s32=1460 (correct-tail basin bad).\n- tex-param s32 alone=710 (mode andi left, &gfx(load) $t6 MATCHES target).\n- mode param u8 in loadImage=2042 frame 0x48 BAD. main mode s32=6455 BAD.\n- FlushCmd macro=1435 BAD. flush plain static=jal BAD. flush no-_g body=660 identical.\n- donor-order decls in addFaceFixed=660 identical.\n- no-tex-local: +u8param=1220 (andi $a1,$t4 copy exists, face $t9), +s32param=985 (copy coalesced).\n- tex-local u8 (param u8): 1100, insns665, ONLY 40 diff rows, first diff row24 mode-andi => face $t8 and &gfx MATCH (rotation fixed!) but +5 andis from tex QI promotions.\n- tex-local u8 + tex-param s32: 1306 BAD (rotation back to $t7).\n- modeCopy local (s32 copy of mode, pass to loadImage): mode andi GONE, insns661, score825 (entry lbu scheduled late into $s4 vs target $v0 early; statement order no effect). Fixes real row, keep for combos.\nBaseline diff roots: mode andi@entry-spill; tex andi $a1,$t4,0xff (param copy exists! target plain move); flush missing move $a1,$s1 x2 (candidate stores via $s1, w0 $v0 vs target $a0); face $t7 vs $t8; tex $t6 vs $t4; &gfx $t8 vs $t6/$t7; img reuse $t3 vs $a2; tail swapped flush wrong semantics (sw $a0,($s4) start) target sw via $a1 batch.\nTarget tex: lbu $t4 material (SI temp), move $a1,$t4 param copy, sh $t4 lastTex after. Target mode: lbu $v0 early, sw $v0 slot (no andi) = SI pseudo from entry load.\nNEXT: rebuild tex-u8-local variant (cached), page diff, combo with modeCopy and/or tex assignment variants to kill tex-promotion andis while keeping face $t8.\n\nSESSION END (32/40 focused tries used; ~450 FREE score_permutations judgments, best still baseline 660 b3c4):\nFree grids all plateau 660: tex(local u8/s32/s16/none)xparam(u8/s32/s16)xmodeCopy(3-part)x tail swaps x img-branch-decls x flush sig/body x typed-MeshData x base/n types x register-keyword x decl/init statement perms x addFace decl perms (64).\nKey measured: tex-s32-param=710 (&gfx(load) $t6 matches, img still $t3); tex-u8-local=1100 (face $t8 + tex $t4 + &gfx MATCH, but +5 andis: mode-andi, tex-copy andi $a1,$t4, else-branch promotions $v0,$t4 x2); modeCopy kills mode-andi but entry lbu schedules late $s4 (825 baseline / 1265 tex-u8); img-branch-decl fixes img->$a2 but flips MAX/div block layout (blez->bgtz far) 1480/1920; correct tail alone 1405 in every basin (allocation cascade) - swapped tail is a local-optimum trap but REQUIRED for any true match eventually.\nInline experiments: gfx++ direct=25603; donor-style g-copy+modeCopy=1335 (modeCopy entry scheduling late). Helper gp-form confirmed correct by target &gfx temp $t6 store-back.\nTarget facts: mode SI pseudo from entry lbu (no andi) + word spill 0x18; tex local $t4 SI + plain move $a1,$t4 param copy + sh $t4 lastTex; flush move $a1,$s1 + w0 in $a0; img reuse $a2 / else $t0,$t3; face $t8 face+6 $t9 count $t5.\nNext agent: score_permutations is FREE (does not count toward 40) - grid new axes there first. Untried axes: loadImage returning DLCmd* (return form - though &gfx temp argues against), flush as macro with (v,g) arg temps, helper param names/types for gp (DLCmd** vs void*), Tri2 base expression forms, mesh/face param order in addFace sigs, inline-with-g-copy variants (img at function scope, modeCopy init-first, tex u8). Compiler passes greg dump was truncated/unhelpful. prove_chain timed out (0 judged).",
+  "by": "opencode-muse-ember-1.1-free-18",
+  "created_at": 1798838751.7964132,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802CF620",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 288; 28 differing rows (24 register, 3 operand, 1 deleted; advisory).\nTarget: addiu $s7, $v0, %lo(gLevels)\nCandidate: addiu $fp, $v0, %lo(gLevels)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s5, %hi(gModelEntries)\n  = lui $v0, %hi(gLevels)\nr T: addiu $s7, $v0, %lo(gLevels) | C: addiu $fp, $v0, %lo(gLevels)\nr T: lui $fp, %hi(gLevelId) | C: lui $s7, %hi(gLevelId)\n  = lw $a0, %lo(gLevelStream)($s1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-muse-ember-1.1-free-16",
+  "created_at": 1798839006.6835177,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
+ },
+ {
+  "function": "func_80289A40",
+  "text": "Run opencode-muse-ember-1.1-free-17, 39/40 tries, no improvement over 2490 (rev fb61bcce79c8eb423ca7, same assembly as 432627d8; block_23 direct-gActor form is identical-output). First mismatch row 247 = switch1 case2 weapon loads, repeated in cases 3,4: target actor $a2/base $a1/kind $v0/addr1 $v1/kindcopy move $a0,$v0/addr2 $v0 vs candidate actor $a1/base $a0/kind $v1/addr1 $a2/addr2 $v0 (no move). Baseline wp-pointer form (wp1=&table[actor->m40]; temp_v0_2=actor->m40; wp2=&table[temp_v0_2]; loads; stores) is uniquely best. Failed this run (all >=2490): direct accesses 2885-3070; float-temps 3070; both-wp-direct 3460; interleaved wp2/load 3465; two named kind vars (mem or explicit copy, any order) 3460 (address CSE to one multiply); single wp reused 3465; actor-temp temp_v1_3+direct 3020 (83 rows but worse score); store/load interleavings 2880-3465; wp2-first 2515; temp_v0_2-first forms identical; declaration-order moves of wp/temp_v0_2 identical; register keyword identical; temp_v0_3/temp_v0_4 instead of temp_v0_2 identical; do{}while(0) wraps identical; block_23 direct identical; case23 own temp (temp_flags) 2535; float-square stepwise temps 2550; case10 gBody temp identical; var_s0 via temp_flags 2490 (1 row changed). Load-order swap 2505, store-order swap 2500. Remaining diffs beyond weapon x3: block_23 actor $a0 vs $v1 (5 rows), var_s0 sltu+move $s0 missing copy, float square region $f1/$f2 swap (~6 rows), switch2 table operand ?.rdata vs D_002151F0 (2 rows, consequence of layout), case10 store/move $a1,$a2 region (~7 operand rows), case23 tail $v1 vs $a1 (9 rows). Jump-table data D_002151C0/D_002151F0 will match once layout matches (missing 3 moves shift entries). Next hypotheses: compiler_passes greg priorities for weapon pseudos (93/94/95,671/674,792/795 triples); try temp_v1_3-actor form on fb61 base (now temp_v1_3 unused); score_permutations over weapon statements; check whether original kindcopy $a0 comes from a value used as call argument nearby.",
+  "by": "opencode-muse-ember-1.1-free-17",
+  "created_at": 1798839202.7852888,
+  "score_before": 2490,
+  "score_after": 2490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
  }
 ]
