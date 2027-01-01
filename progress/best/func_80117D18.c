@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 dequeue_thread(void *);                         /* extern */
-M2C_UNK func_80117FB8(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_800285D8;
-extern M2C_UNK gOsEventMessages;
+s32 func_80117FB8();
+s32 func_80118008();
+extern char D_800285D8[];
+extern char D_800503B0[];
 
 void func_80117D18(s32 arg0) {
     s32 temp_t3;
@@ -28,16 +28,16 @@ void func_80117D18(s32 arg0) {
     void *temp_t1;
     void *temp_t2;
 
-    temp_t2 = &gOsEventMessages + arg0;
-    temp_t1 = M2C_FIELD(temp_t2, M2C_UNK **, 0);
+    temp_t2 = D_800503B0 + arg0;
+    temp_t1 = M2C_FIELD(temp_t2, s32 **, 0);
     if (temp_t1 != NULL) {
         temp_t3 = M2C_FIELD(temp_t1, s32 *, 8);
         temp_t4 = M2C_FIELD(temp_t1, s32 *, 0x10);
         if (temp_t3 < temp_t4) {
             *(s32 *)(M2C_FIELD(temp_t1, s32 *, 0x14) + (((s32) (M2C_FIELD(temp_t1, s32 *, 0xC) + temp_t3) % temp_t4) * 4)) = M2C_FIELD(temp_t2, s32 *, 4);
-            M2C_FIELD(temp_t1, s32 *, 8) = (s32) (temp_t3 + 1);
+            do { M2C_FIELD(temp_t1, s32 *, 8) = (s32) (temp_t3 + 1); } while (0);
             if (*M2C_FIELD(temp_t1, s32 **, 0) != 0) {
-                func_80117FB8(&D_800285D8, dequeue_thread(temp_t1));
+                func_80117FB8(D_800285D8, func_80118008(arg0, temp_t1));
             }
         }
     }
