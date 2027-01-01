@@ -205,6 +205,7 @@ void func_80289A40(void) {
     f32 var_fv0f;
     s16 temp_v0;
     s32 temp_v0_5;
+    s32 temp_flags;
     s32 var_s0;
     s32 temp_ret;
     u8 temp_v0_2;
@@ -239,9 +240,11 @@ void func_80289A40(void) {
                         force_play_actor_anim(3, 0);
                         (((Rec_func_80289A40_gBody *) gBody)->m28) = (f32) ((((Rec_func_80289A40_gBody *) gBody)->m28) - *(f32 *)0x2151D8);
                         reset_actor_action_state();
-                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
+                        temp_flags = (((Rec_func_80289A40_gActor *) gActor)->m44);
+                        temp_flags &= ~0x80;
                         temp_fv0_9 = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m34;
-                        (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFFFDFFFF);
+                        temp_flags &= 0xFFFDFFFF;
+                        (((Rec_func_80289A40_gActor *) gActor)->m44) = temp_flags;
                         (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0_9;
                         temp_fs0 = (((Rec_func_80289A40_gBody *) gBody)->m28);
                         (((Rec_func_80289A40_gActor *) gActor)->mB0) = trace_floor_height(*(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m24), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m28), *(s32 *)&(((Rec_func_80289A40_gBody *) gBody)->m2C));
@@ -514,7 +517,7 @@ block_88:
                 commit_actor_attack(6);
                 return;
             }
-            break;
+            return;
         case 3:                                     /* switch 2 */
             if ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0x01000000) {
                 set_actor_state(0x17);
@@ -579,9 +582,11 @@ block_88:
             set_actor_state(4);
             goto block_123;
         case 23:                                    /* switch 2 */
-            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x80);
-            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xF7FFFFFF);
-            (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~2);
+            temp_v0_5 = (((Rec_func_80289A40_gActor *) gActor)->m44);
+            temp_v0_5 &= ~0x80;
+            temp_v0_5 &= 0xF7FFFFFF;
+            temp_v0_5 &= ~2;
+            (((Rec_func_80289A40_gActor *) gActor)->m44) = temp_v0_5;
             noop_player_state_transition_hook(-1);
             temp_v0_5 = check_actor_effect_timer((s32) gActor, 6U);
             switch (temp_v0_5) {

@@ -62,7 +62,7 @@ void recycle_synth_node(EnvParam *);
 void _free_p_voice(void *, void *);
 s32 al_env_mixer_filter(EnvFilter *, s16 *, u16 *, s32, s32, s32);
 f32 al_env_scale_by_rate(f32, s32, s32, s32);
-s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 offset, s32 cmd)
+s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s32 cmd)
 {
   s16 first;
   u16 buf;
@@ -75,6 +75,7 @@ s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 o
   EnvParam *param_4;
   EnvParam *param_5;
   EnvFilter *source;
+  EnvFilter *envCopy;
   buf = 0;
   first = 0;
   if (env->head != NULL)
@@ -100,6 +101,7 @@ s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 o
       {
         case 13:
           param_1 = env->head;
+          envCopy = env;
           if (param_1->unityPitch)
         {
           env->setParam(env, 8, 0);
@@ -124,7 +126,7 @@ s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 o
           env->left = (env->volume * D_800275B0[env->pan]) >> 15;
           env->right = (env->volume * D_800275B0[127 - env->pan]) >> 15;
         }
-          source = env->source;
+          source = envCopy->source;
           if (source != NULL)
         {
           source->setParam(source, 7, param_1->arg.value);
@@ -133,7 +135,7 @@ s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 o
         case 11:
         case 12:
         case 16:
-          cmd = al_env_mixer_filter(env, &first, &buf, delta, offset, cmd);
+          cmd = al_env_mixer_filter(env, &first, &buf, delta, *(volatile s32 *) &offset, cmd);
           if (env->elapsed >= env->duration)
         {
           env->leftTarget = (env->volume * D_800275B0[env->pan]) >> 15;

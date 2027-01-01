@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,625 of 2,674 functions in C |
+| The game's code in C | ⬜ in progress | 2,626 of 2,674 functions in C |
 | Compiles for a PC | ⬜ in progress | 2,485 of 2,592 functions compile |
 | Links for a PC | ⬜ in progress | 809 symbols still undefined |
 | Assets extracted | ⬜ in progress | 944 resources mapped |
