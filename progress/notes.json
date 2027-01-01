@@ -768,15 +768,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:06f482f2f74f7699fdd60b9db08b981b58e7f6caf8f031fb219e5d076f4a5020"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Function actually starts at 0x80232DB0 (prologue addiu sp,-0x18 is inside func_80232DA4's range). Source `func_802365B8(a,b,D_2CF620)` compiles to exactly target + that one extra prologue insn at the front (score 100 = only the missing addiu). Needs boundary fix; reported.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795240820.580993,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
- },
- {
   "function": "func_80232DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not C: 12 bytes of data/padding (invalid scd, j to non-ROM) + 1 insn belonging to next function. Reported data region and boundary.",
   "by": "api-claude-sonnet-5-5-3",
@@ -1394,15 +1385,6 @@
   "created_at": 1795489275.1129289,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_80232DB4",
-  "text": "Target is 7 insns with no prologue: lui a2,%hi(D_2CF620); sw ra,0x10(sp); jal func_802365B8; addiu a2; lw ra; jr ra; addiu sp,0x18. The sp adjustment is not in this range, so it is a tail fragment of the code before it (the previous word is the addiu sp,-0x18 inside func_80232DA4's region), not a standalone function. Any C with a normal prologue adds a 0x18 frame that the target lacks, so it cannot match as written; the saved best 100 is the closest. The data reference is D_802CF620, not D_802CF61C+4. Next step: check whether the function boundary should start at func_80232DA4's addiu, or whether this is a case for report_boundary.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489295.3674622,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "init_effect_channel",
@@ -3192,15 +3174,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
  },
  {
-  "function": "func_8025C444",
-  "text": "Best 647 (92.8%) with PairS32 struct for D_8002C0F8 (fields a,b) and struct{pad[3]; c} for D_80059848. Remaining: target frame is 0x28 (saves ra at 0x20, s0 at 0x18, s1 at 0x1c), ours is 0x20; target also has one extra instruction before beqz at row 75. Next step: add a local or a struct-typed temporary so the frame grows by 8 and the saved s0/s1 move up; then recheck beqz offset.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795498552.5126548,
-  "score_before": 1610,
-  "score_after": 647,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "set_controller_motor_on",
   "text": "Matched twin func_801144F0 structure with this function's data symbols; search_flags (11 variants, all score 1); sn-n64-272-0004 (score 1835); s32 vs u32 types for r/return; loop rewrite not yet tried\nScore 1 (99.9%). Only remaining diff: every register `move` is addu (0x21) in target but daddu (0x2d) in ours. Symbol swap to twin's data names gives 600, so keep D_8004EE40/D_8004EF40. Release reason: the one residual is a systematic encoding choice that no tried flag/compiler/type change alters.",
   "by": "claude-haiku-low-4",
@@ -3672,7 +3645,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:605fde71ad13ec930c555b49e237e729395b9944c441aed19469012ff95636e0"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Not matched. My own C (Acmd word writes for the 2 header cmds, then a per-source loop with 3 trailing cmds) scored 2025 (74%). The machine draft and the saved_best candidate both carry source text that appears to be copied from other games' decomps (V-RALLY / PENNY RACERS twins). I did not use it and recommend that the saved_best text be purged. Next step: the target uses s3/s4/s5/s6/fp/s7 for the loop and a0/a1/a3 as handler args; the 0x200 lui/ori constants are the 0x6C00440 and 0xC007FFF words. Rebuild from the assembly rather than the twin.",
   "by": "claude-haiku-low-1",
   "created_at": 1795504355.760156,
@@ -6282,15 +6255,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8d8197cb4cb2f4edaf39cee14f7b043aa505558f6c1190b8d2ee1adcbe06b2c"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Tried: void tail call (score 100, missing 0x18 frame with sw/lw $ra at 0x10); s32 return variant (100, no effect); local array pad[2] (103, worse); single s32 pad (100, same diff). The remaining difference is the target's 0x18 stack frame: it saves $ra at 0x10 and does not tail-call. Our output tail-calls with no frame.\nsingle unused s32 local (pad) in a void wrapper\nscore 100; frame still not emitted; first mismatch is the addiu $sp,-0x18 prologue in the target",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795552735.1110098,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
- },
- {
   "function": "copy_text_line",
   "text": "Session 3 (low effort): one rewrite (skip-loop with 'c != 0xA && c != 0xD' filter, src++ before the test) scored 320, worse than saved best 145. Target control flow: the loop BREAKS on 0xA or 0xD (beq to exit x2), storing c then incrementing src, and it uses a single 'move $v0,$a1' pointer for src. Next step: restore saved_best (145) and change the 0xA/0xD exit into a break (not a skip), keeping the saved draft's loop shape.",
   "by": "claude-haiku-low-1",
@@ -7805,15 +7769,6 @@
   "created_at": 1795561691.749296,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_80232DB4",
-  "text": "Current-input baseline rechecked at score 100. Source matching arguments (s32 arg0,arg1) and call func_802365B8(arg0,arg1,D_2CF620) produces 8 instructions; sole remaining difference is extra `addiu $sp,$sp,-0x18`, which also shifts other details. Changing signature to omit args scored 110 and changed target address register from a2 to a0; restoring two args returned score 100. Adding unused args (3rd, 4th) made no difference. Repeated output already tried six times across three agents. More than three neutral trials exhausted; no verified improvement.\nBaseline current recheck: 100 with sole extra stack decrement; no-arg signature worsened to 110 due use of a0 instead of a2; restored two args, adding unused args did not change output.\nNo better candidate. Exact residual is compiler-emitted addiu $sp,$sp,-0x18 preceding target; target stack adjustment exists only in caller's incoming frame/epilogue delay-slot, no prologue. Current candidate adds frame and exceeds target by one instruction.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561737.0634825,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "request_indexed_sound",
@@ -10556,15 +10511,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:491c2c29c68cea7462c2a4bd89765bed7063b8fd0d40c4b6367566a35bca4d3b"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Recovered the saved best (score 100) and freshly verified it: sole residual is extra `addiu $sp,$sp,-0x18` before otherwise matched 7-instruction target. Explicit no-op volatile caused 207; restored saved best. Changing callee arity to one arg scored 400. Local family call_arity also worse. Prior agents tried void/s32 return, local padding and tail call but same extra frame. Next step: test callee prototype attributes/return type from matched callers (particularly exact function return type and prototype) as a way to see if this direct tail call can be emitted without this wrapper-generated frame; avoid repeating void-tail-call.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795584212.718803,
-  "score_before": 207,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
- },
- {
   "function": "float_to_u32_with_mask_3C0",
   "text": "Recompiled saved candidate; mask-and-store of float arg as u32; several local repair variants (mask parentheses, signed casts, scoping) all at 600.\nUnchanged at 600. Residual is only absolute float constants at 0x202A60/0x202A68 that the compiler emits as .rdata+0x0/+0x8, which can't be placed at the ROM address. Further C edits cannot change this.",
   "by": "claude-haiku-low-9",
@@ -13186,15 +13132,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7863d42badde1a73d3a63fbad421d337f25d0a72bc4dd7681eb0d31648e906d4"
  },
  {
-  "function": "func_8025C444",
-  "text": "Current candidate rechecks 647 best; experiments adding padding locals/volatile stores worsened (780, 850, 1677). Target prologue has no stack adjustment at row0, saves s1 at 1c, ra at20, s0 at18, epilogue adjusts +28; prior best had frame 20. Existing structs yield correct raw copy intent but compiler uses adjacent-pair address optimizations instead of target separate HI/LO globals. Restore saved best a80076a05cb4a4c86499.\nRechecked historical best; tested volatile pad locals and explicit stack stores to force 0x28 frame.\nBest 647 remains; experiments worsened to 780/850/1677.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795622843.0775073,
-  "score_before": 647,
-  "score_after": 647,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "rotate_texture_pixels_ccw",
   "text": "Tried hoisting the arg0+0xC load (base) above the outer if: scored 1345, worse than saved best 1115. The extra hoist moves the mult/lbu order the wrong way. Saved best (1115) is still the best. Next step: restore saved_best and work on the target's first-branch structure (lbu $v1 + beqz before the move of $t2) with compile_patch on the outer if-block only; don't re-run the hoist.\nhoist arg0+0xC load into a local `base` before the outer if\nscore 1345 (75.0%), worse than saved best 1115",
   "by": "claude-haiku-low-6",
@@ -15537,15 +15474,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Baseline verified score 100; all target instructions after initial prologue match. Target has no stack allocation but restores sp by +0x18 in jr delay slot, implying inherited caller frame/outgoing-arg area. Current C call causes compiler prologue `addiu sp,-0x18`, adding the only mismatch. Try `__attribute__((noreturn))` not appropriate; likely inline/alternate tail-call wrapper or compiler-supported no-prologue? Need express wrapper so caller-provided stack frame is assumed; simple C call currently cannot remove frame.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795660577.8108974,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
- },
- {
   "function": "actor_start_anim12",
   "text": "Handoff for func_8027E380 (23 insns, best 165, ~63 prior attempts). Current C = revision 9865c689e085ce885ec6 (s32 mode/mask locals staged after func_8027003C; same 165 as the plain m2c source). Remaining diff: target lui $v1,2 BEFORE lui $v0,%hi(D_8007AFF8), pointer in $a1 (ours $a0), target addiu $a0,$zero,0x12 fills the lw $v0,0x44 delay slot and addu $a1,$zero,$zero fills the jal delay slot (ours reversed). Tried this session: (1) staging both 0x20080 mask and 0x12 mode in locals before field updates -> compile_and_diff 165, byte-identical instruction diff, no novelty; (2) compiler_experiments on that revision: gcc-2.8.1-pm-sn-as 150, -G8 150, -O3 165, and sn-n64-281 -fno-schedule-insns 145. Diagnostic detail for -fno-schedule-insns (trial 1bec1ffffdf81751f308): LUI order and mask materialization MATCH target exactly; only 7 rows remain, all pointer base $a0 vs $a1 and the two call-argument setup instructions swapped. So the LUI inversion is purely insn scheduling, and the residual register issue is arg-lifetime allocation. Historical notes: pointer-local, void** base, typed S*, |=&= forms, all prototype variants of func_8027206C, volatile, and flag variants -G8/-O3/-fno-schedule-insns have each been tried without a match. Matched twin func_8027DA98 has the same block but base in $s0 (live across later calls), so its pattern does not directly transfer. Untested direction: force arg0=0x12 to be live across the two field updates by making it an input to a typed pointer/struct expression (not just a dead-until-call local), so GCC reserves $a0 and allocates the D_8007AFF8 pointer to $a1 under the default -O2 scheduler; or recheck whether the project should use -fno-schedule-insns (it fixes half the diff). Do not repeat plain pointer-local or |=&= variants.\ns32 mask=0x20080; s32 mode=0x12; assigned after func_8027003C(), passed func_8027206C(mode,0); compiler_experiments with four flag/compiler profiles\ncompile_and_diff still 165 with the identical 9-row diff; the compiler sinks addiu $a0,$zero,0x12 to the jal delay slot and fills the earlier lw slot with move $a1,$zero, so pointer stays $a0. -fno-schedule-insns fixed only the LUI order (145, 7 rows).",
   "by": "opencode-hy4-flash-free-10",
@@ -16237,15 +16165,6 @@
   "score_before": 1370,
   "score_after": 1090,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
- },
- {
-  "function": "func_80232DB4",
-  "text": "Recompiled best semantics with explicit callee signature/global; score 100/28, 8 instructions, target is 7. Only mismatch is compiler-generated addiu sp,-0x18 prologue. It cannot be removed with ordinary C call wrapper; target epilogue adds inherited 0x18 in jr delay slot, suggesting unusual caller frame tail/wrapper ownership. Prior history tried volatile and prototype variants with same residual. Keep candidate; next investigate compiler frame/ABI setting or boundary/overlap attribution, not more argument declaration tweaks.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795669877.817255,
-  "score_before": 400,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "spawn_typed_particle",
@@ -19038,7 +18957,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "The claimed 100 candidate is contaminated with copied game source and yields the same repeatedly judged 100 mismatch. Clean rewrite failed to compile because context v44 lacks Acmd/ALMainBus/ALFilter declarations. The available inferred logic is initial two commands, iterate sources invoking handler, then three trailing commands per source. Must obtain usable declarations/prototypes and target assembly remainder before useful matching work.\nRewrote body using apparent Acmd/ALMainBus declarations, but minimal shared header does not define these types; compilation failed.\nNo matching compile; inherited 100 remains.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795689430.8548362,
@@ -21281,15 +21200,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c2d901b569f0477f14f0c9e5a2ee1ab57f26768d29ae393d9fa7e32ee8eb8506"
  },
  {
-  "function": "func_8025C444",
-  "text": "Best stays 647 (saved candidate: PairS32 for D_8002C0F8, pad struct for D_80059848). Tried adding an unused PairS32 local to grow the frame: scored 780, worse. It changed the store to `sw $v1,4($v0)` and removed the separate lui for D_8002C0FC. Remaining diff: frame 0x28 target vs 0x20 ours, and one extra instruction before the beqz near row 75.\nunused PairS32 local to grow frame\nscore 780, worse than 647",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795716059.9197247,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "handle_view_switch_buttons",
   "text": "Best f8a3b8c412ff3ffba6d5 rechecked at 440 (95.8%). Behavior is a 10-entry halfword scan comparing D_8007551C to table D_800305FC; on mismatch after index 10, branches to D_800590C0/D_8002D424 side effects. Operand swap scored 450; explicit pointer cast held 440, same diff. Remaining issue is register allocation/load order. Reverted failed C89 scope and comma-expression experiments.",
   "by": "codex-gpt-6-luna-low-7",
@@ -21627,15 +21537,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
- },
- {
-  "function": "func_80232DB4",
-  "text": "Cannot get closer with ordinary C: best is 100 (8 vs 7 insns), only diff is compiler's `addiu $sp,$sp,-0x18` prologue. Target has no frame allocation; `lui $a2,%hi(D_2CF620)` is entered right after `addiu $sp,$sp,-0x18` in the delay slot of `j func_85EE3C14` at 0x80232DB0 (end of func_80232DA4). So func_80232DB4 is a secondary entry into a sibling's frame. Tried return-value form (100) and void(void) constant-arg form (300, worse). Next step: boundary review of whether DB4 is an alias entry inside func_80232DA4 rather than tuning C.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795719586.19973,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "send_nearby_actors_to_node",
@@ -22717,7 +22618,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e0c58647b5e05fe26f1331af29c43eb05bb5c3240ef7c0a12e97acd428e63249"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Saved candidate rechecks at score 100 and all signedness trials were unchanged. Boundary evidence shows target starts at 0x80112144 with sw $s7, while preceding pad word at 0x80112140 is addiu $sp,$sp,-0x40 in the delay slot of func_8011213C's jump to func_80003000. Thus frame allocation executes from preceding entry/delay slot and is outside this function's compiled extent; ordinary C emits it in this function and adds exactly one leading instruction. Keep current candidate. Next step: investigate whether compiler output for a reconstructed preceding entry can own the delay slot, or submit a boundary proposal for review; do not try further field signedness edits.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795728468.659857,
@@ -22912,7 +22813,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Recompiled saved_best rev 3a4ac1085ca21ad245a7 in this session: score 100 (rechecked). Only local repair family that applied was signedness (unsigned char a -> char a), also 100. Mismatch: candidate has an extra leading `addiu $sp,$sp,-0x40` / prologue offset relative to target. Body-only compile drops typedefs, so always compile with full header. Next step: check the target prologue with get_assembly(focus=\"mismatch\") and try moving the frame-size/saved-register layout (e.g. the 0x10 pad trick from handoff notes) before changing loop body.",
   "by": "claude-haiku-low-4",
   "created_at": 1795730978.5476427,
@@ -23609,15 +23510,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "func_8025C444",
-  "text": "Stopping early: best stays 647 (saved candidate, revision a80076a05cb4a4c86499). Tried: (1) u8 pad[8]+if(0) gives frame 0x28 (matches target) but scores 780. (2) Same plus `*(s32*)((u8*)&D_8002C0F8+4) = D_8002C112;` scores 900, worse. Remaining target differences: target loads D_8002C112 with lui $v0 and stores via `sw $v1,%lo(D_8002C0FC)($v0)` (no addiu of D_8002C0F8), the sw $zero,0x10($sp) spill, and the early `lui $at,0x21 / lwc1` pair scheduled before the D_8002C0F8 stores. Next step: restore saved_best 647, then try moving the D_8007DB90 float load ahead of the D_8002C0F8 copy, and keep the frame-size fix only if the pad produces a sw $zero,0x10($sp) slot.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795739922.829327,
-  "score_before": 647,
-  "score_after": 647,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "sweep_test_start",
   "text": "Session stopped at low effort after one compile. My rewrite (loop over 0x12-byte records, extern D_80061A10/D_8006A510/D_8006A5B4 declared) scored 7391 (22%), a placeholder that drops the float dot-product and the 0x40 frame, so it is not usable. Saved best 2530 remains the starting point. Next step: restore saved_best, then match the 0x40 frame (saves at 0x24..0x30) and the three unrolled dot-product blocks (mul.s/add.s with D_8006A510 offsets 0,4,8 and +0xC) before touching the loop.",
   "by": "claude-haiku-low-2",
@@ -24012,15 +23904,6 @@
   "score_before": 955,
   "score_after": 875,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
-  "function": "func_80232DB4",
-  "text": "Compiled on current inputs: score 100 (target 7 insns, mine 8). Only difference is the compiler-generated `addiu $sp,$sp,-0x18` prologue; the target has none. The target is a secondary entry into the tail of func_80232DA4 (the `j func_85EE3C14` delay slot at 0x80232DB0 falls through here), so the frame belongs to the caller. Ordinary C always emits the prologue for a call, and this diff was already reached 11 times by 6 agents. Not matchable as a standalone function. Next step: decide whether this entry should be folded into func_80232DA4's extent (propose_change) rather than tuning source.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795805435.6365147,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "maybe_spawn_camera_joint_particle",
@@ -25859,15 +25742,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:14974d93960318da2a15094196ff001351032f054e78184876d6d8645c198435"
  },
  {
-  "function": "func_8025C444",
-  "text": "Stalled at saved best 647 (frame 0x20 vs target 0x28). Tried pad[8]+if(0) (frame 0x28 matches) -> 780, worse: the extra pad changes the store to 4($v0) and removes the separate lui for D_8002C0FC. Next step: keep the saved best; try to get the struct store for D_8002C0F8.b to use lui $v0,%hi(D_8002C112) and sw $v1,%lo(D_8002C0FC)($v0) without the addiu, then add frame padding in a way that does not alter that store.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795824820.3540075,
-  "score_before": 647,
-  "score_after": 647,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "spawn_object_from_level_record",
   "text": "Best remains saved_best at score 205 (revision cb609f6dbb2e5346f491). Remaining diff: two extra `andi $v0,$v1,0xffff` rows from the u16 var_v0 narrowing. Tried an if/return rewrite without the goto/block_8 label: score 1315 (worse, branch order and lui placement changed). Untested next step: keep the goto/block_8 structure and use an s32 temp for the call result, then compare rows with last_diff.",
   "by": "claude-haiku-low-1",
@@ -26053,7 +25927,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9301c12ee8972c4c599a3f2ce24354f63a55dce6dc246ba622934562432dd72a"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Start boundary problem: the ROM prologue `addiu $sp,$sp,-0x40` is at 0x80112140 (currently pad_80112140, size 4); func_80112144 starts one word later at `sw $s7,0x34($sp)`. Candidate revision 3a4ac1085ca21ad245a7 scores 100 and its only differing row is that leading addiu. The function probably should start at 0x80112140 (size 320). Boundary decisions are for review; tuning the C won't fix it. Signedness local repairs (Stride/SubImage fields) changed nothing.",
   "by": "claude-haiku-low-9",
   "created_at": 1795827504.9106445,
@@ -26165,14 +26039,6 @@
   "created_at": 1795829600.0496078,
   "score_before": 190,
   "score_after": 190
- },
- {
-  "function": "func_80232DB4",
-  "text": "Secondary entry into the tail of func_80232DA4: the target has no frame allocation, and `lui $a2,%hi(D_2CF620)` runs in the delay slot of the `j func_85EE3C14` at 0x80232DB0, so the `addiu $sp,$sp,-0x18` belongs to the caller. Every C form compiles with a prologue, so no C can match this extent. Suggest review of the boundary (start at 0x80232DB4 as a label inside func_80232DA4, not a separate function).",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795829689.4379559,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "switch_to_actor_and_force_play_anim0",
@@ -28427,15 +28293,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cefbef859f6ae8e8f63675e9e05acba6271c65011ab4ffa886f1c464ea245583"
  },
  {
-  "function": "func_8025C444",
-  "text": "Stopping: best stays 647 (92.8%), same as the saved candidate. This exact source has been reached 9 times by 5 agents. Padding to frame 0x28 (pad[8]+if(0)) scores 780. Next step: get the lui $v0,%hi(D_8002C112) + sw $v1,%lo(D_8002C0FC)($v0) form for D_8002C0F8.b without the addiu, then add the frame padding.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795903584.450148,
-  "score_before": 647,
-  "score_after": 647,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "spawn_single_muzzle_effect_at_camera",
   "text": "Same divisor problem as sibling func_80291F6C. Trials: signed `% 61` 1835 (rev 962f8ddeb27fdea3a737); memory-read divisor 1555 (rev d6ec5a83089d6fcc0c5e). Target uses bare signed `div` with no zero guard, which the C never reproduces. Next step: solve the sibling first; the same source change applies here, with only the float constants (0x2157D0/0x2157D4) and string pointer (D_8003669C) differing.",
   "by": "claude-haiku-low-11",
@@ -28837,15 +28694,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5054996679a9b839ef2949f8ec5b71db5b9b936fb51e0e35838abdb2a8b0cb01"
  },
  {
-  "function": "func_8025C444",
-  "text": "Near-exact C is in the candidate (score 100); the ONLY remaining diff is the extra leading `addiu $sp,$sp,-0x28`, which lives at 0x8025C440 in the delay slot of `j func_80001000` in func_8025C438. This is an extent/boundary issue, not a C issue: func_8025C438's brief has a boundary-review warning. Two verified fixes that took the score from 647 to 100: declare D_8002C0F8 and D_8002C0FC as separate s32 globals (not a PairS32 struct), and declare/call func_8022DDD0 with its matched 5-parameter signature `(s32, s16, s8, s8, s8)` with five args, which yields the needed frame 0x28 and stack-passed 5th argument.\n\nBoundary-blocked near match: score 100, and the ONLY diff is one extra leading `addiu $sp,$sp,-0x28`. That instruction is at 0x8025C440 in the delay slot of `j func_80001000` belonging to the tiny previous function func_8025C438 (0x8025C438..0x8025C444), whose brief carries an explicit boundary-review warning; no pure C linked at 0x8025C444 can omit its own prologue. Verified improvements this session: (1) replaced PairS32 struct with separate `extern s32 D_8002C0F8; extern s32 D_8002C0FC;` and separate assignments to D_8002C110/D_8002C112: 647 -> 287 (fixes all lui/addiu/store-operand rows, including the exact `lui %hi(D_8002C0FC)` form); (2) changed func_8022DDD0 declaration to its matched 5-param signature `(s32, s16, s8, s8, s8)` and added the fifth `0` argument: 287 -> 100 (fixes frame 0x20 -> 0x28, all three saved-register slots, the 5th-arg stack store and the store-before-jal scheduling). Two failed intermediate patches: changing only the prototype (too few arguments compile error) and changing only the declaration to separate globals (member access compile error); both need to land in one full-source submit or in separate compilable patches. Proposed boundary change #30064771225 (delay_slot action) was rejected by the tool because it only accepts a delay slot at the function's own end; a user-side proven piece join / trim of func_8025C438 is needed.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795918197.9223084,
-  "score_before": 647,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "func_8027280C",
   "text": "Compiled once (rev f75a57bda6a45a6f1c47, score 361). Stopped because of the start-boundary warning: the first word 0x8027280C is padding or dead, and every caller targets 0x80272810, so the real entry is +4 and this extent cannot match. Left for boundary review (suggest start 0x80272810). No C tuning done against this extent.",
   "by": "claude-haiku-low-4",
@@ -29201,15 +29049,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
-  "function": "func_80232DB4",
-  "text": "Not matchable as a separate function. Target is a secondary entry into the tail of func_80232DA4 (the `j func_85EE3C14` delay slot at 0x80232DB0 falls through into 0x80232DB4, no frame setup). Compiled candidate (score 100) differs only by the compiler-emitted `addiu $sp,$sp,-0x18`. Reported boundary: ends at 0x80232DCC. Suggest review treat 0x80232DB4 as a label inside func_80232DA4.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795929534.12011,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
   "function": "init_si_queue_and_wait",
@@ -31043,15 +30882,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
  },
  {
-  "function": "func_8025C444",
-  "text": "Candidate (rev 495edee0ca975ac871a9) rechecked at score 100 (98.8%). Only residual: the target lacks the leading `addiu $sp,$sp,-0x28` that our build emits. That instruction sits in the delay slot of `j func_80001000` at 0x8025C440, i.e. the tail of func_8025C438, so this is a start/extent boundary issue, not a C issue. Not cut here; needs boundary review of func_8025C438. Rewrite tuning attempts did not help this residual.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795952140.595551,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "format_float",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged to keep the claim free. Saved best 740 (rev 084cc07d0ffa5dc599e0) per prior handoff. Note: the saved candidate's C fails to compile (undeclared D_100530/D_100534 in the prior draft; the shown source references them with a bare `extern char D_100530[]` that the compiler rejects in this form). Next step: fix the extern declarations in the saved C, then address the register allocation: keep the index in $a0 and move the working pointer into $s0 via `move $s0,$s2` in the bnez delay slot.",
   "by": "claude-haiku-low-4",
@@ -32101,14 +31931,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
-  "function": "func_8025C444",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 100 (98.8%) with saved candidate rev 495edee0ca975ac871a9. Only residual is the leading `addiu $sp,$sp,-0x28`, which sits in the delay slot of `j func_80001000` at 0x8025C440 (tail of func_8025C438). Boundary/extent issue, not C. Not cut here; needs boundary review of func_8025C438. Candidate C left as is.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795962690.4300854,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "trace_floor_height",
   "text": "Tried one compiled rewrite (flat base pointer, direct *(s32*) field reads, no D_8007AFF8 spills): score 7327, worse than saved best 4140. Target frame is -0x48 with sw $a0/$a1/$a2 spills at 0x48-0x50 and sw $s0/$s1/$s2 saves, which the rewrite lacks. Machine draft does not compile as-is (undeclared D_212078 / D_8006A510 types). Next step: restore saved_best (4140), then enlarge the frame by 8 with a spilled argument local and check the D_8007AFF8 load ordering.",
   "by": "claude-haiku-low-10",
@@ -32829,14 +32651,6 @@
   "created_at": 1795967633.4152071,
   "score_before": 465,
   "score_after": 465
- },
- {
-  "function": "func_80232DB4",
-  "text": "Not matchable as a separate function. The target (0x80232DB4-0x80232DCC) has no frame allocation at its start: `lui $a2` and `sw $ra` run with $sp already adjusted by the caller, and it ends with `addiu $sp,$sp,0x18` + `jr $ra`. Every C form compiles with a leading `addiu $sp,$sp,-0x18`, so the start is a secondary entry into the tail of func_80232DA4 (its `j func_85EE3C14` delay slot at 0x80232DB0 falls through here). Confirmed via get_assembly. Suggested: treat 0x80232DB4 as a label inside func_80232DA4 for boundary review. No further C attempts recommended.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967675.930109,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "reset_effect_color_tables",
@@ -35136,15 +34950,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
-  "function": "func_8025C444",
-  "text": "Rechecked: score 100, only difference is our extra prologue `addiu sp,-0x28`. Real entry is 0x8025C440 (that instruction is listed in pad_8025C438). Submitted join_previous proposal (needs trim_start to 0x8025C440 afterwards). Do not tune the C.\ncompiled candidate at current extent\nonly the missing prologue row differs (score 100)",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796111619.4089305,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
- },
- {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
   "text": "Saved baseline historical score 1020; current rewrite scored 1022. Target uses two raw signed `div $zero,$v0,$s0` instructions with no zero/overflow guards. Candidate uses divu plus bnez/break 7. This duplicates func_802798C0 blocker; prior local repair/deep-permuter search was extensive. Retain saved_best; no verified match.\nRewrote locals and arithmetic but kept unsigned `% 60`.\nScored 1022 vs saved 1020; both target signed divisions still compile as guarded divu.",
   "by": "codex-gpt-6-luna-low-19",
@@ -36182,7 +35987,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:89ed3f8fdbd0c581ea80fe00edc77f99a4278e714c13be7e2e12ed21d7947bb8"
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "This entry is 4 bytes late: the real function starts at 0x80112140 (addiu sp), catalogued as pad_80112140, now matched byte-identical (alMainBusPull shape). func_80112144's score-100 residual is only the missing first instruction; don't tune it. Boundary/duplicate entry needs user review.",
   "by": "claude-sonnet-5-5-low-2",
   "created_at": 1796192259.666579,
@@ -38907,14 +38712,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80232DB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target (0x80232DB4-0x80232DCC) has no frame setup. It is a secondary entry into the tail of func_80232DA4, and its lui sits in the delay slot of the j at 0x80232DB0. Every C form compiles with a prologue, so no C can match this extent. Suggest boundary review: treat 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796233111.588403,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_80106184",
   "text": "Extent problem, not a C verdict. Compiled the candidate: score 851, 0% match. The target is a frameless tail: lw a0,0x10(sp); jal func_80105EE8; nop; jal func_80106010; nop; j func_801060FC with addiu a0,$s3,-0x5134 in the delay slot. It reads $s3 from the caller, so any standalone C adds a prologue or saves s3 and cannot match. Next step: boundary review. Check whether these 7 instructions belong to the preceding function's body, not to a standalone function.",
   "by": "claude-haiku-low-37",
@@ -39056,14 +38853,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ace72145b8fc44c17e01ad138f4417861cdab6129604cd5fbcc59be015464989"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Not matchable as a standalone function. Target has no frame allocation at its start (sw $ra and lui run with $sp already adjusted), and it ends with addiu $sp,$sp,0x18 + jr $ra. Every C wrapper compiles with a leading addiu $sp,$sp,-0x18, so this is a secondary entry into the tail of func_80232DA4. Next step: boundary review, treating 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796234041.6887124,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "al_load_param",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unchanged to end cleanly. Saved best 1055 from earlier agents. Next step: start from the saved best and check the switch(arg1) case order against the target branch layout before editing the case 5 stores.",
   "by": "claude-haiku-low-38",
@@ -39193,15 +38982,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
  },
  {
-  "function": "func_80232DB4",
-  "text": "Cannot get closer with C. The target (0x80232DB4-0x80232DCC) has no frame setup: it starts with sw $ra and lui with $sp already adjusted, and ends with addiu $sp,$sp,0x18 + jr $ra. It is a secondary entry into the tail of func_80232DA4, and its lui sits in the delay slot of the j at 0x80232DB0. Every C wrapper compiles with a leading addiu $sp,$sp,-0x18, so the 100 score is the floor. Next step: boundary review, treating 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234732.2752454,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f5af3eb991cf748f0f76f63ad70ff11fa5f96502a4170c6ffb2de30fde27c84"
- },
- {
   "function": "update_and_draw_actor_entry",
   "text": "Inherited candidate is empty (revision e3b0c44298fc1c149afb). Redraft without declarations was refused; get_function supplied a machine draft, but its compile is blocked by unresolved `?` typedef and malformed generated syntax (errors around func.sn.i:452-473). No compile_and_diff candidate could be submitted. Next step: recover complete machine draft from get_function(section=\"candidate\") and repair declarations/syntax, then compile.",
   "by": "codex-gpt-6-luna-low-20",
@@ -39277,14 +39057,6 @@
   "score_after": 300
  },
  {
-  "function": "func_80232DB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed boundary review on func_80232DA4. Its final word at 0x80232DB0 is the exact missing addiu sp,sp,-0x18. The preceding apparent jump goes to 0x85EE3C14 and may be data. Recheck the saved wrapper against the corrected extent if approved.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796236105.5822046,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "check_contact_vertices_for_camera_motion",
   "text": "Auto-released at 5 trials. Saved revision 2d53901ecad79aaa5042 retained (historical 1210). Adapted matched func_802C54E4 with volatile output struct, corrected null guard and one height comparison. Trial 30064888064 scored 1545 at 95 instructions; residuals include early counter initialization, model/item register swap, and missing stack base plus two extra height spills. Explicit iterator rewrites scored 2775/3800 due in part to rebasing offsets. Next step: on the compiling 1545 source, test reading height through a separately addressed volatile y local to avoid spelling the non-transform height as a stack store.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -39294,14 +39066,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c47be54d55fda674bd07c1a2fd3a03e8db5fcbb74d819501ad712506b683cdc5"
  },
  {
-  "function": "func_80232DB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (missing prologue word at 0x80232DB0, per earlier notes). Needs boundary review.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796236699.6588233,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "al_load_param",
   "text": "Saved best 400 (rev be676d531655e27c0a23, was 1055): rewritten as SDK-like alLoadParam with typed LoadFilter/WaveTable structs and nested switch (wave types 0,1,2; no len rounding). Only remaining difference: ours fills the delay slots of the inner-switch `beqz $v1`/`beq $v1,$v0` with `lui %hi(handler)` stolen from the case target (98 vs 100 insns); target keeps nop there and lui+addiu intact. Tried, no change: handler symbols as s32 data or functions, in-file definition of D_00119480, function-pointer handler field, s32 return type with no return. Next step: find what makes the handler address an unsplit `la` (compiler_experiments, e.g. -mno-split-addresses or sn-n64-272 variants).",
   "by": "claude-sonnet-5-5-low-1",
@@ -39309,14 +39073,6 @@
   "score_before": 3475,
   "score_after": 400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:fb6e1e26a948c58ffdc8429f3ba64d3a74bcf38d42584be41bcaa47c225362f7"
- },
- {
-  "function": "func_80232DB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (prologue addiu sp,sp,-0x18 sits at 0x80232DB0, end of func_80232DA4); boundary review already proposed. Wait for the user's decision.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796237852.4298966,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "find_nearest_reachable_node",
@@ -39335,14 +39091,6 @@
   "score_before": 2525,
   "score_after": 1475,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5242915106a7758fa50de0a5191814d9add71877204a4c9a0dad554b1ffaa309"
- },
- {
-  "function": "func_80232DB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (missing prologue word at 0x80232DB0, per earlier notes). Boundary review pending.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796238803.049206,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "draw_first_level_gauge",
@@ -39590,15 +39338,6 @@
   "created_at": 1796260231.2271354,
   "score_before": 501,
   "score_after": 501
- },
- {
-  "function": "func_80232DB4",
-  "text": "The wrapper recompiled at score 100. The sole difference is the stack frame allocation at entry, which the matched return delay slot requires to balance the stack. Prior boundary review places the omitted target word at 0x80232DB0. The current extent prevents an exact C match.\nRecompiled the wrapper unchanged\nScore 100, with only the entry stack adjustment extra",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796260331.645079,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f5af3eb991cf748f0f76f63ad70ff11fa5f96502a4170c6ffb2de30fde27c84"
  },
  {
   "function": "activate_first_entry_of_type",
@@ -49456,7 +49195,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1250 candidates tested; 0 cached skips; 0 rejected; 1980s elapsed. Current candidate families finished.",
   "by": "restored",
   "created_at": 1796783867.040487,
@@ -49486,14 +49225,6 @@
   "created_at": 1796785595.698978,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_8025C444",
-  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1509 candidates tested; 0 cached skips; 0 rejected; 609s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796785957.2371495,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "powf",
@@ -58513,7 +58244,7 @@
   "score_after": 13440
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "libultra alMainBusPull. The function really starts at 0x80112140 (addiu $sp,-0x40): the saved C is exact but for that one extra word (100). extend_start is refused because pad_80112140 (that one word) is recorded as matched; that match is stale: its C is this whole routine and judges 7900 on the one word. Reopen pad_80112140 (recheck it), then propose_change extend_start entry=0x80112140 and submit the saved C. No C work left here.",
   "by": "manual-4618782d5a824dcb",
   "created_at": 1798247319.368455,
@@ -58521,7 +58252,7 @@
   "score_after": 100
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary only: see the note (extend_start to 0x80112140 once pad_80112140 is reopened).",
   "by": "manual-4618782d5a824dcb",
   "created_at": 1798247330.0895,
@@ -65585,7 +65316,7 @@
   "score_after": 25
  },
  {
-  "function": "func_80112144",
+  "function": "mix_audio_bus_sources",
   "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1250 candidates tested; 0 cached skips; 0 rejected; 1980s elapsed. Current candidate families finished.",
   "by": "RR.permuter-42949673273",
   "created_at": 1796783867.040487,
@@ -65615,14 +65346,6 @@
   "created_at": 1796785595.698978,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_8025C444",
-  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1509 candidates tested; 0 cached skips; 0 rejected; 609s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674281",
-  "created_at": 1796785957.2371495,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "powf",
@@ -169585,5 +169308,375 @@
   "score_before": 1130,
   "score_after": 1130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Best 647 (92.8%) with PairS32 struct for D_8002C0F8 (fields a,b) and struct{pad[3]; c} for D_80059848. Remaining: target frame is 0x28 (saves ra at 0x20, s0 at 0x18, s1 at 0x1c), ours is 0x20; target also has one extra instruction before beqz at row 75. Next step: add a local or a struct-typed temporary so the frame grows by 8 and the saved s0/s1 move up; then recheck beqz offset.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795498552.5126548,
+  "score_before": 1610,
+  "score_after": 647,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Current candidate rechecks 647 best; experiments adding padding locals/volatile stores worsened (780, 850, 1677). Target prologue has no stack adjustment at row0, saves s1 at 1c, ra at20, s0 at18, epilogue adjusts +28; prior best had frame 20. Existing structs yield correct raw copy intent but compiler uses adjacent-pair address optimizations instead of target separate HI/LO globals. Restore saved best a80076a05cb4a4c86499.\nRechecked historical best; tested volatile pad locals and explicit stack stores to force 0x28 frame.\nBest 647 remains; experiments worsened to 780/850/1677.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795622843.0775073,
+  "score_before": 647,
+  "score_after": 647,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Best stays 647 (saved candidate: PairS32 for D_8002C0F8, pad struct for D_80059848). Tried adding an unused PairS32 local to grow the frame: scored 780, worse. It changed the store to `sw $v1,4($v0)` and removed the separate lui for D_8002C0FC. Remaining diff: frame 0x28 target vs 0x20 ours, and one extra instruction before the beqz near row 75.\nunused PairS32 local to grow frame\nscore 780, worse than 647",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795716059.9197247,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Stopping early: best stays 647 (saved candidate, revision a80076a05cb4a4c86499). Tried: (1) u8 pad[8]+if(0) gives frame 0x28 (matches target) but scores 780. (2) Same plus `*(s32*)((u8*)&D_8002C0F8+4) = D_8002C112;` scores 900, worse. Remaining target differences: target loads D_8002C112 with lui $v0 and stores via `sw $v1,%lo(D_8002C0FC)($v0)` (no addiu of D_8002C0F8), the sw $zero,0x10($sp) spill, and the early `lui $at,0x21 / lwc1` pair scheduled before the D_8002C0F8 stores. Next step: restore saved_best 647, then try moving the D_8007DB90 float load ahead of the D_8002C0F8 copy, and keep the frame-size fix only if the pad produces a sw $zero,0x10($sp) slot.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795739922.829327,
+  "score_before": 647,
+  "score_after": 647,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Stalled at saved best 647 (frame 0x20 vs target 0x28). Tried pad[8]+if(0) (frame 0x28 matches) -> 780, worse: the extra pad changes the store to 4($v0) and removes the separate lui for D_8002C0FC. Next step: keep the saved best; try to get the struct store for D_8002C0F8.b to use lui $v0,%hi(D_8002C112) and sw $v1,%lo(D_8002C0FC)($v0) without the addiu, then add frame padding in a way that does not alter that store.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795824820.3540075,
+  "score_before": 647,
+  "score_after": 647,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Stopping: best stays 647 (92.8%), same as the saved candidate. This exact source has been reached 9 times by 5 agents. Padding to frame 0x28 (pad[8]+if(0)) scores 780. Next step: get the lui $v0,%hi(D_8002C112) + sw $v1,%lo(D_8002C0FC)($v0) form for D_8002C0F8.b without the addiu, then add the frame padding.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795903584.450148,
+  "score_before": 647,
+  "score_after": 647,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Near-exact C is in the candidate (score 100); the ONLY remaining diff is the extra leading `addiu $sp,$sp,-0x28`, which lives at 0x8025C440 in the delay slot of `j func_80001000` in func_8025C438. This is an extent/boundary issue, not a C issue: func_8025C438's brief has a boundary-review warning. Two verified fixes that took the score from 647 to 100: declare D_8002C0F8 and D_8002C0FC as separate s32 globals (not a PairS32 struct), and declare/call func_8022DDD0 with its matched 5-parameter signature `(s32, s16, s8, s8, s8)` with five args, which yields the needed frame 0x28 and stack-passed 5th argument.\n\nBoundary-blocked near match: score 100, and the ONLY diff is one extra leading `addiu $sp,$sp,-0x28`. That instruction is at 0x8025C440 in the delay slot of `j func_80001000` belonging to the tiny previous function func_8025C438 (0x8025C438..0x8025C444), whose brief carries an explicit boundary-review warning; no pure C linked at 0x8025C444 can omit its own prologue. Verified improvements this session: (1) replaced PairS32 struct with separate `extern s32 D_8002C0F8; extern s32 D_8002C0FC;` and separate assignments to D_8002C110/D_8002C112: 647 -> 287 (fixes all lui/addiu/store-operand rows, including the exact `lui %hi(D_8002C0FC)` form); (2) changed func_8022DDD0 declaration to its matched 5-param signature `(s32, s16, s8, s8, s8)` and added the fifth `0` argument: 287 -> 100 (fixes frame 0x20 -> 0x28, all three saved-register slots, the 5th-arg stack store and the store-before-jal scheduling). Two failed intermediate patches: changing only the prototype (too few arguments compile error) and changing only the declaration to separate globals (member access compile error); both need to land in one full-source submit or in separate compilable patches. Proposed boundary change #30064771225 (delay_slot action) was rejected by the tool because it only accepts a delay slot at the function's own end; a user-side proven piece join / trim of func_8025C438 is needed.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795918197.9223084,
+  "score_before": 647,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Candidate (rev 495edee0ca975ac871a9) rechecked at score 100 (98.8%). Only residual: the target lacks the leading `addiu $sp,$sp,-0x28` that our build emits. That instruction sits in the delay slot of `j func_80001000` at 0x8025C440, i.e. the tail of func_8025C438, so this is a start/extent boundary issue, not a C issue. Not cut here; needs boundary review of func_8025C438. Rewrite tuning attempts did not help this residual.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795952140.595551,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 100 (98.8%) with saved candidate rev 495edee0ca975ac871a9. Only residual is the leading `addiu $sp,$sp,-0x28`, which sits in the delay slot of `j func_80001000` at 0x8025C440 (tail of func_8025C438). Boundary/extent issue, not C. Not cut here; needs boundary review of func_8025C438. Candidate C left as is.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795962690.4300854,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Rechecked: score 100, only difference is our extra prologue `addiu sp,-0x28`. Real entry is 0x8025C440 (that instruction is listed in pad_8025C438). Submitted join_previous proposal (needs trim_start to 0x8025C440 afterwards). Do not tune the C.\ncompiled candidate at current extent\nonly the missing prologue row differs (score 100)",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796111619.4089305,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1509 candidates tested; 0 cached skips; 0 rejected; 609s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796785957.2371495,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1509 candidates tested; 0 cached skips; 0 rejected; 609s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674281",
+  "created_at": 1796785957.2371495,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "reset_state_and_start_level",
+  "text": "[func_8025C444 before join: saved C]\nextern s8 D_8001FDF2;\nextern s32 D_8002C0F8;\nextern s32 D_8002C0FC;\nextern u16 gScreenWidth;\nextern u16 gScreenHeight;\nextern s32 gFallingObjectState;\nextern s32 D_80030C50;\nextern s8 D_80031211;\nextern s32 gFrameRawTickCount;\nextern s16 D_8004DF40;\nextern u8 D_8004DF48;\nextern s16 D_8004E050;\nextern s16 D_8004E058;\nextern struct { s32 pad[3]; s32 c; } gScreenFadeState;\nextern s32 gActorSpotLightActive;\nextern s32 gFixedSpotLightActive;\nextern f32 D_8007DB90;\nvoid start_screen_fade(s32, s16, s8, s8, s8);\nvoid free_texture_heap_slots_for_owner(s32);\nvoid clear_underwater_sound_active(void);\nvoid reset_transition_and_clear_entry_table(void);\nvoid evict_flagged_models_and_init_acquired_table(void);\nvoid reset_model_tables_and_start_fade_in(void);\nvoid reset_effect_state_by_game_mode(void);\nvoid activate_current_level(void);\nvoid choose_area_and_start_level_entry(void);\nvoid reset_actor_lists_and_object_types(void);\nvoid reset_level_transition_state(void);\nvoid activate_first_entry_of_type(s32);\nvoid set_flag(s32);\nvoid noop_stub_8026ED04(void);\nvoid clear_actor_object_lookup_table(void);\nvoid init_effect_pools_and_colors(void);\n\nvoid func_8025C444(void) {\n    gFixedSpotLightActive = 0;\n    D_8002C0F8 = gScreenWidth;\n    D_8002C0FC = gScreenHeight;\n    D_8007DB90 = *(f32 *)0x209FA0;\n    if (gScreenFadeState.c != 0) {\n        free_texture_heap_slots_for_owner(gScreenFadeState.c);\n        gScreenFadeState.c = 0;\n    }\n    clear_underwater_sound_active();\n    clear_actor_object_lookup_table();\n    gActorSpotLightActive = 0;\n    gFallingObjectState = 0;\n    D_8004E058 = 0;\n    D_8004E050 = 0;\n    D_8004DF40 = 0;\n    gFixedSpotLightActive = 0;\n    D_8001FDF2 = 0;\n    reset_transition_and_clear_entry_table();\n    reset_actor_lists_and_object_types();\n    evict_flagged_models_and_init_acquired_table();\n    reset_effect_state_by_game_mode();\n    init_effect_pools_and_colors();\n    start_level_and_place_camera();\n    D_80030C50 = 0;\n    reset_model_tables_and_start_fade_in();\n    activate_current_level();\n    choose_area_and_start_level_entry();\n    call_level_reset_hook();\n    reset_level_transition_state();\n    set_flag(0x2E);\n    set_flag(0x32);\n    activate_first_entry_of_type(0);\n    noop_stub_8026ED04();\n    D_80031211 = 0;\n    if (D_8004DF48 != 0) {\n        D_8004DF48 = 0;\n    }\n    gFrameRawTickCount = 0;\n    start_screen_fade(5, 0x19, 0, 0, 0);\n}\n",
+  "by": "restored",
+  "created_at": 1798829467.6658714,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "mix_audio_bus_sources",
+  "text": "[func_80112144 before join: saved C]\n/* adapted from similar verified C in alMainBusPull in PENNY RACERS (matched), with its names changed by decompdecomp */\n/* identical to func_80112144 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80112144 in V-RALLY (matched), with its names changed by decompdecomp */\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntypedef volatile unsigned long long vu64;    \n\ntypedef volatile signed char        vs8;     \ntypedef volatile short              vs16;    \n\ntypedef volatile long long          vs64;    \n\n\n\ntypedef unsigned int    size_t;\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n \n\n\n\n \n\n\n\n \n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n \n\n\n\n\n\n \n\n\n\n \n\n\n\n\n \n\n\n\n \n\n\n\n\n \n\n\n\n\n \n\n\n\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\ntypedef struct {\n\tshort\t\tob[3];\t \n\tunsigned short\tflag;\n\tshort\t\ttc[2];\t \n\tunsigned char\tcn[4];\t \n} Vtx_t;\n\n \n\n\ntypedef struct {\n\tshort\t\tob[3];\t \n\tunsigned short\tflag;\n\tshort\t\ttc[2];\t \n\tsigned char\tn[3];\t \n\tunsigned char   a;       \n} Vtx_tn;\n\ntypedef union {\n    Vtx_t\t\tv;   \n    Vtx_tn              n;   \n    long long int\tforce_structure_alignment;\n} Vtx;\n\n \n\n\n\ntypedef struct {\n  void *SourceImagePointer;\n  void *TlutPointer;\n  short Stride;\n  short SubImageWidth;\n  short SubImageHeight;\n  char  SourceImageType;\n  char  SourceImageBitSize;\n  short SourceImageOffsetS;\n  short SourceImageOffsetT;\n   \n\n   \n  char dummy[4];\n\n} uSprite_t;\n\ntypedef union {\n  uSprite_t  s;\n\n   \n  long long int         force_structure_allignment[3];\n} uSprite;\n\n \n\n\ntypedef struct {\n\tunsigned char\tflag;\n\tunsigned char\tv[3];\n} Tri;\n\n \n\n\n\n\ntypedef long\tMtx_t[4][4];\n\ntypedef union {\n    Mtx_t\t\tm;\n    long long int\tforce_structure_alignment;\n} Mtx;\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\ntypedef struct {\n\tshort\tvscale[4];   \n\tshort\tvtrans[4];   \n\t \n} Vp_t;\n\ntypedef union {\n    Vp_t\t\tvp;\n    long long int\tforce_structure_alignment;\n} Vp;\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\ntypedef struct {\n  unsigned char\tcol[3];\t\t \n  char \t\tpad1;\n  unsigned char\tcolc[3];\t \n  char \t\tpad2;\n  signed char\tdir[3];\t\t \n  char \t\tpad3;\n} Light_t;\n\ntypedef struct {\n  unsigned char\tcol[3];\t\t \n  char \t\tpad1;\n  unsigned char\tcolc[3];\t \n  char \t\tpad2;\n} Ambient_t;\n\ntypedef struct {\n  int\t\tx1,y1,x2,y2;\t \n} Hilite_t;\n\ntypedef union {\n    Light_t\tl;\n    long long int\tforce_structure_alignment[2];\n} Light;\n\ntypedef union {\n    Ambient_t\tl;\n    long long int\tforce_structure_alignment[1];\n} Ambient;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[7];\n} Lightsn;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[1];\n} Lights0;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[1];\n} Lights1;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[2];\n} Lights2;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[3];\n} Lights3;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[4];\n} Lights4;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[5];\n} Lights5;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[6];\n} Lights6;\n\ntypedef struct {\n    Ambient\ta;\n    Light\tl[7];\n} Lights7;\n\ntypedef struct {\n    Light\tl[2];\n} LookAt;\n\ntypedef union {\n    Hilite_t\th;\n    long int\tforce_structure_alignment[4];\n} Hilite;\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\ntypedef struct {\n\tint\t\tcmd:8;\n\tunsigned int\tpar:8;\n\tunsigned int\tlen:16;\n\tunsigned int\taddr;\n} Gdma;\n\n \n\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad:24;\n\t\tTri\t\ttri;\n} Gtri;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad1:24;\n\t\tint             pad2:24;\n\t\tunsigned char\tparam:8;\n} Gpopmtx;\n\n \n\n\n\n\n\n\n\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad0:8;\n\t\tint\t\tmw_index:8;\n\t\tint\t\tnumber:8;\n\t\tint\t\tpad1:8;\n\t\tint\t\tbase:24;\n} Gsegment;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad0:8;\n\t\tint\t\tsft:8;\n\t\tint\t\tlen:8;\n\t\tunsigned int\tdata:32;\n} GsetothermodeL;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad0:8;\n\t\tint\t\tsft:8;\n\t\tint\t\tlen:8;\n\t\tunsigned int\tdata:32;\n} GsetothermodeH;\n\ntypedef struct {\n\t\tunsigned char\tcmd;\n\t\tunsigned char\tlodscale;\n\t\tunsigned char\ttile;\n\t\tunsigned char\ton;\n\t\tunsigned short\ts;\n\t\tunsigned short\tt;\n} Gtexture;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad:24;\n\t\tTri\t\tline;\n} Gline3D;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tpad1:24;\n\t\tshort int\tpad2;\n\t\tshort int       scale;\n} Gperspnorm;\n\n\n \n\n\ntypedef struct {\n                int             cmd:8;\n                unsigned int    fmt:3;\n                unsigned int    siz:2;\n                unsigned int    pad:7;\n                unsigned int    wd:12;\t \n                unsigned int    dram;\t \n} Gsetimg;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tunsigned int\tmuxs0:24;\n\t\tunsigned int\tmuxs1:32;\n} Gsetcombine;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tunsigned char\tpad;\n\t\tunsigned char\tprim_min_level;\n\t\tunsigned char\tprim_level;\n\t\tunsigned long\tcolor;\n} Gsetcolor;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tint\t\tx0:10;\n\t\tint\t\tx0frac:2;\n\t\tint\t\ty0:10;\n\t\tint\t\ty0frac:2;\n\t\tunsigned int\tpad:8;\n\t\tint\t\tx1:10;\n\t\tint\t\tx1frac:2;\n\t\tint\t\ty1:10;\n\t\tint\t\ty1frac:2;\n} Gfillrect;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tunsigned int\tfmt:3;\n\t\tunsigned int\tsiz:2;\n\t\tunsigned int\tpad0:1;\n\t\tunsigned int\tline:9;\n\t\tunsigned int\ttmem:9;\n\t\tunsigned int\tpad1:5;\n\t\tunsigned int\ttile:3;\n\t\tunsigned int\tpalette:4;\n\t\tunsigned int\tct:1;\n\t\tunsigned int\tmt:1;\n\t\tunsigned int\tmaskt:4;\n\t\tunsigned int\tshiftt:4;\n\t\tunsigned int\tcs:1;\n\t\tunsigned int\tms:1;\n\t\tunsigned int\tmasks:4;\n\t\tunsigned int\tshifts:4;\n} Gsettile;\n\ntypedef struct {\n\t\tint\t\tcmd:8;\n\t\tunsigned int\tsl:12;\n\t\tunsigned int\ttl:12;\n\t\tint\t\tpad:5;\n\t\tunsigned int\ttile:3;\n\t\tunsigned int\tsh:12;\n\t\tunsigned int\tth:12;\n} Gloadtile;\n\ntypedef Gloadtile Gloadblock;\n\ntypedef Gloadtile Gsettilesize;\n\ntypedef Gloadtile Gloadtlut;\n\ntypedef struct {\n\t\tunsigned int\tcmd:8;\t \n\t\tunsigned int\txl:12;\t \n\t\tunsigned int\tyl:12;\t \n\t\tunsigned int\tpad1:5;\t \n\t\tunsigned int\ttile:3;\t \n\t\tunsigned int\txh:12;\t \n\t\tunsigned int\tyh:12;\t \n\t\tunsigned int\ts:16;\t \n\t\tunsigned int\tt:16;\t \n\t\tunsigned int\tdsdx:16; \n\t\tunsigned int\tdtdy:16; \n} Gtexrect;\n\n\n\n \n\n\ntypedef struct {\n    unsigned long w0;\n    unsigned long w1;\n    unsigned long w2;\n    unsigned long w3;\n} TexRect;\n\n \n\n\ntypedef struct {\n\tunsigned int w0;\n\tunsigned int w1;\n} Gwords;\n\n \n\n\n\ntypedef union {\n\tGwords\t\twords;\n\tGdma\t\tdma;\n\tGtri\t\ttri;\n\tGline3D\t\tline;\n\tGpopmtx\t\tpopmtx;\n\tGsegment\tsegment;\n\tGsetothermodeH\tsetothermodeH;\n\tGsetothermodeL\tsetothermodeL;\n\tGtexture\ttexture;\n\tGperspnorm\tperspnorm;\n\tGsetimg\t\tsetimg;\n\tGsetcombine\tsetcombine;\n\tGsetcolor\tsetcolor;\n\tGfillrect\tfillrect;\t \n\tGsettile\tsettile;\n\tGloadtile\tloadtile;\t \n\tGsettilesize\tsettilesize;\n\tGloadtlut\tloadtlut;\n        long long int\tforce_structure_alignment;\n} Gfx;\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n \n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n \n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n \n \n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n \n \n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n \n\n\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tgain:16;\n\tunsigned int\taddr;\n} Aadpcm;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tgain:16;\n\tunsigned int\taddr;\n} Apolef;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tpad1:16;\n\tunsigned int\taddr;\n} Aenvelope;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tpad1:8;\n\tunsigned int\tdmem:16;\n\tunsigned int\tpad2:16;\n\tunsigned int\tcount:16;\n} Aclearbuff;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tpad1:8;\n\tunsigned int\tpad2:16;\n\tunsigned int\tinL:16;\n        unsigned int    inR:16;\n} Ainterleave;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tpad1:24;\n\tunsigned int\taddr;\n} Aloadbuff;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tpad1:16;\n\tunsigned int\taddr;\n} Aenvmixer;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tgain:16;\n\tunsigned int\tdmemi:16;\n\tunsigned int\tdmemo:16;\n} Amixer;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tdmem2:16;\n\tunsigned int\taddr;\n} Apan;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tpitch:16;\n\tunsigned int\taddr;\n} Aresample;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tpad1:16;\n\tunsigned int\taddr;\n} Areverb;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tpad1:24;\n\tunsigned int\taddr;\n} Asavebuff;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tpad1:24;\n\tunsigned int    pad2:2;\n\tunsigned int    number:4;\n\tunsigned int\tbase:24;\n} Asegment;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tdmemin:16;\n\tunsigned int\tdmemout:16;\n\tunsigned int\tcount:16;\n} Asetbuff;\n\ntypedef struct {\n  \tunsigned int\tcmd:8;\n\tunsigned int\tflags:8;\n\tunsigned int\tvol:16;\n\tunsigned int\tvoltgt:16;\n\tunsigned int\tvolrate:16;\n} Asetvol;\n\ntypedef struct {\n    unsigned int        cmd:8;\n    unsigned int        pad1:8;\n    unsigned int        dmemin:16;\n    unsigned int        dmemout:16;\n    unsigned int        count:16;\n} Admemmove;\n\ntypedef struct {\n    unsigned int        cmd:8;\n    unsigned int        pad1:8;\n    unsigned int        count:16;\n    unsigned int        addr;\n} Aloadadpcm;\n\ntypedef struct {\n    unsigned int        cmd:8;\n    unsigned int        pad1:8;\n    unsigned int        pad2:16;\n    unsigned int        addr;\n} Asetloop;\n\n \n\n\n\ntypedef struct {\n\tunsigned int w0;\n\tunsigned int w1;\n} Awords;\n\ntypedef union {\n\tAwords\t\twords;\n\tAadpcm\t\tadpcm;\n        Apolef          polef;\n\tAclearbuff\tclearbuff;\n\tAenvelope\tenvelope;\n        Ainterleave     interleave;\n\tAloadbuff\tloadbuff;\n        Aenvmixer       envmixer;\n\tAresample\tresample;\n\tAreverb\t\treverb;\n\tAsavebuff\tsavebuff;\n\tAsegment\tsegment;\n\tAsetbuff\tsetbuff;\n\tAsetvol\t\tsetvol;\n        Admemmove       dmemmove;\n        Aloadadpcm\tloadadpcm;\n        Amixer\t\tmixer;\n        Asetloop        setloop;\n        long long int\tforce_union_align;\t \n} Acmd;\n\n \n\n\n\n\ntypedef short ADPCM_STATE[16 ];\n\n \n\n\ntypedef short POLEF_STATE[4];\n\n \n\n\ntypedef short RESAMPLE_STATE[16];\n\n \n\n\n\n\n\n \n\n\ntypedef short ENVMIX_STATE[40];\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntypedef s32     ALMicroTime;\ntypedef u8      ALPan;\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\ntypedef struct ALLink_s {\n    struct ALLink_s      *next;\n    struct ALLink_s      *prev;\n} ALLink;\n\nvoid    alUnlink(ALLink *element);\nvoid    alLink(ALLink *element, ALLink *after);\n\ntypedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);\ntypedef ALDMAproc (*ALDMANew)(void *state);\n\nvoid    alCopy(void *src, void *dest, s32 len);\n\ntypedef struct {\n    u8          *base;\n    u8          *cur;\n    s32         len;\n    s32         count;\n} ALHeap;\n\n\n\n\n\nvoid    alHeapInit(ALHeap *hp, u8 *base, s32 len);\nvoid    *alHeapDBAlloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);\ns32     alHeapCheck(ALHeap *hp);\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\ntypedef u8      ALFxId;\ntypedef void    *ALFxRef;\n\n \n\n\n\n\n\n \nenum    {AL_ADPCM_WAVE = 0,\n         AL_RAW16_WAVE};\n\ntypedef struct {\n    s32 order;\n    s32 npredictors;\n    s16 book[1];         \n} ALADPCMBook;\n\ntypedef struct {\n    u32         start;\n    u32         end;\n    u32         count;\n    ADPCM_STATE state;\n} ALADPCMloop;\n\ntypedef struct {\n    u32         start;\n    u32         end;\n    u32         count;\n} ALRawLoop;\n\ntypedef struct {\n    ALMicroTime attackTime;\n    ALMicroTime decayTime;\n    ALMicroTime releaseTime;\n    u8          attackVolume;\n    u8          decayVolume;\n} ALEnvelope;\n\ntypedef struct {\n    u8          velocityMin;\n    u8          velocityMax;\n    u8          keyMin;\n    u8          keyMax;\n    u8          keyBase;\n    s8          detune;\n} ALKeyMap;\n\ntypedef struct {\n    ALADPCMloop *loop;\n    ALADPCMBook *book;\n} ALADPCMWaveInfo;\n\ntypedef struct {\n    ALRawLoop *loop;\n} ALRAWWaveInfo;\n\ntypedef struct ALWaveTable_s {\n    u8          *base;           \n    s32         len;             \n    u8          type;            \n    u8          flags;           \n    union {\n        ALADPCMWaveInfo adpcmWave;\n        ALRAWWaveInfo   rawWave;\n    } waveInfo;\n} ALWaveTable;\n\ntypedef struct ALSound_s {\n    ALEnvelope  *envelope;\n    ALKeyMap    *keyMap;\n    ALWaveTable *wavetable;      \n    ALPan       samplePan;\n    u8          sampleVolume;\n    u8          flags;\n} ALSound;\n\ntypedef struct {\n    u8          volume;          \n    ALPan       pan;             \n    u8          priority;        \n    u8          flags;\n    u8          tremType;        \n    u8          tremRate;        \n    u8          tremDepth;       \n    u8          tremDelay;       \n    u8          vibType;         \n    u8          vibRate;         \n    u8          vibDepth;        \n    u8          vibDelay;        \n    s16         bendRange;       \n    s16         soundCount;      \n    ALSound     *soundArray[1];\n} ALInstrument;\n\ntypedef struct ALBank_s {\n    s16                 instCount;       \n    u8                  flags;\n    u8                  pad;\n    s32                 sampleRate;      \n    ALInstrument        *percussion;     \n    ALInstrument        *instArray[1];   \n} ALBank;\n\ntypedef struct {                 \n    s16         revision;        \n    s16         bankCount;       \n    ALBank      *bankArray[1];   \n} ALBankFile;\n\nvoid    alBnkfNew(ALBankFile *f, u8 *table);\n\n \n\n\n\n\ntypedef struct {\n    u8          *offset;\n    s32         len;\n} ALSeqData;\n\ntypedef struct {                 \n    s16         revision;        \n    s16         seqCount;        \n    ALSeqData   seqArray[1];     \n} ALSeqFile;\n\nvoid    alSeqFileNew(ALSeqFile *f, u8 *base);\n\n \n\n\ntypedef ALMicroTime (*ALVoiceHandler)(void *);\n\ntypedef struct {\n    s32                 maxVVoices;      \n    s32                 maxPVoices;\n    s32                 maxUpdates;\n    s32                 maxFXbusses;\n    void                *dmaproc;\n    ALHeap              *heap;\n    s32                 outputRate;      \n    ALFxId              fxType;\n    s32                 *params;\n} ALSynConfig;\n\ntypedef struct ALPlayer_s {\n    struct ALPlayer_s   *next;\n    void                *clientData;     \n    ALVoiceHandler      handler;         \n    ALMicroTime         callTime;        \n    s32                 samplesLeft;     \n} ALPlayer;\n\ntypedef struct ALVoice_s {\n    ALLink              node;\n    struct PVoice_s     *pvoice;\n    ALWaveTable         *table;\n    void                *clientPrivate;\n    s16                 state;\n    s16                 priority;\n    s16                 fxBus;\n    s16                 unityPitch;\n} ALVoice;\n\ntypedef struct ALVoiceConfig_s {\n    s16                 priority;        \n    s16                 fxBus;           \n    u8                  unityPitch;      \n} ALVoiceConfig;\n\ntypedef struct {\n    ALPlayer    *head;           \n    ALLink      pFreeList;       \n    ALLink      pAllocList;      \n    ALLink      pLameList;       \n    s32         paramSamples;\n    s32         curSamples;      \n    ALDMANew    dma;\n    ALHeap      *heap;\n\n    struct ALParam_s    *paramList;\n\n    struct ALMainBus_s  *mainBus;\n    struct ALAuxBus_s   *auxBus;         \n    struct ALFilter_s   *outputFilter;   \n\n    s32                 numPVoices;\n    s32                 maxAuxBusses;\n    s32                 outputRate;      \n    s32                 maxOutSamples;   \n\n} ALSynth;\n\nvoid    alSynNew(ALSynth *s, ALSynConfig *config);\nvoid    alSynDelete(ALSynth *s);\n\nvoid    alSynAddPlayer(ALSynth *s, ALPlayer *client);\nvoid    alSynRemovePlayer(ALSynth *s, ALPlayer *client);\n\ns32     alSynAllocVoice(ALSynth *s, ALVoice *v, ALVoiceConfig *vc);\nvoid    alSynFreeVoice(ALSynth *s, ALVoice *voice);\n\nvoid    alSynStartVoice(ALSynth *s, ALVoice *voice, ALWaveTable *w);\nvoid    alSynStartVoiceParams(ALSynth *s, ALVoice *voice, ALWaveTable *w,\n                              f32 pitch, s16 vol, ALPan pan, u8 fxmix,\n                              ALMicroTime t);\nvoid    alSynStopVoice(ALSynth *s, ALVoice *voice);\n\nvoid    alSynSetVol(ALSynth *s, ALVoice *v, s16 vol, ALMicroTime delta);\nvoid    alSynSetPitch(ALSynth *s, ALVoice *voice, f32 ratio);\nvoid    alSynSetPan(ALSynth *s, ALVoice *voice, ALPan pan);\nvoid    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);\nvoid    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);\ns16     alSynGetPriority(ALSynth *s, ALVoice *voice);\n\nALFxRef *alSynAllocFX(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);\nALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);\nvoid    alSynFreeFX(ALSynth *s, ALFxRef *fx);\nvoid    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);\n\n \n\n\ntypedef struct {\n    ALSynth     drvr;\n} ALGlobals;\n\nextern ALGlobals *alGlobals;\n\nvoid    alInit(ALGlobals *glob, ALSynConfig *c);\nvoid    alClose(ALGlobals *glob);\n\nAcmd    *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);\n\n \n\n\n\n \n\n\n\n\n\n\n\n\n\n\n \n\n\nenum ALMsg {\n    AL_SEQ_REF_EVT,\t \n    AL_SEQ_MIDI_EVT,\n    AL_SEQP_MIDI_EVT,\n    AL_TEMPO_EVT,\n    AL_SEQ_END_EVT,\n    AL_NOTE_END_EVT,\n    AL_SEQP_ENV_EVT,\n    AL_SEQP_META_EVT,\n    AL_SEQP_PROG_EVT,\n    AL_SEQP_API_EVT,\n    AL_SEQP_VOL_EVT,\n    AL_SEQP_LOOP_EVT,\n    AL_SEQP_PRIORITY_EVT,\n    AL_SEQP_SEQ_EVT,\n    AL_SEQP_BANK_EVT,\n    AL_SEQP_PLAY_EVT,\n    AL_SEQP_STOP_EVT,\n    AL_SEQP_STOPPING_EVT,\n    AL_TRACK_END,\n    AL_CSP_LOOPSTART,\n    AL_CSP_LOOPEND,\n    AL_CSP_NOTEOFF_EVT,\n    AL_TREM_OSC_EVT,\n    AL_VIB_OSC_EVT\n};\n\n \n\n\n\n\nenum AL_MIDIstatus {\n     \n    AL_MIDI_ChannelMask         = 0x0F,\n    AL_MIDI_StatusMask          = 0xF0,\n\n     \n    AL_MIDI_ChannelVoice        = 0x80,\n    AL_MIDI_NoteOff             = 0x80,\n    AL_MIDI_NoteOn              = 0x90,\n    AL_MIDI_PolyKeyPressure     = 0xA0,\n    AL_MIDI_ControlChange       = 0xB0,\n    AL_MIDI_ChannelModeSelect   = 0xB0,\n    AL_MIDI_ProgramChange       = 0xC0,\n    AL_MIDI_ChannelPressure     = 0xD0,\n    AL_MIDI_PitchBendChange     = 0xE0,\n\n     \n    AL_MIDI_SysEx               = 0xF0,  \n\n     \n    AL_MIDI_SystemCommon            = 0xF1,\n    AL_MIDI_TimeCodeQuarterFrame    = 0xF1,\n    AL_MIDI_SongPositionPointer     = 0xF2,\n    AL_MIDI_SongSelect              = 0xF3,\n    AL_MIDI_Undefined1              = 0xF4,\n    AL_MIDI_Undefined2              = 0xF5,\n    AL_MIDI_TuneRequest             = 0xF6,\n    AL_MIDI_EOX                     = 0xF7,  \n\n     \n    AL_MIDI_SystemRealTime  = 0xF8,\n    AL_MIDI_TimingClock     = 0xF8,\n    AL_MIDI_Undefined3      = 0xF9,\n    AL_MIDI_Start           = 0xFA,\n    AL_MIDI_Continue        = 0xFB,\n    AL_MIDI_Stop            = 0xFC,\n    AL_MIDI_Undefined4      = 0xFD,\n    AL_MIDI_ActiveSensing   = 0xFE,\n    AL_MIDI_SystemReset     = 0xFF,\n    AL_MIDI_Meta            = 0xFF       \n};\n\nenum AL_MIDIctrl {\n    AL_MIDI_VOLUME_CTRL         = 0x07,\n \n    AL_MIDI_EXTRA_VOLUME_CTRL   = 0x08,\n \n    AL_MIDI_PAN_CTRL            = 0x0A,\n    AL_MIDI_PRIORITY_CTRL       = 0x10,  \n    AL_MIDI_FX_CTRL_0           = 0x14,\n    AL_MIDI_FX_CTRL_1           = 0x15,\n    AL_MIDI_FX_CTRL_2           = 0x16,\n    AL_MIDI_FX_CTRL_3           = 0x17,\n    AL_MIDI_FX_CTRL_4           = 0x18,\n    AL_MIDI_FX_CTRL_5           = 0x19,\n    AL_MIDI_FX_CTRL_6           = 0x1A,\n    AL_MIDI_FX_CTRL_7           = 0x1B,\n    AL_MIDI_FX_CTRL_8           = 0x1C,\n    AL_MIDI_FX_CTRL_9           = 0x1D,\n    AL_MIDI_SUSTAIN_CTRL        = 0x40,\n    AL_MIDI_FX1_CTRL            = 0x5B,\n    AL_MIDI_FX3_CTRL            = 0x5D\n};\n\nenum AL_MIDImeta {\n    AL_MIDI_META_TEMPO          = 0x51,\n    AL_MIDI_META_EOT            = 0x2f\n};\n\n\n\n\n\n\n\n\n\n\ntypedef struct {\n    u8          *curPtr;                 \n    s32         lastTicks;               \n    s32\t       \tcurTicks;\t\t \n    s16         lastStatus;              \n} ALSeqMarker;\n\ntypedef struct {\n    s32         ticks;     \n    u8          status;\n    u8          byte1;\n    u8          byte2;\n    u32         duration;\n} ALMIDIEvent;\n\ntypedef struct {\n    s32         ticks;\n    u8          status;\n    u8          type;\n    u8          len;\n    u8          byte1;\n    u8          byte2;\n    u8          byte3;\n} ALTempoEvent;\n\ntypedef struct {\n    s32         ticks;\n    u8          status;\n    u8          type;\n    u8          len;\n} ALEndEvent;\n\ntypedef struct {\n    struct ALVoice_s    *voice;\n} ALNoteEvent;\n\ntypedef struct {\n    struct ALVoice_s    *voice;\n    ALMicroTime         delta;\n    u8                  vol;\n} ALVolumeEvent;\n\ntypedef struct {\n    s16                 vol;\n} ALSeqpVolEvent;\n\ntypedef struct {\n    ALSeqMarker         *start;\n    ALSeqMarker         *end;\n    s32                 count;\n} ALSeqpLoopEvent;\n\ntypedef struct {\n    u8\t\t\tchan;\n    u8\t\t\tpriority;\n} ALSeqpPriorityEvent;\n\ntypedef struct {\n    void\t\t*seq;\t \n} ALSeqpSeqEvent;\n\ntypedef struct {\n    ALBank\t\t*bank;\n} ALSeqpBankEvent;\n\ntypedef struct {\n    struct ALVoiceState_s      *vs;\n    void                       *oscState;\n    u8                         chan;\n} ALOscEvent;\n\ntypedef struct {\n    s16                 \ttype;\n    union {\n        ALMIDIEvent     \tmidi;\n        ALTempoEvent    \ttempo;\n        ALEndEvent      \tend;\n        ALNoteEvent     \tnote;\n        ALVolumeEvent   \tvol;\n        ALSeqpLoopEvent \tloop;\n        ALSeqpVolEvent  \tspvol;\n\tALSeqpPriorityEvent\tsppriority;\n\tALSeqpSeqEvent\t\tspseq;\n\tALSeqpBankEvent\t\tspbank;\n        ALOscEvent      \tosc;\n    } msg;\n} ALEvent;\n\ntypedef struct {\n    ALLink      node;\n    ALMicroTime delta;\n    ALEvent     evt;\n} ALEventListItem;\n\ntypedef struct {\n    ALLink      freeList;\n    ALLink      allocList;\n    s32         eventCount;\n} ALEventQueue;\n\nvoid            alEvtqNew(ALEventQueue *evtq, ALEventListItem *items,\n                          s32 itemCount);\nALMicroTime     alEvtqNextEvent(ALEventQueue *evtq, ALEvent *evt);\nvoid            queue_timed_event(ALEventQueue *evtq, ALEvent *evt,\n                                ALMicroTime delta);\nvoid        \talEvtqFlush(ALEventQueue *evtq);\nvoid        \talEvtqFlushType(ALEventQueue *evtq, s16 type);\n\n\n\n\n\n\n\n\n\ntypedef struct ALVoiceState_s {\n    struct ALVoiceState_s *next; \n    ALVoice     voice;\n    ALSound     *sound;\n    ALMicroTime envEndTime;      \n    f32         pitch;           \n    f32         vibrato;         \n    u8          envGain;         \n    u8          channel;         \n    u8          key;             \n    u8          velocity;        \n    u8          envPhase;        \n    u8          phase;\n    u8          tremelo;         \n    u8          flags;           \n\n} ALVoiceState;\n\ntypedef struct {\n    ALInstrument        *instrument;     \n    s16                 bendRange;       \n    ALFxId              fxId;            \n    ALPan               pan;             \n    u8                  priority;        \n    u8                  vol;             \n \n    s8                  extraVol;\n \n    u8                  fxmix;           \n    u8                  sustain;         \n    f32                 pitchBend;       \n} ALChanState;\n\ntypedef struct ALSeq_s {\n    u8          *base;                   \n    u8          *trackStart;             \n    u8          *curPtr;                 \n    s32         lastTicks;               \n    s32         len;                     \n    f32         qnpt;                    \n    s16         division;                \n    s16         lastStatus;              \n} ALSeq;\n\ntypedef struct {\n    u32      trackOffset[16];\n    u32      division;\n} ALCMidiHdr;\n\ntypedef struct ALCSeq_s {\n    ALCMidiHdr    *base;              \n    u32           validTracks;        \n    f32           qnpt;               \n    u32           lastTicks;          \n    u32           lastDeltaTicks;     \n    u32\t\t  deltaFlag;\t      \n    u8            *curLoc[16];        \n                                      \n                                      \n    u8            *curBUPtr[16];      \n    u8            curBULen[16];       \n    u8            lastStatus[16];     \n    u32           evtDeltaTicks[16];  \n} ALCSeq;\n\ntypedef struct {\n    u32         validTracks;\n    s32         lastTicks;\n    u32         lastDeltaTicks;\n    u8          *curLoc[16];\n    u8          *curBUPtr[16];\n    u8          curBULen[16];\n    u8          lastStatus[16];\n    u32         evtDeltaTicks[16];\n} ALCSeqMarker;\n\n\n\n\n\ntypedef struct {\n    s32         maxVoices;          \n    s32         maxEvents;          \n    u8          maxChannels;        \n    u8          debugFlags;         \n    ALHeap      *heap;              \n    void        *initOsc;\n    void        *updateOsc;\n    void        *stopOsc;\n} ALSeqpConfig;\n\ntypedef ALMicroTime   (*ALOscInit)(void **oscState,f32 *initVal, u8 oscType,\n                                   u8 oscRate, u8 oscDepth, u8 oscDelay);\ntypedef ALMicroTime   (*ALOscUpdate)(void *oscState, f32 *updateVal);\ntypedef void          (*ALOscStop)(void *oscState);\n\ntypedef struct {\n    ALPlayer            node;            \n    ALSynth             *drvr;           \n    ALSeq               *target;         \n    ALMicroTime         curTime;\n    ALBank              *bank;           \n    s32                 uspt;            \n    s32                 nextDelta;       \n    s32                 state;\n    u16                 chanMask;        \n    s16                 vol;             \n \n    s16                 extraVol;\n    s8                  extraFxMix;\n \n    u8                  maxChannels;     \n    u8                  debugFlags;      \n    ALEvent             nextEvent;\n    ALEventQueue        evtq;\n    ALMicroTime         frameTime;\n    ALChanState         *chanState;      \n    ALVoiceState        *vAllocHead;     \n    ALVoiceState        *vAllocTail;     \n    ALVoiceState        *vFreeList;      \n    ALOscInit           initOsc;\n    ALOscUpdate         updateOsc;\n    ALOscStop           stopOsc;\n    ALSeqMarker         *loopStart;\n    ALSeqMarker         *loopEnd;\n    s32                 loopCount;       \n} ALSeqPlayer;\n\ntypedef struct {\n    ALPlayer            node;            \n    ALSynth             *drvr;           \n    ALCSeq              *target;         \n    ALMicroTime         curTime;\n    ALBank              *bank;           \n    s32                 uspt;            \n    s32                 nextDelta;       \n    s32                 state;\n    u16                 chanMask;        \n    s16                 vol;             \n \n    s16                 extraVol;\n    s8                  extraFxMix;\n \n    u8                  maxChannels;     \n    u8                  debugFlags;      \n    ALEvent             nextEvent;\n    ALEventQueue        evtq;\n    ALMicroTime         frameTime;\n    ALChanState         *chanState;      \n    ALVoiceState        *vAllocHead;     \n    ALVoiceState        *vAllocTail;     \n    ALVoiceState        *vFreeList;      \n    ALOscInit           initOsc;\n    ALOscUpdate         updateOsc;\n    ALOscStop           stopOsc;\n} ALCSPlayer;\n\n \n\n\nvoid    alSeqNew(ALSeq *seq, u8 *ptr, s32 len);\nvoid    alSeqNextEvent(ALSeq *seq, ALEvent *event);\ns32     alSeqGetTicks(ALSeq *seq);\nf32     alSeqTicksToSec(ALSeq *seq, s32 ticks, u32 tempo);\nu32     alSeqSecToTicks(ALSeq *seq, f32 sec, u32 tempo);\nvoid    alSeqNewMarker(ALSeq *seq, ALSeqMarker *m, u32 ticks);\nvoid    alSeqSetLoc(ALSeq *seq, ALSeqMarker *marker);\nvoid    alSeqGetLoc(ALSeq *seq, ALSeqMarker *marker);\n \n\n\nvoid    alCSeqNew(ALCSeq *seq, u8 *ptr);\nvoid    alCSeqNextEvent(ALCSeq *seq,ALEvent *evt);\ns32     alCSeqGetTicks(ALCSeq *seq);\nf32     alCSeqTicksToSec(ALCSeq *seq, s32 ticks, u32 tempo);\nu32     alCSeqSecToTicks(ALCSeq *seq, f32 sec, u32 tempo);\nvoid    alCSeqNewMarker(ALCSeq *seq, ALCSeqMarker *m, u32 ticks);\nvoid    alCSeqSetLoc(ALCSeq *seq, ALCSeqMarker *marker);\nvoid    alCSeqGetLoc(ALCSeq *seq, ALCSeqMarker *marker);\n\n \n\n\nf32     alCents2Ratio(s32 cents);\n\nvoid    alSeqpNew(ALSeqPlayer *seqp, ALSeqpConfig *config);\nvoid    alSeqpDelete(ALSeqPlayer *seqp);\nvoid    alSeqpSetSeq(ALSeqPlayer *seqp, ALSeq *seq);\nALSeq   *alSeqpGetSeq(ALSeqPlayer *seqp);\nvoid    alSeqpPlay(ALSeqPlayer *seqp);\nvoid    alSeqpStop(ALSeqPlayer *seqp);\ns32\talSeqpGetState(ALSeqPlayer *seqp);\nvoid    alSeqpSetBank(ALSeqPlayer *seqp, ALBank *b);\nvoid    alSeqpSetTempo(ALSeqPlayer *seqp, s32 tempo);\ns32     alSeqpGetTempo(ALSeqPlayer *seqp);\ns16     alSeqpGetVol(ALSeqPlayer *seqp);\t\t \nvoid    alSeqpSetVol(ALSeqPlayer *seqp, s16 vol);\nvoid    alSeqpLoop(ALSeqPlayer *seqp, ALSeqMarker *start, ALSeqMarker *end, s32 count);\n\nvoid    alSeqpSetChlProgram(ALSeqPlayer *seqp, u8 chan, u8 prog);\ns32     alSeqpGetChlProgram(ALSeqPlayer *seqp, u8 chan);\nvoid    alSeqpSetChlFXMix(ALSeqPlayer *seqp, u8 chan, u8 fxmix);\nu8      alSeqpGetChlFXMix(ALSeqPlayer *seqp, u8 chan);\nvoid\talSeqpSetChlVol(ALSeqPlayer *seqp, u8 chan, u8 vol);\nu8\talSeqpGetChlVol(ALSeqPlayer *seqp, u8 chan);\nvoid    alSeqpSetChlPan(ALSeqPlayer *seqp, u8 chan, ALPan pan);\nALPan   alSeqpGetChlPan(ALSeqPlayer *seqp, u8 chan);\nvoid    alSeqpSetChlPriority(ALSeqPlayer *seqp, u8 chan, u8 priority);\nu8      alSeqpGetChlPriority(ALSeqPlayer *seqp, u8 chan);\nvoid    alSeqpSendMidi(ALSeqPlayer *seqp, s32 ticks, u8 status, u8 byte1, u8 byte2);\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\nvoid    alCSPNew(ALCSPlayer *seqp, ALSeqpConfig *config);\nvoid    alCSPDelete(ALCSPlayer *seqp);\nvoid    alCSPSetSeq(ALCSPlayer *seqp, ALCSeq *seq);\nALCSeq  *alCSPGetSeq(ALCSPlayer *seqp);\nvoid    alCSPPlay(ALCSPlayer *seqp);\nvoid    alCSPStop(ALCSPlayer *seqp);\ns32\talCSPGetState(ALCSPlayer *seqp);\nvoid    alCSPSetBank(ALCSPlayer *seqp, ALBank *b);\nvoid    alCSPSetTempo(ALCSPlayer *seqp, s32 tempo);\ns32     alCSPGetTempo(ALCSPlayer *seqp);\ns16     alCSPGetVol(ALCSPlayer *seqp);\nvoid    alCSPSetVol(ALCSPlayer *seqp, s16 vol);\n\nvoid    alCSPSetChlProgram(ALCSPlayer *seqp, u8 chan, u8 prog);\ns32     alCSPGetChlProgram(ALCSPlayer *seqp, u8 chan);\nvoid    alCSPSetChlFXMix(ALCSPlayer *seqp, u8 chan, u8 fxmix);\n \nvoid alCSPSetPlayerFXMix(ALCSPlayer *seqp, s8 fxmix);\n \nu8      alCSPGetChlFXMix(ALCSPlayer *seqp, u8 chan);\nvoid    alCSPSetChlPan(ALCSPlayer *seqp, u8 chan, ALPan pan);\nALPan   alCSPGetChlPan(ALCSPlayer *seqp, u8 chan);\nvoid\talCSPSetChlVol(ALCSPlayer *seqp, u8 chan, u8 vol);\n \nvoid\talCSPSetChlExtraVol(ALCSPlayer *seqp, u8 chan, s8 vol);\n \nu8\talCSPGetChlVol(ALCSPlayer *seqp, u8 chan);\nvoid    alCSPSetChlPriority(ALCSPlayer *seqp, u8 chan, u8 priority);\nu8      alCSPGetChlPriority(ALCSPlayer *seqp, u8 chan);\nvoid    alCSPSendMidi(ALCSPlayer *seqp, s32 ticks, u8 status,\n                       u8 byte1, u8 byte2);\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\ntypedef struct {\n    s32         maxSounds;\n    s32         maxEvents;\n    ALHeap      *heap;\n} ALSndpConfig;\n\ntypedef struct {\n    ALPlayer            node;            \n    ALEventQueue        evtq;\n    ALEvent             nextEvent;\n    ALSynth             *drvr;           \n    s32                 target;\n    void                *sndState;\n    s32                 maxSounds;\n    ALMicroTime         frameTime;\n    ALMicroTime         nextDelta;       \n    ALMicroTime         curTime;\n} ALSndPlayer;\n\ntypedef s16   ALSndId;\n\nvoid            alSndpNew(ALSndPlayer *sndp, ALSndpConfig *c);\nvoid            alSndpDelete(ALSndPlayer *sndp);\n\nALSndId         alSndpAllocate(ALSndPlayer *sndp, ALSound *sound);\nvoid            alSndpDeallocate(ALSndPlayer *sndp, ALSndId id);\n\nvoid            alSndpSetSound(ALSndPlayer *sndp, ALSndId id);\nALSndId         alSndpGetSound(ALSndPlayer *sndp);\n\nvoid            alSndpPlay(ALSndPlayer *sndp);\nvoid            alSndpPlayAt(ALSndPlayer *sndp, ALMicroTime delta);\nvoid            alSndpStop(ALSndPlayer *sndp);\n\nvoid            alSndpSetVol(ALSndPlayer *sndp, s16 vol);\nvoid            alSndpSetPitch(ALSndPlayer *sndp, f32 pitch);\nvoid            alSndpSetPan(ALSndPlayer *sndp, ALPan pan);\nvoid            alSndpSetPriority(ALSndPlayer *sndp, ALSndId id, u8 priority);\n\nvoid            alSndpSetFXMix(ALSndPlayer *sndp, u8 mix);\ns32             alSndpGetState(ALSndPlayer *sndp);\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\nenum {\n    AL_FILTER_FREE_VOICE,\n    AL_FILTER_SET_SOURCE,\n    AL_FILTER_ADD_SOURCE,\n    AL_FILTER_ADD_UPDATE,\n    AL_FILTER_RESET,\n    AL_FILTER_SET_WAVETABLE,\n \n \n    AL_FILTER_SET_DRAM,\n    AL_FILTER_SET_PITCH,\n    AL_FILTER_SET_UNITY_PITCH,\n    AL_FILTER_START,\n \n \n    AL_FILTER_SET_STATE,\n    AL_FILTER_SET_VOLUME,\n    AL_FILTER_SET_PAN,\n    AL_FILTER_START_VOICE_ALT,\n    AL_FILTER_START_VOICE,\n    AL_FILTER_STOP_VOICE,\n    AL_FILTER_SET_FXAMT\n};\n\n\n\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n \n\n\nenum {\n    AL_ADPCM,\n    AL_RESAMPLE,\n    AL_BUFFER,\n    AL_SAVE,\n    AL_ENVMIX,\n    AL_FX,\n    AL_AUXBUS,\n    AL_MAINBUS\n};\n\ntypedef struct ALParam_s {\n    struct ALParam_s    *next;\n    s32                 delta;\n    s16                 type;\n    union {\n        f32             f;\n        s32             i;\n    } data;\n    union {\n        f32             f;\n        s32             i;\n    } moredata;\n    union {\n        f32             f;\n        s32             i;\n    } stillmoredata;\n    union {\n        f32             f;\n        s32             i;\n    } yetstillmoredata;\n} ALParam;\n\ntypedef struct {\n    struct ALParam_s            *next;\n    s32                         delta;\n    s16                         type;\n    s16                         unity;   \n    f32                         pitch;\n    s16                         volume;\n    ALPan                       pan;\n    u8                          fxMix;\n    s32                         samples;\n    struct ALWaveTable_s        *wave;\n} ALStartParamAlt;\n\ntypedef struct {\n    struct ALParam_s            *next;\n    s32                         delta;\n    s16                         type;\n    s16                         unity;   \n    struct ALWaveTable_s        *wave;\n} ALStartParam;\n\ntypedef struct {\n    struct ALParam_s    *next;\n    s32                 delta;\n    s16                 type;\n    struct PVoice_s     *pvoice;\n} ALFreeParam;\n\ntypedef Acmd *(*ALCmdHandler)(void *, s16 *, s32, s32, Acmd *);\ntypedef s32   (*ALSetParam)(void *, s32, void *);\n\ntypedef struct ALFilter_s {\n    struct ALFilter_s   *source;\n    ALCmdHandler        handler;\n    ALSetParam          setParam;\n    s16                 inp;\n    s16                 outp;\n    s32                 type;\n} ALFilter;\n\nvoid    alFilterNew(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);\n\n\ntypedef struct {\n    ALFilter                    filter;\n    ADPCM_STATE                 *state;\n    ADPCM_STATE                 *lstate;\n    ALRawLoop                   loop;\n    struct ALWaveTable_s        *table;\n    s32                         bookSize;\n    ALDMAproc                   dma;\n    void                        *dmaState;\n    s32                         sample;\n    s32                         lastsam;\n    s32                         first;\n    s32                         memin;\n} ALLoadFilter;\n\nvoid    alLoadNew(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);\nAcmd    *alAdpcmPull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);\nAcmd    *alRaw16Pull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);\ns32     alLoadParam(void *filter, s32 paramID, void *param);\n\ntypedef struct ALResampler_s {\n    ALFilter            filter;\n    RESAMPLE_STATE      *state;\n    f32                 ratio;\n    s32\t\t\tupitch;\n    f32\t\t        delta;\n    s32\t\t\tfirst;\n    ALParam\t\t*ctrlList;\n    ALParam\t\t*ctrlTail;\n    s32                 motion;\n} ALResampler;\n\ntypedef struct {\n    s16\t\t        fc;\n    s16\t\t        fgain;\n    union {\n        s16\t\tfccoef[16];\n        s64             force_aligned;\n    } fcvec;\n    POLEF_STATE\t\t*fstate;\n    s32\t\t\tfirst;\n} ALLowPass;\n\ntypedef struct {\n    u32\t\tinput;\n    u32\t\toutput;\n    s16\t\tffcoef;\n    s16\t\tfbcoef;\n    s16\t\tgain;\n    f32\t\trsinc;\n    f32\t\trsval;\n    s32\t\trsdelta;\n    f32\t\trsgain;\n    ALLowPass\t*lp;\n    ALResampler\t*rs;\n} ALDelay;\n\ntypedef s32   (*ALSetFXParam)(void *, s32, void *);\ntypedef struct {\n    struct ALFilter_s   filter;\n    s16\t\t\t*base;\n    s16\t\t\t*input;\n    u32\t\t\tlength;\n    ALDelay\t\t*delay;\n    u8\t\t\tsection_count;\n    ALSetFXParam        paramHdl;\n} ALFx;\n\nvoid    alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);\nAcmd    *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);\ns32     alFxParam(void *filter, s32 paramID, void *param);\ns32     alFxParamHdl(void *filter, s32 paramID, void *param);\n\n\ntypedef struct ALMainBus_s {\n    ALFilter            filter;\n    s32                 sourceCount;\n    s32                 maxSources;\n    ALFilter            **sources;\n} ALMainBus;\n\nvoid    alMainBusNew(ALMainBus *m, void *ptr, s32 len);\nAcmd    *func_80112144(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);\ns32     alMainBusParam(void *filter, s32 paramID, void *param);\n\n\n\ntypedef struct ALAuxBus_s {\n    ALFilter            filter;\n    s32                 sourceCount;\n    s32                 maxSources;\n    ALFilter            **sources;\n    ALFx\t\tfx[1 ];\n} ALAuxBus;\n\nvoid    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);\nAcmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);\ns32     alAuxBusParam(void *filter, s32 paramID, void *param);\n\nvoid    alResampleNew(ALResampler *r, ALHeap *hp);\nAcmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);\ns32     alResampleParam(void *f, s32 paramID, void *param);\n\ntypedef struct ALSave_s {\n    ALFilter            filter;\n    s32\t       \t\tdramout;\n    s32                 first;\n} ALSave;\n\nvoid    alSaveNew(ALSave *r);\nAcmd    *alSavePull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);\ns32     alSaveParam(void *f, s32 paramID, void *param);\n\ntypedef struct ALEnvMixer_s {\n    ALFilter            filter;\n    ENVMIX_STATE\t*state;\n    s16\t\t        pan;\n    s16\t\t        volume;\n    s16\t\t        cvolL;\n    s16\t\t        cvolR;\n    s16\t\t        dryamt;\n    s16\t\t        wetamt;\n    u16                 lratl;\n    s16                 lratm;\n    s16                 ltgt;\n    u16                 rratl;\n    s16                 rratm;\n    s16                 rtgt;\n    s32                 delta;\n    s32                 segEnd;\n    s32\t\t\tfirst;\n    ALParam\t\t*ctrlList;\n    ALParam\t\t*ctrlTail;\n    ALFilter            **sources;\n    s32                 motion;\n} ALEnvMixer;\n\nvoid    alEnvmixerNew(ALEnvMixer *e, ALHeap *hp);\nAcmd    *alEnvmixerPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);\ns32     alEnvmixerParam(void *filter, s32 paramID, void *param);\n\n\n \n\n\ntypedef struct {\n    s32         magic;   \n    s32         size;    \n    u8          *file;   \n    s32         line;    \n    s32         count;   \n    s32         pad0;\n    s32         pad1;\n    s32         pad2;    \n} HeapInfo;\n\n\n\n \n\n\n\ntypedef struct PVoice_s {\n    ALLink               node;\n    struct ALVoice_s    *vvoice;\n    ALFilter            *channelKnob;\n    ALLoadFilter        decoder;\n    ALResampler         resampler;\n    ALEnvMixer\t\tenvmixer;\n    s32                 offset;\n} PVoice;\n\n \n\n\nALParam         *__allocParam(void);\nvoid            __freeParam(ALParam *param);\nvoid            _freePVoice(ALSynth *drvr, PVoice *pvoice);\nvoid            _collectPVoices(ALSynth *drvr);\n\ns32             _timeToSamples(ALSynth *ALSynth, s32 micros);\nALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);\n\n \n\n\n\n\nvoid            func_800978E0 (ALLowPass *lp);\n\n\n\n\n\n\ns32 alMainBusParam(void *filter, s32 paramID, void *param);\n\nAcmd *func_80112144(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)\n{\n    Acmd        *ptr = p;\n    ALMainBus   *m = (ALMainBus *)filter;\n    ALFilter    **sources = m->sources;\n    s32         i;\n\n     \n\n\n    {\tAcmd *_a = (Acmd *) ptr++ ;\t_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;\t_a->words.w1 = (unsigned int)(  outCount<<1 );\t} ;\n    {\tAcmd *_a = (Acmd *) ptr++ ;\t_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;\t_a->words.w1 = (unsigned int)(  outCount<<1 );\t} ;\n\n    for (i = 0; i < m->sourceCount; i++) {\n        ptr = (sources[i]->handler)(sources[i], outp, outCount, sampleOffset,\n                                    ptr);\n\t{\tAcmd *_a = (Acmd *) ptr++ ;\t_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |\t((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;\t} ;\n\t{\tAcmd *_a = (Acmd *) ptr++ ;\t_a->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |\t((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;\t} ;\n\t{\tAcmd *_a = (Acmd *) ptr++ ;\t_a->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |\t((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;\t} ;\n    }\n\n    return ptr;\n}\n",
+  "by": "restored",
+  "created_at": 1798829542.4095106,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Function actually starts at 0x80232DB0 (prologue addiu sp,-0x18 is inside func_80232DA4's range). Source `func_802365B8(a,b,D_2CF620)` compiles to exactly target + that one extra prologue insn at the front (score 100 = only the missing addiu). Needs boundary fix; reported.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795240820.580993,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Target is 7 insns with no prologue: lui a2,%hi(D_2CF620); sw ra,0x10(sp); jal func_802365B8; addiu a2; lw ra; jr ra; addiu sp,0x18. The sp adjustment is not in this range, so it is a tail fragment of the code before it (the previous word is the addiu sp,-0x18 inside func_80232DA4's region), not a standalone function. Any C with a normal prologue adds a 0x18 frame that the target lacks, so it cannot match as written; the saved best 100 is the closest. The data reference is D_802CF620, not D_802CF61C+4. Next step: check whether the function boundary should start at func_80232DA4's addiu, or whether this is a case for report_boundary.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489295.3674622,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Tried: void tail call (score 100, missing 0x18 frame with sw/lw $ra at 0x10); s32 return variant (100, no effect); local array pad[2] (103, worse); single s32 pad (100, same diff). The remaining difference is the target's 0x18 stack frame: it saves $ra at 0x10 and does not tail-call. Our output tail-calls with no frame.\nsingle unused s32 local (pad) in a void wrapper\nscore 100; frame still not emitted; first mismatch is the addiu $sp,-0x18 prologue in the target",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795552735.1110098,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Current-input baseline rechecked at score 100. Source matching arguments (s32 arg0,arg1) and call func_802365B8(arg0,arg1,D_2CF620) produces 8 instructions; sole remaining difference is extra `addiu $sp,$sp,-0x18`, which also shifts other details. Changing signature to omit args scored 110 and changed target address register from a2 to a0; restoring two args returned score 100. Adding unused args (3rd, 4th) made no difference. Repeated output already tried six times across three agents. More than three neutral trials exhausted; no verified improvement.\nBaseline current recheck: 100 with sole extra stack decrement; no-arg signature worsened to 110 due use of a0 instead of a2; restored two args, adding unused args did not change output.\nNo better candidate. Exact residual is compiler-emitted addiu $sp,$sp,-0x18 preceding target; target stack adjustment exists only in caller's incoming frame/epilogue delay-slot, no prologue. Current candidate adds frame and exceeds target by one instruction.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561737.0634825,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Recovered the saved best (score 100) and freshly verified it: sole residual is extra `addiu $sp,$sp,-0x18` before otherwise matched 7-instruction target. Explicit no-op volatile caused 207; restored saved best. Changing callee arity to one arg scored 400. Local family call_arity also worse. Prior agents tried void/s32 return, local padding and tail call but same extra frame. Next step: test callee prototype attributes/return type from matched callers (particularly exact function return type and prototype) as a way to see if this direct tail call can be emitted without this wrapper-generated frame; avoid repeating void-tail-call.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795584212.718803,
+  "score_before": 207,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Baseline verified score 100; all target instructions after initial prologue match. Target has no stack allocation but restores sp by +0x18 in jr delay slot, implying inherited caller frame/outgoing-arg area. Current C call causes compiler prologue `addiu sp,-0x18`, adding the only mismatch. Try `__attribute__((noreturn))` not appropriate; likely inline/alternate tail-call wrapper or compiler-supported no-prologue? Need express wrapper so caller-provided stack frame is assumed; simple C call currently cannot remove frame.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795660577.8108974,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Recompiled best semantics with explicit callee signature/global; score 100/28, 8 instructions, target is 7. Only mismatch is compiler-generated addiu sp,-0x18 prologue. It cannot be removed with ordinary C call wrapper; target epilogue adds inherited 0x18 in jr delay slot, suggesting unusual caller frame tail/wrapper ownership. Prior history tried volatile and prototype variants with same residual. Keep candidate; next investigate compiler frame/ABI setting or boundary/overlap attribution, not more argument declaration tweaks.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795669877.817255,
+  "score_before": 400,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Cannot get closer with ordinary C: best is 100 (8 vs 7 insns), only diff is compiler's `addiu $sp,$sp,-0x18` prologue. Target has no frame allocation; `lui $a2,%hi(D_2CF620)` is entered right after `addiu $sp,$sp,-0x18` in the delay slot of `j func_85EE3C14` at 0x80232DB0 (end of func_80232DA4). So func_80232DB4 is a secondary entry into a sibling's frame. Tried return-value form (100) and void(void) constant-arg form (300, worse). Next step: boundary review of whether DB4 is an alias entry inside func_80232DA4 rather than tuning C.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795719586.19973,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Compiled on current inputs: score 100 (target 7 insns, mine 8). Only difference is the compiler-generated `addiu $sp,$sp,-0x18` prologue; the target has none. The target is a secondary entry into the tail of func_80232DA4 (the `j func_85EE3C14` delay slot at 0x80232DB0 falls through here), so the frame belongs to the caller. Ordinary C always emits the prologue for a call, and this diff was already reached 11 times by 6 agents. Not matchable as a standalone function. Next step: decide whether this entry should be folded into func_80232DA4's extent (propose_change) rather than tuning source.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795805435.6365147,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Secondary entry into the tail of func_80232DA4: the target has no frame allocation, and `lui $a2,%hi(D_2CF620)` runs in the delay slot of the `j func_85EE3C14` at 0x80232DB0, so the `addiu $sp,$sp,-0x18` belongs to the caller. Every C form compiles with a prologue, so no C can match this extent. Suggest review of the boundary (start at 0x80232DB4 as a label inside func_80232DA4, not a separate function).",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795829689.4379559,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Not matchable as a separate function. Target is a secondary entry into the tail of func_80232DA4 (the `j func_85EE3C14` delay slot at 0x80232DB0 falls through into 0x80232DB4, no frame setup). Compiled candidate (score 100) differs only by the compiler-emitted `addiu $sp,$sp,-0x18`. Reported boundary: ends at 0x80232DCC. Suggest review treat 0x80232DB4 as a label inside func_80232DA4.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795929534.12011,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Not matchable as a separate function. The target (0x80232DB4-0x80232DCC) has no frame allocation at its start: `lui $a2` and `sw $ra` run with $sp already adjusted by the caller, and it ends with `addiu $sp,$sp,0x18` + `jr $ra`. Every C form compiles with a leading `addiu $sp,$sp,-0x18`, so the start is a secondary entry into the tail of func_80232DA4 (its `j func_85EE3C14` delay slot at 0x80232DB0 falls through here). Confirmed via get_assembly. Suggested: treat 0x80232DB4 as a label inside func_80232DA4 for boundary review. No further C attempts recommended.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967675.930109,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target (0x80232DB4-0x80232DCC) has no frame setup. It is a secondary entry into the tail of func_80232DA4, and its lui sits in the delay slot of the j at 0x80232DB0. Every C form compiles with a prologue, so no C can match this extent. Suggest boundary review: treat 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796233111.588403,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Not matchable as a standalone function. Target has no frame allocation at its start (sw $ra and lui run with $sp already adjusted), and it ends with addiu $sp,$sp,0x18 + jr $ra. Every C wrapper compiles with a leading addiu $sp,$sp,-0x18, so this is a secondary entry into the tail of func_80232DA4. Next step: boundary review, treating 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796234041.6887124,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "Cannot get closer with C. The target (0x80232DB4-0x80232DCC) has no frame setup: it starts with sw $ra and lui with $sp already adjusted, and ends with addiu $sp,$sp,0x18 + jr $ra. It is a secondary entry into the tail of func_80232DA4, and its lui sits in the delay slot of the j at 0x80232DB0. Every C wrapper compiles with a leading addiu $sp,$sp,-0x18, so the 100 score is the floor. Next step: boundary review, treating 0x80232DB4 as a label inside func_80232DA4 rather than a separate function.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234732.2752454,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f5af3eb991cf748f0f76f63ad70ff11fa5f96502a4170c6ffb2de30fde27c84"
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed boundary review on func_80232DA4. Its final word at 0x80232DB0 is the exact missing addiu sp,sp,-0x18. The preceding apparent jump goes to 0x85EE3C14 and may be data. Recheck the saved wrapper against the corrected extent if approved.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796236105.5822046,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (missing prologue word at 0x80232DB0, per earlier notes). Needs boundary review.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796236699.6588233,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (prologue addiu sp,sp,-0x18 sits at 0x80232DB0, end of func_80232DA4); boundary review already proposed. Wait for the user's decision.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796237852.4298966,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: extent is wrong (missing prologue word at 0x80232DB0, per earlier notes). Boundary review pending.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796238803.049206,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "load_level_model_asset",
+  "text": "The wrapper recompiled at score 100. The sole difference is the stack frame allocation at entry, which the matched return delay slot requires to balance the stack. Prior boundary review places the omitted target word at 0x80232DB0. The current extent prevents an exact C match.\nRecompiled the wrapper unchanged\nScore 100, with only the entry stack adjustment extra",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796260331.645079,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f5af3eb991cf748f0f76f63ad70ff11fa5f96502a4170c6ffb2de30fde27c84"
+ },
+ {
+  "function": "func_80289A40",
+  "text": "RELEASE EVIDENCE (opencode-muse-ember-1.1-40 run, 5/40 focused tries used, no match; saved best rev ed108a81d754480e6efc score 4625 frame 88/88 restored as continuation base). Objective was call-signature mismatch at first diff row247 (switch1 case2, after jal set_flag/addiu $a0,0x69: target lw $a2,gActor / lui $a1,gWeaponInfo / lbu $v0,0x40($a2) vs candidate $a1/$a0/$v1). Experiments this run: (1) set_flag prototype M2C_UNK set_flag(M2C_UNK) -> void set_flag(s32) per matched callee: score 4625, instruction diff IDENTICAL (neutral; rev 1dcb541c discarded in favour of saved_best). (2) case2 restructure to load both weapon floats into temp_fv0_9/temp_fv0f before storing (mimicking target load-both): WORSE 4840, compiler CSE'd the address computation (1062 vs 1068 insns) and deleted target's second index recomputation - rejected, reverted via saved_best. (3) try_local_repairs compare: branch_orientation variants 5045/4895/4625-equal; families scratch_role_reuse/parameter_carriers/dead_copy_source: no untried applicable repairs. Declaration check: trace_floor_height matched callee f32(Vec3Floor) spills $a0/$a1/$a2 to stack (12-byte struct-by-value in regs); candidate f32(s32,s32,s32) bitcast call sites in cases0/1 already match target (first diff is case2), so struct-prototype change is not the row247 producer. DATA BLOCKER unchanged and load-bearing: linker diagnostics every compile - code refers to .rdata+0x18 where ROM code has no address; data for D_002151C0 differs 0x2151CC-0x21523C (candidate jump-table entries shift with case addresses; ROM switch1 table at 0x2151C0, floats 0x2151D8-0x2151EC, switch2 table at 0x2151F0). get_data_unit: D_002151C0 48B and D_002151F0 360B both 'No bytes in the ROM: .bss', used only by this function; read_data 0x2151C0 not in a loaded ROM part. Archive-as-data boundary proposal for this region still waiting for user decision - score 0 unreachable until it lands. Next after decision: start from ed108a81, first diff row247 case2 allocation ($a2/$a1/$v0 vs $a1/$a0/$v1, target keeps both floats in $f0/$f1 and stores around set_actor_state call; do NOT use load-both-temps, it CSEs the recompute).",
+  "by": "opencode-muse-ember-1.1-40",
+  "created_at": 1798829649.2512066,
+  "score_before": 4625,
+  "score_after": 4625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 185 differing rows (119 register, 36 stack, 19 operand, 5 inserted, 6 deleted; advisory).\nTarget: addiu $sp, $sp, -0x50\nCandidate: addiu $sp, $sp, -0x48\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x50 | C: addiu $sp, $sp, -0x48\ni T: sw $s2, 0x30($sp) | C: sw $s1, 0x24($sp)\nr T: move $s2, $a2 | C: move $s1, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest now 710 (rev 3c2d526fbb9c636dd5ac): change loadImage tex param s32->u8 (760->710). That creates tex copy move $a1 like target but adds andi $a1,$t4,0xff and shifts caller tex to $t6 / &gfx to $t8. Remaining root diffs: face $t7 vs target $t8 with &gfx at addFace $t8 vs $t7 (swap); extra andi on mode at entry; both flush sites missing move $a1,$s1 (candidate coalesces _g with batch $s1, word in $v0 vs target $a0; tail call currently flushVertices(batch,start) with (v,g) helper = swapped semantics chosen for allocation, do NOT just correct it: alone +750/1510ish worse); reuse branches img $t3 vs target $a2 (third _g $a2 vs $a3). Tried and worse: mode param u8 in loadImage (2092/1911), caller tex u8/s16 (1356/1256/1150), tex s16 param (1105), last s32 (3892), img pre-assignment before reuse condition (1375), gp/vp locals before fixed/xform branch (2871), register params on flush (equal), flush (g,v) param reorder (1901), donor emit_mesh_display_list pattern was checked: its CMD flush coalesces (sw via $s3, no $a1 copy) so not donor-style. Next step: find a type/param shape that breaks tex param coalescing without the extra andi and $t6 caller tex (target: lbu $t4, move $a1,$t4, no andi, $t4 live for lastTex store), e.g. loadImage as macro or tex arg expression face->material passed directly with lastTex=tex assigned from a separate load; also try addFace param reorder (mesh,face,base,gp,vp) to flip face/&gfx priority.",
+  "by": "opencode-muse-ember-1.1-39",
+  "created_at": 1798829680.696868,
+  "score_before": 760,
+  "score_after": 710,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_80117D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: real end 0x80117DE4 (jr $s2 at 0x80117DDC); trailing 0x80117DE4-0x80117E1C block belongs to func_80117720 tail (direct beq entry from 7720, branches back to 0x80117CCC/CE8, handwritten sw/lw $k0, COP0 mfc0 neighbour = handwritten OS) and is unreachable from D18 entry. Boundary already reported by prior agents; waiting approval/reclaim after fix. Do not burn C compiles on current extent.",
+  "by": "opencode-muse-ember-1.1-39",
+  "created_at": 1798829836.9136505,
+  "score_before": 2915,
+  "score_after": 2915
+ },
+ {
+  "function": "func_80289A40",
+  "text": "RELEASE EVIDENCE (opencode-muse-ember-1.1-40 continuation, 7/40 focused tries; saved best rev ed108a81d754480e6efc score 4625 frame 88/88 retained, no new match). DATA BLOCKER re-verified fresh: read_data 0x002151C0 = not in a loaded part of the ROM (.bss); resolve_addresses D_002151C0/D_002151F0/0x2151D8/0x215254 all unknown. Boundary itself is complete: get_boundary_evidence end 2150148892 size 4316 no incomplete-end warning, next func_8028AB1C. Linker diagnostic on this run's compile: code refers to .rdata+0x18 where ROM code has no address; D_002151C0 data differs 0x2151CC-0x21523C (ROM jump entries segment-relative e.g. 00289e80 vs candidate absolute 80289e80; switch1 table 0x2151C0, floats 0x2151D8-EC, switch2 table 0x2151F0). No C scores 0 until pending Archive-as-data proposal lands. Experiments this run (all rejected, saved_best restored): switch1 case3 temps-first (load both weapon floats before stores) score 4825 vs 4625 - fixes load order but compiler still CSEs the x108 address recompute (target has move $a0,$v0 + second sll/subu sequence x5); diagnostic-only compiler trials worse: sn-n64-272-0001 44673, sn-n64-272-0006 5050, 281 -fno-schedule-insns2 8245, -fno-schedule-insns 14885; try_local_repairs compare variant 5075. After data fix, remaining code work: row247 case2 regalloc ($a2/$a1/$v0 vs $a1/$a0/$v1) from CSE'd address recompute in cases 2-4, plus lui $a0,0x8008 operand sites.",
+  "by": "opencode-muse-ember-1.1-40",
+  "created_at": 1798829890.7353845,
+  "score_before": 4625,
+  "score_after": 4625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
+ },
+ {
+  "function": "func_80289A40",
+  "text": "RELEASE EVIDENCE (opencode-muse-ember-1.1-40 continuation, fresh re-check, 0 new C compiles this run; saved best rev ed108a81d754480e6efc score 4625 frame 88/88 retained, exploratory f4a231b030b2056934a3 score 4825 is 200 worse). DATA BLOCKER unchanged: resolve_addresses D_002151C0/D_002151F0/0x2151D8/0x215254/0x2151C0 all unknown; read_data 0x002151C0 = not in a loaded part of the ROM (.bss); get_data_unit D_002151C0 = 48B to D_002151F0, \"No bytes in the ROM: .bss\", used only by this function; D_002151F0 = 360B to 0x215358, same. This range holds both switch jump tables + float pool (candidate reads *(f32*)0x2151D8...0x215268), so score 0 is unreachable until the pending \"Archive as data\" boundary/data proposal is approved and this .rdata is mapped. Boundary itself is complete: get_boundary_evidence start 2150144576 end 2150148892 size 4316, \"No incomplete-end warning\" \u2014 blocker is data mapping, not code extent; do not re-propose. NEXT STEPS after data lands: resume from saved_best ed108a81; first diff (search brief) instruction 248 regalloc in switch-1: target lw $a2/lui $a1/lbu $v0,0x40($a2) vs candidate lw $a1/lui $a0/lbu $v1,0x40($a1), 99 displayed diffs, remaining mismatch=control (try structured_backedge/local repairs); signature alignment to matched contracts in search brief (set_flag void(s32) previously score-neutral at 4625 over 6 tries, set_mem s8*(s8*,s8,s32), spawn_object Task*(Vec*,Vec*,s32,s32,s32,Def*), trace_floor_height f32(Vec3Floor), forward_actor_sound_command wrapper void(void) advisory) \u2014 validate jointly, do not expect signature edits alone to reach 0 while .rdata unmapped.",
+  "by": "opencode-muse-ember-1.1-40",
+  "created_at": 1798829922.6151166,
+  "score_before": 4625,
+  "score_after": 4625
+ },
+ {
+  "function": "func_80289A40",
+  "text": "RELEASE EVIDENCE (opencode-muse-ember-1.1-40 continuation, fresh re-check, 0 new C compiles this run; saved best rev ed108a81d754480e6efc score 4625 frame 88/88 retained). DATA BLOCKER unchanged: resolve_addresses D_002151C0/D_002151F0/0x2151D8/0x215254/0x002151C0 all unknown; read_data 0x002151C0 = not in a loaded part of the ROM (.bss); get_data_unit D_002151C0 = 48B to D_002151F0 and D_002151F0 = 360B to 0x215358, both 'No bytes in the ROM: .bss', used only by this function (both switch jump tables + float pool). Boundary complete: get_boundary_evidence end 2150148892 size 4316, no incomplete-end warning \u2014 blocker is unmapped .rdata, not code extent. 'Archive as data' boundary proposal already pending user decision per startup brief; not re-proposed. Per project instruction, no C compiles burned on this missing-jump-table function. NEXT STEPS after data mapping lands: resume from saved best ed108a81d754480e6efc; first diff is instruction-248 regalloc in switch-1 case 2 after set_flag(0x69) (target lw $a2/lui $a1/lbu $v0,0x40($a2) vs candidate $a1/$a0/$v1; brief suggests structured_backedge, 99 displayed diffs); validate matched-callee signature alignment jointly (set_flag void(s32) previously score-neutral 4625; play_actor_state_animation current 4-arg s32x4 matches matched list, 1-arg variant was worse 5075; do not repeat branch_orientation/call_arity/callee_parameter_width trials already measured with 0 improvements).",
+  "by": "opencode-muse-ember-1.1-40",
+  "created_at": 1798829974.4576807,
+  "score_before": 4625,
+  "score_after": 4625
+ },
+ {
+  "function": "func_80111470",
+  "text": "Jump-table blocker recompiled this claim (unchanged rejudge, revision 482e044adfc70d85d467): score 850 unchanged, diff identical. Judge linker diagnostics: '.rdata::00000000 .text__base + 1080; your code refers to .rdata+0x0 where the ROM's code has no address' \u2014 compiler-generated switch table cannot relocate to target lui $at,0x10 / lw $v0,0x21f0($at). resolve_addresses 0x001021F0: unknown, no symbols; read_data: not in loaded ROM part; get_data_unit jtbl_1021F0 matched as .bss 'void *jtbl_1021F0[18];' (72 bytes to D_00102238) but that does not make the isolated judge place the generated .rdata table there. Per project instructions, missing-jump-table functions are released with boundary/data evidence rather than burning compiles. Remaining 34 diff rows (22 regalloc): prologue $s6/$s0 swap (target $s6=$a2 count, $s0=$a0 env), lui $s5 vs $v0 for D_800275B0, missing nop in delay slot, lw $t0 vs $v0 for 0x54($sp) stack-arg reloads at all al_env_mixer_filter sites, case13 $v1/$v0 volume swap + missing move $v1,$a0, case0 gSynthDriver load order, branch-offset byte fee2 vs fee3 downstream of table.\nUnchanged rejudge this claim: 850, identical diff, linker diagnostic '.rdata+0x0 where ROM has no address'. Prior: matched datum jtbl_1021F0[18] defined via compile_data, still 850; local repairs 6 trials best 850; s32/u32 time toggle worse (4146); startDuration polarity flip worse (1565).\nNo change in instruction output (338 vs 339 target insns; extra addiu for ?.rdata table, missing nop).",
+  "by": "opencode-muse-ember-1.1-39",
+  "created_at": 1798829989.0027258,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80289A40",
+  "text": "RELEASE EVIDENCE (opencode-muse-ember-1.1-40 continuation, fresh re-check this run, 0 new C compiles burned; saved best rev ed108a81d754480e6efc score 4625 frame 88/88 retained, candidate rechecked 4625). DATA BLOCKER unchanged: resolve_addresses D_002151C0/D_002151F0/0x2151D8/0x215254/0x002151C0 all unknown/no symbols; read_data 0x002151C0 = not in a loaded part of the ROM (.bss); get_data_unit D_002151C0 = 48B to D_002151F0 \"No bytes in the ROM\", used only by this function. This region holds both switch jump tables + float pool (candidate reads *(f32*)0x2151D8..0x215268), so score 0 unreachable until pending Archive-as-data proposal is approved. Boundary complete: get_boundary_evidence start 2150144576 end 2150148892 size 4316, No incomplete-end warning; do not re-propose. First diff unchanged: instruction 248 switch-1 case2 regalloc (target lw $a2,%lo(gActor)($s0)/lui $a1,%hi(gWeaponInfo)/lbu $v0,0x40($a2) vs candidate $a1/$a0/$v1), 99 displayed diffs, frame 88/88. Signature experiments already recorded in this claim series and NOT repeated (per brief: change hypothesis before repeating): set_flag void(s32) neutral 4625 identical output; case2 load-both-temps worse 4840 (CSE deletes target index recompute); play_actor_state_animation arity flips worse 4825/5075; trace_floor_height checked: target passes position words in $a0-$a2 and callee spills them (Vec3Floor by value), candidate f32(s32,s32,s32) bitcast call sites in cases0/1 already match target, so not the row248 producer; try_local_repairs compare branch_orientation 5045/4895/4625-equal, scratch_role_reuse/parameter_carriers/dead_copy_source no untried repairs. NEXT after data decision: resume ed108a81, re-resolve 0x2151C0 region, attack row248 regalloc/control (structured_backedge/local repairs), validate matched-contract signature alignment jointly (set_mem s8*(s8*,s8,s32), spawn_object Task*(Vec*,Vec*,s32,s32,s32,Def*), forward_actor_sound_command, turn_body_toward_actor_yaw s32(u8), etc.) \u2014 signature edits alone cannot reach 0 while .rdata unmapped.",
+  "by": "opencode-muse-ember-1.1-40",
+  "created_at": 1798830062.4377213,
+  "score_before": 4625,
+  "score_after": 4625
+ },
+ {
+  "function": "func_802CF620",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 368; 10 differing rows (10 register; advisory).\nTarget: sll $a1, $s6, 2\nCandidate: sll $a2, $s6, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal 0x1043f8\n  = sw $v0, -0x1610($s3)\nr T: sll $a1, $s6, 2 | C: sll $a2, $s6, 2\nr T: addu $a1, $a1, $s6 | C: addu $a2, $a2, $s6\nr T: sll $a1, $a1, 3 | C: sll $a2, $a2, 3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 10 baseline (rev 27036820077dc75a0713): only 2 diff rows, HALO case temp_a1 allocated $s2 vs target $s0 (move $s2,$v0 / move $a1,$s2). Splitting HALO to any fresh/existing var (var_a0, var_a1, haloCount at any decl position, block-scope, temp_s0_*) fixes HALO to $s0 but flips $a1/$a2 in STRUCT offset block rows 368-389 (score 50, 10 rows). Also tried: temp_a0 expr swap/inline/order changes, gActiveModel stmt order, typed pointer temp_a0, eliminating temp_s0_7 (worse 250), dead temp_a1 redefinition in HALO (eliminated, no effect), macro-renaming inner temp_a1 uses to var_a1 with HALO=temp_a1 (still 50), try_local_repairs dead_copy_source/merge_integer_lifetimes (no effect). Next step: compare compiler_passes lreg/greg on baseline vs HALO-split to find why $a1/$a2 quantity order flips; try block-scope inner offset var inside STRUCT case, or array-index form for gModelEntries[idx] entry pointer.",
+  "by": "opencode-muse-ember-1.1-39",
+  "created_at": 1798830173.5555108,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
  }
 ]

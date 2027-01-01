@@ -102,7 +102,7 @@ static inline void flushVertices(MeshVtx *v, DLCmd *g, u32 n)
     _g->w1 = (u32)(unsigned long)v;
 }
 
-static inline void loadImage(DLCmd **gp, s32 tex, s16 last, s32 mode)
+static inline void loadImage(DLCmd **gp, u8 tex, s16 last, s32 mode)
 {
     DLCmd *g = *gp;
     MeshImage *img;
@@ -222,7 +222,7 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
 MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face, s32 nfaces, u8 mode, u8 fixed)
 {
     register DLCmd *batch;
-    MeshVtx *start;
+    MeshVtx *start; /*batch*/
     s16 lastTex;
     u8 count;
     s32 tex;

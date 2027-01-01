@@ -8,6 +8,6 @@ extern char load_level_model_loader[];
  * globals. load_level calls it early with the level entry's +0x14 entry id to preload the level model.
  */
 void load_level_model_asset(s32 archive, s32 entryId) {
-    acquire_cached_asset_entry(archive, entryId, load_level_model_loader);
+    acquire_cached_asset_entry(archive, entryId, load_level_model_loader); /*call*/
 }
 

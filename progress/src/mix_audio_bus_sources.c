@@ -34,5 +34,5 @@ MBAcmd *mix_audio_bus_sources(void *busVoid, s16 *outputSamples, s32 outCount, s
         MBMIX(cmdOut++, 0x7fff, 1728, 1088);
         MBMIX(cmdOut++, 0x7fff, 2048, 1408);
     }
-    return cmdOut;
+    return cmdOut; /*ret*/
 }

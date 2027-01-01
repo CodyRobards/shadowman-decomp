@@ -59,7 +59,7 @@ extern f32 D_8007DB90;
  * the screen in.
  */
 void reset_state_and_start_level(void) {
-    gFixedSpotLightActive = 0;
+    gFixedSpotLightActive = 0; /*reset*/
     D_8002C0F8 = (s32) gScreenWidth;
     D_8002C0FC = (s32) gScreenHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
