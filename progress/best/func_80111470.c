@@ -76,10 +76,14 @@ s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s3
   EnvParam *param_5;
   EnvFilter *source;
   EnvFilter *envCopy;
+  s16 *volTab;
+  s32 one;
   buf = 0;
   first = 0;
   if (env->head != NULL)
   {
+    one = 1;
+    volTab = D_800275B0;
     do
     {
       s32 oldTime = lastTime;
@@ -108,23 +112,23 @@ s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s3
         }
           env->setParam(env, 5, param_1->wave);
           env->setParam(env, 9, 0);
-          env->needsUpdate = 1;
+          env->needsUpdate = one;
           env->elapsed = 0;
           env->duration = param_1->startDuration;
           v = param_1->payload.start.volume;
           env->volume = (v * v) >> 15;
           env->pan = param_1->payload.start.pan;
-          env->dry = D_800275B0[param_1->payload.start.mix];
-          env->wet = D_800275B0[127 - param_1->payload.start.mix];
+          env->dry = volTab[param_1->payload.start.mix];
+          env->wet = volTab[127 - param_1->payload.start.mix];
           if (param_1->startDuration != 0)
         {
-          env->left = 1;
-          env->right = 1;
+          env->left = one;
+          env->right = one;
         }
         else
         {
-          env->left = (env->volume * D_800275B0[env->pan]) >> 15;
-          env->right = (env->volume * D_800275B0[127 - env->pan]) >> 15;
+          env->left = (env->volume * volTab[env->pan]) >> 15;
+          env->right = (env->volume * volTab[127 - env->pan]) >> 15;
         }
           source = envCopy->source;
           if (source != NULL)
@@ -138,8 +142,8 @@ s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s3
           cmd = al_env_mixer_filter(env, &first, &buf, delta, *(volatile s32 *) &offset, cmd);
           if (env->elapsed >= env->duration)
         {
-          env->leftTarget = (env->volume * D_800275B0[env->pan]) >> 15;
-          env->rightTarget = (env->volume * D_800275B0[127 - env->pan]) >> 15;
+          env->leftTarget = (env->volume * volTab[env->pan]) >> 15;
+          env->rightTarget = (env->volume * volTab[127 - env->pan]) >> 15;
           env->left = env->leftTarget;
           env->elapsed = env->duration;
           env->right = env->rightTarget;
@@ -151,11 +155,11 @@ s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s3
         }
           if (env->left == 0)
         {
-          env->left = 1;
+          env->left = one;
         }
           if (env->right == 0)
         {
-          env->right = 1;
+          env->right = one;
         }
         {
           EnvParam *panParam = env->head;
@@ -166,22 +170,19 @@ s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s3
         }
           if (env->head->type == 11)
         {
-          EnvParam *volumeParam = *((EnvParam * volatile *) (&env->head));
           s32 volume;
+          EnvParam *volumeParam = *((EnvParam * volatile *) (&env->head));
           env->elapsed = 0;
           volume = volumeParam->arg.value;
           env->volume = (volume * volume) >> 15;
           env->duration = volumeParam->payload.duration;
         }
+          if (env->head->type == 16)
         {
-          EnvParam *mixParam = env->head;
-          if (mixParam->type == 16)
-          {
-            env->dry = D_800275B0[mixParam->arg.value];
-            env->wet = D_800275B0[127 - mixParam->arg.value];
-          }
+          env->dry = volTab[env->head->arg.value];
+          env->wet = volTab[127 - env->head->arg.value];
         }
-          env->needsUpdate = 1;
+          env->needsUpdate = one;
           break;
         case 14:
           param_2 = env->head;

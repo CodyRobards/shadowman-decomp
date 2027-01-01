@@ -3,11 +3,15 @@ extern f64 fabs(f64);
 extern f64 sqrt(f64);
 f64 asin(f64 x)
 {
-    f64 bound = *(f64 *)0x1028A0;
-    f64 mag = fabs(x);
-    f64 fallback = *(f64 *)0x1028A8;
+    f64 bound;
+    f64 mag;
+    f64 fallback;
     f64 root;
     f64 cmp;
+    bound = *(f64 *)0x1028A0;
+    do { } while (0);
+    mag = fabs(x);
+    fallback = *(f64 *)0x1028A8;
     if (!(bound < mag)) {
         f64 zero = *(f64 *)0x1028B0;
         f64 result;

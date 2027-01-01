@@ -12,14 +12,14 @@ void vi_swap_context(void)
 {
     ViMode *vm; ViContext *vc;
     u32 origin; u32 hStart; u32 field; u32 t;
-    vc = gOsViContext;
     field = VI_REG(0x10) & 1;
+    vc = gOsViContext;
     vm = vc->modep;
     origin = get_dram_physical_address(vc->framep) + vm->fldRegs[field].origin;
     if (vc->state & 2) { vc->x.scale |= vm->comRegs.xScale & ~0xFFF; } else { vc->x.scale = vm->comRegs.xScale; }
     if (vc->state & 4) {
         t = vm->fldRegs[field].yScale & 0xFFF;
-        { u32 *sp = &vc->y.scale; f64 d = (s32)t; if ((s32)t < 0) d += *(f64 *)0x102570; *sp = vc->y.factor * (f32)d; }
+        { u32 *sp = &vc->y.scale; f64 d = (s32)t; f32 v; f32 lim; u32 r; if ((s32)t < 0) d += *(f64 *)0x102570; v = vc->y.factor * (f32)d; lim = *(f32 *)0x102578; if (!(lim <= v)) { r = (u32)(s32)v; } else { r = (u32)(s32)(v - lim) | 0x80000000u; } *sp = r; }
         vc->y.scale |= vm->fldRegs[field].yScale & ~0xFFF;
     } else { vc->y.scale = vm->fldRegs[field].yScale; }
     hStart = vm->comRegs.hStart;
@@ -39,7 +39,7 @@ void vi_swap_context(void)
     VI_REG(0x30) = vc->x.scale;
     VI_REG(0x34) = vc->y.scale;
     D_A4400000 = vc->control;
-    gOsViContext = gCurrentViContextPtr;
-    gCurrentViContextPtr = vc;
-    *gOsViContext = *gCurrentViContextPtr;
+    gOsViContext = *(ViContext **)0x80027780;
+    *(ViContext **)0x80027780 = vc;
+    *gOsViContext = *(ViContext *)*(ViContext **)0x80027780;
 }

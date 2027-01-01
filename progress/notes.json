@@ -169731,5 +169731,68 @@
   "score_before": 660,
   "score_after": 660,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Jump-table blocker re-verified this run (4 tries). get_data_unit D_001021F0: matched BSS jtbl_1021F0[18], 72 bytes to D_00102238, no ROM bytes; resolve_addresses 0x1021F0 unknown. Baseline rev 0adc9066 (sn-n64-281) score 850: only real diffs are lui $at,0x10/lw 0x21F0($at) vs candidate lui $t0,%hi(?.rdata)/addiu/lw ($v0) (extra insn shifts branch offsets by 1), plus ~30 regalloc rows ($t0 vs $v0 offset arg, $s5 lui, $v0/$v1 volume block, prologue $s6/$s0 order). compiler_experiments on 0adc9066: sn-n64-272-0001=6930, gcc-2.8.1-pm-sn-as=5360, gcc-2.8.1-pm=5840, current/sn-n64-281=850 \u2014 profile is correct, do not change. NEW hypothesis tested and REJECTED: computed goto through absolute table ((void**)0x1021F0)[type] with labels kept live by a static &&label table (plain goto * deleted all case bodies: 105 insns, score 25176; with static keep_labels table bodies returned 340 insns but score 4535 \u2014 dispatch emitted lui $v0,0x10/ori $v0,0x21f0/addu $v1/lw ($v1), not the $at tablejump pattern, and CFG perturbed allocation: frame -0x40 vs -0x48, $fp lastTime lost to $s6, $s5 hoist and $s7=1 lost). Saved best 0adc9066 restored. Next step unchanged: once this unit's .rdata/jtbl_1021F0 loads in the judge linker, rejudge 0adc9066, then fix prologue save order (declaration order) and D_800275B0 lui $s5 vs $v0.",
+  "by": "opencode-muse-ember-1.1-48",
+  "created_at": 1798832550.8852158,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "asin",
+  "text": "Best 160 rev 770e52c4: only diff is sw $ra after addiu $sp vs target in bc1t delay slot. Fence after bound load fixes addiu position only; sw early in all variants. Sched2 makes insn122 a predecessor of abs insn27.",
+  "by": "opencode-muse-ember-1.1-46",
+  "created_at": 1798833210.0302,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:b1191e2053324aa702602b8a23f8471353627c1b36103d6c0d118481c21bd7b2"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Progress this run: 850->745 (rev 2b4eb4b96dd2, saved best). Added live locals s16*volTab=D_800275B0 and s32 one=1 inside if(head) and used them for all table accesses / =1 stores: recovers $s5 base, $s7=1, frame -0x48, $s6=count, $fp=offset. Case16 check now direct env->head accesses (recovers move $v1,$a0). Type11 block: volatile volumeParam reload + named volume (direct-access variant scored 840, named-nonvolatile 1060, duration-first 1005). Remaining 32 diff rows on 745: prologue save/move pair order ($s0 before $s6 vs target reverse), volTab hi in $v0 vs $s5, missing nop delay after first assert bnez, dispatch switch table split-pair lui/addiu $t0 vs target lui $at+lw 0x21f0($at) (+beqz default byte), $v0 vs $t0 for offset spill reload at 4 al_env_mixer_filter calls, type11 block $v0/$v1 swap (head in $v1 candidate vs $v0 target), case0 store reorder + lui $v1 vs $a0 for gSynthDriver. Dispatch experiments (diagnostic): -mno-split-addresses on 745 source =810 (dispatch $at shape correct but lui/lw %hi/%lo(D_001021F0) unresolved in judge + other addressing rows; insn count 338 vs 339 due missing nop), CG extern jtbl_1021F0 =1370, CG absolute cast =1570, gcc-2.8.1-pm-sn-as full flags=810, sn-n64-272-0006 full flags=765, search_flags: project flags best (745). jtbl_1021F0 is matched BSS 72B no ROM bytes; resolve_addresses unknown; judge linker diag .rdata+0 unresolved for plain switch. Released per project instruction (missing jump-table) rather than burning remaining tries; next step if table/data placement is fixed in this unit: rejudge rev 2b4eb4, then fix nop delay (cancels dispatch count) and $t0 reload allocation.",
+  "by": "opencode-muse-ember-1.1-48",
+  "created_at": 1798833237.8972287,
+  "score_before": 850,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Jump-table blocker reconfirmed this run (best retained 745, rev 2b4eb4b96dd2fc09d77e): switch dispatch target is lui $at,0x10; addu $at,$at,$v0; lw $v0,0x21F0($at); jr $v0, but 0x001021F0/not in loaded ROM (resolve_addresses unknown, read_data: not loaded, maybe .bss/un-split segment). Candidate emits lui/addiu %hi/%lo(?.rdata) + lw ($v0) (one extra insn) and judge reports .rdata+0x0 unresolved; beqz offset then differs by 1 word. New trials this run, all rejected: try_local_repairs on 2b4eb4b9 (branch_orientation 1460, signedness time=u32 neutral 745, struct declaration_order 4046; budget stopped rest); volatile s32 offset param 1190; swapping volTab/one assignment order 955 (target wants one=1 first, lui $s5 still via $v0); while(env->head) spelling neutral 745 identical output. Remaining non-table rows (32 total): prologue sw $s6/$s0 pair order, lui $v0 vs $s5 for D_800275B0, missing nop delay after loop bnez, lw $t0 vs $v0 for offset reload at 4 mixer calls, type-11 $v0/$v1 swap, case-0 lui $a0 vs $v1 for gSynthDriver. Previously rejected: -mno-split-addresses 810, computed goto 1370/1570, gcc-2.8.1-pm-sn-as 810, sn-n64-272-0006 765. Next step is data-side: place/map jtbl at 0x1021F0 in this unit, then rejudge rev 2b4eb4b9 before any further C tweaks; do not burn compiles on regalloc rows while dispatch insn count is off.",
+  "by": "opencode-muse-ember-1.1-48",
+  "created_at": 1798833385.4759037,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Jump-table blocker (best retained 745, rev 2b4eb4b96dd2fc09d77e; tries 23-24 used): (1) Computed-goto manual dispatch loading ((void**)D_001021E0)[type+4] with labels for cases 0,11,12,13,14,15,16+default scored 25300: SN64 GCC deletes all case bodies (108 vs 339 insns) as unreachable. (2) Adding dead (void)&&label refs in if(0) changed nothing (identical 25300, refs eliminated). Do not retry computed goto. (3) search_rom bytes for 8011xxxx consecutive entry words: 0 hits \u2014 table segment at 0x00100000 (jtbl 0x1021F0, strings 0x1021E0) is unsplit/not searched. Next: split/map segment containing 0x001021F0 (17 words to 0x102234) as data, then rejudge rev 2b4eb4b9; remaining diffs after dispatch are prologue $s6/$s0 save order, volTab into $s5, and type-11 $v0/$v1 allocation.",
+  "by": "opencode-muse-ember-1.1-48",
+  "created_at": 1798833519.6898413,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "vi_swap_context",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best 630 (rev 378522940e1e9e9fa4df), 12 diff rows, all in entry+tail addressing. Entry: target lui $v0,0xA4400010-hi / lui $fp,%hi(gOsViContext) / lw $fp,%lo($fp) / ori $v0 (VI addr self-coalesced in $v0, gOs addr self in $fp); candidate lui $v1 VI, lui $v0 gOs-temp, lw $fp,%lo($v0), ori $v1, lw $v0,($v1). Tail: target lui/addiu $v0,&gCurrentViContextPtr then lw $t4,0($v0)/sw $t8,0($v0), and final gOs store via lui $at,%hi(gOs); literal-pp candidate (saved best) matches shape but lui/ori 0x8002/0x7780 and lui $v0 for final store. Tried, all identical output: statement swaps, decl-order permutations (6 variants), initialized vc, direct 0xA4400010 load, gp=&gOs staging, register vc/pp, named-global tail (830, folds to %lo($v0) addressing without addiu), pp=&gCurrentViContextPtr block staging (folds to same named pattern, 830). Untested next steps: (1) entry via volatile pointer variable vip=(u32*)0xA4400000; field=vip[4]&1; (batch was stopped by unchanged-output limit before submitting it) combined with saved-best literal tail; (2) drop vc local entirely, access gOsViContext->... everywhere so compiler CSEs the load into $fp (allocation order may flip); (3) pp for &gCurrent assigned from a non-constant-foldable source (struct/array base offset) to force lui/addiu + 0($v0) derefs instead of %lo addressing.",
+  "by": "opencode-muse-ember-1.1-46",
+  "created_at": 1798833607.2019017,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Manual-dispatch experiments (tries 25-35, best switch retained 745 rev 2b4eb4b96dd2fc09d77e): (1) Computed goto via static const &&label table: bodies stay alive (338 insns) but candidate .rdata/.data unresolved, lui/addiu full base = 1270. (2) Extern D_001021F0[] dispatch + unused static &&tab keep-alive: bodies alive, still lui/addiu $v0 pattern = 1270. (3) Absolute spelling *(void**)(0x001021F0+(type<<2)) with s32 type temp (lh forced): lui $v1,0x10; addu $v0,$v0,$v1; lw $v0,0x21f0($v0) = 825, 48 rows all regalloc/order (dispatch $at vs $v1, 127 in $a0 vs $t0, prologue pair swap, missing nop). Absolute array-subscript spelling = 1270 (lui/ori). Inline type expr (no temp) = 1275 (lhu+sll16/sra14 normalization). Single reused param for param_1..5 = 1625 (env rotates to $s1). Local repairs (branch_orientation/signedness/declaration_order): none better. Conclusion: target lui $at,0x10 switch-table pattern needs the .rdata segment at 0x001021F0 split/mapped (unknown to project); manual absolute dispatch cannot emit $at-legitimated load in SN64 GCC. Next step remains segment mapping, then rejudge switch rev 2b4eb4b9.",
+  "by": "opencode-muse-ember-1.1-48",
+  "created_at": 1798833722.2770395,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  }
 ]
