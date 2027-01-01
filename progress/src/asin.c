@@ -1,6 +1,7 @@
 extern f64 atan2_double_value(f64, f64);
 extern f64 fabs(f64);
 extern f64 sqrt(f64);
+extern const f64 D_001028A8;
 f64 asin(f64 x)
 {
     f64 bound;
@@ -11,7 +12,7 @@ f64 asin(f64 x)
     bound = *(f64 *)0x1028A0;
     do { } while (0);
     mag = fabs(x);
-    fallback = *(f64 *)0x1028A8;
+    fallback = D_001028A8;
     if (!(bound < mag)) {
         f64 zero = *(f64 *)0x1028B0;
         f64 result;
