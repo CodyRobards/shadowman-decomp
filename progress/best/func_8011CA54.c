@@ -45,6 +45,7 @@ extern unsigned char D_102C00[];
 typedef union { u64 ll; struct { u32 high; u32 low; } s; } DIu;
 
 s64 func_8011CA54(s64 n, s64 d) {
+    s32 sign;
     DIu nn, dd;
     u32 d1, d0, n1, n0;
     u32 q0, q1, b, bm;
@@ -52,15 +53,24 @@ s64 func_8011CA54(s64 n, s64 d) {
     u32 temp;
     u32 n2;
     u32 n2_b2;
-    s32 sign;
+    u32 w0, w1;
 
     nn.ll = (u64)n;
     dd.ll = (u64)d;
-    sign = -1;
-    nn.ll = -nn.ll;
+    sign = 0;
+    if ((s32)nn.s.high < 0) {
+        sign = -1;
+        w0 = -nn.s.low;
+        w1 = -nn.s.high;
+        nn.s.high = w1 - (w0 != 0);
+        nn.s.low = w0;
+    }
     if ((s32)dd.s.high < 0) {
         sign = ~sign;
-        dd.ll = -dd.ll;
+        w0 = -dd.s.low;
+        w1 = -dd.s.high;
+        dd.s.high = w1 - (w0 != 0);
+        dd.s.low = w0;
     }
     d0 = dd.s.low;
     n0 = nn.s.low;
@@ -133,8 +143,12 @@ s64 func_8011CA54(s64 n, s64 d) {
         do { ww.s.low = q0; } while (0);
     }
     ww.s.high = q1;
-    if (sign != 0) {
-        ww.ll = -ww.ll;
+    {
+        DIu result;
+        result.ll = ww.ll;
+        if (sign != 0) {
+            result.ll = -result.ll;
+        }
+        return (s64)result.ll;
     }
-    return (s64)ww.ll;
 }

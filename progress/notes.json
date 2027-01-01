@@ -169794,5 +169794,65 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Boundary: real entry is signed_divide64 at 0x8011CA50 (bgez $a0, delay addu $t8,$zero). Claimed slice starts at its delay slot, so true C entered at CA54 has one extra instruction at front and cannot score 0; boundary change extend_start to CA50 is waiting for user. Body (donor divide64 + sign) aligns except: sign allocated $t6 ours vs $t8 target; 64-bit negations negate in place ours vs temp regs + moves to a0/a1 (n), a2/a3 (d) target; tail ww copies t4/t5 ours vs t6/t7 target. Tested identical-output variants: param-conditional (965 vs 1455), union-conditional, distinct-dest nn=-n, 0-x spelling, sign declared first. Next: tail return structure variants (return -ww.ll conditional), extraction interleaving, compiler-version diagnostics.",
+  "by": "opencode-muse-ember-1.1-53",
+  "created_at": 1798834440.4688628,
+  "score_before": 1455,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:d020986a8abf9d0c5cfdb2fb3a4a04a2ad349e632cc4dce7a702ee4195ff7b5a"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Release evidence (best retained switch rev 2b4eb4b96dd2fc09d77e score 745; tries used 6/40 this run). New this run: (1) Renamed prior datum jtbl_1021F0 -> D_001021F0; resolve_addresses now data at 0x001021F0, get_data_unit: matched 72B .bss void *jtbl_1021F0[18] to D_00102238. (2) Rejudged switch+unused extern (rev cc7029e1) still 745, linker diag .rdata+0x0 ROM has no address, dispatch lui $t0,%hi(?.rdata)/addiu/lw $v0 vs target lui $at,0x10/addu $at,$at,$v0/lw $v0,0x21f0($at). (3) Switch + -mno-split-addresses diagnostic (trial 78ac50b1) still 810: exact $at shape/order but lui/lw %hi/%lo(D_001021F0) operand bytes unresolved despite symbol existing at 0x001021F0. (4) Manual absolute computed-goto (rev e777bcf8) 1125, dispatch lui $v1,0x10/addu $v0,$v0,$v1/lw 0x21f0($v0); +flag diagnostic (37633456) 1345 $at but addu operands swapped and s4/s5 swap. (5) Manual extern-table dispatch (rev 3938173b) 1270 normal (lui/addiu $v0,%hi/%lo full base); +flag diagnostic (6cbc11db) 1340: dispatch lui $at,%hi(D_001021F0)/addu $at,$at,$v0/lw %lo($at) exact shape/order but operand bytes unresolved + volTab/envCopy s4/s5 swap, 40 regalloc rows. Manual extern dest-local variant (75c1876d) 1570. Conclusion unchanged and now stronger: judge linker does not place this unit's .rdata (unit code_80103060_01CAC8_012068) at 0x001021F0, unlike neighbours init_fx (table 0x102180 matched) and update_lowpass_coefficients (0x1021C8 matched). Naming the datum does not fix candidate .rdata placement. Next step is project-side: map/split region 0x001021F0..0x00102238 (with strings at 0x1021E0/E4) for this unit in the judge linker (existing open suggestion for func_80111470), then rejudge switch rev 2b4eb4b9 before chasing its remaining 32 regalloc rows (prologue $s6/$s0 order, volTab lui $s5, missing nop, $t0 offset reload, type-11 $v0/$v1, case0 lui $a0). Do not burn more C compiles until mapping lands; do not change compiler profile (flag diagnostics all worse).",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798834497.540516,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Release (opencode-muse-ember-1.1-52, this run; 0 compiles burned). Fresh verification, no C changes: best retained switch rev 2b4eb4b96dd2fc09d77e rechecked 745 (get_candidate, no compile); last_diff 32 rows, first real diff is switch dispatch: target lui $at,0x10 / addu $at,$at,$v0 / lw $v0,0x21F0($at) / jr $v0 vs candidate lui/addiu %hi/%lo(D_001021F0) full base + lw ($v1) (extra insn, .rdata reloc unresolved). Data evidence: read_data(0x001021F0,72) and read_data(0x001021E0) both 'not in a loaded part of the ROM (maybe .bss, or a segment that isn't split yet)'; resolve_addresses: D_001021F0 data size 0 at 0x1021F0, D_001021E0/E4 and 0x102238 unknown; get_data_unit(D_001021F0) shows bogus matched '.bss void *jtbl_1021F0[18]' (72B to 0x102238) for what is initialized code-pointer jump-table data. report_data_region(0x1021F0..0x102238) rejected: region must contain claimed function, so it cannot flag the unmapped table alone. Open project suggestion already exists: 'func_80111470 cannot match because its switch jump table at 0x001021F0 is not in a loaded memory region' (project_info detail=true). Prior exhaustive experiments (see earlier notes) all worse than 745: -mno-split-addresses switch 810, manual absolute computed-goto 825/1125, extern-table dispatch 1270 (+flag 1340), gcc/kmc variants 765/810, local repairs none better. Per project instruction for missing jump-table functions: release with this data evidence instead of burning compiles or changing compiler profile. Next step (project-side): map/split 0x001021E0..0x00102238 (strings + 18-entry jump table) as initialized data for unit code_80103060_01CAC8_012068, fix/remove bogus .bss definition, then rejudge rev 2b4eb4b9; only then chase remaining 32 regalloc rows (prologue $s6/$s0 order, volTab lui $s5 vs $v0, missing nop after loop bnez, $t0 offset reloads, type-11 $v0/$v1, case0 lui $a0).",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798834620.699713,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_80111470",
+  "text": "Release recheck (this run, 0 compiles burned). Best retained switch rev 2b4eb4b96dd2fc09d77e rechecked 745 via get_candidate; last_diff 32 rows. Fresh evidence jump table still unmapped project-side: resolve_addresses 0x001021F0 = size-0 data D_001021F0, read_data = 'not in a loaded part of the ROM', get_data_unit = matched bogus 72B .bss void *jtbl_1021F0[18] to D_00102238. Open project suggestion already states: func_80111470 cannot match because switch jump table at 0x001021F0 is not in a loaded memory region, candidate .rdata relocation stays unresolved. First real diff remains dispatch: target lui $at,0x10/addu $at,$at,$v0/lw $v0,0x21F0($at)/jr $v0 vs candidate lui/addiu %hi/%lo(D_001021F0)+lw($v1) extra insn. Per project instruction for missing jump-table functions, release with this evidence instead of burning C compiles. Next step project-side: map/split 0x001021E0..0x00102238 (strings + 18-entry table) for unit code_80103060_01CAC8_012068, then rejudge rev 2b4eb4b9; remaining ~32 regalloc rows (prologue $s0/$s6 order, volTab lui into $s5, missing nop after bnez) still need solving after dispatch resolves.",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798834695.8983805,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_80111470",
+  "text": "Release recheck this run (tries 9/40; 3 local-repair compiles burned, none better). Retained best switch rev 2b4eb4b96dd2fc09d77e rechecked 745; last_diff 32 rows, first diff prologue $s0/$s6 order, dispatch still target lui $at,0x10/addu $at/lw $v0,0x21F0($at) vs candidate lui/addiu %hi/%lo(D_001021F0)+lw($v1) with unresolved .rdata reloc. Fresh data evidence unchanged: resolve_addresses 0x001021F0 = size-0 data D_001021F0; read_data = 'not in a loaded part of the ROM'; get_data_unit = matched bogus 72B .bss void *jtbl_1021F0[18] to D_00102238. try_local_repairs this run: branch_orientation 1460, signedness (time=u32) neutral 745, struct declaration_order 4046 \u2014 all rejected, baseline retained. Prior exhaustive notes stand: absolute computed-goto 825/1125/1570, extern dispatch 1270, -mno-split-addresses 810, other compilers 765+; none beat switch 745. Re-backed existing open project suggestion this run. Next step is project-side only: map/split 0x001021E0..0x00102238 (strings + 18-entry table) as initialized data for unit code_80103060_01CAC8_012068 and fix bogus .bss datum, then rejudge rev 2b4eb4b9 before chasing remaining regalloc rows (prologue $s6/$s0, volTab lui $s5, missing nop after bnez, $t0 offset reloads, type-11 $v0/$v1, case0 lui $a0). Per project instruction, released with data evidence instead of burning further C compiles; do not change compiler profile.",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798834789.108795,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Release recheck this run (0 C compiles burned). Retained best rev 2b4eb4b96dd2fc09d77e rechecked 745 via get_candidate (32 diff rows). Fresh evidence, unchanged: resolve_addresses 0x001021F0 = size-0 data D_001021F0; read_data(0x001021F0,72) = 'not in a loaded part of the ROM'; get_data_unit = matched bogus 72B .bss void *jtbl_1021F0[18] to D_00102238. Target dispatch lui $at,0x10/addu $at,$v0/lw $v0,0x21F0($at)/jr $v0 vs candidate lui/addiu %hi/%lo(?.rdata)+lw $v0,($v0) \u2014 unresolved .rdata reloc because table at 0x001021F0 is in no loaded region. Two open setup suggestions for this already exist in project_info. Next step is project-side only: map/split overlay region 0x001021E0..0x00102238 (unit code_80103060_01CAC8_012068) containing assert strings D_001021E0/E4 and the 17-entry jump table at 0x001021F0, then rejudge rev 2b4eb4b9; remaining regalloc rows (prologue $s0/$s6 order, volTab in $s5 vs $v0, missing nop) only worth solving after dispatch links. Prior absolute/extern manual dispatch and -mno-split-addresses trials scored worse (825-1570, 810).",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798834881.1517324,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_80111470",
+  "text": "Round (agent muse-ember-1.1-52): best remains rev 2b4eb4b96dd2fc09d77e score 745, 32 diff rows. Blockers: (1) switch jump table at 0x001021F0 in slice unit code_80103060_01CAC8_012068 does not resolve (read_data: not in a loaded part; D_001021F0 size-0 symbol; bogus matched .bss void *jtbl_1021F0[18] via get_data_unit; linker: code refers to .rdata+0x0 where ROM has no address). Matched switches init_fx (0x102180, unit code_80103060_011850) and handle_sound_event resolve via their units. Computed-goto through constant 0x001021F0 emits lui/ori/sll/addu/lw, not target lui $at/addu $at/lw off($at); extern-array form also tested via experiments path. (2) Regalloc/scheduling clusters: prologue s6-before-s0 save order, volTab lui via $v0 vs direct $s5, missing nop after bnez (scheduler fills delay slot with lui $a0), offset reload lw $v0 vs $t0 at all 4 mixer sites, volume-block $v0/$v1 swap, case0 lui $a0 vs $v1 order. Failed probes this round (do not retry): plain env->head for volumeParam (1060, keep volatile *((EnvParam * volatile *)(&env->head))); drv=gSynthDriver hoist in case0 (835); named offv local (neutral 745, still $v0); dropping volatile at first mixer site to plain offset or *(s32*)&offset (1765: loses sw $a3,0x54 home spill, 336 insns - volatile cast is load-bearing); volTab decl-init inside if (955, also flips one=1 order; C89 needs decl before one=1); else-if assert chain (1065, removes second slti recompute); volTab/one decl swap (neutral 745). Compiler/flag experiments: sn-n64-281 -G0 profile best; gcc-2.8.1-pm-sn-as 810-830, -mno-split-addresses 810, -G8 1025, others far worse. try_local_repairs proposals (signedness, struct decl order) all worse.",
+  "by": "opencode-muse-ember-1.1-52",
+  "created_at": 1798835169.575579,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  }
 ]
