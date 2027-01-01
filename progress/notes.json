@@ -69633,6 +69633,15 @@
   "handoff_inputs": "aad87b69c3ca386462241a98a309982df384618e8449ecf13216d7a6e1cd721f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "Not matched. Target reads f64 constants via lui 0x10 + 0x28a0..0x28c0 (rdata not resolved to symbols); m2c shows a branch leaving the function and a call to func_8011B670, so extent may be wrong (acos/asin-like). Next step: get_boundary_evidence, then try externs for the constants.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796189870.7559834,
+  "score_before": 2526,
+  "score_after": 2526,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+ },
+ {
   "function": "cos",
   "text": "Saved best 315 (attempt after score 500; try limit hit). Winning shapes so far: Horner written `w *= z*(z*(...(z*C8 + D0)...) + F0) + F8` (z-first operand order fixed all mul rows, 530->500); `f64 s = *(f64*)0x1029B0; if (*(f64*)0x1029A8 <= arg0) s = *(f64*)0x1029B8; n = (s32)(t + s);` produces target's bc1fl with add.d in delay (->315). Residual: 13 rows, first is t in $f2 vs target $f1, plus some reordering. Next step: from the 315 source, give the step and t fewer separate lifetimes, e.g. drop local t and write `n = (s32)(arg0 * *(f64*)0x1029A0 + s)` with the multiply kept first, or declare s before t / reuse one variable.",
   "by": "claude-sonnet-5-5-low-1",
@@ -69640,6 +69649,33 @@
   "score_before": 2435,
   "score_after": 315,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
+ },
+ {
+  "function": "asin",
+  "text": "Blocked: the linker does not know `sqrt` (compile warns it is not a known symbol), so the callee address must be resolved before instruction-level tuning means anything. Draft has the wrong constant order (target loads 0x28A0 first for fabs compare) and extra FP spills ($f20/$f21, 0x28 frame vs target 0x18). Score 2526 (29.8%). Next step: resolve sqrt's real address (rename_symbol or extern at that address), then rewrite with fabs-compare first and no mov.d copies.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796192546.7615094,
+  "score_before": 2526,
+  "score_after": 2526,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+ },
+ {
+  "function": "asin",
+  "text": "Compile of the draft scores 2526; blocked on unresolved direct callee sqrt (target instruction is sqrt.d $f14,$f0; linker reports sqrt is not a known symbol). Target has 36 instructions plus a suspicious 4-instruction tail after jr ra (daddi $t4,$s3,0x6518; bnez $s0,...; daddiu $zero,$s0,0), so boundary may also need review. Constants are raw addresses 0x1028A0..0x1028C0; caller confirms f64 return. rename_symbol/boundary evidence tools unavailable in this session. Next step: claim func_8011B670, identify whether it is the sqrt implementation or its true callee, then retry this function using the known project symbol/address.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796192759.8835762,
+  "score_before": 2526,
+  "score_after": 2526,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+ },
+ {
+  "function": "asin",
+  "text": "Blocked on sqrt. Target emits a bare sqrt.d $f14,$f0 with no NaN/errno branch. Under sn-n64-281, C sqrt() and __builtin_sqrt both emit a jal to an unresolved sqrt symbol (no inline sqrt.d). Under gcc-2.7.2-kmc the sqrt.d is inlined but adds a c.eq.d/bc1t/jal sqrt errno fallback, so still no match (best candidate 3071). Saved best remains the m2c draft at 2526. Constants: threshold 0x1028A0, return 0x1028A8 when thr < |x|; r = sqrt(thr - x*x); if r == 0x1028B0 return (0x1028B0 < x) ? 0x1028B8 : 0x1028C0; else return func_8011B670(x). Next step: find a profile/flag combo that inlines sqrt.d without the errno call, or resolve the sqrt address with rename_symbol, then retry this control flow.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796194821.6019077,
+  "score_before": 2526,
+  "score_after": 2526,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
  },
  {
   "function": "cos",
@@ -69651,6 +69687,30 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Still blocked on sqrt: target has a bare sqrt.d with no errno fallback. Under sn-n64-281 the sqrt call resolves to an unresolved jal; under gcc-2.7.2-kmc the fallback branch appears. Saved best 2526 is the m2c draft. Next step: try a sqrt-free rewrite that computes sqrt via an inline-able builtin or a local helper returning the sqrt.d result, and check whether the target's error branch is absent with -fno-math-errno-style flags if a compiler offers them.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796232483.3361166,
+  "score_before": 2526,
+  "score_after": 2526
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The prior handoff stands: target has a bare sqrt.d with no errno fallback. sn-n64-281 emits an unresolved jal for sqrt, and gcc-2.7.2-kmc adds a c.eq.d/bc1t/jal errno branch. Next step: try a sqrt-free form, or check whether the target's sqrt is a compiler-intrinsic path that a different profile emits without the fallback.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796232734.6574593,
+  "score_before": 2526,
+  "score_after": 2526
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed end 0x8011B664 because the return delay slot is followed by three unrelated words. Next step after boundary review: measure hardware sqrt emission using a compiler profile supporting a no-math-errno option.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796236029.0207827,
+  "score_before": 2526,
+  "score_after": 2526
+ },
+ {
   "function": "cos",
   "text": "Rechecked 185. Cast-inside and cast-outside rounding ternaries scored 520; default sum then conditional overwrite scored 695. Target computes the default add.d in bc1fl's delay slot, with the product in $f1. Next step: try retaining the default constant as a local initialized after the comparison while using a goto to the shared conversion.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -69658,6 +69718,23 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
+ },
+ {
+  "function": "asin",
+  "text": "Target uses bare sqrt.d into f14 while x stays in f12 for func_8011B670(x,y). __builtin_sqrt was an unknown symbol (3256). Plain sqrt with a two-double callee prototype emitted the guard and spills (2791); an explicit NaN branch (3511) and an early return on nonzero root (3061) did not remove them. Three words after the return are under prior boundary review.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796260319.0716631,
+  "score_before": 3011,
+  "score_after": 2791,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 2226. Target directly calls func_8011B670, so dependency is real; the callee is open and its brief indicates the bare sqrt.d profile is the obstacle. Next step: resolve callee sqrt emission and verify its f64 call signature, then resume this function.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796279960.8719478,
+  "score_before": 2226,
+  "score_after": 2226
  },
  {
   "function": "cos",
@@ -69669,6 +69746,85 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "Target layout understood: j func_8011B658 is a LOCAL jump to the common epilogue at +0x78 (instruction 30, lw $ra/jr), not a call to another function; no callee dependency. The jal func_8011B670 needs no argument setup because its two f64 args are already in $f12 (x) and $f14 (sqrt result) at that point \u2014 declare func_8011B670(f64,f64), the body can stay unmatched. Blocker is target's bare `sqrt.d $f14,$f0`: both `sqrt(f64)` (2086) and `__builtin_sqrt` (2067) emit an unresolved out-of-line call, which forces f12/f21 spills and a 0x28 frame vs target 0x18. Prior agents on func_8010C5E8/8010C35C/8023F898 report the same: bare sqrt.d needs -ffast-math/-fno-math-errno, unavailable here; __builtin_sqrtf emits sqrt.s (wrong width). Do not retry sqrt spellings without a flag/profile tool.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796321755.703457,
+  "score_before": 2086,
+  "score_after": 2067,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "This session's best: score 1767, source `extern f64 func_8011B670(void); extern f64 fabs(f64); ... t=__builtin_sqrt(fabs(a-(arg0*arg0)));` (revision 6330968bb7bfc39ea48b). Wrapping the sqrt argument in fabs improved 2067 -> 1767 (different regalloc / one fewer mismatch), but GCC still emits `jal ?__builtin_sqrt` plus int conversion (`mtc1 $v0,$f0; cvt.d.w`) because __builtin_sqrt is undeclared/implicit-int here.\nTried and rejected this session:\n- callee signature `func_8011B670(f64,f64)` + call `(arg0,t)` -> 2267 (worse; introduced mtc1/cvt.d.w and wrong jumps). Keep the void declaration.\n- `extern f64 sqrt(f64);` + `sqrt(fabs(...))` -> 1967 (worse than 1767). Crucially, THIS form made GCC emit a bare `sqrt.d $f0,$f12` but followed by GCC's math-errno path: `c.eq.d $f0,$f0; nop; bc1t .L; nop; jal ?sqrt`. The target has ONLY `sqrt.d $f14,$f0` with no NaN check and no fallback call.\nConclusion: bare sqrt.d requires -fno-math-errno (or equivalent); this project's fixed compiler profile cannot be changed here. Target frame 0x18 with only sw ra; any sqrt call forces 0x28 frame and sdc1/ldc1 $f20/$f21 spills. Next agent: if a flag-capable tool becomes available, use -fno-math-errno with the declared `sqrt` form; otherwise this function is blocked.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796349980.9773421,
+  "score_before": 2067,
+  "score_after": 1767,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Blocked by toolchain, not C structure. Target has bare `sqrt.d $f14,$f0` with no NaN/errno guard. Under this function's fixed sn-n64-281 profile, every C sqrt spelling fails: `__builtin_sqrt(...)` (saved best 1767) assembles to an unresolved out-of-line `jal __builtin_sqrt`, forcing a 0x28 frame with sdc1/ldc1 $f20/$f21 spills and arg0 copies; declared `sqrt(f64)` emits sqrt.d but with c.eq.d/bc1t + fallback jal (1967, worse); `__builtin_sqrtf` is wrong width. Target frame is 0x18 with only `sw $ra,0x10($sp)`. No compiler_experiments/try_compiler/search_flags tool is exposed in this session, and pragmas are rejected, so the needed -fno-math-errno/-ffast-math profile cannot be tested. Best structural C remains revision 6330968bb7bfc39ea48b (1767). Also verified this session: explicit `extern f64 __builtin_sqrt(f64)` + 2-arg func_8011B670(arg0,t) call scored 2467 (worse; extra arg setup), so keep void-style call and no explicit builtin prototype. Next step: if a flag/profile tool becomes available, compile the saved C with -fno-math-errno (or -ffast-math); the target's two f64 call args are already in $f12/$f14, so declare func_8011B670(f64,f64) once sqrt is inline.\nRecompiled saved best (1767), then explicit `extern f64 __builtin_sqrt(f64)` with `func_8011B670(f64,f64)` call passing (arg0,t) to remove fabs and match call args.\nScore worsened 1767 -> 2467: explicit prototype did not inline sqrt (still unresolved jal __builtin_sqrt) and the 2-arg call added mtc1/cvt.d.w-style setup and extra moves. Baseline restored conceptually to saved best; do not repeat.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796415533.0961487,
+  "score_before": 1767,
+  "score_after": 1767,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Bare sqrt.d toolchain blocker. Saved best 1767 restored. Declared sqrt(f64) form scored 2206 (guard+spills). Target: no fabs before sqrt; 670 gets (f12=arg0,f14=t).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796509931.3644965,
+  "score_before": 1767,
+  "score_after": 1767,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Blocked by toolchain, not C structure (re-confirmed baseline 1767 this session, rev 91f1e646d883e86060c0). Target has bare `sqrt.d $f14,$f0` with no errno guard; target frame 0x18 with only sw ra. Saved C `t=__builtin_sqrt(fabs(a-(arg0*arg0)))` emits unresolved out-of-line `jal __builtin_sqrt`, forcing 0x28 frame, sdc1/ldc1 f20/f21 and arg0 copies. History: declared sqrt(f64) form makes GCC emit sqrt.d but with c.eq.d/bc1t + fallback jal sqrt (1967/2206, worse); __builtin_sqrtf wrong width; explicit extern f64 __builtin_sqrt(f64)+func_8011B670(arg0,t) was 2467. No compile/flag tool exposed in this session; -fno-math-errno/-ffast-math unavailable. Keep best structural C; do not retry sqrt spellings. Next step: if flag/profile tooling becomes available, compile this exact source under -fno-math-errno/-ffast-math; then make func_8011B670(f64,f64) and call (arg0,t), since target has f12=arg0, f14=t at the jal. Also note outer branch is local control flow, not a call.\nReverified saved best __builtin_sqrt(fabs(...)) C (1767); reviewed all prior sqrt forms.\nBaseline reproduces out-of-line __builtin_sqrt call; every C spelling is blocked identically by fixed profile.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796541711.663803,
+  "score_before": 1767,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by bare sqrt.d profile issue (see proposal #30064771677/#30064771678, -ffast-math range). No new experiments.",
+  "by": "claude-opus-5-5-low-1",
+  "created_at": 1796634678.16931,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "Can't get closer: target has bare sqrt.d; under sn-n64-281 ordinary profile __builtin_sqrt -> unresolved out-of-line call (2366), extern sqrt -> 2771, __builtin_sqrtf -> 2951. Needs -ffast-math profile (proposals #30064771677/#30064771678). Correct C structure: if (C_28A0 < fabs(x)) return C_28A8; t = sqrt(C_28A0 - x*x) (no fabs on the difference); if (t == C_28B0) return (C_28B0 < x) ? C_28B8 : C_28C0; return func_8011B670(x, t) with callee (f64, f64).\n__builtin_sqrt / extern sqrt / __builtin_sqrtf\n2366 / 2771 / 2951; all emit calls or float conversion instead of bare sqrt.d",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796635844.90219,
+  "score_before": 2366,
+  "score_after": 2366,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not recompiled this session: still blocked by the bare sqrt.d compiler-profile issue (needs a -ffast-math range, proposals #30064771677/#30064771678). No compiler-experiment tool is available in this session.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796636770.359333,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "Rechecked 1567 this session (rev 20e3f7b190570b4620ff). Still blocked: the target has a bare sqrt.d with no frame for fallback; the ordinary sn-n64-281 profile can't produce it (needs a -ffast-math range, proposals #30064771677/#30064771678). Don't spend compiles on C spelling until the profile is fixed.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796637727.6816306,
+  "score_before": 2366,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
   "function": "cos",
   "text": "Rechecked 185. Remaining diff: target keeps t (arg0*K) in $f1 and loads s (0x1029B0) into $f0 after c.le.d (reusing the A8 reg); ours holds t in $f2, s in $f1 and schedules c.le after the B0 load. Tried (all worse or equal): ternary s (520), if/else s (520), negated if/else (500), `t += s; n=(s32)t` (185 equal), dropping t var (575). Next step: try declaring s before t / computing t after the s selection, or try_local_repairs on register order.",
   "by": "claude-opus-5-5-high-1",
@@ -69678,6 +69834,58 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Known profile blocker, unchanged: target has a bare `sqrt.d $f14,$f0` (no NaN self-check, no out-of-line fallback) while ordinary sn-n64-281 expands __builtin_sqrt with `c.eq.d result,result; bc1t; jal sqrt`. Needs a -ffast-math compiler-map range (proposals #30064771677/#30064771678); no compiler-experiment tool in this session. Saved best 1567 (rev 20e3f7b1) left untouched; no compiles spent.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796710672.2218194,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Known profile blocker: target has bare `sqrt.d` (no NaN self-check, no out-of-line fallback); ordinary sn-n64-281 expands __builtin_sqrt with c.eq.d/bc1t/jal sqrt. Needs a -ffast-math compiler-map range; no compiler-experiment or flag tools in this session, so no C change can close it. C left as saved draft 8fe7b1a0.\n\n[Released without compiling it once; notes not checked by a compile.] Same known profile blocker as two prior handoffs: target has bare sqrt.d; ordinary sn-n64-281 profile always emits the NaN self-check plus out-of-line sqrt fallback unless -ffast-math. No flag/compiler-experiment tool in this session, so no C spelling can close it. Draft 8fe7b1a0 left unchanged.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796712149.410968,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "Cannot get closer in C: bare sqrt.d with no NaN guard requires -ffast-math profile (accepted knowledge/proposals #30064771677/#78); ordinary profile always adds guard/out-of-line call + f20/f21 saves. Two variants judged: baseline 1567, decl-removal 1767. Releasing early for that reason.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796738891.31436,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Target bare sqrt.d $f14,$f0, no c.eq self-check/fallback, frame 0x18. Ordinary profile expands __builtin_sqrt with guard+jal and saved f21 spills, frame 0x28. Accepted fast-math profile blocker.\nBaseline compile rechecked 1567; prior 13 trials exhausted spellings.\nCompiled 8fe7b1a0.. once: 1567, candidate adds NaN guard/out-of-line sqrt blocks and larger frame vs bare sqrt.d target.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796740672.4527767,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Cannot get closer: bare sqrt.d in ROM vs guard+out-of-line sqrt under ordinary profile; needs -ffast-math range.\nexact recompile\n1567 unchanged",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796741672.8186476,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Re-verified this session: exact candidate 1567, target bare `sqrt.d $f14,$f0` frame 0x18 vs candidate NaN-guard + out-of-line __builtin_sqrt call, $f21 spills, frame 0x28. Accepted Shadowman SN64 knowledge: double sqrt inlining (cvt/sqrt.d sequence) needs compiler/profile investigation (e.g. -ffast-math), ordinary profile emits out-of-line call; not a C spelling issue. Next step: retry identical C under fast-math compiler-map range identified from bare-sqrt.d neighbors.\nExact recompile of saved candidate\n1567 unchanged; guard+call vs bare sqrt.d residual only",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796742603.2137208,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
   "function": "cos",
   "text": "Best 185 (if-form): t in $f2 not $f1, c.le.d scheduled after B0 load + nop. Ternary form (rev cd64133490ed2a548191, 520) fixes t=$f1 and compare position but layout inverted: bc1f+nops+B8 fallthrough vs target bc1fl with add.d delay, B0 first. If/else on ternary base = identical 520; inverted condition if-form 700; s without initializer / t assigned in block = identical 185.\nTwin-style ternary for n; s declared without initializer; t assigned as statement; if/else s on ternary base; inverted-condition if.\nTernary fixes FP allocation (t=$f1) and c.le.d position but emits bc1f+j with B8 fallthrough instead of target bc1fl/add.d-delay with B0 fallthrough. If-form keeps bc1fl but t=$f2.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -69685,6 +69893,30 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile-blocked, re-verified from target asm: bare sqrt.d $f14,$f0 (no c.eq NaN guard, no out-of-line call), frame 0x18. Ordinary sn-n64-281 profile emits guard+call for __builtin_sqrt (candidate frame 0x28, $f21 spill). Accepted knowledge + proposal #30064771677: bare sqrt requires -ffast-math compiler-map range; no C spelling reaches it. 57 prior attempts best 1567. Candidate revision 8fe7b1a0c5fddbde3136 kept as best starting point. Next step: retry identical candidate C under a -ffast-math profile (compiler_experiments/search_flags when available) rather than respelling sqrt/fabs.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761453.7121332,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile spent: brief confirms 57 prior attempts / 7 compiles at 1567, 1 distinct diff; target bare sqrt.d frame 0x18 vs ordinary-profile NaN guard + out-of-line call frame 0x28. Accepted Shadowman SN64 knowledge: double sqrt inlining needs -ffast-math profile range, not C spelling. Candidate C (rev 8fe7b1a) is otherwise the saved best; retry identical C under fast-math range.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796762409.1115305,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "VERIFIED this session (attempt 30064917045, score 1567): ordinary sn-n64-281 emits NaN-guard+out-of-line call+frame 0x28+$f21 spill for __builtin_sqrt(fabs(...)); target is bare sqrt.d with frame 0x18. Accepted Shadowman profile issue (#30064771677): bare sqrt requires -ffast-math range, no C spelling fixes. C is final.\nUnchanged candidate compiled: 1567, guard+call vs bare sqrt.d; prior fabs/no-fabs/builtin variants all same\nRe-verified prior handoff with fresh compile",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796763357.7745216,
+  "score_before": 1567,
+  "score_after": 1567
  },
  {
   "function": "cos",
@@ -69704,6 +69936,15 @@
   "score_after": 185
  },
  {
+  "function": "asin",
+  "text": "Dead end confirmed: target is bare sqrt.d with frame 0x18; ordinary sn-n64-281 profile emits NaN guard + out-of-line __builtin_sqrt call (frame 0x28, $f21 spill). Compiler-profile issue (needs fast-math / no-math-errno), not C spelling. Verified removing fabs from sqrt arg is worse (1867 vs 1567) since fabs proves non-negativity; keep __builtin_sqrt(fabs(a-(arg0*arg0))). Saved best 1567 restored.",
+  "by": "opencode-subq-savant-1.4-free-low-1",
+  "created_at": 1796851694.9300163,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
   "function": "cos",
   "text": "Best 180 rev c71f583c7682c8846ccd. Only s in $f2 vs target $f0 plus late c.le.d+nop. Tried rename swap, decl inits, ternary, bool temp, order swaps, local repairs: all >=180. See next_experiment.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -69711,6 +69952,63 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified profile blocker (prior session attempt 30064917045, score 1567; 57 prior attempts, 9 explicit patches, local repairs best 2086): ordinary sn-n64-281 emits NaN guard + out-of-line sqrt call + 0x28 frame + $f21 spill for __builtin_sqrt(fabs(...)); target is bare sqrt.d, frame 0x18. Accepted Shadowman SN64 knowledge #30064771677: double sqrt inlining needs -ffast-math profile range, no C spelling fixes. Candidate C is otherwise final; do not spend compiles on spelling variants under ordinary profile.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796891694.4346972,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "Recompiled exact candidate this session: 1567 (attempt 30064925324), unchanged. Ordinary sn-n64-281 emits unresolved __builtin_sqrt out-of-line call + NaN guard + frame 0x28 + $f21 spill vs target bare sqrt.d frame 0x18. find_similar: no twin. compiler_experiments tool not in this session toolset.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796892740.9626052,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler-settings blocker, not C spelling. Target is a bare inline `sqrt.d` with a 0x18 frame; ordinary sn-n64-281 emits the NaN guard plus an out-of-line sqrt call, a 0x28 frame and an $f21 spill (score 1567). No matched twin (find_similar empty). This is the accepted Shadowman SN64 double-precision sqrt inlining issue: it needs a compiler/profile investigation (e.g. -ffast-math / -fno-math-errno), not another C spelling. compiler_experiments/search_flags/try_compiler are not in this session's toolset. Logic: a=*(0x1028A0); if (a < fabs(arg0)) return *(0x1028A8); b=*(0x1028B0); t=sqrt(fabs(a-arg0*arg0)); if (t==b) { r=*(0x1028B8); return (b<arg0) ? *(0x1028C0) : r; } return func_8011B670();",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796930038.3814538,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same accepted double-precision sqrt profile blocker (see game knowledge). Exact candidate rechecks at 1567: target is a bare inline sqrt.d with a 0x18 frame; sn-n64-281 -O2 emits a NaN guard, an out-of-line __builtin_sqrt call, a 0x28 frame and an $f21 spill. find_similar has no twin. No compiler_experiments/search_flags/try_compiler tools in this session, so no profile trial was possible. C spelling does not change it per prior evidence.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796931177.763828,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target is bare inline sqrt.d with a 0x18 frame; sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (1567). No matched twin. Not a C spelling issue; needs -ffast-math/-fno-math-errno style profile. flags tools disabled in this session.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796932157.7074194,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target is bare inline sqrt.d with 0x18 frame; sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (1567). No matched twin. Not a C spelling issue; needs -ffast-math/-fno-math-errno style profile. No flags/compiler_experiments tools in this session.\n\n[Released without compiling it once; notes not checked by a compile.] Reclaim of already-worked function; same double-precision sqrt fast-math profile blocker (target bare sqrt.d, ordinary profile emits NaN guard + out-of-line call). No flags tools in this session; moving on.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796933809.5751197,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target bare inline sqrt.d with 0x18 frame; ordinary sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (best 1567). Needs -ffast-math/-fno-math-errno style profile; no flags tools this session.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796936012.729466,
+  "score_before": 1567,
+  "score_after": 1567
  },
  {
   "function": "cos",
@@ -69731,12 +70029,127 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "Target passes original x in f12 and sqrt result in f14. Declared sqrt emits hardware sqrt plus fallback, builtin emits unresolved jal. Alternate profile tools unavailable.",
+  "by": "codex-gpt-6.2-astra-low-1",
+  "created_at": 1797194711.8396063,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed profile blocker: target has bare inline `sqrt.d $f14,$f0` with a 0x18 frame and no NaN guard. Ordinary sn-n64-281 -O2 expands `sqrt()`/`__builtin_sqrt()` to a guard plus out-of-line call and a 0x28 frame (best 1567); prior agents also measured builtin as unresolved jal. No C source can emit the bare instruction without -ffast-math/-fno-math-errno, and no flags/suggest tool is exposed here. Same blocker class as func_8025D960. Hand off to a session with alternate-profile tools.",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797316176.4688067,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "PROFILE BLOCKER reconfirmed by fresh compile (rev caa71fb42ea1c6f879e1, score 2346; saved best 1567).\n\nTarget (33 insns) has bare `sqrt.d $f14,$f0` with NO self-compare/NaN fallback, 0x18 frame, only `sw $ra` saved, and loads 0x28A0 into $f1 before allocating the frame. Plain sn-n64-281 -O2 emits `c.eq.d $f0,$f0` + branch + out-of-line `sqrt` call (linker: `sqrt is not a known symbol`), plus 0x28 frame, sdc1 f20/f21 saves, mov.d copies \u2014 46 insns. `extern f64 __builtin_sqrt(f64)` is also measured as unresolved jal by prior agents. No C spelling under this function's plain profile removes the fallback.\n\nMatched neighbours in fast-math address ranges (func_80245D5C, func_8023F364) show the needed profile: sn-n64-281 -ffast-math. This function's brief lists no -ffast-math, so it is a per-function profile blocker.\n\nNEXT STEP (requires compiler_experiments/try_compiler/suggest, unavailable this session): judge the saved best C (rev 8fe7b1a0c5fddbde3136) with -ffast-math; then fix only the remaining load order (target loads 0x28A0 before addiu $sp,-0x18 and before 0x28A8) and allocation.\n\nProfile blocker reconfirmed by fresh compile: target has bare sqrt.d $f14,$f0 with no NaN fallback, 0x18 frame, only sw $ra; plain sn-n64-281 profile emits sqrt.d + c.eq.d self-compare + out-of-line `sqrt` call (linker: sqrt not a known symbol), 0x28 frame with f20/f21 saves, 46 insns vs 33. Saved best 1567; clean m2c-shaped version scored 2346. Prior agents: __builtin_sqrt is unresolved jal. Needs -ffast-math per-function profile tools (compiler_experiments/try_compiler/suggest), unavailable here. See add_note for full detail.\nClean m2c-shaped C using declared sqrt() and fabs() from header\nFresh compile (rev caa71fb42ea1c6f879e1) scored 2346 vs saved best 1567; emits c.eq.d self-compare + unresolved out-of-line sqrt call, 0x28 frame, f20/f21 spills",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797317206.9628842,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "PROFILE BLOCKER (reconfirmed this session). Target has 33 insns, bare `sqrt.d $f14,$f0` with NO NaN guard, 0x18 frame, only sw $ra, and loads 0x28A0 into $f1 before addiu $sp,-0x18. Under this function's sn-n64-281 -O2 (no -ffast-math): declared sqrt() -> sqrt.d + c.eq.d guard + unresolved `jal sqrt` fallback + 0x28 frame with sdc1 f20/f21 saves (rev caa71fb42ea1c6f879e1, score 2346); extern __builtin_sqrt -> unresolved `jal ?__builtin_sqrt` (saved best 1567, rev 8fe7b1a0c5fddbde3136); direct `__builtin_sqrt` with no declaration -> still unresolved `jal ?__builtin_sqrt`, 2067 (rev 24561ff716c2105616cf). No C spelling removes the guard without -ffast-math/-fno-math-errno. Matched neighbours func_80245D5C/func_8023F364/func_8028D200 confirm that fast-math profile. This session exposes no compiler_experiments/try_compiler/search_flags/suggest and propose_change has no flag action, so it cannot be applied here. Do not re-try source spellings. Saved best 1567 restored as continuation candidate.",
+  "by": "opencode-hy4-flash-9",
+  "created_at": 1797397221.928033,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "PROFILE BLOCKER, reconfirmed with a fresh compile this session. Target: 33 insns, bare `sqrt.d $f14,$f0`, 0x18 frame, only sw $ra, loads 0x28A0 into f1 BEFORE `addiu sp,-0x18`; the sqrt result sits in f14 (second double argument register) and arg0 stays in f12 at the jal, so the real call is `func_8011B670(arg0, sqrt_result)`. Under this function's plain sn-n64-281 -O2 -mfp64 profile, `sqrt`, `__builtin_sqrt` and `__builtin_sqrtf` all emit a self-compare/branch plus an unresolved fallback call, a 0x28 frame and f20/f21 spills + mov.d copies. New this session: rewrote the source with the correct `f64 func_8011B670(f64,f64)` prototype, removed the spurious `fabs` around the sqrt argument (target has no abs.d there), and passed both call args \u2014 compile_and_diff rev c23ebff9ab773b65ab05 scored 2616 (worse than saved best 1567); still `jal ?__builtin_sqrt`. So even the semantically correct two-arg source cannot avoid the fallback. Saved best 1567 (rev 8fe7b1a0c5fddbde3136) restored. Only a per-function -ffast-math/-fno-math-errno profile (compiler_experiments + suggest) can match; those tools are not exposed in this session. Do not spend more C permutations here.\n\nProfile blocker, reconfirmed with a fresh compile. Target: 33 insns, bare `sqrt.d $f14,$f0` with no self-compare/fallback, 0x18 frame, only sw $ra, and `ldc1 $f1,0x28A0` hoisted before `addiu sp,-0x18`. f14 holds the sqrt result and f12 holds arg0 at the jal, so the real call is func_8011B670(arg0, sqrt_result). Plain sn-n64-281 -O2 emits `jal ?__builtin_sqrt` plus a larger frame and FPR saves for every spelling, so this cannot match without a per-function -ffast-math/-fno-math-errno profile. This session exposes no compiler_experiments/try_compiler/search_flags/suggest, so the profile cannot be applied here. Saved best 1567 restored; do not re-try source spellings.",
+  "by": "opencode-hy4-flash-8",
+  "created_at": 1797397714.5831957,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile blocker, already reconfirmed by 3 prior agents. Target 33 insns: bare sqrt.d $f14,$f0 with no self-compare/NaN guard, 0x18 frame, only sw $ra. Plain sn-n64-281 -O2 always emits guard + out-of-line sqrt/__builtin_sqrt call and 0x28 frame with FPR spills. Current session exposes no compiler_experiments/try_compiler/search_flags/suggest, and propose_change has no flag action, so the required per-function -ffast-math/-fno-math-errno profile cannot be applied or judged here. Best rev 8fe7b1a0c5fddbde3136 (score 1567) kept. If tools become available: test sn-n64-281 with -ffast-math and correct prototype f64 func_8011B670(f64,f64) (pass arg0 and sqrt result), then suggest to save.",
+  "by": "opencode-deepseek-v4.1-flash-7",
+  "created_at": 1797459198.9157286,
+  "score_before": 1567,
+  "score_after": 1567
+ },
+ {
+  "function": "asin",
+  "text": "Cannot get closer with pure C under the fixed profile: target has bare inline sqrt.d with no NaN guard; plain sn-n64-281 -O2 always emits NaN guard plus out-of-line sqrt/__builtin_sqrt call (score 1567, unresolved __builtin_sqrt linker diagnostic). This is a compiler-profile blocker requiring -ffast-math or -fno-math-errno; no source-only spelling removes the guard, and no flags/compiler_experiments tools are exposed in this session.",
+  "by": "opencode-deepseek-v4.1-flash-3",
+  "created_at": 1797459522.1200774,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Profile blocker confirmed again. Target semantics:\nextern f64 func_8011B670(f64, f64); extern f64 fabs(f64);\nf64 func_8011B5E0(f64 arg0) {\n    f64 a = *(f64 *)0x1028A0, b, s;\n    if (a < fabs(arg0)) return *(f64 *)0x1028A8;\n    b = *(f64 *)0x1028B0;\n    s = sqrt(a - arg0 * arg0);\n    if (s == b) {\n        if (b < arg0) return *(f64 *)0x1028B8;\n        return *(f64 *)0x1028C0;\n    }\n    return func_8011B670(arg0, s);\n}\nTarget has bare sqrt.d $f14,$f0 with no NaN guard, 0x18 frame, only sw $ra. Matched twin func_8028D200 uses identical bare sqrt.d and is matched under per-range flags sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math. This range needs -ffast-math or -fno-math-errno. Under plain profile, both sqrt and __builtin_sqrt emit a guard plus unresolved external call; corrected-source trial scored 2881 (0x28 frame, f20/f21 spills) vs saved historical 1567 (semantically wrong fabs-inside-sqrt version). No pure-C spelling removes the guard; compiler_experiments/try_compiler/search_flags/suggest are unavailable in this session.",
+  "by": "opencode-deepseek-v4.1-flash-4",
+  "created_at": 1797460196.70104,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
   "function": "cos",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tool failure: compile_and_diff, compile_patch, compile_variants and try_local_repairs all returned harness-level 'Error executing tool' for every submission this session (saved-best source, minimal probe, and multiple new variants). Read-only tools, compiler_passes, prove_chain and score_permutations work, so the judge itself runs, but I could not record or measure a new candidate. Analysis of the fresh diff: target compares 0x1029A8 with arg0 BEFORE loading the bias 0x1029B0, reuses $f0 for the compare operand, 0x1029B0 and 0x1029B8, and has bc1fl with add.d in the delay slot; candidate schedules c.le.d after the bias load into $f2 and inserts a nop (score 180). Previous agents measured in-place sum in both arms 545, ternary sum 520, invert guard and reuse comparison variable for bias 535; f0 allocation can be recovered but introduces a plain bc1f plus extra jump. Next step needs a working compile tool: try explicit if/else loads inside arms with the compare expression written inline (not via temp2), then inspect sched/greg dumps if that still leaves the nop.",
   "by": "opencode-hy4-flash-16",
   "created_at": 1797482054.5664787,
   "score_before": 180,
   "score_after": 180
+ },
+ {
+  "function": "asin",
+  "text": "Fresh SN64 compile of the two-argument candidate with the pragma removed scored 2491, 48 versus 33 instructions, with an unresolved sqrt fallback and 0x28 frame versus 0x18. ROM consumes bare sqrt.d directly in the zero check and the callee's second argument. Profile override tools and SN compiler source are unavailable in this session.",
+  "by": "codex-gpt-6.2-sol-11",
+  "created_at": 1797564593.6084435,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Confirmed the matched callee takes two f64 arguments. Plain sqrt(bound - x*x) with correct call scored 2491 under the default profile, emitting a NaN self-check and unresolved sqrt fallback with a 0x28 frame (target 0x18). Historical 1567 uses a wrong void callee prototype and an extra fabs. Matched ROM function func_8028D200 provides independent evidence that this compiler emits bare sqrt.d for plain sqrt with address-range -ffast-math. No profile override tool is exposed in this session.\n(The best attempt is now C that does what the game does, score 2491: the lower-scoring C before it doesn't.)\nCompile plain sqrt and the verified two-double call under the default SN64 profile.\nScore 2491, 48 vs 33 instructions, unresolved sqrt and NaN check. Restored historical 1567 continuation.",
+  "by": "codex-gpt-6.2-sol-7",
+  "created_at": 1797565003.7682514,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Tested sqrt(fabs(bound - x*x)) with the correct callee prototype. It retained the unresolved sqrt fallback and scored 2591. The bare sqrt.d in the ROM and the matched -ffast-math function func_8028D200 identify a profile hypothesis, but compiler override tools are unavailable in this session. Saved best restored.",
+  "by": "codex-gpt-6.2-sol-8",
+  "created_at": 1797566055.8236732,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "C is structurally and semantically right: all five constant loads, bound&lt;fabs(x) guard, root==zero, zero&lt;x, merged epilogue, call func_8011B670(x,root) with the correct f64,f64 prototype. Blocker is the profile: default sn-n64-281 expands sqrt() with a math-errno guard (sqrt.d; c.eq.d $f0,$f0; bc1t; nop; jal ?sqrt, unresolved) and that libcall forces x into $f21 plus $f20/$f21 spills, frame 0x28 vs target 0x18. Target has bare sqrt.d $f14,$f0 with no guard. fabs() (2591) and __builtin_sqrt kept the fallback. Matched func_8028D200 emits bare sqrt.d from plain sqrt under sn-n64-281 ... -ffast-math (its brief: this range's compiler, not the project's). try_compiler/compiler_experiments/suggest/search_flags are not in this session's schema, so the profile trial could not run here. Knowledge proposed as #30064771915.",
+  "by": "opencode-mimo-v2.6-flash-1",
+  "created_at": 1797573566.5090055,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
+  "function": "asin",
+  "text": "Profile blocker confirmed at compiler-source level: gcc-2.7.2-family expand_builtin (expr.c) emits the sqrt NaN self-check (c.eq.d $f0,$f0/bc1t) + errno fallback libcall iff !flag_fast_math; sn-n64-281 default profile keeps it. Recompiled own-profile C (this revision): score 2491 unchanged, identical to the 7 historical compiles \u2014 extra guard rows, frame -0x28 vs -0x18, sdc1/ldc1 $f20/$f21 spills, mov.d $f21,$f12 x5, load-order i-rows; target keeps x in $f12 and bound in $f1. Linker reports `sqrt` is not a known symbol (consistent with a bare-sqrt.d range). No C spelling can remove the guard (sqrt, __builtin_sqrt, sqrt(fabs(x)) all retained it); flags/profile tools (try_compiler, search_flags, suggest, compiler_experiments) are disabled in this session.",
+  "by": "opencode-mimo-v2.6-flash-3",
+  "created_at": 1797576624.1514666,
+  "score_before": 1567,
+  "score_after": 1567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
  },
  {
   "function": "cos",
@@ -69756,6 +70169,14 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
+  "function": "asin",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (another optimisation level of its compiler), 985 under its own settings (the saved C: 590); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797834194.9001417,
+  "score_before": 590,
+  "score_after": 880
+ },
+ {
   "function": "cos",
   "text": "Focused run 2026-12-22 (sn-n64-281 default flags), baseline revision 610b1a8a652e63372ffe rechecked score 170. Target around comparison: load 0x1029A8; c.le.d; load fallback bias 0x1029B0; bc1fl with add in delay slot; other arm loads 0x1029B8. Tested volatile c load: score 620, worsened and lowered absolute address to lui/ori; rejected. Tested branch-local fallback expression `t + *(f64 *)0x1029B0`: improved that variant from 620 to 520, but remained worse than baseline; it made ordinary bc1f plus extra jump, so did not recover target likely-branch schedule. One intermediate failed compile (removed base declaration without replacing usage), then repaired. Current candidate restored to saved_best revision 610b1a8a652e63372ffe. Best remains 170; no verified improvement. Next idea: find C control-flow/conditional expression preserving bc1fl while scheduling fallback 0x1029B0 after compare. Avoid volatile compare read and direct branch-local else, both tested.",
   "by": "codex-gpt-6-luna-low-131",
@@ -69763,6 +70184,14 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
+ },
+ {
+  "function": "asin",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (another optimisation level of its compiler), 985 under its own settings (the saved C: 290); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1798066284.6490686,
+  "score_before": 290,
+  "score_after": 880
  },
  {
   "function": "update_puzzle_mechanism",
@@ -168254,6 +168683,15 @@
   "score_after": 110
  },
  {
+  "function": "asin",
+  "text": "Best 220 rev 3bb6b9e4b3265f90e08e. Wins: bound/mag/fallback locals+absolute constants (995->290); staged cmp=bound-x*x, root=sqrt(cmp) (sqrt to $f14); result=root before compare, atan2(x,result) (255->220). Remaining: only addiu $sp and sw $ra scheduling (target: sp after 1st ldc1, sw ra in bc1t delay). No-effect tried: decl swaps, literals (520), -g, -fno-schedule-insns2, local repairs.\nEarly-return restructure, literal constants, fallback-first, sched flag diagnostics\nIdentical 220 output; literals 520, -fno-schedule-insns 905",
+  "by": "opencode-muse-ember-1.1-13",
+  "created_at": 1798753934.0109162,
+  "score_before": 995,
+  "score_after": 220,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
+ },
+ {
   "function": "__floatdidf",
   "text": "Matched via suggest: -mfp32 profile exact. C mirrors convert_s64_to_f32 twin: long long value, (s32)(value>>32) high, (s32)value low, constants 0x103040/0x103048(x2)/0x103050, negate?-x:x. Under -mfp64 only FP regs differ (f1/f2 vs f2/f4, score45).",
   "by": "opencode-muse-ember-1.1-13",
@@ -168295,6 +168733,15 @@
   "created_at": 1798755035.0372043,
   "score_before": 70332,
   "score_after": 70332
+ },
+ {
+  "function": "asin",
+  "text": "Scheduling-only diff, best 220 rev 3bb6b9e4b3265f90e08e. All instructions/registers/operands match except prologue placement: target lui/ldc1(bound) then addiu $sp,-0x18, and sw $ra in bc1t delay slot; candidate addiu first and sw $ra after abs.d. Tried this session: decl swaps bound/mag/fallback, inline (bound=...)<mag in condition (all 220 identical output), hoisting zero load to top (500, worse - extra ldc1 $f2 at top), compiler flags -fno-schedule-insns (2281), -fno-schedule-insns2 (1881), -fschedule-insns2 (1786), -fno-delayed-branch (2175) via compiler_experiments, try_local_repairs compare (only copy_back_set root=result, no effect). Prior agents also tried literals/-g/local repairs.\ndecl-order swaps, inline assign in condition, zero hoist (500), 4 flag trials (all >1700), try_local_repairs compare\nNo variant improved on 220; several produced identical output",
+  "by": "opencode-muse-ember-1.1-13",
+  "created_at": 1798755104.265087,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
  },
  {
   "function": "func_802D2A48",
@@ -168819,6 +169266,15 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  },
  {
+  "function": "asin",
+  "text": "Best 220 (rev 3bb6b9e4, restored): only 4 reordered rows - candidate prologue addiu $sp first and sw $ra before c.lt.d; target lui/ldc1 bound, addiu $sp, abs, c.lt, lui/ldc1 fallback(0x1028A8) into $f0, bc1t with sw $ra in delay slot. Tried: separate decls/assignments (220 unchanged); inline condition+inline cmp/root/result (920, prologue rows matched but fallback load not hoisted before bc1t, extra j epilogue x2); inline condition + named fallback-first (220 unchanged); early-return if(bound<fabs) return fallback (710, bc1f/j epilogue); inline condition + candidate inner structure + return *(0x1028A8) (590). search_flags: all variants 220, flags not the issue.",
+  "by": "opencode-muse-ember-1.1-36",
+  "created_at": 1798828529.730859,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:b1191e2053324aa702602b8a23f8471353627c1b36103d6c0d118481c21bd7b2"
+ },
+ {
   "function": "func_80111470",
   "text": "Blocker: switch table 0x1021F0 not in loaded region for this unit; candidate .rdata reloc unresolved (?.rdata) so offsets shift. Defined+matched datum jtbl_1021F0[18] via compile_data; rejudge still 850 same diff. Siblings init_fx/handle_sound_event resolve $at tables from plain switches. Remaining rows: prologue s6/s0 order, lui $s5 vs $v0 for D_800275B0, missing nop delay slot, lw $t0 vs $v0 for offset at 4 sites, case13 v0/v1 swap. Suggested region mapping to user.\ncompile_data jtbl; rejudge; compiler experiments (272-0001/0006, kmc, split flags, index casts); computed-goto try_compiler\ndatum matched but still ?.rdata, 850 unchanged; computed goto 4980",
   "by": "opencode-muse-ember-1.1-36",
@@ -169286,6 +169742,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  },
  {
+  "function": "asin",
+  "text": "Best 160 rev 770e52c4: only diff is sw $ra after addiu $sp vs target in bc1t delay slot. Fence after bound load fixes addiu position only; sw early in all variants. Sched2 makes insn122 a predecessor of abs insn27.",
+  "by": "opencode-muse-ember-1.1-46",
+  "created_at": 1798833210.0302,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:b1191e2053324aa702602b8a23f8471353627c1b36103d6c0d118481c21bd7b2"
+ },
+ {
   "function": "func_80111470",
   "text": "Progress this run: 850->745 (rev 2b4eb4b96dd2, saved best). Added live locals s16*volTab=D_800275B0 and s32 one=1 inside if(head) and used them for all table accesses / =1 stores: recovers $s5 base, $s7=1, frame -0x48, $s6=count, $fp=offset. Case16 check now direct env->head accesses (recovers move $v1,$a0). Type11 block: volatile volumeParam reload + named volume (direct-access variant scored 840, named-nonvolatile 1060, duration-first 1005). Remaining 32 diff rows on 745: prologue save/move pair order ($s0 before $s6 vs target reverse), volTab hi in $v0 vs $s5, missing nop delay after first assert bnez, dispatch switch table split-pair lui/addiu $t0 vs target lui $at+lw 0x21f0($at) (+beqz default byte), $v0 vs $t0 for offset spill reload at 4 al_env_mixer_filter calls, type11 block $v0/$v1 swap (head in $v1 candidate vs $v0 target), case0 store reorder + lui $v1 vs $a0 for gSynthDriver. Dispatch experiments (diagnostic): -mno-split-addresses on 745 source =810 (dispatch $at shape correct but lui/lw %hi/%lo(D_001021F0) unresolved in judge + other addressing rows; insn count 338 vs 339 due missing nop), CG extern jtbl_1021F0 =1370, CG absolute cast =1570, gcc-2.8.1-pm-sn-as full flags=810, sn-n64-272-0006 full flags=765, search_flags: project flags best (745). jtbl_1021F0 is matched BSS 72B no ROM bytes; resolve_addresses unknown; judge linker diag .rdata+0 unresolved for plain switch. Released per project instruction (missing jump-table) rather than burning remaining tries; next step if table/data placement is fixed in this unit: rejudge rev 2b4eb4, then fix nop delay (cancels dispatch count) and $t0 reload allocation.",
   "by": "opencode-muse-ember-1.1-48",
@@ -169391,468 +169856,53 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  },
  {
-  "function": "asin",
-  "text": "Not matched. Target reads f64 constants via lui 0x10 + 0x28a0..0x28c0 (rdata not resolved to symbols); m2c shows a branch leaving the function and a call to func_8011B670, so extent may be wrong (acos/asin-like). Next step: get_boundary_evidence, then try externs for the constants.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796189870.7559834,
-  "score_before": 2526,
-  "score_after": 2526,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+  "function": "func_80111470",
+  "text": "Compiled this run: comment-only patch on rev 2b4eb4b96dd2fc09d77e -> new rev 9c2338f1cc81db31ea36, score 745 unchanged (339 insns). Diff root: target switch dispatch lui $at,0x10 / addu $at,$v0 / lw $v0,0x21f0($at) vs candidate lui/addiu %hi(?.rdata) / lw ($v0); linker: code refers to .rdata+0x0 where ROM has no address. resolve_addresses 0x001021F0 = size-0 D_001021F0; read_data = not in a loaded part. Missing/unmapped jump table is blocker per project instructions; do not burn C compiles until segment/data split fixed. Prior: local repairs 22 trials best 745, explicit patches best 1190.\ncomment-only compile recheck score 745; prior local repairs 22 trials best 745, explicit patches 4 trials best 1190\nunchanged 745; linker still .rdata+0x0 unresolved; jump table 0x001021F0 unmapped (size-0 symbol, read_data not loaded)",
+  "by": "opencode-muse-ember-1.1-54",
+  "created_at": 1798835381.712907,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  },
  {
-  "function": "asin",
-  "text": "Blocked: the linker does not know `sqrt` (compile warns it is not a known symbol), so the callee address must be resolved before instruction-level tuning means anything. Draft has the wrong constant order (target loads 0x28A0 first for fabs compare) and extra FP spills ($f20/$f21, 0x28 frame vs target 0x18). Score 2526 (29.8%). Next step: resolve sqrt's real address (rename_symbol or extern at that address), then rewrite with fabs-compare first and no mov.d copies.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796192546.7615094,
-  "score_before": 2526,
-  "score_after": 2526,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+  "function": "func_8011CA54",
+  "text": "Release/no-compile this run: verified start-boundary error conclusive and added evidence to pending extend_start proposal (entry=0x8011CA50, signed_divide64, 1516B). CA50 bgez $a0->CA74 with CA54 addu $t8,$zero as delay slot; 0 callers to CA54, jal CA50 from signed_divmod64/format_number; candidate rev 678ff6599e2dfaa5b24b rechecked 580 emits missing bgez as insn0. Per project instruction, boundary functions release with evidence rather than burning C compiles. After user approves boundary, work on signed_divide64@CA50: remaining diffs are sign $t8 vs $t6 and negation temps ($t1/$t0 + moves to $a0/$a1, $a2/$a3) vs current in-place reuse.",
+  "by": "opencode-muse-ember-1.1-56",
+  "created_at": 1798835480.1979327,
+  "score_before": 580,
+  "score_after": 580
  },
  {
-  "function": "asin",
-  "text": "Compile of the draft scores 2526; blocked on unresolved direct callee sqrt (target instruction is sqrt.d $f14,$f0; linker reports sqrt is not a known symbol). Target has 36 instructions plus a suspicious 4-instruction tail after jr ra (daddi $t4,$s3,0x6518; bnez $s0,...; daddiu $zero,$s0,0), so boundary may also need review. Constants are raw addresses 0x1028A0..0x1028C0; caller confirms f64 return. rename_symbol/boundary evidence tools unavailable in this session. Next step: claim func_8011B670, identify whether it is the sqrt implementation or its true callee, then retry this function using the known project symbol/address.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796192759.8835762,
-  "score_before": 2526,
-  "score_after": 2526,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+  "function": "func_8011CA54",
+  "text": "Re-verified this run, no compiles burned: get_boundary_evidence shows signed_divide64 as 4-byte stub at 0x8011CA50 (bgez $a0->CA74, delay slot addu $t8,$zero,$zero at CA54=claimed entry); jal 0x8011CA50 from signed_divmod64 and format_number; get_callers(CA54)=0 direct callers. Real function is signed_divide64@CA50, 1516B. Pending extend_start proposal already has this evidence (notes by -36/-53/-56). Candidate rev 678ff6599e2dfaa5b24b rechecked at 580 emits the missing bgez as insn0, confirming truncation. After boundary approval, remaining work: sign reg $t8 vs ours $t6, negation temps ($t1/$v0->a0/a1 for n, a2/a3 path for d), tail temps. Release claim until user decides boundary.",
+  "by": "opencode-muse-ember-1.1-56",
+  "created_at": 1798835540.2782302,
+  "score_before": 580,
+  "score_after": 580
  },
  {
-  "function": "asin",
-  "text": "Blocked on sqrt. Target emits a bare sqrt.d $f14,$f0 with no NaN/errno branch. Under sn-n64-281, C sqrt() and __builtin_sqrt both emit a jal to an unresolved sqrt symbol (no inline sqrt.d). Under gcc-2.7.2-kmc the sqrt.d is inlined but adds a c.eq.d/bc1t/jal sqrt errno fallback, so still no match (best candidate 3071). Saved best remains the m2c draft at 2526. Constants: threshold 0x1028A0, return 0x1028A8 when thr < |x|; r = sqrt(thr - x*x); if r == 0x1028B0 return (0x1028B0 < x) ? 0x1028B8 : 0x1028C0; else return func_8011B670(x). Next step: find a profile/flag combo that inlines sqrt.d without the errno call, or resolve the sqrt address with rename_symbol, then retry this control flow.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796194821.6019077,
-  "score_before": 2526,
-  "score_after": 2526,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
+  "function": "func_8011CA54",
+  "text": "Release/no-compile re-verified: boundary evidence shows signed_divide64 stub 0x8011CA50-0x8011CA54 (bgez $a0 -> 0x8011CA74, delay slot addu $t8,$zero,$zero at claimed entry CA54); symbols list func_8011CA50/signed_divide64 size 1516 spanning CA54 body; edges jal 0x8011CA50 from signed_divmod64 and format_number; get_callers(CA54)=0 direct; candidate rev 678ff6599e2dfaa5b24b rechecked 580 cannot match truncated entry (its compiler must emit missing bgez first). Pending extend_start to 0x8011CA50 required before any C work; per project rule release boundary functions instead of burning compiles.",
+  "by": "opencode-muse-ember-1.1-56",
+  "created_at": 1798835619.8216207,
+  "score_before": 580,
+  "score_after": 580
  },
  {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Still blocked on sqrt: target has a bare sqrt.d with no errno fallback. Under sn-n64-281 the sqrt call resolves to an unresolved jal; under gcc-2.7.2-kmc the fallback branch appears. Saved best 2526 is the m2c draft. Next step: try a sqrt-free rewrite that computes sqrt via an inline-able builtin or a local helper returning the sqrt.d result, and check whether the target's error branch is absent with -fno-math-errno-style flags if a compiler offers them.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796232483.3361166,
-  "score_before": 2526,
-  "score_after": 2526
+  "function": "func_80289A40",
+  "text": "Score path this run: 3605 base -> 3540 via case2 temp_wp1/temp_wp2 pointer form (same object as best, freed temp_v1_3) -> 3410 via block_23 explicit temp_v0_5 load-then-store -> 3395 via case10 var_fv0f split load/add -> 3235 via tail if(temp==1) goto before inner switch -> 3055 via case24 reorder (m78 before m44|=0x40). Best revision f905c40e. Failed: s32 temp_v0_2 (4750, kills 2nd weapon chain; u8 essential), temp-before weapon (3925), tail full if-chain (3965), m2C store-before-update (3455), case20 explicit temp for m1C|0x60 (3060). Remaining big diffs: cases2-4 weapon allocation (actor $a1 vs $a2, missing move $a0,$v0 x3 + 1 elsewhere; 3 source shapes all compile to same object), var_s0/$s1 swap region 435-550, case20 actor $a1 vs $a0. Linker diag persists: .rdata+0x18 no ROM address; D_002151C0 data differs 0x2151CC-0x21523C (jump tables). REPEAT patches do not revert stored source; verify with score/get_candidate.\n\nScore path 3540 -> 2510 (rev 232f3b37ed0c390868bb, 39/40 tries used this run). Wins kept: block_23 explicit temp_v0_5 load-then-store around D_8004E058.m4 store (3410); var_fv0f split load/+const (3395); tail if(temp_v0_5==1) goto block_123 BEFORE inner switch (3235); case24 stmt reorder m70,m74,m78,m44|0x40,commit (3055); m2C store BEFORE update_object_rotation_matrix in case10 (combined effect with later edits; alone on 3055 base it was +220, do not flip singly); temp_wp1/temp_wp2 pointer-temps computed before both loads in switch1 cases 2,3,4 (each -170..-390 combined); mC4 uses (f32)(((s32)random_next() % 200)+0xC8) inline cast (2510). Failed/rejected: u8->s32 temp_v0_2 (4750, second *108 chain CSE'd away; u8 essential); temp-before-loads index (3925); full if-chain tail (3965, =-chain reshaped gave bnez+late ==2 test; ==1 goto placed before inner switch is the working form); var_s0 two-step temp_v0_5 form (coalesced sltu $s0,$zero,$v0, neutral); unsigned random_next() inline (3955, multu/cvt.d.w - cast (s32) required); case20 actor temp temp_v1_3=gActor (3115); case20 explicit temp_v0_5 for m1C|0x60 (3060); float mul split temp_fv0f=temp_fv0f*temp_fv0f (2530, shifted weapon float regs to $f2). REPEAT patches sometimes do not revert stored source - verify base score from next compile's baseline line. Remaining: weapon cases actor/base/index $a1/$a0/$v1 vs target $a2/$a1/$v0 and missing move $a0,$v0 (3x, only in this function per search_rom); var_s0 copy move $s0,$v0 missing; case10 mfc1 $a1 vs target $v1; frame 84 vs 88; linker diagnostic unchanged: code refers to .rdata+0x18, candidate data for D_002151C0 (jump table + const pool 0x2151CC-0x21523C) differs from ROM - likely the hard blocker to 0. Local repair families exhausted on prior revisions (goto_leaf/branch_orientation/loop_address_hoist/cfg_integer_lifetimes/signedness/declaration_order all neutral or worse).",
+  "by": "opencode-muse-ember-1.1-57",
+  "created_at": 1798836014.7639186,
+  "score_before": 3540,
+  "score_after": 2510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
  },
  {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The prior handoff stands: target has a bare sqrt.d with no errno fallback. sn-n64-281 emits an unresolved jal for sqrt, and gcc-2.7.2-kmc adds a c.eq.d/bc1t/jal errno branch. Next step: try a sqrt-free form, or check whether the target's sqrt is a compiler-intrinsic path that a different profile emits without the fallback.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796232734.6574593,
-  "score_before": 2526,
-  "score_after": 2526
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed end 0x8011B664 because the return delay slot is followed by three unrelated words. Next step after boundary review: measure hardware sqrt emission using a compiler profile supporting a no-math-errno option.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796236029.0207827,
-  "score_before": 2526,
-  "score_after": 2526
- },
- {
-  "function": "asin",
-  "text": "Target uses bare sqrt.d into f14 while x stays in f12 for func_8011B670(x,y). __builtin_sqrt was an unknown symbol (3256). Plain sqrt with a two-double callee prototype emitted the guard and spills (2791); an explicit NaN branch (3511) and an early return on nonzero root (3061) did not remove them. Three words after the return are under prior boundary review.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796260319.0716631,
-  "score_before": 3011,
-  "score_after": 2791,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 2226. Target directly calls func_8011B670, so dependency is real; the callee is open and its brief indicates the bare sqrt.d profile is the obstacle. Next step: resolve callee sqrt emission and verify its f64 call signature, then resume this function.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796279960.8719478,
-  "score_before": 2226,
-  "score_after": 2226
- },
- {
-  "function": "asin",
-  "text": "Target layout understood: j func_8011B658 is a LOCAL jump to the common epilogue at +0x78 (instruction 30, lw $ra/jr), not a call to another function; no callee dependency. The jal func_8011B670 needs no argument setup because its two f64 args are already in $f12 (x) and $f14 (sqrt result) at that point \u2014 declare func_8011B670(f64,f64), the body can stay unmatched. Blocker is target's bare `sqrt.d $f14,$f0`: both `sqrt(f64)` (2086) and `__builtin_sqrt` (2067) emit an unresolved out-of-line call, which forces f12/f21 spills and a 0x28 frame vs target 0x18. Prior agents on func_8010C5E8/8010C35C/8023F898 report the same: bare sqrt.d needs -ffast-math/-fno-math-errno, unavailable here; __builtin_sqrtf emits sqrt.s (wrong width). Do not retry sqrt spellings without a flag/profile tool.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796321755.703457,
-  "score_before": 2086,
-  "score_after": 2067,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "This session's best: score 1767, source `extern f64 func_8011B670(void); extern f64 fabs(f64); ... t=__builtin_sqrt(fabs(a-(arg0*arg0)));` (revision 6330968bb7bfc39ea48b). Wrapping the sqrt argument in fabs improved 2067 -> 1767 (different regalloc / one fewer mismatch), but GCC still emits `jal ?__builtin_sqrt` plus int conversion (`mtc1 $v0,$f0; cvt.d.w`) because __builtin_sqrt is undeclared/implicit-int here.\nTried and rejected this session:\n- callee signature `func_8011B670(f64,f64)` + call `(arg0,t)` -> 2267 (worse; introduced mtc1/cvt.d.w and wrong jumps). Keep the void declaration.\n- `extern f64 sqrt(f64);` + `sqrt(fabs(...))` -> 1967 (worse than 1767). Crucially, THIS form made GCC emit a bare `sqrt.d $f0,$f12` but followed by GCC's math-errno path: `c.eq.d $f0,$f0; nop; bc1t .L; nop; jal ?sqrt`. The target has ONLY `sqrt.d $f14,$f0` with no NaN check and no fallback call.\nConclusion: bare sqrt.d requires -fno-math-errno (or equivalent); this project's fixed compiler profile cannot be changed here. Target frame 0x18 with only sw ra; any sqrt call forces 0x28 frame and sdc1/ldc1 $f20/$f21 spills. Next agent: if a flag-capable tool becomes available, use -fno-math-errno with the declared `sqrt` form; otherwise this function is blocked.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796349980.9773421,
-  "score_before": 2067,
-  "score_after": 1767,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Blocked by toolchain, not C structure. Target has bare `sqrt.d $f14,$f0` with no NaN/errno guard. Under this function's fixed sn-n64-281 profile, every C sqrt spelling fails: `__builtin_sqrt(...)` (saved best 1767) assembles to an unresolved out-of-line `jal __builtin_sqrt`, forcing a 0x28 frame with sdc1/ldc1 $f20/$f21 spills and arg0 copies; declared `sqrt(f64)` emits sqrt.d but with c.eq.d/bc1t + fallback jal (1967, worse); `__builtin_sqrtf` is wrong width. Target frame is 0x18 with only `sw $ra,0x10($sp)`. No compiler_experiments/try_compiler/search_flags tool is exposed in this session, and pragmas are rejected, so the needed -fno-math-errno/-ffast-math profile cannot be tested. Best structural C remains revision 6330968bb7bfc39ea48b (1767). Also verified this session: explicit `extern f64 __builtin_sqrt(f64)` + 2-arg func_8011B670(arg0,t) call scored 2467 (worse; extra arg setup), so keep void-style call and no explicit builtin prototype. Next step: if a flag/profile tool becomes available, compile the saved C with -fno-math-errno (or -ffast-math); the target's two f64 call args are already in $f12/$f14, so declare func_8011B670(f64,f64) once sqrt is inline.\nRecompiled saved best (1767), then explicit `extern f64 __builtin_sqrt(f64)` with `func_8011B670(f64,f64)` call passing (arg0,t) to remove fabs and match call args.\nScore worsened 1767 -> 2467: explicit prototype did not inline sqrt (still unresolved jal __builtin_sqrt) and the 2-arg call added mtc1/cvt.d.w-style setup and extra moves. Baseline restored conceptually to saved best; do not repeat.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796415533.0961487,
-  "score_before": 1767,
-  "score_after": 1767,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Bare sqrt.d toolchain blocker. Saved best 1767 restored. Declared sqrt(f64) form scored 2206 (guard+spills). Target: no fabs before sqrt; 670 gets (f12=arg0,f14=t).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796509931.3644965,
-  "score_before": 1767,
-  "score_after": 1767,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Blocked by toolchain, not C structure (re-confirmed baseline 1767 this session, rev 91f1e646d883e86060c0). Target has bare `sqrt.d $f14,$f0` with no errno guard; target frame 0x18 with only sw ra. Saved C `t=__builtin_sqrt(fabs(a-(arg0*arg0)))` emits unresolved out-of-line `jal __builtin_sqrt`, forcing 0x28 frame, sdc1/ldc1 f20/f21 and arg0 copies. History: declared sqrt(f64) form makes GCC emit sqrt.d but with c.eq.d/bc1t + fallback jal sqrt (1967/2206, worse); __builtin_sqrtf wrong width; explicit extern f64 __builtin_sqrt(f64)+func_8011B670(arg0,t) was 2467. No compile/flag tool exposed in this session; -fno-math-errno/-ffast-math unavailable. Keep best structural C; do not retry sqrt spellings. Next step: if flag/profile tooling becomes available, compile this exact source under -fno-math-errno/-ffast-math; then make func_8011B670(f64,f64) and call (arg0,t), since target has f12=arg0, f14=t at the jal. Also note outer branch is local control flow, not a call.\nReverified saved best __builtin_sqrt(fabs(...)) C (1767); reviewed all prior sqrt forms.\nBaseline reproduces out-of-line __builtin_sqrt call; every C spelling is blocked identically by fixed profile.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796541711.663803,
-  "score_before": 1767,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by bare sqrt.d profile issue (see proposal #30064771677/#30064771678, -ffast-math range). No new experiments.",
-  "by": "claude-opus-5-5-low-1",
-  "created_at": 1796634678.16931,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Can't get closer: target has bare sqrt.d; under sn-n64-281 ordinary profile __builtin_sqrt -> unresolved out-of-line call (2366), extern sqrt -> 2771, __builtin_sqrtf -> 2951. Needs -ffast-math profile (proposals #30064771677/#30064771678). Correct C structure: if (C_28A0 < fabs(x)) return C_28A8; t = sqrt(C_28A0 - x*x) (no fabs on the difference); if (t == C_28B0) return (C_28B0 < x) ? C_28B8 : C_28C0; return func_8011B670(x, t) with callee (f64, f64).\n__builtin_sqrt / extern sqrt / __builtin_sqrtf\n2366 / 2771 / 2951; all emit calls or float conversion instead of bare sqrt.d",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796635844.90219,
-  "score_before": 2366,
-  "score_after": 2366,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not recompiled this session: still blocked by the bare sqrt.d compiler-profile issue (needs a -ffast-math range, proposals #30064771677/#30064771678). No compiler-experiment tool is available in this session.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796636770.359333,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Rechecked 1567 this session (rev 20e3f7b190570b4620ff). Still blocked: the target has a bare sqrt.d with no frame for fallback; the ordinary sn-n64-281 profile can't produce it (needs a -ffast-math range, proposals #30064771677/#30064771678). Don't spend compiles on C spelling until the profile is fixed.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796637727.6816306,
-  "score_before": 2366,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Known profile blocker, unchanged: target has a bare `sqrt.d $f14,$f0` (no NaN self-check, no out-of-line fallback) while ordinary sn-n64-281 expands __builtin_sqrt with `c.eq.d result,result; bc1t; jal sqrt`. Needs a -ffast-math compiler-map range (proposals #30064771677/#30064771678); no compiler-experiment tool in this session. Saved best 1567 (rev 20e3f7b1) left untouched; no compiles spent.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796710672.2218194,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Known profile blocker: target has bare `sqrt.d` (no NaN self-check, no out-of-line fallback); ordinary sn-n64-281 expands __builtin_sqrt with c.eq.d/bc1t/jal sqrt. Needs a -ffast-math compiler-map range; no compiler-experiment or flag tools in this session, so no C change can close it. C left as saved draft 8fe7b1a0.\n\n[Released without compiling it once; notes not checked by a compile.] Same known profile blocker as two prior handoffs: target has bare sqrt.d; ordinary sn-n64-281 profile always emits the NaN self-check plus out-of-line sqrt fallback unless -ffast-math. No flag/compiler-experiment tool in this session, so no C spelling can close it. Draft 8fe7b1a0 left unchanged.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796712149.410968,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Cannot get closer in C: bare sqrt.d with no NaN guard requires -ffast-math profile (accepted knowledge/proposals #30064771677/#78); ordinary profile always adds guard/out-of-line call + f20/f21 saves. Two variants judged: baseline 1567, decl-removal 1767. Releasing early for that reason.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796738891.31436,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Target bare sqrt.d $f14,$f0, no c.eq self-check/fallback, frame 0x18. Ordinary profile expands __builtin_sqrt with guard+jal and saved f21 spills, frame 0x28. Accepted fast-math profile blocker.\nBaseline compile rechecked 1567; prior 13 trials exhausted spellings.\nCompiled 8fe7b1a0.. once: 1567, candidate adds NaN guard/out-of-line sqrt blocks and larger frame vs bare sqrt.d target.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796740672.4527767,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Cannot get closer: bare sqrt.d in ROM vs guard+out-of-line sqrt under ordinary profile; needs -ffast-math range.\nexact recompile\n1567 unchanged",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796741672.8186476,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Re-verified this session: exact candidate 1567, target bare `sqrt.d $f14,$f0` frame 0x18 vs candidate NaN-guard + out-of-line __builtin_sqrt call, $f21 spills, frame 0x28. Accepted Shadowman SN64 knowledge: double sqrt inlining (cvt/sqrt.d sequence) needs compiler/profile investigation (e.g. -ffast-math), ordinary profile emits out-of-line call; not a C spelling issue. Next step: retry identical C under fast-math compiler-map range identified from bare-sqrt.d neighbors.\nExact recompile of saved candidate\n1567 unchanged; guard+call vs bare sqrt.d residual only",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796742603.2137208,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile-blocked, re-verified from target asm: bare sqrt.d $f14,$f0 (no c.eq NaN guard, no out-of-line call), frame 0x18. Ordinary sn-n64-281 profile emits guard+call for __builtin_sqrt (candidate frame 0x28, $f21 spill). Accepted knowledge + proposal #30064771677: bare sqrt requires -ffast-math compiler-map range; no C spelling reaches it. 57 prior attempts best 1567. Candidate revision 8fe7b1a0c5fddbde3136 kept as best starting point. Next step: retry identical candidate C under a -ffast-math profile (compiler_experiments/search_flags when available) rather than respelling sqrt/fabs.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761453.7121332,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile spent: brief confirms 57 prior attempts / 7 compiles at 1567, 1 distinct diff; target bare sqrt.d frame 0x18 vs ordinary-profile NaN guard + out-of-line call frame 0x28. Accepted Shadowman SN64 knowledge: double sqrt inlining needs -ffast-math profile range, not C spelling. Candidate C (rev 8fe7b1a) is otherwise the saved best; retry identical C under fast-math range.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796762409.1115305,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "VERIFIED this session (attempt 30064917045, score 1567): ordinary sn-n64-281 emits NaN-guard+out-of-line call+frame 0x28+$f21 spill for __builtin_sqrt(fabs(...)); target is bare sqrt.d with frame 0x18. Accepted Shadowman profile issue (#30064771677): bare sqrt requires -ffast-math range, no C spelling fixes. C is final.\nUnchanged candidate compiled: 1567, guard+call vs bare sqrt.d; prior fabs/no-fabs/builtin variants all same\nRe-verified prior handoff with fresh compile",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796763357.7745216,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Dead end confirmed: target is bare sqrt.d with frame 0x18; ordinary sn-n64-281 profile emits NaN guard + out-of-line __builtin_sqrt call (frame 0x28, $f21 spill). Compiler-profile issue (needs fast-math / no-math-errno), not C spelling. Verified removing fabs from sqrt arg is worse (1867 vs 1567) since fabs proves non-negativity; keep __builtin_sqrt(fabs(a-(arg0*arg0))). Saved best 1567 restored.",
-  "by": "opencode-subq-savant-1.4-free-low-1",
-  "created_at": 1796851694.9300163,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified profile blocker (prior session attempt 30064917045, score 1567; 57 prior attempts, 9 explicit patches, local repairs best 2086): ordinary sn-n64-281 emits NaN guard + out-of-line sqrt call + 0x28 frame + $f21 spill for __builtin_sqrt(fabs(...)); target is bare sqrt.d, frame 0x18. Accepted Shadowman SN64 knowledge #30064771677: double sqrt inlining needs -ffast-math profile range, no C spelling fixes. Candidate C is otherwise final; do not spend compiles on spelling variants under ordinary profile.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796891694.4346972,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Recompiled exact candidate this session: 1567 (attempt 30064925324), unchanged. Ordinary sn-n64-281 emits unresolved __builtin_sqrt out-of-line call + NaN guard + frame 0x28 + $f21 spill vs target bare sqrt.d frame 0x18. find_similar: no twin. compiler_experiments tool not in this session toolset.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796892740.9626052,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler-settings blocker, not C spelling. Target is a bare inline `sqrt.d` with a 0x18 frame; ordinary sn-n64-281 emits the NaN guard plus an out-of-line sqrt call, a 0x28 frame and an $f21 spill (score 1567). No matched twin (find_similar empty). This is the accepted Shadowman SN64 double-precision sqrt inlining issue: it needs a compiler/profile investigation (e.g. -ffast-math / -fno-math-errno), not another C spelling. compiler_experiments/search_flags/try_compiler are not in this session's toolset. Logic: a=*(0x1028A0); if (a < fabs(arg0)) return *(0x1028A8); b=*(0x1028B0); t=sqrt(fabs(a-arg0*arg0)); if (t==b) { r=*(0x1028B8); return (b<arg0) ? *(0x1028C0) : r; } return func_8011B670();",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796930038.3814538,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same accepted double-precision sqrt profile blocker (see game knowledge). Exact candidate rechecks at 1567: target is a bare inline sqrt.d with a 0x18 frame; sn-n64-281 -O2 emits a NaN guard, an out-of-line __builtin_sqrt call, a 0x28 frame and an $f21 spill. find_similar has no twin. No compiler_experiments/search_flags/try_compiler tools in this session, so no profile trial was possible. C spelling does not change it per prior evidence.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796931177.763828,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target is bare inline sqrt.d with a 0x18 frame; sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (1567). No matched twin. Not a C spelling issue; needs -ffast-math/-fno-math-errno style profile. flags tools disabled in this session.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796932157.7074194,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target is bare inline sqrt.d with 0x18 frame; sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (1567). No matched twin. Not a C spelling issue; needs -ffast-math/-fno-math-errno style profile. No flags/compiler_experiments tools in this session.\n\n[Released without compiling it once; notes not checked by a compile.] Reclaim of already-worked function; same double-precision sqrt fast-math profile blocker (target bare sqrt.d, ordinary profile emits NaN guard + out-of-line call). No flags tools in this session; moving on.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796933809.5751197,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Accepted double-precision sqrt profile blocker: target bare inline sqrt.d with 0x18 frame; ordinary sn-n64-281 -O2 emits NaN guard + out-of-line sqrt call + 0x28 frame + f21 spill (best 1567). Needs -ffast-math/-fno-math-errno style profile; no flags tools this session.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796936012.729466,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Target passes original x in f12 and sqrt result in f14. Declared sqrt emits hardware sqrt plus fallback, builtin emits unresolved jal. Alternate profile tools unavailable.",
-  "by": "codex-gpt-6.2-astra-low-1",
-  "created_at": 1797194711.8396063,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed profile blocker: target has bare inline `sqrt.d $f14,$f0` with a 0x18 frame and no NaN guard. Ordinary sn-n64-281 -O2 expands `sqrt()`/`__builtin_sqrt()` to a guard plus out-of-line call and a 0x28 frame (best 1567); prior agents also measured builtin as unresolved jal. No C source can emit the bare instruction without -ffast-math/-fno-math-errno, and no flags/suggest tool is exposed here. Same blocker class as func_8025D960. Hand off to a session with alternate-profile tools.",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797316176.4688067,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "PROFILE BLOCKER reconfirmed by fresh compile (rev caa71fb42ea1c6f879e1, score 2346; saved best 1567).\n\nTarget (33 insns) has bare `sqrt.d $f14,$f0` with NO self-compare/NaN fallback, 0x18 frame, only `sw $ra` saved, and loads 0x28A0 into $f1 before allocating the frame. Plain sn-n64-281 -O2 emits `c.eq.d $f0,$f0` + branch + out-of-line `sqrt` call (linker: `sqrt is not a known symbol`), plus 0x28 frame, sdc1 f20/f21 saves, mov.d copies \u2014 46 insns. `extern f64 __builtin_sqrt(f64)` is also measured as unresolved jal by prior agents. No C spelling under this function's plain profile removes the fallback.\n\nMatched neighbours in fast-math address ranges (func_80245D5C, func_8023F364) show the needed profile: sn-n64-281 -ffast-math. This function's brief lists no -ffast-math, so it is a per-function profile blocker.\n\nNEXT STEP (requires compiler_experiments/try_compiler/suggest, unavailable this session): judge the saved best C (rev 8fe7b1a0c5fddbde3136) with -ffast-math; then fix only the remaining load order (target loads 0x28A0 before addiu $sp,-0x18 and before 0x28A8) and allocation.\n\nProfile blocker reconfirmed by fresh compile: target has bare sqrt.d $f14,$f0 with no NaN fallback, 0x18 frame, only sw $ra; plain sn-n64-281 profile emits sqrt.d + c.eq.d self-compare + out-of-line `sqrt` call (linker: sqrt not a known symbol), 0x28 frame with f20/f21 saves, 46 insns vs 33. Saved best 1567; clean m2c-shaped version scored 2346. Prior agents: __builtin_sqrt is unresolved jal. Needs -ffast-math per-function profile tools (compiler_experiments/try_compiler/suggest), unavailable here. See add_note for full detail.\nClean m2c-shaped C using declared sqrt() and fabs() from header\nFresh compile (rev caa71fb42ea1c6f879e1) scored 2346 vs saved best 1567; emits c.eq.d self-compare + unresolved out-of-line sqrt call, 0x28 frame, f20/f21 spills",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797317206.9628842,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "PROFILE BLOCKER (reconfirmed this session). Target has 33 insns, bare `sqrt.d $f14,$f0` with NO NaN guard, 0x18 frame, only sw $ra, and loads 0x28A0 into $f1 before addiu $sp,-0x18. Under this function's sn-n64-281 -O2 (no -ffast-math): declared sqrt() -> sqrt.d + c.eq.d guard + unresolved `jal sqrt` fallback + 0x28 frame with sdc1 f20/f21 saves (rev caa71fb42ea1c6f879e1, score 2346); extern __builtin_sqrt -> unresolved `jal ?__builtin_sqrt` (saved best 1567, rev 8fe7b1a0c5fddbde3136); direct `__builtin_sqrt` with no declaration -> still unresolved `jal ?__builtin_sqrt`, 2067 (rev 24561ff716c2105616cf). No C spelling removes the guard without -ffast-math/-fno-math-errno. Matched neighbours func_80245D5C/func_8023F364/func_8028D200 confirm that fast-math profile. This session exposes no compiler_experiments/try_compiler/search_flags/suggest and propose_change has no flag action, so it cannot be applied here. Do not re-try source spellings. Saved best 1567 restored as continuation candidate.",
-  "by": "opencode-hy4-flash-9",
-  "created_at": 1797397221.928033,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "PROFILE BLOCKER, reconfirmed with a fresh compile this session. Target: 33 insns, bare `sqrt.d $f14,$f0`, 0x18 frame, only sw $ra, loads 0x28A0 into f1 BEFORE `addiu sp,-0x18`; the sqrt result sits in f14 (second double argument register) and arg0 stays in f12 at the jal, so the real call is `func_8011B670(arg0, sqrt_result)`. Under this function's plain sn-n64-281 -O2 -mfp64 profile, `sqrt`, `__builtin_sqrt` and `__builtin_sqrtf` all emit a self-compare/branch plus an unresolved fallback call, a 0x28 frame and f20/f21 spills + mov.d copies. New this session: rewrote the source with the correct `f64 func_8011B670(f64,f64)` prototype, removed the spurious `fabs` around the sqrt argument (target has no abs.d there), and passed both call args \u2014 compile_and_diff rev c23ebff9ab773b65ab05 scored 2616 (worse than saved best 1567); still `jal ?__builtin_sqrt`. So even the semantically correct two-arg source cannot avoid the fallback. Saved best 1567 (rev 8fe7b1a0c5fddbde3136) restored. Only a per-function -ffast-math/-fno-math-errno profile (compiler_experiments + suggest) can match; those tools are not exposed in this session. Do not spend more C permutations here.\n\nProfile blocker, reconfirmed with a fresh compile. Target: 33 insns, bare `sqrt.d $f14,$f0` with no self-compare/fallback, 0x18 frame, only sw $ra, and `ldc1 $f1,0x28A0` hoisted before `addiu sp,-0x18`. f14 holds the sqrt result and f12 holds arg0 at the jal, so the real call is func_8011B670(arg0, sqrt_result). Plain sn-n64-281 -O2 emits `jal ?__builtin_sqrt` plus a larger frame and FPR saves for every spelling, so this cannot match without a per-function -ffast-math/-fno-math-errno profile. This session exposes no compiler_experiments/try_compiler/search_flags/suggest, so the profile cannot be applied here. Saved best 1567 restored; do not re-try source spellings.",
-  "by": "opencode-hy4-flash-8",
-  "created_at": 1797397714.5831957,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile blocker, already reconfirmed by 3 prior agents. Target 33 insns: bare sqrt.d $f14,$f0 with no self-compare/NaN guard, 0x18 frame, only sw $ra. Plain sn-n64-281 -O2 always emits guard + out-of-line sqrt/__builtin_sqrt call and 0x28 frame with FPR spills. Current session exposes no compiler_experiments/try_compiler/search_flags/suggest, and propose_change has no flag action, so the required per-function -ffast-math/-fno-math-errno profile cannot be applied or judged here. Best rev 8fe7b1a0c5fddbde3136 (score 1567) kept. If tools become available: test sn-n64-281 with -ffast-math and correct prototype f64 func_8011B670(f64,f64) (pass arg0 and sqrt result), then suggest to save.",
-  "by": "opencode-deepseek-v4.1-flash-7",
-  "created_at": 1797459198.9157286,
-  "score_before": 1567,
-  "score_after": 1567
- },
- {
-  "function": "asin",
-  "text": "Cannot get closer with pure C under the fixed profile: target has bare inline sqrt.d with no NaN guard; plain sn-n64-281 -O2 always emits NaN guard plus out-of-line sqrt/__builtin_sqrt call (score 1567, unresolved __builtin_sqrt linker diagnostic). This is a compiler-profile blocker requiring -ffast-math or -fno-math-errno; no source-only spelling removes the guard, and no flags/compiler_experiments tools are exposed in this session.",
-  "by": "opencode-deepseek-v4.1-flash-3",
-  "created_at": 1797459522.1200774,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Profile blocker confirmed again. Target semantics:\nextern f64 func_8011B670(f64, f64); extern f64 fabs(f64);\nf64 func_8011B5E0(f64 arg0) {\n    f64 a = *(f64 *)0x1028A0, b, s;\n    if (a < fabs(arg0)) return *(f64 *)0x1028A8;\n    b = *(f64 *)0x1028B0;\n    s = sqrt(a - arg0 * arg0);\n    if (s == b) {\n        if (b < arg0) return *(f64 *)0x1028B8;\n        return *(f64 *)0x1028C0;\n    }\n    return func_8011B670(arg0, s);\n}\nTarget has bare sqrt.d $f14,$f0 with no NaN guard, 0x18 frame, only sw $ra. Matched twin func_8028D200 uses identical bare sqrt.d and is matched under per-range flags sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math. This range needs -ffast-math or -fno-math-errno. Under plain profile, both sqrt and __builtin_sqrt emit a guard plus unresolved external call; corrected-source trial scored 2881 (0x28 frame, f20/f21 spills) vs saved historical 1567 (semantically wrong fabs-inside-sqrt version). No pure-C spelling removes the guard; compiler_experiments/try_compiler/search_flags/suggest are unavailable in this session.",
-  "by": "opencode-deepseek-v4.1-flash-4",
-  "created_at": 1797460196.70104,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Fresh SN64 compile of the two-argument candidate with the pragma removed scored 2491, 48 versus 33 instructions, with an unresolved sqrt fallback and 0x28 frame versus 0x18. ROM consumes bare sqrt.d directly in the zero check and the callee's second argument. Profile override tools and SN compiler source are unavailable in this session.",
-  "by": "codex-gpt-6.2-sol-11",
-  "created_at": 1797564593.6084435,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Confirmed the matched callee takes two f64 arguments. Plain sqrt(bound - x*x) with correct call scored 2491 under the default profile, emitting a NaN self-check and unresolved sqrt fallback with a 0x28 frame (target 0x18). Historical 1567 uses a wrong void callee prototype and an extra fabs. Matched ROM function func_8028D200 provides independent evidence that this compiler emits bare sqrt.d for plain sqrt with address-range -ffast-math. No profile override tool is exposed in this session.\n(The best attempt is now C that does what the game does, score 2491: the lower-scoring C before it doesn't.)\nCompile plain sqrt and the verified two-double call under the default SN64 profile.\nScore 2491, 48 vs 33 instructions, unresolved sqrt and NaN check. Restored historical 1567 continuation.",
-  "by": "codex-gpt-6.2-sol-7",
-  "created_at": 1797565003.7682514,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Tested sqrt(fabs(bound - x*x)) with the correct callee prototype. It retained the unresolved sqrt fallback and scored 2591. The bare sqrt.d in the ROM and the matched -ffast-math function func_8028D200 identify a profile hypothesis, but compiler override tools are unavailable in this session. Saved best restored.",
-  "by": "codex-gpt-6.2-sol-8",
-  "created_at": 1797566055.8236732,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "C is structurally and semantically right: all five constant loads, bound&lt;fabs(x) guard, root==zero, zero&lt;x, merged epilogue, call func_8011B670(x,root) with the correct f64,f64 prototype. Blocker is the profile: default sn-n64-281 expands sqrt() with a math-errno guard (sqrt.d; c.eq.d $f0,$f0; bc1t; nop; jal ?sqrt, unresolved) and that libcall forces x into $f21 plus $f20/$f21 spills, frame 0x28 vs target 0x18. Target has bare sqrt.d $f14,$f0 with no guard. fabs() (2591) and __builtin_sqrt kept the fallback. Matched func_8028D200 emits bare sqrt.d from plain sqrt under sn-n64-281 ... -ffast-math (its brief: this range's compiler, not the project's). try_compiler/compiler_experiments/suggest/search_flags are not in this session's schema, so the profile trial could not run here. Knowledge proposed as #30064771915.",
-  "by": "opencode-mimo-v2.6-flash-1",
-  "created_at": 1797573566.5090055,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Profile blocker confirmed at compiler-source level: gcc-2.7.2-family expand_builtin (expr.c) emits the sqrt NaN self-check (c.eq.d $f0,$f0/bc1t) + errno fallback libcall iff !flag_fast_math; sn-n64-281 default profile keeps it. Recompiled own-profile C (this revision): score 2491 unchanged, identical to the 7 historical compiles \u2014 extra guard rows, frame -0x28 vs -0x18, sdc1/ldc1 $f20/$f21 spills, mov.d $f21,$f12 x5, load-order i-rows; target keeps x in $f12 and bound in $f1. Linker reports `sqrt` is not a known symbol (consistent with a bare-sqrt.d range). No C spelling can remove the guard (sqrt, __builtin_sqrt, sqrt(fabs(x)) all retained it); flags/profile tools (try_compiler, search_flags, suggest, compiler_experiments) are disabled in this session.",
-  "by": "opencode-mimo-v2.6-flash-3",
-  "created_at": 1797576624.1514666,
-  "score_before": 1567,
-  "score_after": 1567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (another optimisation level of its compiler), 985 under its own settings (the saved C: 590); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797834194.9001417,
-  "score_before": 590,
-  "score_after": 880
- },
- {
-  "function": "asin",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (another optimisation level of its compiler), 985 under its own settings (the saved C: 290); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1798066284.6490686,
-  "score_before": 290,
-  "score_after": 880
- },
- {
-  "function": "asin",
-  "text": "Best 220 rev 3bb6b9e4b3265f90e08e. Wins: bound/mag/fallback locals+absolute constants (995->290); staged cmp=bound-x*x, root=sqrt(cmp) (sqrt to $f14); result=root before compare, atan2(x,result) (255->220). Remaining: only addiu $sp and sw $ra scheduling (target: sp after 1st ldc1, sw ra in bc1t delay). No-effect tried: decl swaps, literals (520), -g, -fno-schedule-insns2, local repairs.\nEarly-return restructure, literal constants, fallback-first, sched flag diagnostics\nIdentical 220 output; literals 520, -fno-schedule-insns 905",
-  "by": "opencode-muse-ember-1.1-13",
-  "created_at": 1798753934.0109162,
-  "score_before": 995,
-  "score_after": 220,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Scheduling-only diff, best 220 rev 3bb6b9e4b3265f90e08e. All instructions/registers/operands match except prologue placement: target lui/ldc1(bound) then addiu $sp,-0x18, and sw $ra in bc1t delay slot; candidate addiu first and sw $ra after abs.d. Tried this session: decl swaps bound/mag/fallback, inline (bound=...)<mag in condition (all 220 identical output), hoisting zero load to top (500, worse - extra ldc1 $f2 at top), compiler flags -fno-schedule-insns (2281), -fno-schedule-insns2 (1881), -fschedule-insns2 (1786), -fno-delayed-branch (2175) via compiler_experiments, try_local_repairs compare (only copy_back_set root=result, no effect). Prior agents also tried literals/-g/local repairs.\ndecl-order swaps, inline assign in condition, zero hoist (500), 4 flag trials (all >1700), try_local_repairs compare\nNo variant improved on 220; several produced identical output",
-  "by": "opencode-muse-ember-1.1-13",
-  "created_at": 1798755104.265087,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:56188ebfab407c3db2c3ef3a7d88e2e1a6c209518612c9db66b9da5ef1b2895e"
- },
- {
-  "function": "asin",
-  "text": "Best 220 (rev 3bb6b9e4, restored): only 4 reordered rows - candidate prologue addiu $sp first and sw $ra before c.lt.d; target lui/ldc1 bound, addiu $sp, abs, c.lt, lui/ldc1 fallback(0x1028A8) into $f0, bc1t with sw $ra in delay slot. Tried: separate decls/assignments (220 unchanged); inline condition+inline cmp/root/result (920, prologue rows matched but fallback load not hoisted before bc1t, extra j epilogue x2); inline condition + named fallback-first (220 unchanged); early-return if(bound<fabs) return fallback (710, bc1f/j epilogue); inline condition + candidate inner structure + return *(0x1028A8) (590). search_flags: all variants 220, flags not the issue.",
-  "by": "opencode-muse-ember-1.1-36",
-  "created_at": 1798828529.730859,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:b1191e2053324aa702602b8a23f8471353627c1b36103d6c0d118481c21bd7b2"
- },
- {
-  "function": "asin",
-  "text": "Best 160 rev 770e52c4: only diff is sw $ra after addiu $sp vs target in bc1t delay slot. Fence after bound load fixes addiu position only; sw early in all variants. Sched2 makes insn122 a predecessor of abs insn27.",
-  "by": "opencode-muse-ember-1.1-46",
-  "created_at": 1798833210.0302,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:b1191e2053324aa702602b8a23f8471353627c1b36103d6c0d118481c21bd7b2"
+  "function": "func_80111470",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Missing jump table at 0x001021F0: read_data not loaded, resolve size-0, get_data_unit bogus .bss jtbl[18] no ROM bytes. last_diff root: target lui $at,0x10/lw 0x21f0($at) vs candidate %hi(?.rdata). Score 745 on rev 2b4eb4b9. No compiles spent.",
+  "by": "opencode-muse-ember-1.1-54",
+  "created_at": 1798836309.2108998,
+  "score_before": 745,
+  "score_after": 745
  }
 ]

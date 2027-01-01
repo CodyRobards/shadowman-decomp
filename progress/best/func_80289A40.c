@@ -213,6 +213,8 @@ void func_80289A40(void) {
     u8 temp_v0_4;
     u8 temp_v1;
     void *temp_v1_3;
+    WeaponEntry_80289A40 *temp_wp1;
+    WeaponEntry_80289A40 *temp_wp2;
 
     set_mem(&sp18, 0, 0xC);
     if (D_800458F0 == 1) {
@@ -284,12 +286,13 @@ void func_80289A40(void) {
                             turn_body_yaw(*(f32 *)0x2151E4);
                             send_audio_sound_request(0, 0xB, 1, 0x7F);
                             set_flag(0x69);
-                            { Rec_func_80289A40_gActor *actor = (Rec_func_80289A40_gActor *) gActor;
-                            temp_fv0_9 = (f32) gWeaponInfo[actor->m40].m34;
-                            temp_v0_2 = actor->m40;
-                            temp_fv0f = (f32) gWeaponInfo[temp_v0_2].m1C;
-                            actor->mB4 = temp_fv0_9;
-                            actor->mB8 = temp_fv0f; }
+                            temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
+                            temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
+                            temp_wp2 = &gWeaponInfo[temp_v0_2];
+                            temp_fv0_9 = (f32) temp_wp1->m34;
+                            temp_fv0f = (f32) temp_wp2->m1C;
+                            (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0_9;
+                            (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0f;
                             set_actor_state(1);
                         }
                     }
@@ -303,9 +306,11 @@ void func_80289A40(void) {
                         (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x10);
                         send_audio_sound_request(0, 0xB, 1, 0x7F);
                         reset_actor_action_state();
-                        temp_fv0_9 = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m1C;
+                        temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
                         temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
-                        temp_fv0f = (f32) gWeaponInfo[temp_v0_2].m34;
+                        temp_wp2 = &gWeaponInfo[temp_v0_2];
+                        temp_fv0_9 = (f32) temp_wp1->m1C;
+                        temp_fv0f = (f32) temp_wp2->m34;
                         (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0_9;
                         (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0f;
                         set_actor_state(1);
@@ -321,9 +326,11 @@ void func_80289A40(void) {
                     reset_actor_action_state();
                     send_audio_sound_request(0, 0xB, 1, 0x7F);
                     set_actor_state(1);
-                    temp_fv0_9 = (f32) gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)].m1C;
+                    temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
                     temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
-                    temp_fv0f = (f32) gWeaponInfo[temp_v0_2].m34;
+                    temp_wp2 = &gWeaponInfo[temp_v0_2];
+                    temp_fv0_9 = (f32) temp_wp1->m1C;
+                    temp_fv0f = (f32) temp_wp2->m34;
                     (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0_9;
                     (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0f;
                     noop_player_state_transition_hook(-1);
@@ -347,9 +354,10 @@ block_23:
             ;
         }
         if (gAreaEntrySlotClaimedFlags == 0) {
-            D_8004E058.m4 = *(f32 *)(f32 *)0x2151EC;
             temp_v1_3 = gActor;
-            (((Rec_func_80289A40_gActor *) temp_v1_3)->m44) = (s32) ((((Rec_func_80289A40_gActor *) temp_v1_3)->m44) | 0x10);
+            temp_v0_5 = (s32) ((((Rec_func_80289A40_gActor *) temp_v1_3)->m44) | 0x10);
+            D_8004E058.m4 = *(f32 *)(f32 *)0x2151EC;
+            (((Rec_func_80289A40_gActor *) temp_v1_3)->m44) = temp_v0_5;
             return;
         }
         goto block_26;
@@ -366,8 +374,8 @@ block_26:
             (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFEFFFFFF);
             if (get_state_value(5) != 0) {
                 if (gActorSlots.m4 == 0xA) {
-                    temp_v0_4 = gActorSlots.mC != 0;
-                    var_s0 = temp_v0_4;
+                    temp_v0_5 = gActorSlots.mC != 0;
+                    var_s0 = temp_v0_5;
                 }
                 if (gActorSlots.m14 == 0xA) {
                     if (gActorSlots.m1C != 0) {
@@ -394,8 +402,7 @@ block_26:
             temp_fv0_2 = (((Rec_func_80289A40_gActor *) gActor)->mC4) - (f32) gFrameCounters.m4;
             (((Rec_func_80289A40_gActor *) gActor)->mC4) = temp_fv0_2;
             if (temp_fv0_2 < 0.0f) {
-                temp_ret = random_next();
-                (((Rec_func_80289A40_gActor *) gActor)->mC4) = (f32) ((temp_ret % 200) + 0xC8);
+                (((Rec_func_80289A40_gActor *) gActor)->mC4) = (f32) (((s32) random_next() % 200) + 0xC8);
                 noop_player_state_transition_hook(-1);
             }
         }
@@ -477,7 +484,8 @@ block_26:
                 goto block_85;
             }
             if (((D_8004EC88.m0 == gBody) || (D_8004EC88.m4 == gBody)) && (gInputHeld & 0x01800020)) {
-                var_fv0f = (((Rec_func_80289A40_gActor *) gActor)->m84) + *(f32 *)0x215258;
+                var_fv0f = (((Rec_func_80289A40_gActor *) gActor)->m84);
+                var_fv0f += *(f32 *)0x215258;
                 if (var_fv0f < 0.0f) {
                     var_fv0f += *(f32 *)0x21525C;
                 }
@@ -492,8 +500,8 @@ block_26:
                 } else {
                     temp_ret = ((s32) (var_fv0f - temp_fv0_7) | 0x80000000);
                 }
-                update_object_rotation_matrix(gBody);
                 (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) temp_ret;
+                update_object_rotation_matrix(gBody);
                 goto block_85;
             }
             if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) == 1) {
@@ -527,8 +535,8 @@ block_88:
             if ((((Rec_func_80289A40_gActor *) gActor)->m14) <= 0) {
                 (((Rec_func_80289A40_gActor *) gActor)->m70) = (f32) gCamera.m24;
                 (((Rec_func_80289A40_gActor *) gActor)->m74) = (f32) gCamera.m28;
-                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x40);
                 (((Rec_func_80289A40_gActor *) gActor)->m78) = (f32) gCamera.m2C;
+                (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x40);
                 commit_actor_attack(6);
                 return;
             }
@@ -567,8 +575,7 @@ block_88:
             goto block_123;
         case 20:                                    /* switch 2 */
             noop_player_state_transition_hook(-1);
-            temp_v1_3 = (((Rec_func_80289A40_gActor *) gActor)->m10C);
-            (((Rec_func_80289A40_temp_v1_3 *) temp_v1_3)->m1C) = (u16) ((((Rec_func_80289A40_temp_v1_3 *) temp_v1_3)->m1C) | 0x60);
+                        (((Rec_func_80289A40_temp_v1_3 *) (((Rec_func_80289A40_gActor *) gActor)->m10C))->m1C) = (u16) ((((Rec_func_80289A40_temp_v1_3 *) (((Rec_func_80289A40_gActor *) gActor)->m10C))->m1C) | 0x60);
             (((Rec_func_80289A40_gBody *) gBody)->m10) = *(f32 *)(f32 *)0x215268;
             if ((((Rec_func_80289A40_gBody *) gBody)->m28) < (((Rec_func_80289A40_gActor *) gActor)->mB0)) {
                 (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) | 0x20080);
@@ -604,6 +611,9 @@ block_88:
             (((Rec_func_80289A40_gActor *) gActor)->m44) = temp_v0_5;
             noop_player_state_transition_hook(-1);
             temp_v0_5 = check_actor_effect_timer((s32) gActor, 6U);
+            if (temp_v0_5 == 1) {
+                goto block_123;
+            }
             switch (temp_v0_5) {
             case 0:
                 forward_actor_sound_command(6, (s32) gActor, gBody);
