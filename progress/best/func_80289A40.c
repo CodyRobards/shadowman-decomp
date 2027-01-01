@@ -195,9 +195,9 @@ void func_80289A40(void) {
     f32 temp_fv0_4;
     f32 temp_fv0_5;
     f32 temp_fv0_6;
-    f32 temp_fv0_7;
     f32 temp_fv0_8;
     f32 temp_fv0_9;
+    f32 temp_fv0_7;
     f32 temp_fv0f;
     f32 temp_fv0f_2;
     f32 temp_fv0f_3;
@@ -500,8 +500,8 @@ block_26:
                 } else {
                     temp_ret = ((s32) (var_fv0f - temp_fv0_7) | 0x80000000);
                 }
-                (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) temp_ret;
                 update_object_rotation_matrix(gBody);
+                (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) temp_ret;
                 goto block_85;
             }
             if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) == 1) {

@@ -169956,5 +169956,55 @@
   "score_before": 2490,
   "score_after": 2490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
+ },
+ {
+  "function": "func_80117D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: real end 0x80117DE4 (jr $s2 at 0x80117DDC + delay nop, confirmed by get_assembly lines 50-70). Trailing 0x80117DE4-0x80117E1C block is func_80117720 tail/shared exit (branches back to 0x80117CE8/0x80117CCC, handwritten sw/lw $k0), unreachable/fallthrough-not-code from D18 entry; D18 beqz exits go to internal 0x80117DEC?/return block at DDC. get_boundary_evidence shows next func enqueue_running_thread_and_switch/func_80117E1C at 0x80117E1C and func_80117720 direct branch into trailing area. Do not burn C compiles on current 260-byte extent (to 0xE1C). After boundary approval to 0xDE4, main body is OS event-message queue enqueue (gOsEventMessages[arg0], queue head/count fields), machine draft in candidate revision e2a2fbd95afa9cf33e12. Copied? No compile attempted this claim per boundary rule.",
+  "by": "opencode-muse-ember-1.1-free-19",
+  "created_at": 1798840007.9124146,
+  "score_before": 2915,
+  "score_after": 2915
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified this run (opencode-muse-ember-1.1-free-20), 0 compiles burned: get_boundary_evidence + resolve_addresses + get_callers confirm start-boundary error. Real entry signed_divide64@0x8011CA50 (symbol size 1516, same end 0x8011D03C as claimed slice); CA50=bgez $a0->0x8011CA74, CA54=addu $t8,$zero,$zero is its delay slot (=claimed entry). jal 0x8011CA50 from matched signed_divmod64@0x8011941C and format_number@0x801192CC; get_callers(func_8011CA54)=0 direct. Preceding matched parse_u32 ends 0x8011CA48 (jr $ra CA40/addiu CA44 delay), CA48 dmult / CA4C jalr $zero,$zero are an 8-byte outside gap, not entry. C linked at CA54 cannot emit the missing leading bgez and drops the n>=0 skip (sign $t8=0 in delay slot, negated fall-through) -> candidate rev 678ff6599e2dfaa5b24b at 580 cannot reach 0. Pending extend_start (entry=0x8011CA50) must be approved/applied by user before any C work; per project rule, boundary functions release with evidence instead of burning compiles. After boundary fix, remaining known diffs (from prior notes): sign $t8 vs $t6, negations via temp regs + moves to $a0/$a1 and $a2/$a3.",
+  "by": "opencode-muse-ember-1.1-free-20",
+  "created_at": 1798840094.8810961,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified (muse-ember-1.1-free-20, this run): 0 compiles burned. Boundary evidence conclusive: real entry signed_divide64@0x8011CA50 (symbol 1516b to 0x8011D03C, same end as CA54 slice); CA50=bgez $a0->CA74, CA54=addu $t8,$zero,$zero is its delay slot = claimed entry. jal CA50 from matched format_number@801192CC and signed_divmod64@8011941C (both read s64 result); CA54 has 0 callers. Evidence appended to pending extend_start proposal (entry=0x8011CA50, 3 agents) \u2014 awaiting user approval; do not burn C compiles at CA54 (rev 678ff659 score 580 cannot match).",
+  "by": "opencode-muse-ember-1.1-free-20",
+  "created_at": 1798840134.6896174,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "vi_swap_context",
+  "text": "Best 630 rev 378522940e1e9e9fa4df restored. 12 rows only: entry VI $v0/gOs $fp-self vs candidate VI $v1/gOs $v0-temp; tail numeric lui/ori 0x80027780 vs lui/addiu %lo(gCurrentViContextPtr). Rest matches. Tried: entry swap/register/declaration reorder/vp/tmp (identical 630), named pp tail 830, -mno-split-addresses 6995, -O1 20734.",
+  "by": "opencode-muse-ember-1.1-free-19",
+  "created_at": 1798840174.2930362,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified (muse-ember-1.1-free-20, this run): 0 compiles burned. Boundary evidence conclusive: real entry signed_divide64@0x8011CA50 (symbol 1516b to 0x8011D03C, same end as CA54 slice); CA50=bgez $a0->CA74, CA54=addu $t8,$zero,$zero is its delay slot = claimed entry. jal CA50 from matched format_number@801192CC and signed_divmod64@8011941C (both read s64 result); CA54 has 0 callers. Evidence appended to pending extend_start proposal (entry=0x8011CA50, now 3 agents) \u2014 awaiting user approval; do not burn C compiles at CA54 (rev 678ff6599e2dfaa5b24b score 580 cannot match). After approval, work on signed_divide64@CA50; known remaining diffs from prior notes: sign $t8 vs $t6, negation temps/moves to $a0/$a1 and $a2/$a3, tail temps.",
+  "by": "opencode-muse-ember-1.1-free-20",
+  "created_at": 1798840284.0341873,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_80111470",
+  "text": "Missing jump table D_001021F0 verified: read_data not in loaded ROM; compile (1x) rechecked 745, target lui $at,0x10/lw $v0,0x21F0($at) vs candidate lui/addiu %hi(?/.rdata) relocation error .rdata+0 where ROM has no address. Plus entry regalloc rows. Per project rule release missing-jump-table; needs D_001021F0 bytes imported/split before C switch can match. No further compiles burned.",
+  "by": "opencode-muse-ember-1.1-free-19",
+  "created_at": 1798840299.229719,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
  }
 ]
