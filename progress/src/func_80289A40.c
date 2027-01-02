@@ -206,7 +206,7 @@ void func_80289A40(void) {
     s16 temp_v0;
     s32 temp_v0_5;
     s32 temp_flags;
-    s32 var_s0;
+    u8 var_s0;
     s32 temp_ret;
     u8 temp_v0_2;
     u8 temp_v0_3;
@@ -280,20 +280,26 @@ void func_80289A40(void) {
                 if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0xA7) != 0) {
                         if (flag_is_set(0x69) == 0) {
+                            Rec_func_80289A40_gActor *act;
+                            WeaponEntry_80289A40 *wp1;
+                            WeaponEntry_80289A40 *wp2;
+                            u16 k2;
+                            f32 f1;
+                            f32 f2;
                             gAreaEntrySlotClaimedFlags = 1;
                             reset_actor_action_state();
                             (((Rec_func_80289A40_gActor *) gActor)->mC8) = *(f32 *)(f32 *)0x2151E0;
                             turn_body_yaw(*(f32 *)0x2151E4);
                             send_audio_sound_request(0, 0xB, 1, 0x7F);
                             set_flag(0x69);
-                            temp_v1_3 = gActor;
-                            temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) temp_v1_3)->m40)];
-                            temp_v0_2 = ((Rec_func_80289A40_gActor *) temp_v1_3)->m40;
-                            temp_wp2 = &gWeaponInfo[temp_v0_2];
-                            temp_fv0_9 = (f32) temp_wp1->m34;
-                            temp_fv0f = (f32) temp_wp2->m1C;
-                            (((Rec_func_80289A40_gActor *) temp_v1_3)->mB4) = temp_fv0_9;
-                            (((Rec_func_80289A40_gActor *) temp_v1_3)->mB8) = temp_fv0f;
+                            act = (Rec_func_80289A40_gActor *) gActor;
+                            wp1 = &gWeaponInfo[act->m40];
+                            k2 = act->m40;
+                            wp2 = &gWeaponInfo[k2];
+                            f1 = (f32) wp1->m34;
+                            f2 = (f32) wp2->m1C;
+                            act->mB4 = f1;
+                            act->mB8 = f2;
                             set_actor_state(1);
                         }
                     }
@@ -302,18 +308,25 @@ void func_80289A40(void) {
             case 3:                                 /* switch 1 */
                 if (gLevels[gLevelId].m8 == 0) {
                     if (flag_is_set(0x6A) == 0) {
+                        Rec_func_80289A40_gActor *act;
+                        WeaponEntry_80289A40 *wp1;
+                        WeaponEntry_80289A40 *wp2;
+                        u16 k2;
+                        f32 f1;
+                        f32 f2;
                         set_flag(0x6A);
                         gAreaEntrySlotClaimedFlags = 1;
                         (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x10);
                         send_audio_sound_request(0, 0xB, 1, 0x7F);
                         reset_actor_action_state();
-                        temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
-                        temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
-                        temp_wp2 = &gWeaponInfo[temp_v0_2];
-                        temp_fv0_9 = (f32) temp_wp1->m1C;
-                        temp_fv0f = (f32) temp_wp2->m34;
-                        (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0_9;
-                        (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0f;
+                        act = (Rec_func_80289A40_gActor *) gActor;
+                        wp1 = &gWeaponInfo[act->m40];
+                        k2 = act->m40;
+                        wp2 = &gWeaponInfo[k2];
+                        f1 = (f32) wp1->m1C;
+                        f2 = (f32) wp2->m34;
+                        act->mB8 = f1;
+                        act->mB4 = f2;
                         set_actor_state(1);
                         noop_player_state_transition_hook(-1);
                         goto block_23;
@@ -322,18 +335,25 @@ void func_80289A40(void) {
                 break;
             case 4:                                 /* switch 1 */
                 if (flag_is_set(0x6B) == 0) {
+                    Rec_func_80289A40_gActor *act;
+                    WeaponEntry_80289A40 *wp1;
+                    WeaponEntry_80289A40 *wp2;
+                    u16 k2;
+                    f32 f1;
+                    f32 f2;
                     set_flag(0x6B);
                     gAreaEntrySlotClaimedFlags = 1;
                     reset_actor_action_state();
                     send_audio_sound_request(0, 0xB, 1, 0x7F);
                     set_actor_state(1);
-                    temp_wp1 = &gWeaponInfo[(((Rec_func_80289A40_gActor *) gActor)->m40)];
-                    temp_v0_2 = ((Rec_func_80289A40_gActor *) gActor)->m40;
-                    temp_wp2 = &gWeaponInfo[temp_v0_2];
-                    temp_fv0_9 = (f32) temp_wp1->m1C;
-                    temp_fv0f = (f32) temp_wp2->m34;
-                    (((Rec_func_80289A40_gActor *) gActor)->mB8) = temp_fv0_9;
-                    (((Rec_func_80289A40_gActor *) gActor)->mB4) = temp_fv0f;
+                    act = (Rec_func_80289A40_gActor *) gActor;
+                    wp1 = &gWeaponInfo[act->m40];
+                    k2 = act->m40;
+                    wp2 = &gWeaponInfo[k2];
+                    f1 = (f32) wp1->m1C;
+                    f2 = (f32) wp2->m34;
+                    act->mB8 = f1;
+                    act->mB4 = f2;
                     noop_player_state_transition_hook(-1);
                     (((Rec_func_80289A40_gActor *) gActor)->mC0) = *(f32 *)(f32 *)0x2151E8;
                     (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & ~0x10);
@@ -355,10 +375,12 @@ block_23:
             ;
         }
         if (gAreaEntrySlotClaimedFlags == 0) {
-            temp_v1_3 = gActor;
-            temp_v0_5 = (s32) ((((Rec_func_80289A40_gActor *) temp_v1_3)->m44) | 0x10);
+            Rec_func_80289A40_gActor *act;
+            s32 t;
+            act = (Rec_func_80289A40_gActor *) gActor;
+            t = act->m44 | 0x10;
             D_8004E058.m4 = *(f32 *)(f32 *)0x2151EC;
-            (((Rec_func_80289A40_gActor *) temp_v1_3)->m44) = temp_v0_5;
+            act->m44 = t;
             return;
         }
         goto block_26;
@@ -375,8 +397,9 @@ block_26:
             (((Rec_func_80289A40_gActor *) gActor)->m44) = (s32) ((((Rec_func_80289A40_gActor *) gActor)->m44) & 0xFEFFFFFF);
             if (get_state_value(5) != 0) {
                 if (gActorSlots.m4 == 0xA) {
-                    temp_v0_5 = gActorSlots.mC != 0;
-                    var_s0 = temp_v0_5;
+                    s32 tbool;
+                    tbool = gActorSlots.mC != 0;
+                    var_s0 = tbool;
                 }
                 if (gActorSlots.m14 == 0xA) {
                     if (gActorSlots.m1C != 0) {
@@ -532,7 +555,7 @@ block_88:
                 force_play_actor_anim(3, 0x4B);
                 return;
             }
-            break;
+            return;
         case 24:                                    /* switch 2 */
             if ((((Rec_func_80289A40_gActor *) gActor)->m14) <= 0) {
                 (((Rec_func_80289A40_gActor *) gActor)->m70) = (f32) gCamera.m24;
