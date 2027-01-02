@@ -170192,5 +170192,57 @@
   "created_at": 1798848700.1708312,
   "score_before": 2915,
   "score_after": 2915
+ },
+ {
+  "function": "func_80111470",
+  "text": "Compiled this session: trivial patch buf=(u16)0 -> score 715, same diff. Target at switch: lui $at,0x10; addu $at,$at,$v0; lw $v0,0x21f0($at); jr $v0 vs candidate lui $t0,%hi(?.rdata); addiu; lw $v0,($v0) with linker 'refers to .rdata+0x0 where ROM has no address'. D_001021F0 resolve: size0 data; read_data: not in loaded ROM. Missing jump table segment must be split/loaded before any C can match. Per project rule for missing jump-table functions, releasing instead of burning compiles.\nbuf=(u16)0 trivial patch this session -> 715 identical diff (9th time same diff); verified D_001021F0 not in loaded ROM\nscore 715 unchanged; core rows 52-55 jump-table relocation mismatch",
+  "by": "opencode-muse-ember-1.1-76",
+  "created_at": 1798848851.5522945,
+  "score_before": 715,
+  "score_after": 715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Conclusive start-boundary error (not a code problem). Real entry is 0x8011CA50 (`bgez $a0, .L8011CA74`): 0x8011CA54 = `addu $t8,$zero,$zero` is its delay slot, so this 1512-byte claim starts on a delay-slot instruction. Callers format_number and signed_divmod64 both `jal func_8011CA50` (never CA54). Symbol signed_divide64@0x8011CA50 (size 1516) ends 0x8011D03C, same as this slice's end. The candidate C `sign=0; if((s32)nn.s.high<0){sign=-1;...}` already emits the exact `bgez $a0; addu sign,0; addiu sign,-1` \u2014 that bgez is the missing CA50 word. Do NOT burn compiles: propose extend_start to 0x8011CA50 (already proposed, waiting on user). After the boundary fix this is a plain __divdi3-style signed 64-bit divide.",
+  "by": "opencode-deepseek-v4-pro-4",
+  "created_at": 1798849091.6153095,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_80289A40",
+  "text": "Run muse-ember-1.1 (17 tries): base 2350 rev7ddf. Direct repeated-index weapon loads CSE-merge 2nd addr calc (2980, missing move+calc). Pointer form (wp1/wp2+intervening temp_v0_2 load) prevents merge but alloc rotates: actor a1/base a0/idx v1/addr1 a2 vs target actor a2/base a1/idx v0/copy a0/addr1 v1/addr2 v0. Named-idx-first, fresh-vs-named swaps, temp_v0_4 copy-before-calc (CSE merges wp calcs, 3320), interleaved load1 (still merges 3325), hybrid direct-first (2365, shifts cases3/4 to a3), block23 direct gActor on hybrid base (2415, swaps a0/v1) \u2014 all identical-or-worse. Literal 150.0f for 0x2151D8: +300 (relocation rendering penalty; absolutes correct per-insn). ROM .rdata layout: switch1 tbl@2151C0, floats D8..EC (150,150,300,180,1000,-1), switch2 tbl@2151F0 (25 entries), floats 254..268 (-1,180,360,360,2^31,-60). Next: other clusters (case10 temp_ret/body, var_s0 move s0,v0, distance f-regs, block23 a0) may shift global alloc priorities; try combinations (guide near-match) / prove_chain bounded.",
+  "by": "opencode-muse-ember-1.1-77",
+  "created_at": 1798849255.6343834,
+  "score_before": 2350,
+  "score_after": 1955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:2c45e1adfca53daa7855e2b0e4c88e0f710ba94bc474fe8738781216c6aebe31"
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "CONFIRMED (5th agent, 0 compiles): the C's first `sign = 0; if ((s32)nn.s.high < 0) { sign = -1; ... }` compiles EXACTLY to the ROM prologue `bgez $a0, .L8011CA74` / delay-slot `addu $t8,$zero,$zero` (sign=0) / fall-through `addiu $t8,$zero,-1` (sign=-1). The claimed entry 0x8011CA54 is that delay slot \u2014 mid-construct, not a function start. Real entry is 0x8011CA50 (`bgez $a0`); callers format_number/signed_divmod64 both `jal func_8011CA50`. The C candidate is CORRECT for entry 0x8011CA50 and should match once the boundary is fixed. Action already taken this run: propose_change(extend_start, entry=0x8011CA50, apply=true) -> \"Not applied: Release the affected claims before changing boundaries; proposal stays under Waiting for you\". The pending extend_start proposal is the fix; user approval releases the claim and fixes the boundary. Do NOT burn C compiles on func_8011CA54.",
+  "by": "opencode-deepseek-v4-pro-4",
+  "created_at": 1798849712.991205,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_80111470",
+  "text": "Missing jump-table segment blocks any C match. Target switch: lui $at,0x10; addu $at,$at,$v0; lw $v0,0x21f0($at); jr $v0 vs candidate lui $t0,%hi(?.rdata); addiu; lw $v0,($v0) with linker 'refers to .rdata+0x0 where ROM has no address'. Re-verified: resolve D_001021F0 size0 data; read_data not in loaded ROM; boundary clean end jr $ra before al_env_mixer_filter at 0x801119BC. This claim: one trivial compile_patch buf=(u16)0 -> score 715 unchanged diff, revision 674a0df0d87ea479e90a, confirming linker blocker persists. Prior: local repairs 36 best 715, patches 14 best 745. Do not burn more C compiles until segment containing 0x001021F0 is split/loaded. Next step: after that segment is loaded, re-claim and compile saved best; check switch dispatch loads from 0x001021F0.\ncompile_patch buf=0 -> buf=(u16)0 on revision b46b802bc4456a190978\nscore 715 unchanged, same diff/linker .rdata error vs target lui $at,0x10/lw $v0,0x21f0($at)",
+  "by": "opencode-muse-ember-1.1-76",
+  "created_at": 1798849776.5874574,
+  "score_before": 715,
+  "score_after": 715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Session muse-ember-78 (baseline b3c4=660): diff is ONLY temp-reg rotation (face t7 vs target t8; &gfx t8 vs t6/t7; tex t6 vs t4; img t3 vs a2) + 2 extra andi (mode entry spill 0x18, tex u8-param copy) + missing move $a1,$s1 at both flushes + tail flush args swapped in candidate. Tried singles: tex param s32=710 (removes tex andi but coalesces away target move $a1,$t4; beq/sll then use t4), tex local u8=1100, tex local u8+param s32=1306 (param in t4, local t6, flipped), tail flush correct=1405 (global alloc flip, 661 rows changed), flush macro both sites=1435, flush sig (g,v) swap+site=1405, mode param u8=1861, mode u32 neutral, flush shared temp p=1051+, named pgfx/pvtx locals catastrophic, base s32 catastrophic, mode2-else img shadow=1510, mode1-else img unify neutral/710, donor addFace decl order neutral/710, p-inside-loop neutral, tex scope into loop neutral, main decl/assign perms neutral or worse, signedness local repairs worse/neutral, branch polarity 1890. Donor emit_mesh_display_list flush is CMD macro direct (no a1 copy) so a1 copy here is function-specific. &gfx in target rematerialises per site (t6 loadImage, t7 addFace) while ours holds t8 globally, stealing face's t8. Next: loadImage param-position perms; correct-flush needs a second flip that cancels (tested tex/mode/shadow/base combos, none <660).\n\nSession muse-ember-78 part 2 (18/40 tries used, baseline b3c4=660 retained): tex s32 param alone=710 (removes tex andi, but coalesces param into tex local t4, losing target move $a1,$t4); tex local u8+param s32=1306 (param t4/local t6 flipped); flush n=u8 param=690 (face still t7). Permutation batches (free, none <660): loadImage param-position perms (855+), pgfx-only named address local (catastrophic), img split per mode arm (1480), decl-init forms for lastTex/count/batch (930+), redundant decl-init (neutral/930), last param width/casts at call (2842+), correct tail flush combined with mode2-img-shadow/base-s32/tex-local-u8 flips (best 1100). compile_family parameter_width: no applicable variants. try_local_repairs signedness/branch_polarity/allocation_lever: worse or neutral. prove_chain x2 timed out server-side. Key structural read: target &gfx rematerialises per site (t6 loadImage, t7 addFace) like a spilled REG_EQUIV pseudo, while ours holds $t8 globally and steals face's $t8; &vtx matches ($t6 both). Root is face global-alloc priority vs &gfx pseudo. UNTESTED next step: merge addFaceFixed/addFaceXform into ONE helper taking fixed param with branch inside before the vertex loops (halves &gfx/&vtx pseudo refs from two call sites to one; target Tri1/exit blocks are already shared-tail merged, and &gfx addiu appears in both arms consistent with rematerialisation). Also untested: correct tail flush combined with that merged-helper change (two flips may cancel).",
+  "by": "opencode-muse-ember-1.1-78",
+  "created_at": 1798849893.091772,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  }
 ]

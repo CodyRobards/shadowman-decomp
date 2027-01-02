@@ -496,13 +496,14 @@ block_26:
                 }
                 temp_fv0_7 = *(f32 *)0x215264;
                 (((Rec_func_80289A40_gBody *) gBody)->m1C) = var_fv0f;
+                temp_v1_3 = gActor;
                 if (!(temp_fv0_7 <= var_fv0f)) {
                     temp_ret = (s32) var_fv0f;
                 } else {
                     temp_ret = ((s32) (var_fv0f - temp_fv0_7) | 0x80000000);
                 }
+                (((Rec_func_80289A40_gActor *) temp_v1_3)->m2C) = (s16) temp_ret;
                 update_object_rotation_matrix(gBody);
-                (((Rec_func_80289A40_gActor *) gActor)->m2C) = (s16) temp_ret;
                 goto block_85;
             }
             if ((try_record_actor_aim(2, temp_fs0_3) & 0xFF) == 1) {
