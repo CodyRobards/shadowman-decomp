@@ -62,8 +62,10 @@ void recycle_synth_node(EnvParam *);
 void _free_p_voice(void *, void *);
 s32 al_env_mixer_filter(EnvFilter *, s16 *, u16 *, s32, s32, s32);
 f32 al_env_scale_by_rate(f32, s32, s32, s32);
-s32 func_80111470(EnvFilter *env, unsigned int unused, s32 count, s32 offset, s32 cmd)
+s32 func_80111470(EnvFilter *envParam, unsigned int unused, s32 countParam, s32 offset, s32 cmd)
 {
+  s32 count = countParam;
+  EnvFilter *env = envParam;
   s16 first;
   u16 buf;
   s32 lastTime = offset;

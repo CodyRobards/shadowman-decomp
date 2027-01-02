@@ -170098,5 +170098,99 @@
   "created_at": 1798847049.3205624,
   "score_before": 2915,
   "score_after": 2915
+ },
+ {
+  "function": "func_80117D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: reported end 0x80117DE4 this claim (jr $s2 at DD C, nop DE0). DE4-E1C branches back into func_80117720 and is a direct branch target from func_80117720; current 260B extent includes those 56B so no C matches as-is. After approval rewrite from assembly: gOsEventMessages queue, dequeue_thread(queue), guard div by zero break7 / INT_MIN break6, then send to D_800285D8 via func_80117FB8.",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798847304.2395484,
+  "score_before": 2915,
+  "score_after": 2915
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified (muse-ember-1.1-75, 0 compiles): boundary conclusive. signed_divide64@8011CA50 symbol size 1516 to 8011D03C, same end as this 1512-byte CA54 slice. CA50='bgez $a0,+0x24' (to CA74) and CA54='addu $t8,$zero,$zero' is its delay slot (boundary evidence: inside=true, delay_slot_of=CA50). jal 8011CA50 from matched format_number@801192CC and signed_divmod64@8011941C reading s64 result; get_callers(CA54)=0 direct callers. A C match from CA54 alone is impossible: first diff is the missing bgez and sign is allocated $t6 vs target $t8. Do not burn C compiles; real entry is CA50/join_previous pending user boundary decision. Existing candidate (rev 678ff6599e2dfaa5b24b, score 580) is otherwise a plausible signed 64-bit divide body once started at CA50 with leading 'if ((s32)high>=0) sign=0-else...' shape.",
+  "by": "opencode-muse-ember-1.1-75",
+  "created_at": 1798847336.1914074,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified this run (0 compiles burned): get_boundary_evidence + resolve_addresses + get_callers confirm start-boundary error conclusive. signed_divide64/func_8011CA50 symbol at 0x8011CA50 size 1516 ends 0x8011D03C, same end as claimed 1512-byte CA54 slice; currently split as 4-byte signed_divide64 stub + CA54 body. CA50='bgez $a0->0x8011CA74', CA54='addu $t8,$zero,$zero' is its delay slot (inside=true, delay_slot_of=0x8011CA50) and is the claimed entry. jal 0x8011CA50 from matched format_number@0x801192CC and signed_divmod64@0x8011941C (both read s64 result); get_callers(func_8011CA54)=0 direct. Preceding CA48 dmult/CA4C jalr are outside gap after previous jr $ra, not part of entry; extend by exactly one word to CA50. C linked at CA54 cannot emit missing leading bgez (first residual diff; sign $t6 vs target $t8), so rev 678ff6599e2dfaa5b24b score 580 cannot reach 0. Pending extend_start (entry=0x8011CA50) awaiting user; per project rule release boundary functions instead of burning compiles. After approval, remaining known diffs: sign $t8 vs $t6, negation temps/moves to $a0/$a1 and $a2/$a3, tail temps.",
+  "by": "opencode-muse-ember-1.1-75",
+  "created_at": 1798847487.3922231,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_8011CA54",
+  "text": "Re-verified this run (0 compiles burned): boundary conclusive, appended evidence to pending extend_start proposal (now 4 agents, entry=0x8011CA50, not applied). signed_divide64@CA50 symbol 1516B to 0x8011D03C, same end as this 1512B CA54 slice; CA50 bgez $a0->CA74, CA54 addu $t8,$zero,$zero is its delay slot (=claimed entry). jal CA50 from matched format_number@801192CC and signed_divmod64@8011941C; CA54 has 0 direct callers. Do not burn C compiles at CA54 (rev 678ff6599e2dfaa5b24b, 580): missing leading bgez is first diff. After user approves boundary fix, work on signed_divide64@CA50 starting from that candidate; known remaining diffs: sign $t8 vs $t6, negations via temp regs + moves to $a0/$a1 and $a2/$a3, tail temps.",
+  "by": "opencode-muse-ember-1.1-75",
+  "created_at": 1798847553.8937984,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "func_80111470",
+  "text": "This session (12 tries used, restored best 745 rev 2b4eb4b9): (1) read_data 0x001021F0 = not in loaded ROM; resolve = size-0 data symbol D_001021F0; get_data_unit: 72 bytes to D_00102238, .bss, matched C void *jtbl_1021F0[18]. Baseline linker diagnostic: code refers to .rdata+0x0 where ROM has no address. (2) NEW: matched neighbours handle_sound_event/init_fx/al_resampler_param use $at jump tables at 0x1021xx and matched with per-function -mno-split-addresses (sn-n64-281). Tested here via compiler_experiments: -mno-split-addresses (trial e2fa2769) fixes jump-table SHAPE to lui $at,%hi(D_001021F0); addu $at,$at,$v0; lw $v0,%lo(D_001021F0)($at); jr $v0 but operands stay symbolic vs target numeric lui $at,0x10/lw 0x21F0($at), score 810 (worse than 745). -fforce-addr addition same 810; sn-n64-272-0001 flags score 7205; gcc-2.8.1-pm-sn-as -mno-split 830. So profile alone insufficient without mapping the .rdata region in this unit (code_80103060) - existing setup suggestions cover this. (3) Source patches tested and worse: remove *(volatile s32*)&offset -> 1765 (breaks $fp=offset allocation, shifts .rdata to D_00100821 data mismatch); swap one/volTab init -> 955; remove volatile volumeParam cast -> 1060; case0 voice local -> 1075. Local repairs batch (signedness/declaration_order variants) no improvement. Conclusion: release with missing-jump-table/data evidence per project rule; do not burn more C compiles until 0x001021F0 region is loaded/mapped (then retest -mno-split-addresses first).",
+  "by": "opencode-muse-ember-1.1-74",
+  "created_at": 1798847619.233994,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80111470",
+  "text": "This session (22/40 tries; best restored rev 2b4eb4b96dd2fc09d77e, score 745, no improvement found): (1) Local repairs compare batch: signedness/struct-order variants 1145/1535/745-equal. (2) Targeted compile_variants vs 2b4eb4b9: type-11 block rewritten with direct env->head (dropping volatile volumeParam/volume locals) = 840 worse; case-0 with direct env->head (dropping param_3) = 1085 worse; callee prototype corrected to void*/void* return+arg6 = 745 identical output; volatile offset cast added at case-15, default, and final call sites = 745 identical output each (volatile is a no-op at those sites). (3) Whole-source volTab removal (index D_800275B0 directly, rev ca5fd098) = 745 with instruction diff unchanged \u2014 GCC CSEs the table address identically, still via $v0 not $s5. (4) compiler_experiments diagnostics on ca5fd098 (full flag strings): other compilers far worse \u2014 gcc-2.8.1-pm-sn-as 5255, sn-n64-272-0001 7205, gcc-2.7.2-kmc 6990, gcc-2.8.1-pm 5735 (their default flags); sn-n64-281 full defaults + -mno-split-addresses = 5235, + -fforce-addr = 745 identical, + both = 810 (exact $at dispatch shape but %hi/%lo(D_001021F0) bytes unresolved). Current profile (sn-n64-281 defaults) remains closest; do not change it. (5) Re-verified data blocker: read_data(0x001021F0,72) = not in a loaded part of the ROM; resolve = size-0 data D_001021F0; get_data_unit = matched bogus 72B .bss void *jtbl_1021F0[18] to D_00102238; linker diag still '.rdata+0x0 where the ROM's code has no address'. Existing open project suggestions (3x, 1 agree each) already state the 0x001021F0 jump table for unit code_80103060_01CAC8_012068 is in no loaded memory region. Per project rule for missing jump-table functions, releasing with this evidence instead of burning more C compiles. Next step (project-side): map/split 0x001021E0..0x00102238 (strings + 18-entry table) as initialized data for this unit and fix/remove the bogus .bss jtbl definition, then FIRST rejudge rev 2b4eb4b9 under both default flags and full-defaults+-mno-split-addresses -fforce-addr (810 diagnostic); only then chase remaining ~32 regalloc rows (prologue $s6/$s0 order, volTab lui into $s5, missing nop after second assert bnez, $t0 offset reloads at all 4 mixer calls, type-11 $v0/$v1, case-0 lui $a0 scheduling) \u2014 judge advisory says these follow from the dispatch diff.",
+  "by": "opencode-muse-ember-1.1-74",
+  "created_at": 1798847801.6895397,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_802234F4",
+  "text": "Baseline b3c4=660 rechecked. Diff: 40 regalloc rows (face t8/t7, &gfx t6/t8, &vtx t7/t6, tex t4/t6, img a2/t3), extra andi at mode spill sw 0x18 and tex u8-param copy, missing move a1,s1 at both flushes; candidate tail flush args swapped vs target. Today: tex local u8=1100, tex param s32=710, decl-order/de-register/cast/mode-u32 all 660 identical. Prior: tail-correct alone 1405, flush macro 1435, mode s32 6455, permuter 700+ no gain.",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798847905.2879643,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
+ },
+ {
+  "function": "func_802CF620",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore10 saved_best (rev 27036820077dc75a0713): only HALO register wrong (ours $s2 vs target $s0, 2 rows). Any separate HALO variable (fresh block haloVal, temp_s0, temp_s0_10/14, arg0, var_a1, temp_s0_5/13/11/6/12/8) scores 50 with identical swapped allocation ($a1->$a2 for temp_s0_7 etc); temp_s0_2 reuse scores 1505. Removing HALO refs from temp_a1 changes its priority and flips allocation; HALO pseudo conflicts with $s0-holder pseudo106 (greg: 16 refs/87 live -> $s0, allocated 16th, priority .736) while temp_s0_5 (STRC size, target $s0 in delay slot of stream_get_saved_pos, live across temp_a1 def) is the likely original shared chunk-size variable. Next step: identify pseudo106 via greg conflicts vs temp_a1/temp_s0_5, or make HALO var = temp_s0_5 while also adjusting temp_a1 lifetime (e.g. keep an extra ref?) so priority order restores temp_s0_5=$s0 before temp_a1=$s2.-do not repeat simple HALO variable swaps; all tested score 50.",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798848112.4740286,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
+ },
+ {
+  "function": "func_802CF620",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 368; 10 differing rows (10 register; advisory).\nTarget: sll $a1, $s6, 2\nCandidate: sll $a2, $s6, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal mem_block_alloc_zeroed\n  = sw $v0, %lo(gCurrentLevel)($s3)\nr T: sll $a1, $s6, 2 | C: sll $a2, $s6, 2\nr T: addu $a1, $a1, $s6 | C: addu $a2, $a2, $s6\nr T: sll $a1, $a1, 3 | C: sll $a2, $a2, 3\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore10 saved_best (rev 27036820077dc75a0713): HALO reuses temp_a1 -> $s2 (target $s0), only 2 rows diff. Separating HALO (any var tried: temp_s0_5/temp_s0/temp_s0_13/11/6/12/8/10/14, arg0, var_a1, fresh block var) fixes HALO to $s0 but STRC offset computation swaps $a1/$a2 (10 rows, score50). New tested 2027-01-01 on HALO=temp_s0_5 base (rev 5c60de0d9547deae9f60): (1) compute temp_a1=temp_s6_3*0x28 directly and drop temp_s0_7+copy = score250 much worse; (2) move temp_a1=temp_s0_7 copy right after temp_a0 assignment = score50 identical output; (3) temp_a0=&((Rec_temp_a0*)gModelEntries)[temp_s6_3] pointer indexing = score50, same 10 mismatches. Target: STRC offset sll/addu/sll in $a1 then move $s2,$a1 before stream_read calls; inner-loop seek temps and HALO all in $s0, suggesting original reuses one $s0 variable for chunk/seek/HALO values. Next step (untested): on HALO-separated base, move temp_s0_5's DECLARATION position (e.g. adjacent to temp_a1) or give FACE case its own variable so temp_s0_5 ranges are only STRC+HALO; or type temp_s0_7 as a pointer. Do not repeat V1-V3 above.",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798848607.618918,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:693663243700ff13b1682b3f775b8b43857496cdd849ea5c64c0a5b9a577799a"
+ },
+ {
+  "function": "func_80111470",
+  "text": "Compiled trivial equivalent patch (buf=(u16)0) -> score715, same diff. Core mismatch is missing jump table D_001021F0: target lui $at,0x10; addu $at,$at,$v0; lw $v0,0x21F0($at); jr $v0 vs candidate .rdata relocation (linker: refers to .rdata+0x0 where ROM has no address). Re-verified: resolve_addresses D_001021F0 size0 data; read_data not in loaded ROM; search_rom lw $v0,0x21F0($at) at 0x80111548. Per project rule release with data evidence, no C tuning. Remaining diffs (volTab lui $s5 vs $v0 rows21-22, $t0/$v0 swaps) may resolve once table defined; do not burn compiles before data split.\ncompile_patch buf=(u16)0 on b46b802bc4456a190978 -> score715, diff unchanged at jump table; resolve/read_data/search_rom evidence as above\nscore715 confirmed; jump-table rows 52-55 still .rdata reloc vs absolute load",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798848653.5757322,
+  "score_before": 715,
+  "score_after": 715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:13eb79bd9eaafd93799881240172a804cc9061ee30d360ec881d393fea652f73"
+ },
+ {
+  "function": "func_80117D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary wrong as-is: jr $s2 at 0x80117DDC + nop at DE0 => true end 0x80117DE4, reported again this claim (pending approval). 0x80117DE4-0x80117E1C (56B) branches to .L80117CE8/.L80117CCC in func_80117720, is direct target from func_80117720, contains handwritten sw/lw $k0 ops; next entry 0x80117E1C enqueue_running_thread_and_switch. No C compiles burned on wrong 260B extent per instructions. Main body (to DE4) is pure C-able: gOsEventMessages[arg0] queue ptr, if ptr && ptr->count8 < ptr->limit0x10 { ptr->buf0x14[(ptr->head0xC+count)%limit]=slot->msg4; count++; if (*ptr->wait0) func_80117FB8(&D_800285D8, dequeue_thread(ptr)); } return via saved $ra in $s2. Div guards break 7 (divisor 0) / break 6 (INT_MIN/-1 style checks via slt?) are in target - use function's per-function profile (-mno-check-zero-division), do not change profile.",
+  "by": "opencode-muse-ember-1.1-72",
+  "created_at": 1798848700.1708312,
+  "score_before": 2915,
+  "score_after": 2915
  }
 ]
